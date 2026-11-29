@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 11. 30. AM 12:45:11",
+  "updated": "2026. 11. 30. AM 1:16:31",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -10170,7 +10170,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 11. 30. AM 12:45:05",
+    "updated": "2026. 11. 30. AM 1:16:26",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10180,30 +10180,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 2,
+        "visit": 5,
         "click": 1,
-        "unique": 2,
-        "ctr": 50,
-        "dwell": 54
+        "unique": 4,
+        "ctr": 20,
+        "dwell": 31
       },
       "7": {
-        "visit": 812,
+        "visit": 815,
         "click": 225,
-        "unique": 564,
-        "ctr": 27.7,
+        "unique": 566,
+        "ctr": 27.6,
         "dwell": 21
       },
       "28": {
-        "visit": 3624,
+        "visit": 3627,
         "click": 997,
-        "unique": 2582,
+        "unique": 2584,
         "ctr": 27.5,
         "dwell": 27
       },
       "90": {
-        "visit": 11505,
+        "visit": 11508,
         "click": 2748,
-        "unique": 5756,
+        "unique": 5758,
         "ctr": 23.9,
         "dwell": 25
       },
@@ -10215,9 +10215,9 @@
         "dwell": 35
       },
       "all": {
-        "visit": 46229,
+        "visit": 46232,
         "click": 17120,
-        "unique": 5974,
+        "unique": 5976,
         "ctr": 37,
         "dwell": 25
       }
@@ -13243,18 +13243,18 @@
       },
       {
         "d": "2026-11-30",
-        "visit": 2,
+        "visit": 5,
         "click": 1,
-        "unique": 2
+        "unique": 4
       }
     ],
     "sources": [
       {
         "name": "인스타 링크 눌러 옴",
         "host": "l.instagram.com",
-        "visit": 14598,
+        "visit": 14600,
         "click": 5278,
-        "unique": 1426,
+        "unique": 1427,
         "ctr": 36.2,
         "dwell": 34
       },
@@ -13887,19 +13887,19 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 9539,
+        "visit": 9541,
         "click": 3021,
-        "unique": 5622,
+        "unique": 5623,
         "dwell": 20,
         "ctr": 31.7
       },
       {
         "name": "데스크탑",
-        "visit": 700,
+        "visit": 701,
         "click": 362,
-        "unique": 323,
+        "unique": 324,
         "dwell": 100,
-        "ctr": 51.7
+        "ctr": 51.6
       },
       {
         "name": "태블릿",
@@ -13913,18 +13913,18 @@
     "country": [
       {
         "name": "KR",
-        "visit": 21198,
+        "visit": 21200,
         "click": 3269,
-        "unique": 5348,
+        "unique": 5349,
         "dwell": 30,
         "ctr": 15.4,
         "code": "KR"
       },
       {
         "name": "US",
-        "visit": 323,
+        "visit": 324,
         "click": 33,
-        "unique": 80,
+        "unique": 81,
         "dwell": 11,
         "ctr": 10.2,
         "code": "US"
@@ -14167,11 +14167,11 @@
       },
       {
         "name": "Busan",
-        "visit": 100,
+        "visit": 102,
         "click": 39,
-        "unique": 76,
-        "dwell": 22,
-        "ctr": 39,
+        "unique": 77,
+        "dwell": 21,
+        "ctr": 38.2,
         "code": "KR"
       },
       {
@@ -14194,9 +14194,9 @@
       },
       {
         "name": "알 수 없음",
-        "visit": 79,
+        "visit": 80,
         "click": 1,
-        "unique": 34,
+        "unique": 35,
         "dwell": 8,
         "ctr": 1.3,
         "code": "US"
@@ -14280,35 +14280,61 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 2,
+            "visit": 4,
             "click": 1,
-            "unique": 2,
-            "ctr": 50,
-            "dwell": 54
+            "unique": 3,
+            "ctr": 25,
+            "dwell": 31
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 2,
+            "visit": 4,
             "click": 1,
-            "unique": 2,
-            "dwell": 54,
-            "ctr": 50
+            "unique": 3,
+            "dwell": 31,
+            "ctr": 25
+          },
+          {
+            "name": "데스크탑",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 2,
+            "visit": 4,
             "click": 1,
-            "unique": 2,
-            "dwell": 54,
-            "ctr": 50,
+            "unique": 3,
+            "dwell": 31,
+            "ctr": 25,
             "code": "KR"
+          },
+          {
+            "name": "US",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "US"
           }
         ],
         "city": [
+          {
+            "name": "Busan",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 9,
+            "ctr": 0,
+            "code": "KR"
+          },
           {
             "name": "Seoul",
             "visit": 1,
@@ -14326,6 +14352,15 @@
             "dwell": 42,
             "ctr": 0,
             "code": "KR"
+          },
+          {
+            "name": "알 수 없음",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "US"
           }
         ],
         "blocks": [
@@ -14353,10 +14388,10 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 215,
+            "visit": 217,
             "click": 173,
-            "unique": 155,
-            "ctr": 80.5,
+            "unique": 156,
+            "ctr": 79.7,
             "dwell": 29
           },
           {
@@ -14417,19 +14452,19 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 774,
+            "visit": 776,
             "click": 209,
-            "unique": 534,
+            "unique": 535,
             "dwell": 17,
-            "ctr": 27
+            "ctr": 26.9
           },
           {
             "name": "데스크탑",
-            "visit": 35,
+            "visit": 36,
             "click": 14,
-            "unique": 28,
+            "unique": 29,
             "dwell": 60,
-            "ctr": 40
+            "ctr": 38.9
           },
           {
             "name": "태블릿",
@@ -14443,9 +14478,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 787,
+            "visit": 789,
             "click": 223,
-            "unique": 543,
+            "unique": 544,
             "dwell": 21,
             "ctr": 28.3,
             "code": "KR"
@@ -14461,9 +14496,9 @@
           },
           {
             "name": "US",
-            "visit": 4,
+            "visit": 5,
             "click": 0,
-            "unique": 4,
+            "unique": 5,
             "dwell": 19,
             "ctr": 0,
             "code": "US"
@@ -14598,11 +14633,11 @@
           },
           {
             "name": "Busan",
-            "visit": 17,
+            "visit": 19,
             "click": 11,
-            "unique": 12,
-            "dwell": 25,
-            "ctr": 64.7,
+            "unique": 13,
+            "dwell": 23,
+            "ctr": 57.9,
             "code": "KR"
           },
           {
@@ -14837,10 +14872,10 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 905,
+            "visit": 907,
             "click": 720,
-            "unique": 707,
-            "ctr": 79.6,
+            "unique": 708,
+            "ctr": 79.4,
             "dwell": 32
           },
           {
@@ -14928,19 +14963,19 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3416,
+            "visit": 3418,
             "click": 893,
-            "unique": 2423,
+            "unique": 2424,
             "dwell": 23,
             "ctr": 26.1
           },
           {
             "name": "데스크탑",
-            "visit": 185,
+            "visit": 186,
             "click": 95,
-            "unique": 141,
+            "unique": 142,
             "dwell": 72,
-            "ctr": 51.4
+            "ctr": 51.1
           },
           {
             "name": "태블릿",
@@ -14954,9 +14989,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3454,
+            "visit": 3456,
             "click": 975,
-            "unique": 2434,
+            "unique": 2435,
             "dwell": 28,
             "ctr": 28.2,
             "code": "KR"
@@ -14972,11 +15007,11 @@
           },
           {
             "name": "US",
-            "visit": 28,
+            "visit": 29,
             "click": 11,
-            "unique": 21,
+            "unique": 22,
             "dwell": 12,
-            "ctr": 39.3,
+            "ctr": 37.9,
             "code": "US"
           },
           {
@@ -15208,11 +15243,11 @@
           },
           {
             "name": "Busan",
-            "visit": 53,
+            "visit": 55,
             "click": 23,
-            "unique": 40,
+            "unique": 41,
             "dwell": 23,
-            "ctr": 43.4,
+            "ctr": 41.8,
             "code": "KR"
           },
           {
@@ -15460,10 +15495,10 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 2481,
+            "visit": 2483,
             "click": 2006,
-            "unique": 1363,
-            "ctr": 80.9,
+            "unique": 1364,
+            "ctr": 80.8,
             "dwell": 36
           },
           {
@@ -15578,19 +15613,19 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 7513,
+            "visit": 7515,
             "click": 1791,
-            "unique": 5433,
+            "unique": 5434,
             "dwell": 21,
             "ctr": 23.8
           },
           {
             "name": "데스크탑",
-            "visit": 372,
+            "visit": 373,
             "click": 201,
-            "unique": 294,
+            "unique": 295,
             "dwell": 109,
-            "ctr": 54
+            "ctr": 53.9
           },
           {
             "name": "태블릿",
@@ -15604,11 +15639,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 7240,
+            "visit": 7242,
             "click": 1937,
-            "unique": 5156,
+            "unique": 5157,
             "dwell": 30,
-            "ctr": 26.8,
+            "ctr": 26.7,
             "code": "KR"
           },
           {
@@ -15622,11 +15657,11 @@
           },
           {
             "name": "US",
-            "visit": 92,
+            "visit": 93,
             "click": 26,
-            "unique": 75,
+            "unique": 76,
             "dwell": 11,
-            "ctr": 28.3,
+            "ctr": 28,
             "code": "US"
           },
           {
@@ -15858,11 +15893,11 @@
           },
           {
             "name": "Busan",
-            "visit": 98,
+            "visit": 100,
             "click": 39,
-            "unique": 76,
-            "dwell": 22,
-            "ctr": 39.8,
+            "unique": 77,
+            "dwell": 21,
+            "ctr": 39,
             "code": "KR"
           },
           {
@@ -15939,9 +15974,9 @@
           },
           {
             "name": "알 수 없음",
-            "visit": 41,
+            "visit": 42,
             "click": 1,
-            "unique": 32,
+            "unique": 33,
             "dwell": 7,
             "ctr": 2.4,
             "code": "US"
@@ -16101,9 +16136,9 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 14598,
+            "visit": 14600,
             "click": 5278,
-            "unique": 1426,
+            "unique": 1427,
             "ctr": 36.2,
             "dwell": 34
           },
@@ -16318,19 +16353,19 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9539,
+            "visit": 9541,
             "click": 3021,
-            "unique": 5622,
+            "unique": 5623,
             "dwell": 20,
             "ctr": 31.7
           },
           {
             "name": "데스크탑",
-            "visit": 700,
+            "visit": 701,
             "click": 362,
-            "unique": 323,
+            "unique": 324,
             "dwell": 100,
-            "ctr": 51.7
+            "ctr": 51.6
           },
           {
             "name": "태블릿",
@@ -16344,18 +16379,18 @@
         "country": [
           {
             "name": "KR",
-            "visit": 21198,
+            "visit": 21200,
             "click": 3269,
-            "unique": 5348,
+            "unique": 5349,
             "dwell": 30,
             "ctr": 15.4,
             "code": "KR"
           },
           {
             "name": "US",
-            "visit": 323,
+            "visit": 324,
             "click": 33,
-            "unique": 80,
+            "unique": 81,
             "dwell": 11,
             "ctr": 10.2,
             "code": "US"
@@ -16598,11 +16633,11 @@
           },
           {
             "name": "Busan",
-            "visit": 100,
+            "visit": 102,
             "click": 39,
-            "unique": 76,
-            "dwell": 22,
-            "ctr": 39,
+            "unique": 77,
+            "dwell": 21,
+            "ctr": 38.2,
             "code": "KR"
           },
           {
@@ -16625,9 +16660,9 @@
           },
           {
             "name": "알 수 없음",
-            "visit": 79,
+            "visit": 80,
             "click": 1,
-            "unique": 34,
+            "unique": 35,
             "dwell": 8,
             "ctr": 1.3,
             "code": "US"
@@ -17129,35 +17164,61 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 2,
+            "visit": 4,
             "click": 1,
-            "unique": 2,
-            "ctr": 50,
-            "dwell": 54
+            "unique": 3,
+            "ctr": 25,
+            "dwell": 31
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 2,
+            "visit": 4,
             "click": 1,
-            "unique": 2,
-            "dwell": 54,
-            "ctr": 50
+            "unique": 3,
+            "dwell": 31,
+            "ctr": 25
+          },
+          {
+            "name": "데스크탑",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 2,
+            "visit": 4,
             "click": 1,
-            "unique": 2,
-            "dwell": 54,
-            "ctr": 50,
+            "unique": 3,
+            "dwell": 31,
+            "ctr": 25,
             "code": "KR"
+          },
+          {
+            "name": "US",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "US"
           }
         ],
         "city": [
+          {
+            "name": "Busan",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 9,
+            "ctr": 0,
+            "code": "KR"
+          },
           {
             "name": "Seoul",
             "visit": 1,
@@ -17175,6 +17236,15 @@
             "dwell": 42,
             "ctr": 0,
             "code": "KR"
+          },
+          {
+            "name": "알 수 없음",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "US"
           }
         ],
         "blocks": [
