@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 1. AM 3:37:52",
+  "updated": "2026. 12. 1. AM 3:53:37",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -23,14 +23,14 @@
         "cost": 0
       },
       "28": {
-        "imp": 1154,
-        "clk": 89,
-        "cost": 7342
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       "90": {
-        "imp": 3854,
-        "clk": 264,
-        "cost": 22704
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       "y": {
         "imp": 0,
@@ -41,45 +41,45 @@
     "daily": [
       {
         "d": "2026-11-18",
-        "imp": 69,
-        "clk": 8,
-        "cost": 605
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       {
         "d": "2026-11-19",
-        "imp": 38,
-        "clk": 10,
-        "cost": 792
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       {
         "d": "2026-11-20",
-        "imp": 47,
-        "clk": 5,
-        "cost": 385
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       {
         "d": "2026-11-21",
-        "imp": 56,
-        "clk": 3,
-        "cost": 193
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       {
         "d": "2026-11-22",
-        "imp": 58,
-        "clk": 6,
-        "cost": 510
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       {
         "d": "2026-11-23",
-        "imp": 63,
+        "imp": 0,
         "clk": 0,
         "cost": 0
       },
       {
         "d": "2026-11-24",
-        "imp": 184,
-        "clk": 5,
-        "cost": 407
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       {
         "d": "2026-11-25",
@@ -10170,7 +10170,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 1. AM 3:37:46",
+    "updated": "2026. 12. 1. AM 3:53:35",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10180,30 +10180,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 13,
+        "visit": 15,
         "click": 10,
-        "unique": 10,
-        "ctr": 76.9,
+        "unique": 11,
+        "ctr": 66.7,
         "dwell": 22
       },
       "7": {
-        "visit": 815,
+        "visit": 817,
         "click": 228,
-        "unique": 557,
-        "ctr": 28,
+        "unique": 558,
+        "ctr": 27.9,
         "dwell": 21
       },
       "28": {
-        "visit": 3619,
+        "visit": 3621,
         "click": 1021,
-        "unique": 2566,
+        "unique": 2567,
         "ctr": 28.2,
         "dwell": 28
       },
       "90": {
-        "visit": 11630,
+        "visit": 11632,
         "click": 2775,
-        "unique": 5853,
+        "unique": 5854,
         "ctr": 23.9,
         "dwell": 25
       },
@@ -10215,9 +10215,9 @@
         "dwell": 23
       },
       "all": {
-        "visit": 46378,
+        "visit": 46380,
         "click": 17166,
-        "unique": 6073,
+        "unique": 6074,
         "ctr": 37,
         "dwell": 25
       }
@@ -13249,9 +13249,9 @@
       },
       {
         "d": "2026-12-01",
-        "visit": 13,
+        "visit": 15,
         "click": 10,
-        "unique": 10
+        "unique": 11
       }
     ],
     "sources": [
@@ -13267,9 +13267,9 @@
       {
         "name": "페이스북",
         "host": "facebook.com",
-        "visit": 7704,
+        "visit": 7706,
         "click": 3,
-        "unique": 3282,
+        "unique": 3283,
         "ctr": 0,
         "dwell": 11
       },
@@ -13893,9 +13893,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 9662,
+        "visit": 9664,
         "click": 3055,
-        "unique": 5705,
+        "unique": 5706,
         "dwell": 20,
         "ctr": 31.6
       },
@@ -13982,9 +13982,9 @@
       },
       {
         "name": "PH",
-        "visit": 37,
+        "visit": 39,
         "click": 0,
-        "unique": 19,
+        "unique": 20,
         "dwell": 24,
         "ctr": 0,
         "code": "PH"
@@ -14284,6 +14284,15 @@
       "1": {
         "sources": [
           {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 5,
+            "click": 0,
+            "unique": 3,
+            "ctr": 0,
+            "dwell": 3
+          },
+          {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
             "visit": 5,
@@ -14291,15 +14300,6 @@
             "unique": 4,
             "ctr": 100,
             "dwell": 18
-          },
-          {
-            "name": "페이스북",
-            "host": "m.facebook.com",
-            "visit": 3,
-            "click": 0,
-            "unique": 2,
-            "ctr": 0,
-            "dwell": 3
           },
           {
             "name": "우리 사이트",
@@ -14332,11 +14332,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 11,
+            "visit": 13,
             "click": 8,
-            "unique": 8,
+            "unique": 9,
             "dwell": 27,
-            "ctr": 72.7
+            "ctr": 61.5
           },
           {
             "name": "데스크탑",
@@ -14356,6 +14356,15 @@
             "dwell": 22,
             "ctr": 76.9,
             "code": "KR"
+          },
+          {
+            "name": "PH",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "PH"
           }
         ],
         "city": [
@@ -14394,6 +14403,15 @@
             "dwell": 0,
             "ctr": 0,
             "code": "KR"
+          },
+          {
+            "name": "Makati City",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "PH"
           },
           {
             "name": "알 수 없음",
@@ -14478,9 +14496,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 487,
+            "visit": 489,
             "click": 2,
-            "unique": 329,
+            "unique": 330,
             "ctr": 0.4,
             "dwell": 6
           },
@@ -14560,11 +14578,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 756,
+            "visit": 758,
             "click": 202,
-            "unique": 516,
+            "unique": 517,
             "dwell": 17,
-            "ctr": 26.7
+            "ctr": 26.6
           },
           {
             "name": "데스크탑",
@@ -14612,6 +14630,15 @@
             "code": "HK"
           },
           {
+            "name": "PH",
+            "visit": 4,
+            "click": 0,
+            "unique": 2,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "PH"
+          },
+          {
             "name": "US",
             "visit": 3,
             "click": 0,
@@ -14637,15 +14664,6 @@
             "dwell": 16,
             "ctr": 50,
             "code": "JP"
-          },
-          {
-            "name": "PH",
-            "visit": 2,
-            "click": 0,
-            "unique": 1,
-            "dwell": 0,
-            "ctr": 0,
-            "code": "PH"
           },
           {
             "name": "BD",
@@ -14971,9 +14989,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 2104,
+            "visit": 2106,
             "click": 2,
-            "unique": 1413,
+            "unique": 1414,
             "ctr": 0.1,
             "dwell": 13
           },
@@ -15080,9 +15098,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3391,
+            "visit": 3393,
             "click": 909,
-            "unique": 2397,
+            "unique": 2398,
             "dwell": 23,
             "ctr": 26.8
           },
@@ -15160,9 +15178,9 @@
           },
           {
             "name": "PH",
-            "visit": 6,
+            "visit": 8,
             "click": 0,
-            "unique": 3,
+            "unique": 4,
             "dwell": 0,
             "ctr": 0,
             "code": "PH"
@@ -15603,9 +15621,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 6903,
+            "visit": 6905,
             "click": 3,
-            "unique": 3235,
+            "unique": 3236,
             "ctr": 0,
             "dwell": 12
           },
@@ -15730,9 +15748,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 7630,
+            "visit": 7632,
             "click": 1824,
-            "unique": 5514,
+            "unique": 5515,
             "dwell": 21,
             "ctr": 23.9
           },
@@ -15792,9 +15810,9 @@
           },
           {
             "name": "PH",
-            "visit": 28,
+            "visit": 30,
             "click": 0,
-            "unique": 18,
+            "unique": 19,
             "dwell": 27,
             "ctr": 0,
             "code": "PH"
@@ -16262,9 +16280,9 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 7704,
+            "visit": 7706,
             "click": 3,
-            "unique": 3282,
+            "unique": 3283,
             "ctr": 0,
             "dwell": 11
           },
@@ -16470,9 +16488,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9662,
+            "visit": 9664,
             "click": 3055,
-            "unique": 5705,
+            "unique": 5706,
             "dwell": 20,
             "ctr": 31.6
           },
@@ -16559,9 +16577,9 @@
           },
           {
             "name": "PH",
-            "visit": 37,
+            "visit": 39,
             "click": 0,
-            "unique": 19,
+            "unique": 20,
             "dwell": 24,
             "ctr": 0,
             "code": "PH"
@@ -17279,6 +17297,15 @@
       "y": {
         "sources": [
           {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 5,
+            "click": 0,
+            "unique": 3,
+            "ctr": 0,
+            "dwell": 3
+          },
+          {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
             "visit": 5,
@@ -17286,15 +17313,6 @@
             "unique": 4,
             "ctr": 100,
             "dwell": 18
-          },
-          {
-            "name": "페이스북",
-            "host": "m.facebook.com",
-            "visit": 3,
-            "click": 0,
-            "unique": 2,
-            "ctr": 0,
-            "dwell": 3
           },
           {
             "name": "우리 사이트",
@@ -17327,11 +17345,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 11,
+            "visit": 13,
             "click": 8,
-            "unique": 8,
+            "unique": 9,
             "dwell": 27,
-            "ctr": 72.7
+            "ctr": 61.5
           },
           {
             "name": "데스크탑",
@@ -17351,6 +17369,15 @@
             "dwell": 22,
             "ctr": 76.9,
             "code": "KR"
+          },
+          {
+            "name": "PH",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "PH"
           }
         ],
         "city": [
@@ -17389,6 +17416,15 @@
             "dwell": 0,
             "ctr": 0,
             "code": "KR"
+          },
+          {
+            "name": "Makati City",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "PH"
           },
           {
             "name": "알 수 없음",
