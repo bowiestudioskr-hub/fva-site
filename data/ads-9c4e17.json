@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 1. AM 12:11:35",
+  "updated": "2026. 12. 1. AM 12:27:21",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -23,14 +23,14 @@
         "cost": 0
       },
       "28": {
-        "imp": 1154,
-        "clk": 89,
-        "cost": 7342
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       "90": {
-        "imp": 3854,
-        "clk": 264,
-        "cost": 22704
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       "y": {
         "imp": 0,
@@ -41,33 +41,33 @@
     "daily": [
       {
         "d": "2026-11-18",
-        "imp": 69,
-        "clk": 8,
-        "cost": 605
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       {
         "d": "2026-11-19",
-        "imp": 38,
-        "clk": 10,
-        "cost": 792
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       {
         "d": "2026-11-20",
-        "imp": 47,
-        "clk": 5,
-        "cost": 385
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       {
         "d": "2026-11-21",
-        "imp": 56,
-        "clk": 3,
-        "cost": 193
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       {
         "d": "2026-11-22",
-        "imp": 58,
-        "clk": 6,
-        "cost": 510
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       {
         "d": "2026-11-23",
@@ -10170,40 +10170,40 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 1. AM 12:11:29",
+    "updated": "2026. 12. 1. AM 12:27:18",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
       "처음": "2025-07-15",
-      "마지막": "2026-11-30",
-      "일수": 504
+      "마지막": "2026-12-01",
+      "일수": 505
     },
     "byPeriod": {
       "1": {
-        "visit": 0,
+        "visit": 2,
         "click": 0,
-        "unique": 0,
+        "unique": 1,
         "ctr": 0,
         "dwell": 0
       },
       "7": {
-        "visit": 802,
+        "visit": 804,
         "click": 218,
-        "unique": 547,
-        "ctr": 27.2,
+        "unique": 548,
+        "ctr": 27.1,
         "dwell": 21
       },
       "28": {
-        "visit": 3606,
+        "visit": 3608,
         "click": 1011,
-        "unique": 2556,
+        "unique": 2557,
         "ctr": 28,
         "dwell": 28
       },
       "90": {
-        "visit": 11617,
+        "visit": 11619,
         "click": 2765,
-        "unique": 5843,
+        "unique": 5844,
         "ctr": 23.8,
         "dwell": 25
       },
@@ -10215,9 +10215,9 @@
         "dwell": 23
       },
       "all": {
-        "visit": 46365,
+        "visit": 46367,
         "click": 17156,
-        "unique": 6063,
+        "unique": 6064,
         "ctr": 37,
         "dwell": 25
       }
@@ -13246,6 +13246,12 @@
         "visit": 138,
         "click": 37,
         "unique": 91
+      },
+      {
+        "d": "2026-12-01",
+        "visit": 2,
+        "click": 0,
+        "unique": 1
       }
     ],
     "sources": [
@@ -13261,9 +13267,9 @@
       {
         "name": "페이스북",
         "host": "facebook.com",
-        "visit": 7701,
+        "visit": 7703,
         "click": 3,
-        "unique": 3280,
+        "unique": 3281,
         "ctr": 0,
         "dwell": 11
       },
@@ -13887,9 +13893,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 9651,
+        "visit": 9653,
         "click": 3047,
-        "unique": 5697,
+        "unique": 5698,
         "dwell": 20,
         "ctr": 31.6
       },
@@ -13913,9 +13919,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 21279,
+        "visit": 21281,
         "click": 3305,
-        "unique": 5435,
+        "unique": 5436,
         "dwell": 29,
         "ctr": 15.5,
         "code": "KR"
@@ -14276,10 +14282,49 @@
     ],
     "byPeriodDetail": {
       "1": {
-        "sources": [],
-        "device": [],
-        "country": [],
-        "city": [],
+        "sources": [
+          {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 0
+          }
+        ],
+        "device": [
+          {
+            "name": "모바일",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0
+          }
+        ],
+        "country": [
+          {
+            "name": "KR",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
+        "city": [
+          {
+            "name": "Guri-si",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
         "blocks": []
       },
       "7": {
@@ -14287,9 +14332,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 484,
+            "visit": 486,
             "click": 2,
-            "unique": 327,
+            "unique": 328,
             "ctr": 0.4,
             "dwell": 6
           },
@@ -14360,9 +14405,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 745,
+            "visit": 747,
             "click": 194,
-            "unique": 508,
+            "unique": 509,
             "dwell": 17,
             "ctr": 26
           },
@@ -14386,11 +14431,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 778,
+            "visit": 780,
             "click": 216,
-            "unique": 528,
+            "unique": 529,
             "dwell": 21,
-            "ctr": 27.8,
+            "ctr": 27.7,
             "code": "KR"
           },
           {
@@ -14648,6 +14693,15 @@
             "code": "KR"
           },
           {
+            "name": "Guri-si",
+            "visit": 7,
+            "click": 0,
+            "unique": 4,
+            "dwell": 5,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
             "name": "Namyangju",
             "visit": 6,
             "click": 7,
@@ -14663,15 +14717,6 @@
             "unique": 5,
             "dwell": 14,
             "ctr": 80,
-            "code": "KR"
-          },
-          {
-            "name": "Guri-si",
-            "visit": 5,
-            "click": 0,
-            "unique": 3,
-            "dwell": 5,
-            "ctr": 0,
             "code": "KR"
           }
         ],
@@ -14771,9 +14816,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 2101,
+            "visit": 2103,
             "click": 2,
-            "unique": 1411,
+            "unique": 1412,
             "ctr": 0.1,
             "dwell": 13
           },
@@ -14871,11 +14916,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3380,
+            "visit": 3382,
             "click": 901,
-            "unique": 2389,
+            "unique": 2390,
             "dwell": 23,
-            "ctr": 26.7
+            "ctr": 26.6
           },
           {
             "name": "데스크탑",
@@ -14897,11 +14942,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3463,
+            "visit": 3465,
             "click": 989,
-            "unique": 2435,
+            "unique": 2436,
             "dwell": 28,
-            "ctr": 28.6,
+            "ctr": 28.5,
             "code": "KR"
           },
           {
@@ -15394,9 +15439,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 6900,
+            "visit": 6902,
             "click": 3,
-            "unique": 3233,
+            "unique": 3234,
             "ctr": 0,
             "dwell": 12
           },
@@ -15521,9 +15566,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 7619,
+            "visit": 7621,
             "click": 1816,
-            "unique": 5506,
+            "unique": 5507,
             "dwell": 21,
             "ctr": 23.8
           },
@@ -15547,9 +15592,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 7367,
+            "visit": 7369,
             "click": 1972,
-            "unique": 5242,
+            "unique": 5243,
             "dwell": 30,
             "ctr": 26.8,
             "code": "KR"
@@ -16053,9 +16098,9 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 7701,
+            "visit": 7703,
             "click": 3,
-            "unique": 3280,
+            "unique": 3281,
             "ctr": 0,
             "dwell": 11
           },
@@ -16261,9 +16306,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9651,
+            "visit": 9653,
             "click": 3047,
-            "unique": 5697,
+            "unique": 5698,
             "dwell": 20,
             "ctr": 31.6
           },
@@ -16287,9 +16332,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 21279,
+            "visit": 21281,
             "click": 3305,
-            "unique": 5435,
+            "unique": 5436,
             "dwell": 29,
             "ctr": 15.5,
             "code": "KR"
@@ -17068,10 +17113,49 @@
         ]
       },
       "y": {
-        "sources": [],
-        "device": [],
-        "country": [],
-        "city": [],
+        "sources": [
+          {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 0
+          }
+        ],
+        "device": [
+          {
+            "name": "모바일",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0
+          }
+        ],
+        "country": [
+          {
+            "name": "KR",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
+        "city": [
+          {
+            "name": "Guri-si",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
         "blocks": []
       }
     }
