@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 1. AM 2:18:46",
+  "updated": "2026. 12. 1. AM 2:34:35",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -23,14 +23,14 @@
         "cost": 0
       },
       "28": {
-        "imp": 0,
-        "clk": 0,
-        "cost": 0
+        "imp": 1154,
+        "clk": 89,
+        "cost": 7342
       },
       "90": {
-        "imp": 0,
-        "clk": 0,
-        "cost": 0
+        "imp": 3854,
+        "clk": 264,
+        "cost": 22704
       },
       "y": {
         "imp": 0,
@@ -10170,7 +10170,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 1. AM 2:18:41",
+    "updated": "2026. 12. 1. AM 2:34:30",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10180,31 +10180,31 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 9,
-        "click": 7,
-        "unique": 7,
-        "ctr": 77.8,
-        "dwell": 31
+        "visit": 13,
+        "click": 10,
+        "unique": 10,
+        "ctr": 76.9,
+        "dwell": 22
       },
       "7": {
-        "visit": 811,
-        "click": 225,
-        "unique": 554,
-        "ctr": 27.7,
+        "visit": 815,
+        "click": 228,
+        "unique": 557,
+        "ctr": 28,
         "dwell": 21
       },
       "28": {
-        "visit": 3615,
-        "click": 1018,
-        "unique": 2563,
+        "visit": 3619,
+        "click": 1021,
+        "unique": 2566,
         "ctr": 28.2,
         "dwell": 28
       },
       "90": {
-        "visit": 11626,
-        "click": 2772,
-        "unique": 5850,
-        "ctr": 23.8,
+        "visit": 11630,
+        "click": 2775,
+        "unique": 5853,
+        "ctr": 23.9,
         "dwell": 25
       },
       "y": {
@@ -10215,9 +10215,9 @@
         "dwell": 23
       },
       "all": {
-        "visit": 46374,
-        "click": 17163,
-        "unique": 6070,
+        "visit": 46378,
+        "click": 17166,
+        "unique": 6073,
         "ctr": 37,
         "dwell": 25
       }
@@ -13249,18 +13249,18 @@
       },
       {
         "d": "2026-12-01",
-        "visit": 9,
-        "click": 7,
-        "unique": 7
+        "visit": 13,
+        "click": 10,
+        "unique": 10
       }
     ],
     "sources": [
       {
         "name": "인스타 링크 눌러 옴",
         "host": "l.instagram.com",
-        "visit": 14576,
-        "click": 5299,
-        "unique": 1446,
+        "visit": 14579,
+        "click": 5301,
+        "unique": 1448,
         "ctr": 36.4,
         "dwell": 34
       },
@@ -13382,6 +13382,15 @@
         "dwell": 0
       },
       {
+        "name": "business.kakao.com",
+        "host": "business.kakao.com",
+        "visit": 4,
+        "click": 1,
+        "unique": 2,
+        "ctr": 25,
+        "dwell": 4
+      },
+      {
         "name": "l.facebook.com",
         "host": "l.facebook.com",
         "visit": 4,
@@ -13407,15 +13416,6 @@
         "unique": 0,
         "ctr": 100,
         "dwell": 0
-      },
-      {
-        "name": "business.kakao.com",
-        "host": "business.kakao.com",
-        "visit": 3,
-        "click": 0,
-        "unique": 1,
-        "ctr": 0,
-        "dwell": 4
       },
       {
         "name": "m.naver.com",
@@ -13639,7 +13639,7 @@
         "gone": false,
         "kind": "store",
         "img": true,
-        "clicks": 150
+        "clicks": 152
       },
       {
         "key": "xI5UCt0",
@@ -13831,7 +13831,7 @@
         "gone": false,
         "kind": "store",
         "img": true,
-        "clicks": 9
+        "clicks": 10
       },
       {
         "key": "0ryi6XM",
@@ -13893,19 +13893,19 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 9660,
-        "click": 3054,
-        "unique": 5704,
+        "visit": 9662,
+        "click": 3055,
+        "unique": 5705,
         "dwell": 20,
         "ctr": 31.6
       },
       {
         "name": "데스크탑",
-        "visit": 724,
-        "click": 372,
-        "unique": 337,
+        "visit": 726,
+        "click": 374,
+        "unique": 339,
         "dwell": 97,
-        "ctr": 51.4
+        "ctr": 51.5
       },
       {
         "name": "태블릿",
@@ -13919,9 +13919,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 21288,
-        "click": 3312,
-        "unique": 5442,
+        "visit": 21292,
+        "click": 3315,
+        "unique": 5445,
         "dwell": 29,
         "ctr": 15.6,
         "code": "KR"
@@ -14101,9 +14101,9 @@
     "city": [
       {
         "name": "Seoul",
-        "visit": 6217,
-        "click": 2204,
-        "unique": 3264,
+        "visit": 6221,
+        "click": 2207,
+        "unique": 3267,
         "dwell": 29,
         "ctr": 35.5,
         "code": "KR"
@@ -14284,6 +14284,15 @@
       "1": {
         "sources": [
           {
+            "name": "인스타 링크 눌러 옴",
+            "host": "l.instagram.com",
+            "visit": 5,
+            "click": 5,
+            "unique": 4,
+            "ctr": 100,
+            "dwell": 18
+          },
+          {
             "name": "페이스북",
             "host": "m.facebook.com",
             "visit": 3,
@@ -14302,13 +14311,13 @@
             "dwell": 33
           },
           {
-            "name": "인스타 링크 눌러 옴",
-            "host": "l.instagram.com",
-            "visit": 2,
-            "click": 3,
-            "unique": 2,
-            "ctr": 150,
-            "dwell": 37
+            "name": "business.kakao.com",
+            "host": "business.kakao.com",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 3
           },
           {
             "name": "m.place.naver.com",
@@ -14323,25 +14332,42 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9,
-            "click": 7,
-            "unique": 7,
-            "dwell": 31,
-            "ctr": 77.8
+            "visit": 11,
+            "click": 8,
+            "unique": 8,
+            "dwell": 27,
+            "ctr": 72.7
+          },
+          {
+            "name": "데스크탑",
+            "visit": 2,
+            "click": 2,
+            "unique": 2,
+            "dwell": 2,
+            "ctr": 100
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 9,
-            "click": 7,
-            "unique": 7,
-            "dwell": 31,
-            "ctr": 77.8,
+            "visit": 13,
+            "click": 10,
+            "unique": 10,
+            "dwell": 22,
+            "ctr": 76.9,
             "code": "KR"
           }
         ],
         "city": [
+          {
+            "name": "Seoul",
+            "visit": 4,
+            "click": 3,
+            "unique": 3,
+            "dwell": 5,
+            "ctr": 75,
+            "code": "KR"
+          },
           {
             "name": "Namyangju",
             "visit": 3,
@@ -14390,6 +14416,14 @@
         ],
         "blocks": [
           {
+            "key": "418MjcE",
+            "name": "스마트스토어 · 60일 영화 만들기",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 2
+          },
+          {
             "key": "bGTonvP",
             "name": "온라인 강의 페이지",
             "gone": false,
@@ -14404,6 +14438,14 @@
             "kind": "store",
             "img": true,
             "clicks": 2
+          },
+          {
+            "key": "73BTpTJ",
+            "name": "스마트스토어 · [수료생] 재입학",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 1
           },
           {
             "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
@@ -14445,10 +14487,10 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 202,
-            "click": 161,
-            "unique": 143,
-            "ctr": 79.7,
+            "visit": 205,
+            "click": 163,
+            "unique": 145,
+            "ctr": 79.5,
             "dwell": 30
           },
           {
@@ -14497,6 +14539,15 @@
             "dwell": 119
           },
           {
+            "name": "business.kakao.com",
+            "host": "business.kakao.com",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 3
+          },
+          {
             "name": "네이버 검색",
             "host": "search.naver.com",
             "visit": 1,
@@ -14509,19 +14560,19 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 754,
-            "click": 201,
-            "unique": 515,
+            "visit": 756,
+            "click": 202,
+            "unique": 516,
             "dwell": 17,
             "ctr": 26.7
           },
           {
             "name": "데스크탑",
-            "visit": 54,
-            "click": 22,
-            "unique": 37,
-            "dwell": 56,
-            "ctr": 40.7
+            "visit": 56,
+            "click": 24,
+            "unique": 39,
+            "dwell": 54,
+            "ctr": 42.9
           },
           {
             "name": "태블릿",
@@ -14535,11 +14586,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 787,
-            "click": 223,
-            "unique": 535,
+            "visit": 791,
+            "click": 226,
+            "unique": 538,
             "dwell": 21,
-            "ctr": 28.3,
+            "ctr": 28.6,
             "code": "KR"
           },
           {
@@ -14645,11 +14696,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 378,
-            "click": 92,
-            "unique": 251,
-            "dwell": 29,
-            "ctr": 24.3,
+            "visit": 382,
+            "click": 95,
+            "unique": 254,
+            "dwell": 28,
+            "ctr": 24.9,
             "code": "KR"
           },
           {
@@ -14831,7 +14882,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 43
+            "clicks": 45
           },
           {
             "key": "Norn5x4",
@@ -14911,7 +14962,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 2
+            "clicks": 3
           }
         ]
       },
@@ -14929,9 +14980,9 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 907,
-            "click": 725,
-            "unique": 708,
+            "visit": 910,
+            "click": 727,
+            "unique": 710,
             "ctr": 79.9,
             "dwell": 32
           },
@@ -15015,24 +15066,33 @@
             "unique": 1,
             "ctr": 0,
             "dwell": 35
+          },
+          {
+            "name": "business.kakao.com",
+            "host": "business.kakao.com",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 3
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 3389,
-            "click": 908,
-            "unique": 2396,
+            "visit": 3391,
+            "click": 909,
+            "unique": 2397,
             "dwell": 23,
             "ctr": 26.8
           },
           {
             "name": "데스크탑",
-            "visit": 203,
-            "click": 101,
-            "unique": 149,
-            "dwell": 71,
-            "ctr": 49.8
+            "visit": 205,
+            "click": 103,
+            "unique": 151,
+            "dwell": 70,
+            "ctr": 50.2
           },
           {
             "name": "태블릿",
@@ -15046,9 +15106,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3472,
-            "click": 996,
-            "unique": 2442,
+            "visit": 3476,
+            "click": 999,
+            "unique": 2445,
             "dwell": 28,
             "ctr": 28.7,
             "code": "KR"
@@ -15228,11 +15288,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 1832,
-            "click": 472,
-            "unique": 1280,
+            "visit": 1836,
+            "click": 475,
+            "unique": 1283,
             "dwell": 36,
-            "ctr": 25.8,
+            "ctr": 25.9,
             "code": "KR"
           },
           {
@@ -15430,7 +15490,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 150
+            "clicks": 152
           },
           {
             "key": "xI5UCt0",
@@ -15494,7 +15554,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 9
+            "clicks": 10
           },
           {
             "key": "4rFKEfH",
@@ -15552,9 +15612,9 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 2496,
-            "click": 2019,
-            "unique": 1383,
+            "visit": 2499,
+            "click": 2021,
+            "unique": 1385,
             "ctr": 80.9,
             "dwell": 35
           },
@@ -15631,6 +15691,15 @@
             "dwell": 33
           },
           {
+            "name": "business.kakao.com",
+            "host": "business.kakao.com",
+            "visit": 4,
+            "click": 1,
+            "unique": 2,
+            "ctr": 25,
+            "dwell": 4
+          },
+          {
             "name": "네이버 검색",
             "host": "search.naver.com",
             "visit": 4,
@@ -15656,33 +15725,24 @@
             "unique": 0,
             "ctr": 33.3,
             "dwell": 11
-          },
-          {
-            "name": "business.kakao.com",
-            "host": "business.kakao.com",
-            "visit": 3,
-            "click": 0,
-            "unique": 1,
-            "ctr": 0,
-            "dwell": 4
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 7628,
-            "click": 1823,
-            "unique": 5513,
+            "visit": 7630,
+            "click": 1824,
+            "unique": 5514,
             "dwell": 21,
             "ctr": 23.9
           },
           {
             "name": "데스크탑",
-            "visit": 396,
-            "click": 211,
-            "unique": 308,
-            "dwell": 106,
-            "ctr": 53.3
+            "visit": 398,
+            "click": 213,
+            "unique": 310,
+            "dwell": 105,
+            "ctr": 53.5
           },
           {
             "name": "태블릿",
@@ -15696,11 +15756,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 7376,
-            "click": 1979,
-            "unique": 5249,
+            "visit": 7380,
+            "click": 1982,
+            "unique": 5252,
             "dwell": 30,
-            "ctr": 26.8,
+            "ctr": 26.9,
             "code": "KR"
           },
           {
@@ -15878,11 +15938,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 4365,
-            "click": 1061,
-            "unique": 3090,
+            "visit": 4369,
+            "click": 1064,
+            "unique": 3093,
             "dwell": 30,
-            "ctr": 24.3,
+            "ctr": 24.4,
             "code": "KR"
           },
           {
@@ -16120,7 +16180,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 150
+            "clicks": 152
           },
           {
             "key": "xI5UCt0",
@@ -16184,7 +16244,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 9
+            "clicks": 10
           }
         ]
       },
@@ -16193,9 +16253,9 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 14576,
-            "click": 5299,
-            "unique": 1446,
+            "visit": 14579,
+            "click": 5301,
+            "unique": 1448,
             "ctr": 36.4,
             "dwell": 34
           },
@@ -16317,6 +16377,15 @@
             "dwell": 0
           },
           {
+            "name": "business.kakao.com",
+            "host": "business.kakao.com",
+            "visit": 4,
+            "click": 1,
+            "unique": 2,
+            "ctr": 25,
+            "dwell": 4
+          },
+          {
             "name": "l.facebook.com",
             "host": "l.facebook.com",
             "visit": 4,
@@ -16342,15 +16411,6 @@
             "unique": 0,
             "ctr": 100,
             "dwell": 0
-          },
-          {
-            "name": "business.kakao.com",
-            "host": "business.kakao.com",
-            "visit": 3,
-            "click": 0,
-            "unique": 1,
-            "ctr": 0,
-            "dwell": 4
           },
           {
             "name": "m.naver.com",
@@ -16410,19 +16470,19 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9660,
-            "click": 3054,
-            "unique": 5704,
+            "visit": 9662,
+            "click": 3055,
+            "unique": 5705,
             "dwell": 20,
             "ctr": 31.6
           },
           {
             "name": "데스크탑",
-            "visit": 724,
-            "click": 372,
-            "unique": 337,
+            "visit": 726,
+            "click": 374,
+            "unique": 339,
             "dwell": 97,
-            "ctr": 51.4
+            "ctr": 51.5
           },
           {
             "name": "태블릿",
@@ -16436,9 +16496,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 21288,
-            "click": 3312,
-            "unique": 5442,
+            "visit": 21292,
+            "click": 3315,
+            "unique": 5445,
             "dwell": 29,
             "ctr": 15.6,
             "code": "KR"
@@ -16618,9 +16678,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 6217,
-            "click": 2204,
-            "unique": 3264,
+            "visit": 6221,
+            "click": 2207,
+            "unique": 3267,
             "dwell": 29,
             "ctr": 35.5,
             "code": "KR"
@@ -16964,7 +17024,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 150
+            "clicks": 152
           },
           {
             "key": "xI5UCt0",
@@ -17156,7 +17216,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 9
+            "clicks": 10
           },
           {
             "key": "0ryi6XM",
@@ -17219,6 +17279,15 @@
       "y": {
         "sources": [
           {
+            "name": "인스타 링크 눌러 옴",
+            "host": "l.instagram.com",
+            "visit": 5,
+            "click": 5,
+            "unique": 4,
+            "ctr": 100,
+            "dwell": 18
+          },
+          {
             "name": "페이스북",
             "host": "m.facebook.com",
             "visit": 3,
@@ -17237,13 +17306,13 @@
             "dwell": 33
           },
           {
-            "name": "인스타 링크 눌러 옴",
-            "host": "l.instagram.com",
-            "visit": 2,
-            "click": 3,
-            "unique": 2,
-            "ctr": 150,
-            "dwell": 37
+            "name": "business.kakao.com",
+            "host": "business.kakao.com",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 3
           },
           {
             "name": "m.place.naver.com",
@@ -17258,25 +17327,42 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9,
-            "click": 7,
-            "unique": 7,
-            "dwell": 31,
-            "ctr": 77.8
+            "visit": 11,
+            "click": 8,
+            "unique": 8,
+            "dwell": 27,
+            "ctr": 72.7
+          },
+          {
+            "name": "데스크탑",
+            "visit": 2,
+            "click": 2,
+            "unique": 2,
+            "dwell": 2,
+            "ctr": 100
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 9,
-            "click": 7,
-            "unique": 7,
-            "dwell": 31,
-            "ctr": 77.8,
+            "visit": 13,
+            "click": 10,
+            "unique": 10,
+            "dwell": 22,
+            "ctr": 76.9,
             "code": "KR"
           }
         ],
         "city": [
+          {
+            "name": "Seoul",
+            "visit": 4,
+            "click": 3,
+            "unique": 3,
+            "dwell": 5,
+            "ctr": 75,
+            "code": "KR"
+          },
           {
             "name": "Namyangju",
             "visit": 3,
@@ -17325,6 +17411,14 @@
         ],
         "blocks": [
           {
+            "key": "418MjcE",
+            "name": "스마트스토어 · 60일 영화 만들기",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 2
+          },
+          {
             "key": "bGTonvP",
             "name": "온라인 강의 페이지",
             "gone": false,
@@ -17339,6 +17433,14 @@
             "kind": "store",
             "img": true,
             "clicks": 2
+          },
+          {
+            "key": "73BTpTJ",
+            "name": "스마트스토어 · [수료생] 재입학",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 1
           },
           {
             "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
