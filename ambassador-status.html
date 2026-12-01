@@ -135,7 +135,7 @@ function 서명본(p) { const 원본 = ['계약서_' + p.이름 + '.pdf', '계�
   const 원본파일 = (p.계약파일 || []).find(f => 원본.includes(f.이름)) || null;
   /* 10/16 서명본을 원본과 같은 이름으로 덮어 올린 사람(손승아·엄주환)은 서버 데이터에 서명완료:true 로 표시 */
   return { 서명: L[0] || (p.서명완료 ? 원본파일 : null), 원본: 원본파일, 폴더있음: !!p.계약파일 }; }
-function 바로가기(p) { const s = 서명본(p), 폴더 = p.폴더id ? `https://drive.google.com/drive/folders/${p.폴더id}` : (p.드라이브 || '');
+function 바로가기(p) { const s = 서명본(p), 폴더 = p.폴더id ? `https://drive.google.com/drive/folders/${p.폴더id}` : (/^https:\/\/drive\.google\.com\//.test(p.드라이브 || '') ? p.드라이브 : '');
   const 계약 = s.서명 ? `<a class="lk ok" href="https://drive.google.com/file/d/${esc(s.서명.id)}/view" target="_blank" rel="noopener">계약서 서명 완료 ✓ <small>${esc(String(s.서명.올린날).slice(0, 5).replace('-', '/'))}</small></a>`
     : s.원본 ? `<a class="lk wait" href="https://drive.google.com/file/d/${esc(s.원본.id)}/view" target="_blank" rel="noopener">계약서 서명 전</a>`
     : `<span class="lk off">계약서 폴더 없음</span>`;
@@ -167,7 +167,7 @@ function 상황(p) {
     이번주: 칸.filter((c, i) => 칸상태[i] !== 'done' && (c.약속 || c.마감) >= 오늘 && (c.약속 || c.마감) - 오늘 <= 7 * DAY).length };
 }
 function 줄(p) {
-  const s = 상황(p), 폴더 = p.폴더id ? `https://drive.google.com/drive/folders/${p.폴더id}` : (p.드라이브 || '');
+  const s = 상황(p), 폴더 = p.폴더id ? `https://drive.google.com/drive/folders/${p.폴더id}` : (/^https:\/\/drive\.google\.com\//.test(p.드라이브 || '') ? p.드라이브 : '');
   const 이름표 = { done: '완료', now: '검수·수정 중', late: '마감 지남', '': '예정' };
   return `<div class="row${p.계약종료 ? ' ended' : ''}">
     <div class="top" onclick="this.parentNode.classList.toggle('open')">
@@ -192,7 +192,7 @@ function render(d) {
   $('sum').innerHTML = `<div><b>${진행.length}</b><span>활동 중</span></div>
     <div class="late"><b>${상.reduce((a, s) => a + s.지남, 0)}</b><span>마감 지난 편</span></div>
     <div class="soon"><b>${상.reduce((a, s) => a + s.이번주, 0)}</b><span>7일 안 마감</span></div>`;
-  $('tabs').innerHTML = ['전체', ...이름들].map(k => `<button type="button" class="${k === 탭 ? 'on' : ''}" data-k="${k}">${k}</button>`).join('');
+  $('tabs').innerHTML = ['전체', ...이름들].map(k => `<button type="button" class="${k === 탭 ? 'on' : ''}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
   $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { try { localStorage.setItem('amb2_tab', b.dataset.k); } catch (e) {} render(d); });
   const 순 = p => (p.계약종료 ? 1 : 0);
   const 끝난 = g => 모두.filter(p => 묶음(p) === g && !p.계약종료).every(p => 상황(p).급 === 'fin');
@@ -200,7 +200,7 @@ function render(d) {
     return `<h2>${esc(g)} · ${사람.filter(p => !p.계약종료).length}명</h2>${사람.map(줄).join('')}`; };
   const 보일 = 이름들.filter(g => 탭 === '전체' || g === 탭);
   const 진행판 = 보일.filter(g => 탭 !== '전체' || !끝난(g)), 끝판 = 탭 === '전체' ? 보일.filter(끝난) : [];
-  $('list').innerHTML = 진행판.map(판).join('') + (끝판.length ? `<details class="done-grp"><summary>활동이 끝난 기수 · ${끝판.join(', ')}</summary>${끝판.map(판).join('')}</details>` : '');
+  $('list').innerHTML = 진행판.map(판).join('') + (끝판.length ? `<details class="done-grp"><summary>활동이 끝난 기수 · ${끝판.map(esc).join(', ')}</summary>${끝판.map(판).join('')}</details>` : '');
 }
 async function 불러오기(n = 0) {
   try { const r = await fetch(`${FEED}?amb=1`); const d = await r.json(); render(d);
