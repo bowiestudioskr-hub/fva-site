@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 2. AM 12:00:54",
+  "updated": "2026. 12. 2. AM 12:18:02",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -10170,7 +10170,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 2. AM 12:00:51",
+    "updated": "2026. 12. 2. AM 12:17:59",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10180,30 +10180,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 2,
-        "click": 0,
-        "unique": 1,
-        "ctr": 0,
-        "dwell": 2
+        "visit": 4,
+        "click": 1,
+        "unique": 3,
+        "ctr": 25,
+        "dwell": 3
       },
       "7": {
-        "visit": 803,
-        "click": 188,
-        "unique": 552,
-        "ctr": 23.4,
+        "visit": 805,
+        "click": 189,
+        "unique": 554,
+        "ctr": 23.5,
         "dwell": 36
       },
       "28": {
-        "visit": 3554,
-        "click": 987,
-        "unique": 2521,
+        "visit": 3556,
+        "click": 988,
+        "unique": 2523,
         "ctr": 27.8,
         "dwell": 30
       },
       "90": {
-        "visit": 11692,
-        "click": 2764,
-        "unique": 5934,
+        "visit": 11694,
+        "click": 2765,
+        "unique": 5936,
         "ctr": 23.6,
         "dwell": 23
       },
@@ -10215,9 +10215,9 @@
         "dwell": 110
       },
       "all": {
-        "visit": 46494,
-        "click": 17184,
-        "unique": 6157,
+        "visit": 46496,
+        "click": 17185,
+        "unique": 6159,
         "ctr": 37,
         "dwell": 26
       }
@@ -13255,27 +13255,27 @@
       },
       {
         "d": "2026-12-02",
-        "visit": 2,
-        "click": 0,
-        "unique": 1
+        "visit": 4,
+        "click": 1,
+        "unique": 3
       }
     ],
     "sources": [
       {
         "name": "인스타 링크 눌러 옴",
         "host": "l.instagram.com",
-        "visit": 14550,
-        "click": 5311,
-        "unique": 1465,
+        "visit": 14551,
+        "click": 5312,
+        "unique": 1466,
         "ctr": 36.5,
         "dwell": 33
       },
       {
         "name": "페이스북",
         "host": "facebook.com",
-        "visit": 7787,
+        "visit": 7788,
         "click": 3,
-        "unique": 3340,
+        "unique": 3341,
         "ctr": 0,
         "dwell": 14
       },
@@ -13645,7 +13645,7 @@
         "gone": false,
         "kind": "store",
         "img": true,
-        "clicks": 153
+        "clicks": 154
       },
       {
         "key": "xI5UCt0",
@@ -13899,9 +13899,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 9771,
-        "click": 3072,
-        "unique": 5783,
+        "visit": 9773,
+        "click": 3073,
+        "unique": 5785,
         "dwell": 22,
         "ctr": 31.4
       },
@@ -13925,9 +13925,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 21348,
-        "click": 3333,
-        "unique": 5522,
+        "visit": 21349,
+        "click": 3334,
+        "unique": 5523,
         "dwell": 31,
         "ctr": 15.6,
         "code": "KR"
@@ -13988,10 +13988,10 @@
       },
       {
         "name": "PH",
-        "visit": 39,
+        "visit": 40,
         "click": 0,
-        "unique": 20,
-        "dwell": 24,
+        "unique": 21,
+        "dwell": 22,
         "ctr": 0,
         "code": "PH"
       },
@@ -14125,11 +14125,11 @@
       },
       {
         "name": "Yongin-si",
-        "visit": 291,
-        "click": 139,
-        "unique": 143,
+        "visit": 292,
+        "click": 140,
+        "unique": 144,
         "dwell": 15,
-        "ctr": 47.8,
+        "ctr": 47.9,
         "code": "KR"
       },
       {
@@ -14292,21 +14292,30 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 2,
+            "visit": 3,
             "click": 0,
-            "unique": 1,
+            "unique": 2,
             "ctr": 0,
-            "dwell": 2
+            "dwell": 3
+          },
+          {
+            "name": "인스타 링크 눌러 옴",
+            "host": "l.instagram.com",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 3
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 2,
-            "click": 0,
-            "unique": 1,
-            "dwell": 2,
-            "ctr": 0
+            "visit": 4,
+            "click": 1,
+            "unique": 3,
+            "dwell": 3,
+            "ctr": 25
           }
         ],
         "country": [
@@ -14318,6 +14327,24 @@
             "dwell": 2,
             "ctr": 0,
             "code": "BR"
+          },
+          {
+            "name": "KR",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 3,
+            "ctr": 100,
+            "code": "KR"
+          },
+          {
+            "name": "PH",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 3,
+            "ctr": 0,
+            "code": "PH"
           }
         ],
         "city": [
@@ -14329,28 +14356,55 @@
             "dwell": 2,
             "ctr": 0,
             "code": "BR"
+          },
+          {
+            "name": "Yongin-si",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 3,
+            "ctr": 100,
+            "code": "KR"
+          },
+          {
+            "name": "San Pablo City",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 3,
+            "ctr": 0,
+            "code": "PH"
           }
         ],
-        "blocks": []
+        "blocks": [
+          {
+            "key": "418MjcE",
+            "name": "스마트스토어 · 60일 영화 만들기",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 1
+          }
+        ]
       },
       "7": {
         "sources": [
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 507,
+            "visit": 508,
             "click": 1,
-            "unique": 344,
+            "unique": 345,
             "ctr": 0.2,
-            "dwell": 48
+            "dwell": 47
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 178,
-            "click": 128,
-            "unique": 129,
-            "ctr": 71.9,
+            "visit": 179,
+            "click": 129,
+            "unique": 130,
+            "ctr": 72.1,
             "dwell": 28
           },
           {
@@ -14438,11 +14492,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 740,
-            "click": 163,
-            "unique": 506,
+            "visit": 742,
+            "click": 164,
+            "unique": 508,
             "dwell": 34,
-            "ctr": 22
+            "ctr": 22.1
           },
           {
             "name": "데스크탑",
@@ -14464,11 +14518,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 770,
-            "click": 186,
-            "unique": 528,
+            "visit": 771,
+            "click": 187,
+            "unique": 529,
             "dwell": 37,
-            "ctr": 24.2,
+            "ctr": 24.3,
             "code": "KR"
           },
           {
@@ -14490,6 +14544,15 @@
             "code": "US"
           },
           {
+            "name": "PH",
+            "visit": 5,
+            "click": 0,
+            "unique": 3,
+            "dwell": 3,
+            "ctr": 0,
+            "code": "PH"
+          },
+          {
             "name": "HK",
             "visit": 4,
             "click": 0,
@@ -14497,15 +14560,6 @@
             "dwell": 1,
             "ctr": 0,
             "code": "HK"
-          },
-          {
-            "name": "PH",
-            "visit": 4,
-            "click": 0,
-            "unique": 2,
-            "dwell": 0,
-            "ctr": 0,
-            "code": "PH"
           },
           {
             "name": "BR",
@@ -14583,11 +14637,11 @@
           },
           {
             "name": "Yongin-si",
-            "visit": 47,
-            "click": 24,
-            "unique": 28,
+            "visit": 48,
+            "click": 25,
+            "unique": 29,
             "dwell": 15,
-            "ctr": 51.1,
+            "ctr": 52.1,
             "code": "KR"
           },
           {
@@ -14759,7 +14813,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 37
+            "clicks": 38
           },
           {
             "key": "CBR1sRX",
@@ -14840,18 +14894,18 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 2127,
+            "visit": 2128,
             "click": 2,
-            "unique": 1430,
+            "unique": 1431,
             "ctr": 0.1,
             "dwell": 23
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 898,
-            "click": 712,
-            "unique": 705,
+            "visit": 899,
+            "click": 713,
+            "unique": 706,
             "ctr": 79.3,
             "dwell": 32
           },
@@ -14949,9 +15003,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3344,
-            "click": 883,
-            "unique": 2361,
+            "visit": 3346,
+            "click": 884,
+            "unique": 2363,
             "dwell": 27,
             "ctr": 26.4
           },
@@ -14975,9 +15029,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3421,
-            "click": 965,
-            "unique": 2413,
+            "visit": 3422,
+            "click": 966,
+            "unique": 2414,
             "dwell": 31,
             "ctr": 28.2,
             "code": "KR"
@@ -15038,10 +15092,10 @@
           },
           {
             "name": "PH",
-            "visit": 6,
+            "visit": 7,
             "click": 0,
-            "unique": 3,
-            "dwell": 0,
+            "unique": 4,
+            "dwell": 3,
             "ctr": 0,
             "code": "PH"
           },
@@ -15175,11 +15229,11 @@
           },
           {
             "name": "Yongin-si",
-            "visit": 130,
-            "click": 66,
-            "unique": 77,
-            "dwell": 13,
-            "ctr": 50.8,
+            "visit": 131,
+            "click": 67,
+            "unique": 78,
+            "dwell": 12,
+            "ctr": 51.1,
             "code": "KR"
           },
           {
@@ -15359,7 +15413,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 150
+            "clicks": 151
           },
           {
             "key": "xI5UCt0",
@@ -15432,18 +15486,18 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 6987,
+            "visit": 6988,
             "click": 3,
-            "unique": 3293,
+            "unique": 3294,
             "ctr": 0,
             "dwell": 15
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 2483,
-            "click": 2008,
-            "unique": 1400,
+            "visit": 2484,
+            "click": 2009,
+            "unique": 1401,
             "ctr": 80.9,
             "dwell": 28
           },
@@ -15559,9 +15613,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 7738,
-            "click": 1826,
-            "unique": 5591,
+            "visit": 7740,
+            "click": 1827,
+            "unique": 5593,
             "dwell": 22,
             "ctr": 23.6
           },
@@ -15585,9 +15639,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 7483,
-            "click": 1982,
-            "unique": 5327,
+            "visit": 7484,
+            "click": 1983,
+            "unique": 5328,
             "dwell": 27,
             "ctr": 26.5,
             "code": "KR"
@@ -15620,6 +15674,15 @@
             "code": "HK"
           },
           {
+            "name": "PH",
+            "visit": 31,
+            "click": 0,
+            "unique": 20,
+            "dwell": 24,
+            "ctr": 0,
+            "code": "PH"
+          },
+          {
             "name": "NP",
             "visit": 30,
             "click": 0,
@@ -15627,15 +15690,6 @@
             "dwell": 6,
             "ctr": 0,
             "code": "NP"
-          },
-          {
-            "name": "PH",
-            "visit": 30,
-            "click": 0,
-            "unique": 19,
-            "dwell": 27,
-            "ctr": 0,
-            "code": "PH"
           },
           {
             "name": "JP",
@@ -15803,11 +15857,11 @@
           },
           {
             "name": "Yongin-si",
-            "visit": 227,
-            "click": 106,
-            "unique": 133,
-            "dwell": 13,
-            "ctr": 46.7,
+            "visit": 228,
+            "click": 107,
+            "unique": 134,
+            "dwell": 12,
+            "ctr": 46.9,
             "code": "KR"
           },
           {
@@ -16001,7 +16055,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 153
+            "clicks": 154
           },
           {
             "key": "O1PZwO3",
@@ -16082,18 +16136,18 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 14550,
-            "click": 5311,
-            "unique": 1465,
+            "visit": 14551,
+            "click": 5312,
+            "unique": 1466,
             "ctr": 36.5,
             "dwell": 33
           },
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 7787,
+            "visit": 7788,
             "click": 3,
-            "unique": 3340,
+            "unique": 3341,
             "ctr": 0,
             "dwell": 14
           },
@@ -16299,9 +16353,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9771,
-            "click": 3072,
-            "unique": 5783,
+            "visit": 9773,
+            "click": 3073,
+            "unique": 5785,
             "dwell": 22,
             "ctr": 31.4
           },
@@ -16325,9 +16379,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 21348,
-            "click": 3333,
-            "unique": 5522,
+            "visit": 21349,
+            "click": 3334,
+            "unique": 5523,
             "dwell": 31,
             "ctr": 15.6,
             "code": "KR"
@@ -16388,10 +16442,10 @@
           },
           {
             "name": "PH",
-            "visit": 39,
+            "visit": 40,
             "click": 0,
-            "unique": 20,
-            "dwell": 24,
+            "unique": 21,
+            "dwell": 22,
             "ctr": 0,
             "code": "PH"
           },
@@ -16525,11 +16579,11 @@
           },
           {
             "name": "Yongin-si",
-            "visit": 291,
-            "click": 139,
-            "unique": 143,
+            "visit": 292,
+            "click": 140,
+            "unique": 144,
             "dwell": 15,
-            "ctr": 47.8,
+            "ctr": 47.9,
             "code": "KR"
           },
           {
@@ -16853,7 +16907,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 153
+            "clicks": 154
           },
           {
             "key": "xI5UCt0",
@@ -17110,21 +17164,30 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 2,
+            "visit": 3,
             "click": 0,
-            "unique": 1,
+            "unique": 2,
             "ctr": 0,
-            "dwell": 2
+            "dwell": 3
+          },
+          {
+            "name": "인스타 링크 눌러 옴",
+            "host": "l.instagram.com",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 3
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 2,
-            "click": 0,
-            "unique": 1,
-            "dwell": 2,
-            "ctr": 0
+            "visit": 4,
+            "click": 1,
+            "unique": 3,
+            "dwell": 3,
+            "ctr": 25
           }
         ],
         "country": [
@@ -17136,6 +17199,24 @@
             "dwell": 2,
             "ctr": 0,
             "code": "BR"
+          },
+          {
+            "name": "KR",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 3,
+            "ctr": 100,
+            "code": "KR"
+          },
+          {
+            "name": "PH",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 3,
+            "ctr": 0,
+            "code": "PH"
           }
         ],
         "city": [
@@ -17147,9 +17228,36 @@
             "dwell": 2,
             "ctr": 0,
             "code": "BR"
+          },
+          {
+            "name": "Yongin-si",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 3,
+            "ctr": 100,
+            "code": "KR"
+          },
+          {
+            "name": "San Pablo City",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 3,
+            "ctr": 0,
+            "code": "PH"
           }
         ],
-        "blocks": []
+        "blocks": [
+          {
+            "key": "418MjcE",
+            "name": "스마트스토어 · 60일 영화 만들기",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 1
+          }
+        ]
       }
     }
   }
