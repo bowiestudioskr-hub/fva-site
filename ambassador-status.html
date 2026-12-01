@@ -39,10 +39,12 @@ h2{font-size:13px;font-weight:600;color:var(--sub);margin:26px 0 8px}
 .st.late{color:var(--late)} .st.soon{color:var(--wait)} .st.fin{color:var(--ok)}
 .more{display:none;padding:0 2px 16px}
 .row.open .more{display:block}
-.more ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-bottom:10px}
+.more ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-bottom:10px}
 .more li{background:var(--tile);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--sub)}
 .more li b{display:block;font-size:13px;color:var(--ink)}
 .more li.done b{color:var(--ok)} .more li.late b{color:var(--late)} .more li.now b{color:var(--wait)}
+.more li input{width:100%;box-sizing:border-box;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 4px;background:#fff;color:var(--ink);margin-top:2px}
+.more li label{display:block}.more li.saving{opacity:.5}.hint{font-size:12px;color:var(--mute);margin-bottom:10px}
 .note{font-size:13px;color:var(--sub);margin-bottom:10px}
 .lk{display:flex;gap:8px;flex-wrap:wrap}
 .lk a{font-size:13px;color:var(--acc);text-decoration:none;background:var(--tile);padding:6px 12px;border-radius:999px}
@@ -97,7 +99,7 @@ const 주기 = p => p.주기 || 14;
 /* 수업일 — 마스터는 주 1회(19기 12회·20기 15회 = 개강~종료 주수, 종료는 마지막 수업 1주 뒤), 베이직은 주 2회 4주(수업요일 = 첫 수업일로부터 며칠 뒤) */
 function 수업일(p) { const 개강 = 날(p.개강), 주수 = p.과정 === '베이직' ? 4 : Math.round((날(p.종료) - 개강) / (7 * DAY)), 요 = p.수업요일 || [0], o = [];
   for (let w = 0; w < 주수; w++) for (const d of 요) o.push(더하기(개강, w * 7 + d)); return o; }
-function 칸만들기(p) {
+function 칸원본(p) {
   const 개강 = 날(p.개강), 종료 = 날(p.종료), n = p.편수 || 6;
   const 예외 = 일정예외[p.id];
   if (예외) return 예외.칸.map(([a, b, 약속]) => ({ 시작: 날(a), 마감: 날(b), 약속: 약속 ? 날(약속) : null }));
@@ -111,6 +113,10 @@ function 칸만들기(p) {
     시작: 더하기(개강, i * 주기(p)),
     마감: i === n - 1 ? 종료 : 더하기(개강, i * 주기(p) + 주기(p) - 1), 약속: null }));
 }
+/* 2026-12-02 현황 화면에서 고친 마감일 — 사람 기록 「마감변경」 {편번호: 'YYYY-MM-DD'} 가 위 계산보다 앞선다 */
+function 칸만들기(p) { const 칸 = 칸원본(p), m = p.마감변경 || {};
+  for (const [k, v] of Object.entries(m)) { const c = 칸[+k - 1]; if (c && /^\d{4}-\d{2}-\d{2}$/.test(v)) c.약속 = 날(v); }
+  return 칸; }
 function 편들(p) {
   const 개강 = 날(p.개강), 숨김 = p.숨김 || {}, 피드백 = p.피드백 || {};
   const 올린 = s => { const m = String(s).match(/^(\d{2})-(\d{2})/); if (!m) return null;
@@ -148,6 +154,19 @@ function 바로가기(p) { const s = 서명본(p), 폴더 = p.폴더id ? `https:
    ⚠ 저장할 때는 파일·계약파일·기타파일·폴더id 를 빼고 보낸다(드라이브가 매번 새로 준다 · 속성 용량 9KB).
 /* 옛 19기 기록에는 과정·기수·반이 없다 — 요일에서 채운다 */
 function 정리(p) { if (!p.과정) { p.과정 = '마스터'; p.기수 = '19기'; p.반 = /^토/.test(p.요일 || '') ? '토요일반' : /^금/.test(p.요일 || '') ? '금요일반' : '기타'; } return p; }
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+async function 마감저장(inp) {
+  const d = window.__D, p = (d.사람 || []).find(x => x.id === inp.dataset.p); if (!p || !inp.value) return;
+  const li = inp.closest('li'); li.classList.add('saving');
+  p.마감변경 = { ...(p.마감변경 || {}), [inp.dataset.n]: inp.value };
+  const 보낼것 = { ...p }; for (const k of ['파일', '계약파일', '기타파일', '폴더id']) delete 보낼것[k];
+  try {
+    const r = await fetch(FEED, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ amb: 'save', who: p.id, data: JSON.stringify(보낼것) }) }).then(r => r.json());
+    if (r && r.ok === false) throw new Error(r.오류 || '저장 실패');
+    const 열린 = p.id; render(d); const row = document.querySelector(`[data-row="${CSS.escape(열린)}"]`); if (row) row.classList.add('open');
+  } catch (e) { li.classList.remove('saving'); alert('저장하지 못했습니다. 다시 시도해 주세요.'); }
+}
 const 오늘 = 날(new Date(Date.now() + 9 * 3600e3).toISOString());
 function 상황(p) {
   const { 끝, 열림, 칸 } = 편들(p);
@@ -169,7 +188,7 @@ function 상황(p) {
 function 줄(p) {
   const s = 상황(p), 폴더 = p.폴더id ? `https://drive.google.com/drive/folders/${p.폴더id}` : (/^https:\/\/drive\.google\.com\//.test(p.드라이브 || '') ? p.드라이브 : '');
   const 이름표 = { done: '완료', now: '검수·수정 중', late: '마감 지남', '': '예정' };
-  return `<div class="row${p.계약종료 ? ' ended' : ''}">
+  return `<div class="row${p.계약종료 ? ' ended' : ''}" data-row="${esc(p.id || '')}">
     <div class="top" onclick="this.parentNode.classList.toggle('open')">
       <div class="nm">${esc(p.이름)}<small>@${esc(p.인스타 || '')}</small></div>
       <div class="cnt">${s.완료}<small> / ${s.칸.length}편</small></div>
@@ -178,11 +197,15 @@ function 줄(p) {
     </div>
     <div class="more">
       ${일정예외[p.id] ? `<p class="note">${esc(일정예외[p.id].메모)}</p>` : ''}
-      <ol>${s.칸.map((c, i) => `<li class="${s.칸상태[i]}"><b>${i + 1}편 ${이름표[s.칸상태[i]]}</b>마감 ${짧게(c.약속 || c.마감)}</li>`).join('')}</ol>
+      <ol>${s.칸.map((c, i) => `<li class="${s.칸상태[i]}"><b>${i + 1}편 ${이름표[s.칸상태[i]]}</b>${p.id
+        ? `<label>마감 <input type="date" value="${ymd(c.약속 || c.마감)}" data-p="${esc(p.id)}" data-n="${i + 1}" onchange="마감저장(this)"></label>`
+        : `마감 ${짧게(c.약속 || c.마감)}`}</li>`).join('')}</ol>
+      ${p.id ? '<p class="hint">날짜를 바꾸면 바로 저장됩니다.</p>' : ''}
       <div class="lk">${p.인스타 ? `<a href="https://instagram.com/${esc(p.인스타)}" target="_blank" rel="noopener">인스타</a>` : ''}${폴더 ? `<a href="${esc(폴더)}" target="_blank" rel="noopener">드라이브</a>` : ''}</div>
     </div></div>`;
 }
 function render(d) {
+  window.__D = d;
   const 모두 = (d.사람 || []).map(정리).filter(p => p.이름);
   const 묶음 = p => p.과정 === '베이직' ? '베이직 ' + (p.기수 || '') : '마스터 ' + (p.기수 || '');
   const 이름들 = [...new Set(모두.map(묶음))].sort();
