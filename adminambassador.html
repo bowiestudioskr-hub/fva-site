@@ -603,7 +603,7 @@ function 바로가기(p) { const s = 서명본(p), 폴더 = p.폴더id ? `https:
     <a class="lk" href="https://instagram.com/${esc(p.인스타)}" target="_blank" rel="noopener">인스타</a>
     ${폴더 ? `<a class="lk" href="${esc(폴더)}" target="_blank" rel="noopener">드라이브</a>` : '<span class="lk off">드라이브 없음</span>'}
     ${계약}
-    ${(p.기타파일 || []).map(f => `<a class="lk" href="https://drive.google.com/file/d/${esc(f.id)}/view" target="_blank" rel="noopener" title="${esc((f.경로 ? f.경로 + '/' : '') + f.이름)}">기타 · ${esc(f.이름)} <small>${esc(String(f.올린날).slice(0, 5).replace('-', '/'))}</small></a>`).join('')}</div>`; }
+    ${(p.기타파일 || []).length ? (폴더 ? `<a class="lk" href="${esc(폴더)}" target="_blank" rel="noopener">기타 파일 ${p.기타파일.length}개</a>` : `<span class="lk off">기타 파일 ${p.기타파일.length}개</span>`) : ''}</div>`; }
 /* 2026-10-05 서버가 사람 폴더 전체를 재귀로 훑는다 — 영상·계약서가 아닌 파일은 「기타파일」로 와서 바로가기 줄에 붙인다.
    ⚠ 저장할 때는 파일·계약파일·기타파일·폴더id 를 빼고 보낸다(드라이브가 매번 새로 준다 · 속성 용량 9KB).
 /* 옛 19기 기록에는 과정·기수·반이 없다 — 요일에서 채운다 */
