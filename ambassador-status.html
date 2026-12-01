@@ -1,0 +1,212 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>앰버서더 현황</title>
+<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#FFFFFF;--tile:#F5F5F7;--line:#E8E8ED;--ink:#1D1D1F;--sub:#6E6E73;--mute:#AEAEB2;
+  --ok:#1DB954;--wait:#FF9F0A;--late:#FF3B30;--todo:#D2D2D7;--acc:#0071E3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;
+  font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px}
+h1{font-size:28px;font-weight:700;letter-spacing:-0.02em}
+#date{font-size:13px;color:var(--mute)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.sum div{background:var(--tile);border-radius:16px;padding:16px 18px}
+.sum b{display:block;font-size:30px;font-weight:700;line-height:1.1}
+.sum span{font-size:13px;color:var(--sub)}
+.sum .late b{color:var(--late)} .sum .soon b{color:var(--wait)}
+.tabs{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto}
+.tabs button{border:0;background:var(--tile);color:var(--sub);font:inherit;font-size:14px;font-weight:600;
+  padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--ink);color:#fff}
+h2{font-size:13px;font-weight:600;color:var(--sub);margin:26px 0 8px}
+.row{border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;padding:14px 2px;cursor:pointer}
+.nm{font-size:16px;font-weight:700}
+.nm small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.cnt{font-size:22px;font-weight:700;text-align:right;line-height:1}
+.cnt small{font-size:13px;color:var(--mute);font-weight:500}
+.dots{display:flex;gap:4px;grid-column:1}
+.dots i{width:22px;height:8px;border-radius:4px;background:var(--todo)}
+.dots i.done{background:var(--ok)} .dots i.now{background:var(--wait)} .dots i.late{background:var(--late)}
+.st{font-size:13px;font-weight:600;text-align:right;color:var(--sub);white-space:nowrap}
+.st.late{color:var(--late)} .st.soon{color:var(--wait)} .st.fin{color:var(--ok)}
+.more{display:none;padding:0 2px 16px}
+.row.open .more{display:block}
+.more ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-bottom:10px}
+.more li{background:var(--tile);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--sub)}
+.more li b{display:block;font-size:13px;color:var(--ink)}
+.more li.done b{color:var(--ok)} .more li.late b{color:var(--late)} .more li.now b{color:var(--wait)}
+.note{font-size:13px;color:var(--sub);margin-bottom:10px}
+.lk{display:flex;gap:8px;flex-wrap:wrap}
+.lk a{font-size:13px;color:var(--acc);text-decoration:none;background:var(--tile);padding:6px 12px;border-radius:999px}
+.row.ended{opacity:.45}
+.done-grp{margin-top:30px}.done-grp summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sub);padding:12px 0;list-style:none}.done-grp summary::before{content:'＋ '}.done-grp[open] summary::before{content:'－ '}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:28px}
+.key i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.err{background:#FFF2F1;color:var(--late);border-radius:12px;padding:14px;font-size:14px}
+@media (max-width:520px){h1{font-size:24px}.sum b{font-size:24px}.dots i{width:16px}.wrap{padding:28px 16px 60px}}
+</style></head><body><div class="wrap">
+<header><h1>앰버서더 현황</h1><span id="date">불러오는 중…</span></header>
+<div class="sum" id="sum"></div>
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+<div class="key"><span><i style="background:var(--ok)"></i>게시 완료</span><span><i style="background:var(--wait)"></i>검수·수정 중</span><span><i style="background:var(--late)"></i>마감 지남</span><span><i style="background:var(--todo)"></i>예정</span></div>
+</div>
+<script>
+const FEED = 'https://script.google.com/macros/s/AKfycbxWKkz5rS112O8ePWYgFqEl9S5Cb-gZjLcxS3eTpnhzloGA2dtr3rN00rOso-0Mwo0/exec';
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY = 864e5;
+const 날 = s => new Date(String(s).slice(0, 10) + 'T00:00:00');
+const 더하기 = (d, n) => new Date(d.getTime() + n * DAY);
+const 요일 = '일월화수목금토';
+const 짧게 = d => `${d.getMonth() + 1}/${d.getDate()}(${요일[d.getDay()]})`;
+/* 사람별 예외 — 계약 특약·합의된 일정. 이름·연락처는 넣지 않는다(저장소 공개). */
+const 일정예외 = {
+  /* 2026-09-28 일정 조정 — 남은 기간(~계약 종료)으로 다시 쪼갬. [칸 시작, 칸 끝, 마감(칸 끝과 다를 때)] */
+  a2: { 메모: '일정 변경 — 2편 수정본과 3편을 10/9(금)까지 함께 올려주세요', 칸: [['2026-08-22', '2026-09-04'],
+        ['2026-09-05', '2026-09-25', '2026-10-09'], ['2026-09-26', '2026-10-09'],
+        ['2026-10-10', '2026-10-23'], ['2026-10-24', '2026-11-06'], ['2026-11-07', '2026-11-14']] },
+  /* 5편 계약 · 사전 고지 불참 주간 면제. 9/9 에 9/30 로 합의했다가 9/28 조정:
+     10/2 수업 듣고 2편(~10/8), 10/9 수업 듣고 3편(~10/15), 이후 2주 간격. */
+  a3: { 메모: '일정 변경(11/20 합의) — 5편 초안 11/21(토)까지 전달 · 종강 12/4(금)', 칸: [['2026-08-21', '2026-09-03'],
+        ['2026-09-04', '2026-10-08'], ['2026-10-09', '2026-10-27'],
+        ['2026-10-28', '2026-11-08'], ['2026-11-09', '2026-12-04', '2026-11-21']] },
+  /* 10/16 재조정(중간고사) → 11/21 19기 종강(토반 12/5, 정주 11/9)에 맞춰 남은 4~6편 다시 나눔 */
+  a4: { 메모: '일정 변경 — 종강(12/5)에 맞춰 4편 11/28(금)·5편 12/2(화)·6편 12/5(토)까지 올려주세요', 칸: [['2026-08-22', '2026-09-04'],
+        ['2026-09-05', '2026-10-01'], ['2026-10-02', '2026-10-23'],
+        ['2026-10-24', '2026-11-28'], ['2026-11-29', '2026-12-02'], ['2026-12-03', '2026-12-05']] },
+  /* 11/5 카톡 합의: 5편 뮤비 비하인드는 뮤비 공개 뒤, 6편은 종강 후기 — 종강(토반 12/5)까지 */
+  a1: { 메모: '일정 변경 — 5편(뮤비 비하인드)은 뮤비 공개 뒤, 6편(종강 후기)은 종강 12/5(토)까지', 칸: [['2026-08-22', '2026-09-04'],
+        ['2026-09-05', '2026-09-18'], ['2026-09-19', '2026-10-02'],
+        ['2026-10-03', '2026-10-16'], ['2026-10-17', '2026-12-05'], ['2026-11-29', '2026-12-05']] },
+  /* 10/17 카톡 합의: 11/19~24 촬영으로 2편만 1주 미룸(11/24 → 12/1), 나머지 그대로 */
+  m2: { 메모: '일정 변경 — 촬영 일정(11/19~24)으로 2편은 12/1(화)까지 올려주세요', 칸: [['2026-10-21', '2026-11-03'],
+        ['2026-11-04', '2026-11-24', '2026-12-01'], ['2026-11-25', '2026-12-08'],
+        ['2026-12-09', '2026-12-29'], ['2026-12-30', '2027-01-12'], ['2027-01-13', '2027-02-03']] },
+};
+const 주기 = p => p.주기 || 14;
+/* 수업일 — 마스터는 주 1회(19기 12회·20기 15회 = 개강~종료 주수, 종료는 마지막 수업 1주 뒤), 베이직은 주 2회 4주(수업요일 = 첫 수업일로부터 며칠 뒤) */
+function 수업일(p) { const 개강 = 날(p.개강), 주수 = p.과정 === '베이직' ? 4 : Math.round((날(p.종료) - 개강) / (7 * DAY)), 요 = p.수업요일 || [0], o = [];
+  for (let w = 0; w < 주수; w++) for (const d of 요) o.push(더하기(개강, w * 7 + d)); return o; }
+function 칸만들기(p) {
+  const 개강 = 날(p.개강), 종료 = 날(p.종료), n = p.편수 || 6;
+  const 예외 = 일정예외[p.id];
+  if (예외) return 예외.칸.map(([a, b, 약속]) => ({ 시작: 날(a), 마감: 날(b), 약속: 약속 ? 날(약속) : null }));
+  /* 마스터: 수업 주수를 편수로 고르게 나눔 — k편 마감 = 그 묶음 마지막 수업 + 6일 (12주·6편이면 2주 간격 그대로,
+     20기 15주·6편이면 2·3·2·3·2·3주). 2026-10-17 「15주차니까 6개 적절히 나누면」 */
+  if (p.과정 !== '베이직') { const 주수 = 수업일(p).length, k = i => Math.floor((i + 1) * 주수 / n);
+    return Array.from({ length: n }, (_, i) => ({
+      시작: 더하기(개강, (i ? k(i - 1) : 0) * 7),
+      마감: i === n - 1 ? 종료 : 더하기(개강, k(i) * 7 - 1), 약속: null })); }
+  return Array.from({ length: n }, (_, i) => ({
+    시작: 더하기(개강, i * 주기(p)),
+    마감: i === n - 1 ? 종료 : 더하기(개강, i * 주기(p) + 주기(p) - 1), 약속: null }));
+}
+function 편들(p) {
+  const 개강 = 날(p.개강), 숨김 = p.숨김 || {}, 피드백 = p.피드백 || {};
+  const 올린 = s => { const m = String(s).match(/^(\d{2})-(\d{2})/); if (!m) return null;
+    let d = new Date(개강.getFullYear(), +m[1] - 1, +m[2]);
+    if (d < 개강 && 개강 - d > 120 * DAY) d.setFullYear(d.getFullYear() + 1); return d; };
+  const files = (p.파일 || []).filter(f => !숨김[f.id]).map(f => ({ 날: 올린(f.올린날), 원문: f.올린날,
+    상태: (피드백[f.id] || {}).상태 || '검수중' })).filter(f => f.날).sort((a, b) => a.날 - b.날 || String(a.원문).localeCompare(String(b.원문)));
+  const 끝 = []; let 열림 = null;
+  for (const f of files) {
+    if (f.상태 === '게시완료') { 끝.push({ 날: f.날 }); 열림 = null; }
+    else 열림 = { 날: f.날, 상태: f.상태 };
+  }
+  const 칸 = 칸만들기(p);
+  for (const [k, x] of Object.entries(p.외부 || {}))
+    if (x.상태 === '게시완료') { const c = 칸[+k - 1]; 끝.push({ 날: c ? c.마감 : 개강, 외부: x.방식 }); }
+  끝.sort((a, b) => a.날 - b.날);
+  return { 끝, 열림, 칸 };
+}
+/* 사람마다 바로가기 — 인스타 · 드라이브 폴더 · 계약서(서명본이 올라왔는지) (2026-09-29) */
+function 서명본(p) { const 원본 = ['계약서_' + p.이름 + '.pdf', '계약서_' + p.이름 + '(마스터).pdf'];  /* 10/16 동명이인(베이직·마스터 김성진)은 파일명에 (마스터) — 원본으로 쳐야 「서명 완료」 오판이 안 난다 */  /* 우리가 올린 건 PDF 원본 하나 — 그 밖의 파일(확장자 없는 문서 포함)은 앰버서더가 올린 서명본으로 본다 */
+  const L = (p.계약파일 || []).filter(f => !원본.includes(f.이름)).sort((a, b) => String(b.올린날).localeCompare(String(a.올린날)));
+  const 원본파일 = (p.계약파일 || []).find(f => 원본.includes(f.이름)) || null;
+  /* 10/16 서명본을 원본과 같은 이름으로 덮어 올린 사람(손승아·엄주환)은 서버 데이터에 서명완료:true 로 표시 */
+  return { 서명: L[0] || (p.서명완료 ? 원본파일 : null), 원본: 원본파일, 폴더있음: !!p.계약파일 }; }
+function 바로가기(p) { const s = 서명본(p), 폴더 = p.폴더id ? `https://drive.google.com/drive/folders/${p.폴더id}` : (p.드라이브 || '');
+  const 계약 = s.서명 ? `<a class="lk ok" href="https://drive.google.com/file/d/${esc(s.서명.id)}/view" target="_blank" rel="noopener">계약서 서명 완료 ✓ <small>${esc(String(s.서명.올린날).slice(0, 5).replace('-', '/'))}</small></a>`
+    : s.원본 ? `<a class="lk wait" href="https://drive.google.com/file/d/${esc(s.원본.id)}/view" target="_blank" rel="noopener">계약서 서명 전</a>`
+    : `<span class="lk off">계약서 폴더 없음</span>`;
+  return `<div class="lks" onclick="event.stopPropagation()">
+    <a class="lk" href="https://instagram.com/${esc(p.인스타)}" target="_blank" rel="noopener">인스타</a>
+    ${폴더 ? `<a class="lk" href="${esc(폴더)}" target="_blank" rel="noopener">드라이브</a>` : '<span class="lk off">드라이브 없음</span>'}
+    ${계약}
+    ${(p.기타파일 || []).map(f => `<a class="lk" href="https://drive.google.com/file/d/${esc(f.id)}/view" target="_blank" rel="noopener" title="${esc((f.경로 ? f.경로 + '/' : '') + f.이름)}">기타 · ${esc(f.이름)} <small>${esc(String(f.올린날).slice(0, 5).replace('-', '/'))}</small></a>`).join('')}</div>`; }
+/* 2026-10-05 서버가 사람 폴더 전체를 재귀로 훑는다 — 영상·계약서가 아닌 파일은 「기타파일」로 와서 바로가기 줄에 붙인다.
+   ⚠ 저장할 때는 파일·계약파일·기타파일·폴더id 를 빼고 보낸다(드라이브가 매번 새로 준다 · 속성 용량 9KB).
+/* 옛 19기 기록에는 과정·기수·반이 없다 — 요일에서 채운다 */
+function 정리(p) { if (!p.과정) { p.과정 = '마스터'; p.기수 = '19기'; p.반 = /^토/.test(p.요일 || '') ? '토요일반' : /^금/.test(p.요일 || '') ? '금요일반' : '기타'; } return p; }
+const 오늘 = 날(new Date(Date.now() + 9 * 3600e3).toISOString());
+function 상황(p) {
+  const { 끝, 열림, 칸 } = 편들(p);
+  const 칸상태 = 칸.map((c, i) => {
+    const 기한 = c.약속 || c.마감;
+    if (i < 끝.length) return 'done';
+    if (i === 끝.length && 열림) return 오늘 > 기한 ? 'late' : 'now';
+    return 오늘 > 기한 ? 'late' : '';
+  });
+  const 다음 = 칸상태.findIndex(k => k !== 'done');
+  let 글 = '모두 완료', 급 = 'fin';
+  if (p.계약종료) { 글 = '계약 종료'; 급 = ''; }
+  else if (다음 >= 0) { const 기한 = 칸[다음].약속 || 칸[다음].마감, dd = Math.round((기한 - 오늘) / DAY);
+    글 = `${다음 + 1}편 ${짧게(기한)} · ${dd < 0 ? -dd + '일 지남' : dd === 0 ? '오늘' : 'D-' + dd}`;
+    급 = dd < 0 ? 'late' : dd <= 7 ? 'soon' : ''; }
+  return { 칸, 칸상태, 완료: 끝.length, 글, 급, 지남: 칸상태.filter(k => k === 'late').length,
+    이번주: 칸.filter((c, i) => 칸상태[i] !== 'done' && (c.약속 || c.마감) >= 오늘 && (c.약속 || c.마감) - 오늘 <= 7 * DAY).length };
+}
+function 줄(p) {
+  const s = 상황(p), 폴더 = p.폴더id ? `https://drive.google.com/drive/folders/${p.폴더id}` : (p.드라이브 || '');
+  const 이름표 = { done: '완료', now: '검수·수정 중', late: '마감 지남', '': '예정' };
+  return `<div class="row${p.계약종료 ? ' ended' : ''}">
+    <div class="top" onclick="this.parentNode.classList.toggle('open')">
+      <div class="nm">${esc(p.이름)}<small>@${esc(p.인스타 || '')}</small></div>
+      <div class="cnt">${s.완료}<small> / ${s.칸.length}편</small></div>
+      <div class="dots">${s.칸상태.map(k => `<i class="${k}"></i>`).join('')}</div>
+      <div class="st ${s.급}">${esc(s.글)}</div>
+    </div>
+    <div class="more">
+      ${일정예외[p.id] ? `<p class="note">${esc(일정예외[p.id].메모)}</p>` : ''}
+      <ol>${s.칸.map((c, i) => `<li class="${s.칸상태[i]}"><b>${i + 1}편 ${이름표[s.칸상태[i]]}</b>마감 ${짧게(c.약속 || c.마감)}</li>`).join('')}</ol>
+      <div class="lk">${p.인스타 ? `<a href="https://instagram.com/${esc(p.인스타)}" target="_blank" rel="noopener">인스타</a>` : ''}${폴더 ? `<a href="${esc(폴더)}" target="_blank" rel="noopener">드라이브</a>` : ''}</div>
+    </div></div>`;
+}
+function render(d) {
+  const 모두 = (d.사람 || []).map(정리).filter(p => p.이름);
+  const 묶음 = p => p.과정 === '베이직' ? '베이직 ' + (p.기수 || '') : '마스터 ' + (p.기수 || '');
+  const 이름들 = [...new Set(모두.map(묶음))].sort();
+  let 탭 = '전체'; try { 탭 = localStorage.getItem('amb2_tab') || '전체'; } catch (e) {}
+  if (탭 !== '전체' && !이름들.includes(탭)) 탭 = '전체';
+  const 진행 = 모두.filter(p => !p.계약종료 && 상황(p).급 !== 'fin'), 상 = 진행.map(상황);
+  $('sum').innerHTML = `<div><b>${진행.length}</b><span>활동 중</span></div>
+    <div class="late"><b>${상.reduce((a, s) => a + s.지남, 0)}</b><span>마감 지난 편</span></div>
+    <div class="soon"><b>${상.reduce((a, s) => a + s.이번주, 0)}</b><span>7일 안 마감</span></div>`;
+  $('tabs').innerHTML = ['전체', ...이름들].map(k => `<button type="button" class="${k === 탭 ? 'on' : ''}" data-k="${k}">${k}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { try { localStorage.setItem('amb2_tab', b.dataset.k); } catch (e) {} render(d); });
+  const 순 = p => (p.계약종료 ? 1 : 0);
+  const 끝난 = g => 모두.filter(p => 묶음(p) === g && !p.계약종료).every(p => 상황(p).급 === 'fin');
+  const 판 = g => { const 사람 = 모두.filter(p => 묶음(p) === g).sort((a, b) => 순(a) - 순(b));
+    return `<h2>${esc(g)} · ${사람.filter(p => !p.계약종료).length}명</h2>${사람.map(줄).join('')}`; };
+  const 보일 = 이름들.filter(g => 탭 === '전체' || g === 탭);
+  const 진행판 = 보일.filter(g => 탭 !== '전체' || !끝난(g)), 끝판 = 탭 === '전체' ? 보일.filter(끝난) : [];
+  $('list').innerHTML = 진행판.map(판).join('') + (끝판.length ? `<details class="done-grp"><summary>활동이 끝난 기수 · ${끝판.join(', ')}</summary>${끝판.map(판).join('')}</details>` : '');
+}
+async function 불러오기(n = 0) {
+  try { const r = await fetch(`${FEED}?amb=1`); const d = await r.json(); render(d);
+    $('date').textContent = `${짧게(오늘)} 기준`; }
+  catch (e) { if (n < 2) return setTimeout(() => 불러오기(n + 1), 3000);
+    $('list').innerHTML = '<p class="err">불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>'; $('date').textContent = ''; }
+}
+불러오기();
+</script></body></html>
