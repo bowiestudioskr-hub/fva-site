@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 3. AM 7:06:59",
+  "updated": "2026. 12. 3. AM 7:22:47",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -23,14 +23,14 @@
         "cost": 0
       },
       "28": {
-        "imp": 0,
-        "clk": 0,
-        "cost": 0
+        "imp": 1056,
+        "clk": 77,
+        "cost": 6412
       },
       "90": {
-        "imp": 0,
-        "clk": 0,
-        "cost": 0
+        "imp": 3754,
+        "clk": 260,
+        "cost": 22396
       },
       "y": {
         "imp": 0,
@@ -41,15 +41,15 @@
     "daily": [
       {
         "d": "2026-11-20",
-        "imp": 0,
-        "clk": 0,
-        "cost": 0
+        "imp": 47,
+        "clk": 5,
+        "cost": 385
       },
       {
         "d": "2026-11-21",
-        "imp": 0,
-        "clk": 0,
-        "cost": 0
+        "imp": 56,
+        "clk": 3,
+        "cost": 193
       },
       {
         "d": "2026-11-22",
@@ -10170,7 +10170,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 3. AM 7:06:55",
+    "updated": "2026. 12. 3. AM 7:22:41",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10180,30 +10180,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 36,
+        "visit": 37,
         "click": 11,
-        "unique": 23,
-        "ctr": 30.6,
-        "dwell": 51
+        "unique": 24,
+        "ctr": 29.7,
+        "dwell": 50
       },
       "7": {
-        "visit": 841,
+        "visit": 842,
         "click": 205,
-        "unique": 569,
-        "ctr": 24.4,
+        "unique": 570,
+        "ctr": 24.3,
         "dwell": 38
       },
       "28": {
-        "visit": 3550,
+        "visit": 3551,
         "click": 1017,
-        "unique": 2496,
+        "unique": 2497,
         "ctr": 28.6,
         "dwell": 31
       },
       "90": {
-        "visit": 11797,
+        "visit": 11798,
         "click": 2783,
-        "unique": 6008,
+        "unique": 6009,
         "ctr": 23.6,
         "dwell": 23
       },
@@ -10215,9 +10215,9 @@
         "dwell": 25
       },
       "all": {
-        "visit": 46648,
+        "visit": 46649,
         "click": 17231,
-        "unique": 6259,
+        "unique": 6260,
         "ctr": 36.9,
         "dwell": 26
       }
@@ -13261,9 +13261,9 @@
       },
       {
         "d": "2026-12-03",
-        "visit": 36,
+        "visit": 37,
         "click": 11,
-        "unique": 23
+        "unique": 24
       }
     ],
     "sources": [
@@ -13279,9 +13279,9 @@
       {
         "name": "페이스북",
         "host": "facebook.com",
-        "visit": 7874,
+        "visit": 7875,
         "click": 3,
-        "unique": 3397,
+        "unique": 3398,
         "ctr": 0,
         "dwell": 14
       },
@@ -13905,9 +13905,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 9913,
+        "visit": 9914,
         "click": 3113,
-        "unique": 5876,
+        "unique": 5877,
         "dwell": 22,
         "ctr": 31.4
       },
@@ -13931,9 +13931,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 21470,
+        "visit": 21471,
         "click": 3380,
-        "unique": 5621,
+        "unique": 5622,
         "dwell": 31,
         "ctr": 15.7,
         "code": "KR"
@@ -14113,9 +14113,9 @@
     "city": [
       {
         "name": "Seoul",
-        "visit": 6336,
+        "visit": 6337,
         "click": 2233,
-        "unique": 3348,
+        "unique": 3349,
         "dwell": 32,
         "ctr": 35.2,
         "code": "KR"
@@ -14296,6 +14296,15 @@
       "1": {
         "sources": [
           {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 11,
+            "click": 0,
+            "unique": 9,
+            "ctr": 0,
+            "dwell": 4
+          },
+          {
             "name": "우리 사이트",
             "host": "fva.co.kr",
             "visit": 11,
@@ -14303,15 +14312,6 @@
             "unique": 1,
             "ctr": 18.2,
             "dwell": 17
-          },
-          {
-            "name": "페이스북",
-            "host": "m.facebook.com",
-            "visit": 10,
-            "click": 0,
-            "unique": 8,
-            "ctr": 0,
-            "dwell": 2
           },
           {
             "name": "인스타 (앱 미리보기)",
@@ -14362,11 +14362,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 34,
+            "visit": 35,
             "click": 11,
-            "unique": 21,
+            "unique": 22,
             "dwell": 14,
-            "ctr": 32.4
+            "ctr": 31.4
           },
           {
             "name": "데스크탑",
@@ -14380,11 +14380,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 34,
+            "visit": 35,
             "click": 11,
-            "unique": 21,
-            "dwell": 54,
-            "ctr": 32.4,
+            "unique": 22,
+            "dwell": 53,
+            "ctr": 31.4,
             "code": "KR"
           },
           {
@@ -14409,11 +14409,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 13,
+            "visit": 14,
             "click": 3,
-            "unique": 11,
-            "dwell": 126,
-            "ctr": 23.1,
+            "unique": 12,
+            "dwell": 115,
+            "ctr": 21.4,
             "code": "KR"
           },
           {
@@ -14547,9 +14547,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 515,
+            "visit": 516,
             "click": 1,
-            "unique": 348,
+            "unique": 349,
             "ctr": 0.2,
             "dwell": 46
           },
@@ -14656,11 +14656,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 773,
+            "visit": 774,
             "click": 179,
-            "unique": 521,
-            "dwell": 33,
-            "ctr": 23.2
+            "unique": 522,
+            "dwell": 32,
+            "ctr": 23.1
           },
           {
             "name": "데스크탑",
@@ -14682,9 +14682,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 809,
+            "visit": 810,
             "click": 203,
-            "unique": 545,
+            "unique": 546,
             "dwell": 39,
             "ctr": 25.1,
             "code": "KR"
@@ -14792,9 +14792,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 356,
+            "visit": 357,
             "click": 76,
-            "unique": 239,
+            "unique": 240,
             "dwell": 72,
             "ctr": 21.3,
             "code": "KR"
@@ -15067,9 +15067,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 2111,
+            "visit": 2112,
             "click": 2,
-            "unique": 1411,
+            "unique": 1412,
             "ctr": 0.1,
             "dwell": 23
           },
@@ -15185,11 +15185,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3332,
+            "visit": 3333,
             "click": 908,
-            "unique": 2330,
+            "unique": 2331,
             "dwell": 26,
-            "ctr": 27.3
+            "ctr": 27.2
           },
           {
             "name": "데스크탑",
@@ -15211,9 +15211,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3429,
+            "visit": 3430,
             "click": 995,
-            "unique": 2399,
+            "unique": 2400,
             "dwell": 31,
             "ctr": 29,
             "code": "KR"
@@ -15393,9 +15393,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 1784,
+            "visit": 1785,
             "click": 475,
-            "unique": 1238,
+            "unique": 1239,
             "dwell": 43,
             "ctr": 26.6,
             "code": "KR"
@@ -15668,9 +15668,9 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 7074,
+            "visit": 7075,
             "click": 3,
-            "unique": 3350,
+            "unique": 3351,
             "ctr": 0,
             "dwell": 15
           },
@@ -15795,9 +15795,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 7848,
+            "visit": 7849,
             "click": 1848,
-            "unique": 5660,
+            "unique": 5661,
             "dwell": 22,
             "ctr": 23.5
           },
@@ -15821,9 +15821,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 7602,
+            "visit": 7603,
             "click": 2010,
-            "unique": 5402,
+            "unique": 5403,
             "dwell": 26,
             "ctr": 26.4,
             "code": "KR"
@@ -16003,11 +16003,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 4452,
+            "visit": 4453,
             "click": 1053,
-            "unique": 3150,
+            "unique": 3151,
             "dwell": 32,
-            "ctr": 23.7,
+            "ctr": 23.6,
             "code": "KR"
           },
           {
@@ -16327,9 +16327,9 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 7874,
+            "visit": 7875,
             "click": 3,
-            "unique": 3397,
+            "unique": 3398,
             "ctr": 0,
             "dwell": 14
           },
@@ -16535,9 +16535,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9913,
+            "visit": 9914,
             "click": 3113,
-            "unique": 5876,
+            "unique": 5877,
             "dwell": 22,
             "ctr": 31.4
           },
@@ -16561,9 +16561,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 21470,
+            "visit": 21471,
             "click": 3380,
-            "unique": 5621,
+            "unique": 5622,
             "dwell": 31,
             "ctr": 15.7,
             "code": "KR"
@@ -16743,9 +16743,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 6336,
+            "visit": 6337,
             "click": 2233,
-            "unique": 3348,
+            "unique": 3349,
             "dwell": 32,
             "ctr": 35.2,
             "code": "KR"
@@ -17344,6 +17344,15 @@
       "y": {
         "sources": [
           {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 11,
+            "click": 0,
+            "unique": 9,
+            "ctr": 0,
+            "dwell": 4
+          },
+          {
             "name": "우리 사이트",
             "host": "fva.co.kr",
             "visit": 11,
@@ -17351,15 +17360,6 @@
             "unique": 1,
             "ctr": 18.2,
             "dwell": 17
-          },
-          {
-            "name": "페이스북",
-            "host": "m.facebook.com",
-            "visit": 10,
-            "click": 0,
-            "unique": 8,
-            "ctr": 0,
-            "dwell": 2
           },
           {
             "name": "인스타 (앱 미리보기)",
@@ -17410,11 +17410,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 34,
+            "visit": 35,
             "click": 11,
-            "unique": 21,
+            "unique": 22,
             "dwell": 14,
-            "ctr": 32.4
+            "ctr": 31.4
           },
           {
             "name": "데스크탑",
@@ -17428,11 +17428,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 34,
+            "visit": 35,
             "click": 11,
-            "unique": 21,
-            "dwell": 54,
-            "ctr": 32.4,
+            "unique": 22,
+            "dwell": 53,
+            "ctr": 31.4,
             "code": "KR"
           },
           {
@@ -17457,11 +17457,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 13,
+            "visit": 14,
             "click": 3,
-            "unique": 11,
-            "dwell": 126,
-            "ctr": 23.1,
+            "unique": 12,
+            "dwell": 115,
+            "ctr": 21.4,
             "code": "KR"
           },
           {
