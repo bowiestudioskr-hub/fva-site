@@ -5,139 +5,106 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>필름메이커스 광고 미리보기</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-:root{--bg:#F5F5F7;--card:#FFFFFF;--line:#E3E3E8;--ink:#1D1D1F;--sub:#6E6E73;--mute:#A1A1A6;--acc:#0071E3;--warn:#D93025;--ok:#1E8E3E;--adg:#58E83A;--adp:#4F46E5}
+:root{--bg:#EDEDEF;--card:#fff;--line:#DCDCE0;--ink:#1D1D1F;--sub:#6E6E73;--mute:#98989D;--acc:#0071E3;--warn:#D93025;--ok:#1E8E3E}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1320px;margin:0 auto;padding:32px 20px 80px}
-h1{font-size:26px;font-weight:700;letter-spacing:-0.02em}
-.lead{color:var(--sub);font-size:14px;margin:6px 0 24px}
-.grid{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start}
-@media(max-width:980px){.grid{grid-template-columns:1fr}}
-.panel{background:var(--card);border-radius:16px;padding:20px;position:sticky;top:16px}
-@media(max-width:980px){.panel{position:static}}
-label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:16px 0 6px}
-label:first-child{margin-top:0}
-textarea,input[type=text]{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);resize:vertical}
-textarea:focus,input:focus{outline:2px solid var(--acc);border-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:1480px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:22px;font-weight:700;letter-spacing:-0.02em}
+header p{color:var(--sub);font-size:13px}
+.ctl{display:grid;grid-template-columns:1.3fr 1.3fr auto;gap:16px;background:var(--card);border-radius:14px;padding:16px;margin-bottom:20px}
+@media(max-width:900px){.ctl{grid-template-columns:1fr}}
+.ctl label{display:block;font-size:12px;font-weight:600;color:var(--sub);margin-bottom:6px}
+textarea{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical;color:var(--ink)}
+textarea:focus{outline:2px solid var(--acc);border-color:transparent}
 .cnt{font-size:12px;color:var(--mute);margin-top:4px;display:flex;justify-content:space-between;gap:8px}
-.cnt b{font-weight:600}.cnt .w{color:var(--warn)}.cnt .o{color:var(--ok)}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap}
-.thumbs button{width:64px;height:64px;border-radius:8px;border:2px solid transparent;padding:0;overflow:hidden;cursor:pointer;background:#000}
+.cnt .w{color:var(--warn)}.cnt .o{color:var(--ok)}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;max-width:300px}
+.thumbs button{width:56px;height:56px;border-radius:6px;border:2px solid transparent;padding:0;overflow:hidden;cursor:pointer;background:#000}
 .thumbs button.on{border-color:var(--acc)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.up{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:8px;border:1.5px dashed var(--mute);color:var(--sub);font-size:12px;cursor:pointer;text-align:center;line-height:1.3}
+.up{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:6px;border:1.5px dashed var(--mute);color:var(--sub);font-size:11px;cursor:pointer;text-align:center;line-height:1.3}
 .up input{display:none}
-.how{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:13px}.how summary{font-weight:600;cursor:pointer;color:var(--ink)}.how ol{margin:8px 0 0 18px;color:var(--sub);line-height:1.7}
-.tips{margin-top:18px;font-size:12.5px;color:var(--sub);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
-.tips li{margin-left:16px}
-.view{min-width:0}
-.view h2{font-size:13px;font-weight:600;color:var(--sub);margin:0 0 8px}
-.pcbox{background:var(--card);border-radius:16px;padding:16px;margin-bottom:24px;overflow:hidden}
-.pcstage{width:1240px}
-.mobrow{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
-.phone{background:#fff;border-radius:28px;border:8px solid #1D1D1F;overflow:hidden}
-.phone .cap{font-size:12px;color:var(--mute);text-align:center;padding:6px 0;background:#fafafa;border-bottom:1px solid var(--line)}
-
-/* ── 필름메이커스 게시판 흉내 ── */
-.fk{background:#fff;font-family:Pretendard,-apple-system,sans-serif;color:#111}
-.fk .bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eee;font-weight:700;font-size:15px}
-.fk .bar .lg{background:#111;color:#fff;border-radius:6px;padding:3px 8px;font-size:12px;letter-spacing:-0.01em}
-.fk .bd{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px}
-.fk .bt{font-size:18px;font-weight:700;margin:2px 0 4px}
-.ad{position:relative;border:2px solid var(--adg);border-radius:10px;padding:2px;background:#fff}
-.ad.gray{border-color:#ddd}
-.ad .in{border:1px solid #ccc;border-radius:8px;display:flex;gap:16px;padding:14px 16px;align-items:flex-start}
-.ad .th{flex:none;width:100px;height:100px;border-radius:6px;overflow:hidden;background:#000}
-.ad .th img{width:100%;height:100%;object-fit:cover;display:block}
-.ad .tx{flex:1;min-width:0;padding-right:44px}
-.ad .t{font-size:17px;font-weight:600;line-height:1.5;color:#111;word-break:keep-all;overflow-wrap:anywhere}
-.ad .d{font-size:15px;line-height:1.6;color:#333;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
-.ad .tag{position:absolute;top:12px;right:14px;font-size:12px;font-weight:700;color:var(--adp);border:1.5px solid #C7C5F5;border-radius:6px;padding:1px 8px;background:#fff}
-.post{border-bottom:1px solid #f0f0f0;padding:10px 2px}
-.post .pt{font-size:15px;font-weight:600;color:#222}
-.post .pm{font-size:12.5px;color:#888;margin-top:2px}
-/* 모바일 — 2026-09 실측: 설명칸 폭 = 화면폭-166px(360→194, 390→224, 430→264), 설명 2줄 40/45/54자, 제목 76자 4줄 */
-.m .ad .in{padding:12px;gap:12px}
-.m .ad .th{width:64px;height:64px}
-.m .ad .tx{flex:none;width:calc(var(--w) - 166px);padding-right:0}
-.m .ad .t{font-size:14px;line-height:1.5}
-.m .ad .d{font-size:13px;line-height:1.55}
-.m .ad .tag{top:10px;right:8px;font-size:11px;padding:0 6px}
-.ad.gray .th{background:#e5e5ea}
+.how{grid-column:1/-1;font-size:12.5px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px}
+.how b{color:var(--ink)}
+.stage{display:flex;gap:24px;align-items:flex-start}
+@media(max-width:900px){.stage{flex-direction:column}}
+.col{min-width:0}
+.col h2{font-size:12px;font-weight:600;color:var(--sub);margin-bottom:8px}
+.pcwrap{flex:1}
+.pcbox{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pc{width:1440px}
+.pc img.s,.mo img.s{display:block;width:100%}
+.pcmid{position:relative;background:#F6F5F4 url(tools/fk/pc_mid.jpg) left top/1440px auto no-repeat;min-height:106px}
+.pcmid .slot{position:relative;margin-left:297px;width:1104px}
+.phone{flex:none;width:414px;border-radius:52px;background:#1D1D1F;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.screen{width:390px;height:844px;border-radius:42px;overflow:auto;background:#F6F5F4;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.mo{width:390px}
+.momid{background:#F6F5F4;padding:0 8px}
+/* 필름메이커스 광고 카드 (2026-12-03 실제 사이트 값) */
+.fk{position:relative;width:100%;padding:12px;background:#fff;border:1px solid #A8A29E;border-radius:4px;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#292524}
+.fk .ad{position:absolute;top:8px;right:12px;z-index:1;display:inline-flex;align-items:center;border:1px solid #D6D3D1;background:rgba(250,250,249,.9);border-radius:4px;padding:2px 6px;font-size:12px;font-weight:600;line-height:1;color:#4F39F6;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.mo .fk .ad{font-size:10px}
+.fk .row{display:flex;align-items:center;gap:12px}
+.fk .th{width:80px;height:80px;flex:none;border-radius:2px;overflow:hidden;background:#E7E5E4}
+.fk .th img{width:100%;height:100%;object-fit:cover;display:block}
+.fk .tx{min-width:0;flex:1;padding-right:32px}
+.fk .t{font-size:16px;font-weight:500;line-height:1.375;word-break:keep-all;overflow-wrap:anywhere}
+.fk .d{font-size:14px;line-height:20px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>필름메이커스 광고 미리보기</h1>
-  <p class="lead">스탭모집 게시판 텍스트 광고가 PC와 폰에서 어떻게 보이는지 바로 확인합니다. 입력한 내용은 이 브라우저에만 남습니다.</p>
-  <div class="grid">
-    <div class="panel">
-      <label for="ti">제목</label>
-      <textarea id="ti" rows="3"></textarea>
-      <div class="cnt"><span id="tic"></span><span id="tiw"></span></div>
-      <label for="de">설명 <span style="font-weight:400">(2줄까지만 보이고 나머지는 …로 잘림)</span></label>
-      <textarea id="de" rows="3"></textarea>
-      <div class="cnt"><span id="dec"></span><span id="dew"></span></div>
-      <label>썸네일 (정사각)</label>
-      <div class="thumbs" id="thumbs">
-        <label class="up" title="내 이미지 올리기">이미지<br>올리기<input type="file" id="file" accept="image/*"></label>
-      </div>
-      <details class="how" open><summary>사용법</summary><ol>
-<li>제목과 설명 칸에 광고 문구를 쓰면 오른쪽 PC·폰 화면이 바로 바뀝니다.</li>
-<li>썸네일은 샘플을 누르거나 「이미지 올리기」로 내 이미지를 넣습니다(정사각 권장).</li>
-<li>폰 360px 화면에서 제목이 4줄 안, 설명 앞부분에 핵심이 보이는지 확인합니다.</li>
-<li>확정한 문구 그대로 필름메이커스 신청 화면에 붙여 넣습니다.</li></ol></details>
-<ul class="tips">
-        <li>폰에서는 제목이 거의 다 보이고 설명은 앞부분만 보입니다. 중요한 내용은 제목에 넣으세요.</li>
-        <li>제목이 76자를 넘으면 폰(360px)에서 5줄이 되어 길어 보입니다.</li>
-        <li>설명은 폰 360px에서 앞 약 40자, 390px에서 약 45자만 보입니다(2026-09 실측).</li>
-        <li>설명에 줄바꿈을 넣으면 PC에서도 2줄에서 끊깁니다. 한 문단으로 쓰는 게 유리합니다.</li>
-      </ul>
-    </div>
-    <div class="view">
-      <h2>PC (1240px 화면)</h2>
-      <div class="pcbox"><div class="pcstage" id="pcstage"></div></div>
-      <h2>폰</h2>
-      <div class="mobrow" id="mobrow"></div>
-    </div>
+  <header><h1>필름메이커스 광고 미리보기</h1><p>스탭 모집 게시판 실제 화면(2026-12-03 캡처)에 광고 칸만 바꿔 끼워 보여줍니다.</p></header>
+  <div class="ctl">
+    <div><label for="ti">제목</label><textarea id="ti" rows="2"></textarea><div class="cnt"><span id="tic"></span><span id="tiw"></span></div></div>
+    <div><label for="de">설명 (줄바꿈 가능, 2줄까지만 보임)</label><textarea id="de" rows="2"></textarea><div class="cnt"><span id="dec"></span><span id="dew"></span></div></div>
+    <div><label>썸네일 (정사각)</label><div class="thumbs" id="thumbs"><label class="up">이미지<br>올리기<input type="file" id="file" accept="image/*"></label></div></div>
+    <div class="how"><b>사용법</b> 제목과 설명을 쓰고 썸네일을 고르거나 올리면 아래 PC와 아이폰 화면이 바로 바뀝니다. 썸네일은 실제로 80×80px로 작게 보이니, 멀리서도 한눈에 읽히는 이미지가 클릭을 가릅니다. 입력한 내용은 이 브라우저에만 저장됩니다.</div>
+  </div>
+  <div class="stage">
+    <div class="col pcwrap"><h2>PC (1440px 화면)</h2><div class="pcbox" id="pcbox"><div class="pc" id="pc">
+      <img class="s" src="tools/fk/pc_top.jpg" alt="">
+      <div class="pcmid"><div class="slot" id="pcslot"></div></div>
+      <img class="s" src="tools/fk/pc_bot.jpg" alt="">
+    </div></div></div>
+    <div class="col"><h2>아이폰 (390px)</h2><div class="phone"><div class="screen"><div class="mo">
+      <img class="s" src="tools/fk/mo_top.jpg" alt="">
+      <div class="momid" id="moslot"></div>
+      <img class="s" src="tools/fk/mo_bot.jpg" alt="">
+    </div></div></div></div>
   </div>
 </div>
 <script>
-const SAMPLES=[['tools/fk/c.png','검정 가격'],['tools/fk/a.png','50% 포스터'],['tools/fk/camp.png','캠프 현장(지난 3차)']];
-const DEF={t:'[촬영·조명 스탭 지망생 모집] 피바아카데미 프로페셔널 — 시네마 카메라 직접 운용 이틀 캠프 · 50% 45만원 · 선착순 20명',d:'현장 장비를 직접 만지고 세팅하는 이틀. 황금촬영상 3년 연속 수상 박민우 촬영감독 직강 · 12/19~20 종로 · 12/18 마감',img:SAMPLES[0][0]};
+const SAMPLES=[['tools/fk/c.png','검정 가격'],['tools/fk/a.png','50% 포스터'],['tools/fk/camp.png','지난 3차 캠프']];
+const DEF={t:'[촬영·조명 스탭 지망생 모집] 피바아카데미 프로페셔널 — 시네마 카메라 직접 운용 이틀 캠프 · 50% 45만원 · 선착순 20명',d:'현장 장비를 직접 만지고 세팅하는 이틀\n황금촬영상 3년 연속 수상 박민우 촬영감독 직강 · 12/19~20',img:SAMPLES[0][0]};
 const $=id=>document.getElementById(id);
-const store={get(k,v){try{const x=localStorage.getItem('fkp_'+k);return x==null?v:x}catch(e){return v}},set(k,v){try{localStorage.setItem('fkp_'+k,v)}catch(e){}}};
-let img=store.get('img',DEF.img);
-$('ti').value=store.get('t',DEF.t);$('de').value=store.get('d',DEF.d);
+const st={get(k,v){try{const x=localStorage.getItem('fkp2_'+k);return x==null?v:x}catch(e){return v}},set(k,v){try{localStorage.setItem('fkp2_'+k,v)}catch(e){}}};
+let img=st.get('img',DEF.img);
+$('ti').value=st.get('t',DEF.t);$('de').value=st.get('d',DEF.d);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function adHTML(t,d,src,cls){return `<div class="ad${cls||''}"><span class="tag">AD</span><div class="in"><div class="th">${src?`<img src="${esc(src)}" alt="">`:''}</div><div class="tx"><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div></div></div>`}
-const OTHER=adHTML('필커워크숍 : 영화편집의 기초','영화든 뭐든 결국 영상은 편집의 예술 아닙니까','', ' gray');
-const POSTS=[['[급구] 12/14 단편영화 촬영부 막내 구합니다','회차당 20만 · 서울 · 2시간 전'],['[숏드라마] 조명팀 세컨 모집 (12월 3회차)','회차당 25만 · 경기 · 3시간 전'],['뮤직비디오 연출부 스탭 구합니다','작품당 협의 · 서울 · 5시간 전']].map(([a,b])=>`<div class="post"><div class="pt">${esc(a)}</div><div class="pm">${esc(b)}</div></div>`).join('');
-function board(mobile){const t=$('ti').value,d=$('de').value;
-  return `<div class="fk${mobile?' m':''}"><div class="bar"><span class="lg">FILMMAKERS</span>스탭모집</div><div class="bd"><div class="bt">스탭모집</div>${adHTML(t,d,img,'')}${OTHER}${POSTS}</div></div>`}
-function lines(el){const r=el.getBoundingClientRect();const lh=parseFloat(getComputedStyle(el).lineHeight);return Math.round(r.height/lh)}
+function card(){return `<div class="fk"><span class="ad">AD</span><div class="row"><div class="th"><img src="${esc(img)}" alt=""></div><div class="tx"><p class="t">${esc($('ti').value)}</p><p class="d">${esc($('de').value)}</p></div></div></div>`}
 function render(){
-  const t=$('ti').value,d=$('de').value;store.set('t',t);store.set('d',d);
-  $('pcstage').innerHTML=board(false);
-  const W=[360,390,430];
-  $('mobrow').innerHTML=W.map(w=>`<div class="phone" style="width:${w+16}px"><div class="cap">${w}px</div><div style="width:${w}px;--w:${w}px">${board(true)}</div></div>`).join('');
-  fit();
-  // 글자수와 줄수
-  const tl=[...t].length,dl=[...d].length;
-  $('tic').innerHTML=`<b>${tl}</b>자`;
-  const m360=document.querySelector('#mobrow .phone .t');const ln=m360?lines(m360):0;
-  $('tiw').innerHTML=tl>76?`<span class="w">폰 360px에서 ${ln}줄 — 76자 이하 권장</span>`:`<span class="o">폰 360px에서 ${ln}줄</span>`;
-  $('dec').innerHTML=`<b>${dl}</b>자`;
-  $('dew').innerHTML=dl>40?`<span class="w">폰에선 앞 약 40자만 보임</span>`:`<span class="o">폰에서도 다 보임</span>`;
+  const t=$('ti').value,d=$('de').value;st.set('t',t);st.set('d',d);
+  $('pcslot').innerHTML=card();$('moslot').innerHTML=card();
+  const mt=document.querySelector('#moslot .t'),md=document.querySelector('#moslot .d'),pd=document.querySelector('#pcslot .d');
+  const ln=Math.round(mt.getBoundingClientRect().height/22);
+  $('tic').textContent=[...t].length+'자';
+  $('tiw').innerHTML=`<span class="${ln>4?'w':'o'}">아이폰에서 ${ln}줄</span>`;
+  $('dec').textContent=[...d].length+'자';
+  const cutM=md.scrollHeight>md.clientHeight+1,cutP=pd.scrollHeight>pd.clientHeight+1;
+  $('dew').innerHTML=cutM?`<span class="w">아이폰에서 뒷부분 잘림${cutP?', PC도 잘림':''}</span>`:'<span class="o">다 보임</span>';
   document.querySelectorAll('#thumbs button').forEach(b=>b.classList.toggle('on',b.dataset.src===img));
+  fit();
 }
-function fit(){const box=document.querySelector('.pcbox'),st=$('pcstage');st.style.zoom=Math.min(1,(box.clientWidth-32)/1240)}
-SAMPLES.forEach(([src,name])=>{const b=document.createElement('button');b.type='button';b.dataset.src=src;b.title=name;b.innerHTML=`<img src="${src}" alt="${esc(name)}">`;b.onclick=()=>{img=src;store.set('img',src);render()};$('thumbs').insertBefore(b,$('thumbs').lastElementChild)});
-$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{img=r.result;try{store.set('img',img)}catch(x){}render()};r.readAsDataURL(f)};
-$('ti').oninput=render;$('de').oninput=render;window.addEventListener('resize',fit);
-render();
+function fit(){const box=$('pcbox');$('pc').style.zoom=Math.min(1,box.clientWidth/1440)}
+SAMPLES.forEach(([src,name])=>{const b=document.createElement('button');b.type='button';b.dataset.src=src;b.title=name;b.innerHTML=`<img src="${src}" alt="${esc(name)}">`;b.onclick=()=>{img=src;st.set('img',src);render()};$('thumbs').insertBefore(b,$('thumbs').lastElementChild)});
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{img=r.result;st.set('img',img);render()};r.readAsDataURL(f)};
+$('ti').oninput=render;$('de').oninput=render;addEventListener('resize',fit);
+document.fonts.ready.then(render);render();
 </script>
 </body>
 </html>
