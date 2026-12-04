@@ -84,10 +84,10 @@ textarea:focus{outline:2px solid var(--acc);border-color:transparent}
   </div>
 </div>
 <script>
-const SAMPLES=[['tools/fk/n50_v4.jpg','50% 정면 최종'],['tools/fk/n50_final.jpg','50% 정면 손수정'],['tools/fk/n50_2.jpg','50% 정면 2'],['tools/fk/n50_1.jpg','50% 정면 1'],['tools/fk/n50_3.jpg','50% 정면 3'],['tools/fk/c.png','검정 가격'],['tools/fk/a.png','50% 포스터'],['tools/fk/camp.png','지난 3차 캠프']];
+const SAMPLES=[['tools/fk/n50_3.jpg','50% 정면 최종'],['tools/fk/n50_v4.jpg','50% 정면 손수정'],['tools/fk/c.png','검정 가격'],['tools/fk/a.png','50% 포스터'],['tools/fk/camp.png','지난 3차 캠프']];
 const DEF={t:'[촬영·조명 스탭 지망생 모집] 피바아카데미 프로페셔널 — 시네마 카메라 직접 운용 이틀 캠프 · 50% 45만원 · 선착순 20명',d:'현장 장비를 직접 만지고 세팅하는 이틀\n황금촬영상 3년 연속 수상 박민우 촬영감독 직강 · 12/19~20',img:SAMPLES[0][0]};
 const $=id=>document.getElementById(id);
-const st={get(k,v){try{const x=localStorage.getItem('fkp5_'+k);return x==null?v:x}catch(e){return v}},set(k,v){try{localStorage.setItem('fkp5_'+k,v)}catch(e){}}};
+const st={get(k,v){try{const x=localStorage.getItem('fkp6_'+k);return x==null?v:x}catch(e){return v}},set(k,v){try{localStorage.setItem('fkp6_'+k,v)}catch(e){}}};
 let img=st.get('img',DEF.img);
 $('ti').value=st.get('t',DEF.t);$('de').value=st.get('d',DEF.d);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
