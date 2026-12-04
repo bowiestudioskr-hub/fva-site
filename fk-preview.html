@@ -32,7 +32,9 @@ textarea:focus{outline:2px solid var(--acc);border-color:transparent}
 .stage{display:flex;gap:24px;align-items:flex-start}
 @media(max-width:900px){.stage{flex-direction:column}}
 .col{min-width:0}
-.col h2{font-size:12px;font-weight:600;color:var(--sub);margin-bottom:8px}
+.col h2{font-size:12px;font-weight:600;color:var(--sub);margin-bottom:8px;display:flex;align-items:center;gap:10px;min-height:28px}
+.dl{font:inherit;font-size:12px;font-weight:600;color:var(--acc);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.dl:hover{border-color:var(--acc)}.dl:disabled{color:var(--mute);cursor:wait}
 .pcwrap{flex:1}
 .pcbox{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .pc{width:1440px}
@@ -63,15 +65,15 @@ textarea:focus{outline:2px solid var(--acc);border-color:transparent}
     <div><label for="ti">제목</label><textarea id="ti" rows="2"></textarea><div class="cnt"><span id="tic"></span><span id="tiw"></span></div></div>
     <div><label for="de">설명 (줄바꿈 가능, 2줄까지만 보임)</label><textarea id="de" rows="2"></textarea><div class="cnt"><span id="dec"></span><span id="dew"></span></div></div>
     <div><label>썸네일 (정사각)</label><div class="thumbs" id="thumbs"><label class="up">이미지<br>올리기<input type="file" id="file" accept="image/*"></label></div></div>
-    <div class="how"><b>사용법</b> 제목과 설명을 쓰고 썸네일을 고르거나 올리면 아래 PC와 아이폰 화면이 바로 바뀝니다. 썸네일은 실제로 80×80px로 작게 보이니, 멀리서도 한눈에 읽히는 이미지가 클릭을 가릅니다. 입력한 내용은 이 브라우저에만 저장됩니다.</div>
+    <div class="how"><b>사용법</b> 제목과 설명을 쓰고 썸네일을 고르거나 올리면 아래 PC와 아이폰 화면이 바로 바뀝니다. 썸네일은 실제로 80×80px로 작게 보이니, 멀리서도 한눈에 읽히는 이미지가 클릭을 가릅니다. 「PNG 저장」을 누르면 PC와 아이폰 화면을 각각 이미지로 받아 공유할 수 있습니다. 입력한 내용은 이 브라우저에만 저장됩니다.</div>
   </div>
   <div class="stage">
-    <div class="col pcwrap"><h2>PC (1440px 화면)</h2><div class="pcbox" id="pcbox"><div class="pc" id="pc">
+    <div class="col pcwrap"><h2>PC (1440px 화면)<button class="dl" type="button" id="dlpc">PNG 저장</button></h2><div class="pcbox" id="pcbox"><div class="pc" id="pc">
       <img class="s" src="tools/fk/pc_top.jpg" alt="">
       <div class="pcmid"><div class="slot" id="pcslot"></div></div>
       <img class="s" src="tools/fk/pc_bot.jpg" alt="">
     </div></div></div>
-    <div class="col"><h2>아이폰 (390px)</h2><div class="phone"><div class="screen"><div class="mo">
+    <div class="col"><h2>아이폰 (390px)<button class="dl" type="button" id="dlmo">PNG 저장</button></h2><div class="phone"><div class="screen"><div class="mo">
       <img class="s" src="tools/fk/mo_top.jpg" alt="">
       <div class="momid" id="moslot"></div>
       <img class="s" src="tools/fk/mo_bot.jpg" alt="">
@@ -105,6 +107,22 @@ SAMPLES.forEach(([src,name])=>{const b=document.createElement('button');b.type='
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{img=r.result;st.set('img',img);render()};r.readAsDataURL(f)};
 $('ti').oninput=render;$('de').oninput=render;addEventListener('resize',fit);
 document.fonts.ready.then(render);render();
+async function shot(el,h,name,btn){
+  btn.disabled=true;const old=btn.textContent;btn.textContent='저장 중…';
+  const pc=$('pc'),z=pc.style.zoom;pc.style.zoom=1;
+  try{
+    const {toCanvas}=await import('https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/+esm');
+    const r=2,c=await toCanvas(el,{pixelRatio:r,backgroundColor:'#F6F5F4',cacheBust:true});
+    const o=document.createElement('canvas');o.width=c.width;o.height=Math.min(c.height,h*r);
+    o.getContext('2d').drawImage(c,0,0);
+    const a=document.createElement('a');a.download=name;a.href=o.toDataURL('image/png');a.click();
+  }catch(e){alert('저장하지 못했습니다. 새로고침 후 다시 눌러 주세요.\n'+e)}
+  finally{pc.style.zoom=z;btn.disabled=false;btn.textContent=old}
+}
+const day=()=>new Date().toISOString().slice(0,10).replace(/-/g,'');
+$('dlpc').onclick=()=>shot($('pc'),900,`필름메이커스_광고_PC_${day()}.png`,$('dlpc'));
+$('dlmo').onclick=()=>shot(document.querySelector('.mo'),844,`필름메이커스_광고_아이폰_${day()}.png`,$('dlmo'));
+
 </script>
 </body>
 </html>
