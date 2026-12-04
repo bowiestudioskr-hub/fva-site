@@ -45,13 +45,15 @@ textarea:focus{outline:2px solid var(--acc);border-color:transparent}
 .screen{width:390px;height:844px;border-radius:42px;overflow:auto;background:#F6F5F4;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
 .mo{width:390px}
+/* 실제 모바일은 상단 로고줄이 고정(fixed)이라 스크롤해도 남는다 */
+.mohd{position:sticky;top:0;z-index:2;height:65px;margin-bottom:-65px;background:url(tools/fk/mo_top.jpg) left top/390px auto no-repeat}
 .momid{background:#F6F5F4;padding:0 8px}
 /* 필름메이커스 광고 카드 (2026-12-03 실제 사이트 값) */
 .fk{position:relative;width:100%;padding:12px;background:#fff;border:1px solid #A8A29E;border-radius:4px;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#292524}
 .fk .ad{position:absolute;top:8px;right:12px;z-index:1;display:inline-flex;align-items:center;border:1px solid #D6D3D1;background:rgba(250,250,249,.9);border-radius:4px;padding:2px 6px;font-size:12px;font-weight:600;line-height:1;color:#4F39F6;box-shadow:0 1px 0 rgba(0,0,0,.05)}
 .mo .fk .ad{font-size:10px}
 .fk .row{display:flex;align-items:center;gap:12px}
-.fk .th{width:80px;height:80px;flex:none;border-radius:2px;overflow:hidden;background:#E7E5E4}
+.fk .th{width:80px;height:80px;flex:none;border-radius:4px;overflow:hidden;background:#E7E5E4}
 .fk .th img{width:100%;height:100%;object-fit:cover;display:block}
 .fk .tx{min-width:0;flex:1;padding-right:32px}
 .fk .t{font-size:16px;font-weight:500;line-height:1.375;word-break:keep-all;overflow-wrap:anywhere}
@@ -74,6 +76,7 @@ textarea:focus{outline:2px solid var(--acc);border-color:transparent}
       <img class="s" src="tools/fk/pc_bot.jpg" alt="">
     </div></div></div>
     <div class="col"><h2>아이폰 (390px)<button class="dl" type="button" id="dlmo">PNG 저장</button></h2><div class="phone"><div class="screen"><div class="mo">
+      <div class="mohd"></div>
       <img class="s" src="tools/fk/mo_top.jpg" alt="">
       <div class="momid" id="moslot"></div>
       <img class="s" src="tools/fk/mo_bot.jpg" alt="">
