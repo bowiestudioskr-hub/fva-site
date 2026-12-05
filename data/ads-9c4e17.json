@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 6. AM 12:29:00",
+  "updated": "2026. 12. 6. AM 12:44:47",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -10170,40 +10170,40 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 6. AM 12:28:57",
+    "updated": "2026. 12. 6. AM 12:44:44",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
       "처음": "2025-07-15",
-      "마지막": "2026-12-05",
-      "일수": 509
+      "마지막": "2026-12-06",
+      "일수": 510
     },
     "byPeriod": {
       "1": {
-        "visit": 0,
-        "click": 0,
-        "unique": 0,
-        "ctr": 0,
-        "dwell": 0
+        "visit": 2,
+        "click": 1,
+        "unique": 2,
+        "ctr": 50,
+        "dwell": 26
       },
       "7": {
-        "visit": 987,
-        "click": 255,
-        "unique": 688,
-        "ctr": 25.8,
+        "visit": 989,
+        "click": 256,
+        "unique": 690,
+        "ctr": 25.9,
         "dwell": 33
       },
       "28": {
-        "visit": 3709,
-        "click": 1058,
-        "unique": 2595,
+        "visit": 3711,
+        "click": 1059,
+        "unique": 2597,
         "ctr": 28.5,
         "dwell": 30
       },
       "90": {
-        "visit": 12138,
-        "click": 2789,
-        "unique": 6327,
+        "visit": 12140,
+        "click": 2790,
+        "unique": 6329,
         "ctr": 23,
         "dwell": 22
       },
@@ -10215,9 +10215,9 @@
         "dwell": 12
       },
       "all": {
-        "visit": 47113,
-        "click": 17345,
-        "unique": 6593,
+        "visit": 47115,
+        "click": 17346,
+        "unique": 6595,
         "ctr": 36.8,
         "dwell": 26
       }
@@ -13276,15 +13276,21 @@
         "visit": 166,
         "click": 41,
         "unique": 121
+      },
+      {
+        "d": "2026-12-06",
+        "visit": 2,
+        "click": 1,
+        "unique": 2
       }
     ],
     "sources": [
       {
         "name": "인스타 링크 눌러 옴",
         "host": "l.instagram.com",
-        "visit": 14562,
-        "click": 5408,
-        "unique": 1550,
+        "visit": 14563,
+        "click": 5409,
+        "unique": 1551,
         "ctr": 37.1,
         "dwell": 34
       },
@@ -13309,10 +13315,10 @@
       {
         "name": "우리 사이트",
         "host": "fva.co.kr",
-        "visit": 716,
+        "visit": 717,
         "click": 550,
-        "unique": 272,
-        "ctr": 76.8,
+        "unique": 273,
+        "ctr": 76.7,
         "dwell": 32
       },
       {
@@ -13663,7 +13669,7 @@
         "gone": false,
         "kind": "store",
         "img": true,
-        "clicks": 166
+        "clicks": 167
       },
       {
         "key": "QuhY7oT",
@@ -13917,19 +13923,19 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 10356,
-        "click": 3220,
-        "unique": 6195,
+        "visit": 10357,
+        "click": 3221,
+        "unique": 6196,
         "dwell": 21,
         "ctr": 31.1
       },
       {
         "name": "데스크탑",
-        "visit": 756,
+        "visit": 757,
         "click": 386,
-        "unique": 362,
+        "unique": 363,
         "dwell": 96,
-        "ctr": 51.1
+        "ctr": 51
       },
       {
         "name": "태블릿",
@@ -13943,9 +13949,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 21855,
-        "click": 3493,
-        "unique": 5943,
+        "visit": 21857,
+        "click": 3494,
+        "unique": 5945,
         "dwell": 30,
         "ctr": 16,
         "code": "KR"
@@ -14161,11 +14167,11 @@
       },
       {
         "name": "Incheon",
-        "visit": 220,
-        "click": 70,
-        "unique": 158,
-        "dwell": 154,
-        "ctr": 31.8,
+        "visit": 222,
+        "click": 71,
+        "unique": 160,
+        "dwell": 152,
+        "ctr": 32,
         "code": "KR"
       },
       {
@@ -14306,11 +14312,76 @@
     ],
     "byPeriodDetail": {
       "1": {
-        "sources": [],
-        "device": [],
-        "country": [],
-        "city": [],
-        "blocks": []
+        "sources": [
+          {
+            "name": "우리 사이트",
+            "host": "fva.co.kr",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 25
+          },
+          {
+            "name": "인스타 링크 눌러 옴",
+            "host": "l.instagram.com",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 29
+          }
+        ],
+        "device": [
+          {
+            "name": "모바일",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 29,
+            "ctr": 100
+          },
+          {
+            "name": "데스크탑",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 25,
+            "ctr": 0
+          }
+        ],
+        "country": [
+          {
+            "name": "KR",
+            "visit": 2,
+            "click": 1,
+            "unique": 2,
+            "dwell": 26,
+            "ctr": 50,
+            "code": "KR"
+          }
+        ],
+        "city": [
+          {
+            "name": "Incheon",
+            "visit": 2,
+            "click": 1,
+            "unique": 2,
+            "dwell": 26,
+            "ctr": 50,
+            "code": "KR"
+          }
+        ],
+        "blocks": [
+          {
+            "key": "xI5UCt0",
+            "name": "스마트스토어 · HOT 포트폴리오 3개월 풀코스",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 1
+          }
+        ]
       },
       "7": {
         "sources": [
@@ -14326,10 +14397,10 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 199,
-            "click": 157,
-            "unique": 153,
-            "ctr": 78.9,
+            "visit": 200,
+            "click": 158,
+            "unique": 154,
+            "ctr": 79,
             "dwell": 36
           },
           {
@@ -14344,10 +14415,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 64,
+            "visit": 65,
             "click": 39,
-            "unique": 32,
-            "ctr": 60.9,
+            "unique": 33,
+            "ctr": 60,
             "dwell": 27
           },
           {
@@ -14426,19 +14497,19 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 913,
-            "click": 228,
-            "unique": 637,
+            "visit": 914,
+            "click": 229,
+            "unique": 638,
             "dwell": 29,
-            "ctr": 25
+            "ctr": 25.1
           },
           {
             "name": "데스크탑",
-            "visit": 63,
+            "visit": 64,
             "click": 25,
-            "unique": 44,
-            "dwell": 84,
-            "ctr": 39.7
+            "unique": 45,
+            "dwell": 82,
+            "ctr": 39.1
           },
           {
             "name": "태블릿",
@@ -14452,11 +14523,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 947,
-            "click": 252,
-            "unique": 657,
+            "visit": 949,
+            "click": 253,
+            "unique": 659,
             "dwell": 34,
-            "ctr": 26.6,
+            "ctr": 26.7,
             "code": "KR"
           },
           {
@@ -14625,11 +14696,11 @@
           },
           {
             "name": "Incheon",
-            "visit": 28,
-            "click": 1,
-            "unique": 20,
-            "dwell": 14,
-            "ctr": 3.6,
+            "visit": 30,
+            "click": 2,
+            "unique": 22,
+            "dwell": 16,
+            "ctr": 6.7,
             "code": "KR"
           },
           {
@@ -14790,7 +14861,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 38
+            "clicks": 39
           },
           {
             "key": "OkhXD1v",
@@ -14864,19 +14935,19 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 945,
-            "click": 749,
-            "unique": 735,
+            "visit": 946,
+            "click": 750,
+            "unique": 736,
             "ctr": 79.3,
             "dwell": 33
           },
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 219,
+            "visit": 220,
             "click": 155,
-            "unique": 138,
-            "ctr": 70.8,
+            "unique": 139,
+            "ctr": 70.5,
             "dwell": 25
           },
           {
@@ -14973,19 +15044,19 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3478,
-            "click": 949,
-            "unique": 2423,
+            "visit": 3479,
+            "click": 950,
+            "unique": 2424,
             "dwell": 25,
             "ctr": 27.3
           },
           {
             "name": "데스크탑",
-            "visit": 199,
+            "visit": 200,
             "click": 99,
-            "unique": 149,
-            "dwell": 75,
-            "ctr": 49.7
+            "unique": 150,
+            "dwell": 74,
+            "ctr": 49.5
           },
           {
             "name": "태블릿",
@@ -14999,9 +15070,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3594,
-            "click": 1037,
-            "unique": 2506,
+            "visit": 3596,
+            "click": 1038,
+            "unique": 2508,
             "dwell": 30,
             "ctr": 28.9,
             "code": "KR"
@@ -15217,11 +15288,11 @@
           },
           {
             "name": "Incheon",
-            "visit": 114,
-            "click": 17,
-            "unique": 86,
+            "visit": 116,
+            "click": 18,
+            "unique": 88,
             "dwell": 15,
-            "ctr": 14.9,
+            "ctr": 15.5,
             "code": "KR"
           },
           {
@@ -15391,7 +15462,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 152
+            "clicks": 153
           },
           {
             "key": "OkhXD1v",
@@ -15465,9 +15536,9 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 2473,
-            "click": 1986,
-            "unique": 1455,
+            "visit": 2474,
+            "click": 1987,
+            "unique": 1456,
             "ctr": 80.3,
             "dwell": 28
           },
@@ -15483,10 +15554,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 504,
+            "visit": 505,
             "click": 378,
-            "unique": 258,
-            "ctr": 75,
+            "unique": 259,
+            "ctr": 74.9,
             "dwell": 27
           },
           {
@@ -15583,19 +15654,19 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 8274,
-            "click": 1937,
-            "unique": 5964,
+            "visit": 8275,
+            "click": 1938,
+            "unique": 5965,
             "dwell": 22,
             "ctr": 23.4
           },
           {
             "name": "데스크탑",
-            "visit": 421,
+            "visit": 422,
             "click": 220,
-            "unique": 327,
+            "unique": 328,
             "dwell": 57,
-            "ctr": 52.3
+            "ctr": 52.1
           },
           {
             "name": "태블릿",
@@ -15609,9 +15680,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 8039,
-            "click": 2106,
-            "unique": 5712,
+            "visit": 8041,
+            "click": 2107,
+            "unique": 5714,
             "dwell": 26,
             "ctr": 26.2,
             "code": "KR"
@@ -15836,11 +15907,11 @@
           },
           {
             "name": "Incheon",
-            "visit": 210,
-            "click": 47,
-            "unique": 155,
-            "dwell": 19,
-            "ctr": 22.4,
+            "visit": 212,
+            "click": 48,
+            "unique": 157,
+            "dwell": 20,
+            "ctr": 22.6,
             "code": "KR"
           },
           {
@@ -16033,7 +16104,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 166
+            "clicks": 167
           },
           {
             "key": "O1PZwO3",
@@ -16106,9 +16177,9 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 14562,
-            "click": 5408,
-            "unique": 1550,
+            "visit": 14563,
+            "click": 5409,
+            "unique": 1551,
             "ctr": 37.1,
             "dwell": 34
           },
@@ -16133,10 +16204,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 716,
+            "visit": 717,
             "click": 550,
-            "unique": 272,
-            "ctr": 76.8,
+            "unique": 273,
+            "ctr": 76.7,
             "dwell": 32
           },
           {
@@ -16323,19 +16394,19 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 10356,
-            "click": 3220,
-            "unique": 6195,
+            "visit": 10357,
+            "click": 3221,
+            "unique": 6196,
             "dwell": 21,
             "ctr": 31.1
           },
           {
             "name": "데스크탑",
-            "visit": 756,
+            "visit": 757,
             "click": 386,
-            "unique": 362,
+            "unique": 363,
             "dwell": 96,
-            "ctr": 51.1
+            "ctr": 51
           },
           {
             "name": "태블릿",
@@ -16349,9 +16420,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 21855,
-            "click": 3493,
-            "unique": 5943,
+            "visit": 21857,
+            "click": 3494,
+            "unique": 5945,
             "dwell": 30,
             "ctr": 16,
             "code": "KR"
@@ -16567,11 +16638,11 @@
           },
           {
             "name": "Incheon",
-            "visit": 220,
-            "click": 70,
-            "unique": 158,
-            "dwell": 154,
-            "ctr": 31.8,
+            "visit": 222,
+            "click": 71,
+            "unique": 160,
+            "dwell": 152,
+            "ctr": 32,
             "code": "KR"
           },
           {
@@ -16877,7 +16948,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 166
+            "clicks": 167
           },
           {
             "key": "QuhY7oT",
@@ -17130,11 +17201,76 @@
         ]
       },
       "y": {
-        "sources": [],
-        "device": [],
-        "country": [],
-        "city": [],
-        "blocks": []
+        "sources": [
+          {
+            "name": "우리 사이트",
+            "host": "fva.co.kr",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 25
+          },
+          {
+            "name": "인스타 링크 눌러 옴",
+            "host": "l.instagram.com",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 29
+          }
+        ],
+        "device": [
+          {
+            "name": "모바일",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 29,
+            "ctr": 100
+          },
+          {
+            "name": "데스크탑",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 25,
+            "ctr": 0
+          }
+        ],
+        "country": [
+          {
+            "name": "KR",
+            "visit": 2,
+            "click": 1,
+            "unique": 2,
+            "dwell": 26,
+            "ctr": 50,
+            "code": "KR"
+          }
+        ],
+        "city": [
+          {
+            "name": "Incheon",
+            "visit": 2,
+            "click": 1,
+            "unique": 2,
+            "dwell": 26,
+            "ctr": 50,
+            "code": "KR"
+          }
+        ],
+        "blocks": [
+          {
+            "key": "xI5UCt0",
+            "name": "스마트스토어 · HOT 포트폴리오 3개월 풀코스",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 1
+          }
+        ]
       }
     }
   }
