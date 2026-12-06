@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 7. AM 12:11:32",
+  "updated": "2026. 12. 7. AM 12:27:08",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -10170,7 +10170,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 7. AM 12:11:26",
+    "updated": "2026. 12. 7. AM 12:27:02",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10180,30 +10180,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 2,
-        "click": 0,
-        "unique": 2,
-        "ctr": 0,
-        "dwell": 0
+        "visit": 5,
+        "click": 2,
+        "unique": 5,
+        "ctr": 40,
+        "dwell": 17
       },
       "7": {
-        "visit": 1091,
-        "click": 279,
-        "unique": 770,
-        "ctr": 25.6,
+        "visit": 1094,
+        "click": 281,
+        "unique": 773,
+        "ctr": 25.7,
         "dwell": 31
       },
       "28": {
-        "visit": 3799,
-        "click": 1086,
-        "unique": 2664,
+        "visit": 3802,
+        "click": 1088,
+        "unique": 2667,
         "ctr": 28.6,
         "dwell": 29
       },
       "90": {
-        "visit": 12284,
-        "click": 2813,
-        "unique": 6469,
+        "visit": 12287,
+        "click": 2815,
+        "unique": 6472,
         "ctr": 22.9,
         "dwell": 22
       },
@@ -10215,9 +10215,9 @@
         "dwell": 22
       },
       "all": {
-        "visit": 47318,
-        "click": 17398,
-        "unique": 6742,
+        "visit": 47321,
+        "click": 17400,
+        "unique": 6745,
         "ctr": 36.8,
         "dwell": 25
       }
@@ -13285,20 +13285,20 @@
       },
       {
         "d": "2026-12-07",
-        "visit": 2,
-        "click": 0,
-        "unique": 2
+        "visit": 5,
+        "click": 2,
+        "unique": 5
       }
     ],
     "sources": [
       {
         "name": "인스타 링크 눌러 옴",
         "host": "l.instagram.com",
-        "visit": 14575,
-        "click": 5432,
-        "unique": 1572,
+        "visit": 14577,
+        "click": 5434,
+        "unique": 1574,
         "ctr": 37.3,
-        "dwell": 34
+        "dwell": 33
       },
       {
         "name": "페이스북",
@@ -13339,11 +13339,11 @@
       {
         "name": "m.place.naver.com",
         "host": "m.place.naver.com",
-        "visit": 592,
+        "visit": 593,
         "click": 256,
-        "unique": 60,
+        "unique": 61,
         "ctr": 43.2,
-        "dwell": 22
+        "dwell": 23
       },
       {
         "name": "pcmap.place.naver.com",
@@ -13555,7 +13555,7 @@
         "gone": false,
         "kind": "site",
         "img": true,
-        "clicks": 644
+        "clicks": 645
       },
       {
         "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
@@ -13635,7 +13635,7 @@
         "gone": false,
         "kind": "store",
         "img": true,
-        "clicks": 236
+        "clicks": 237
       },
       {
         "key": "9vgNefU",
@@ -13929,9 +13929,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 10542,
-        "click": 3264,
-        "unique": 6327,
+        "visit": 10545,
+        "click": 3266,
+        "unique": 6330,
         "dwell": 21,
         "ctr": 31
       },
@@ -13955,9 +13955,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 22028,
-        "click": 3546,
-        "unique": 6075,
+        "visit": 22031,
+        "click": 3548,
+        "unique": 6078,
         "dwell": 30,
         "ctr": 16.1,
         "code": "KR"
@@ -14146,11 +14146,11 @@
       },
       {
         "name": "알 수 없음",
-        "visit": 864,
-        "click": 222,
-        "unique": 549,
+        "visit": 865,
+        "click": 223,
+        "unique": 550,
         "dwell": 14,
-        "ctr": 25.7,
+        "ctr": 25.8,
         "code": "KR"
       },
       {
@@ -14191,11 +14191,11 @@
       },
       {
         "name": "Goyang-si",
-        "visit": 151,
-        "click": 61,
-        "unique": 108,
+        "visit": 152,
+        "click": 62,
+        "unique": 109,
         "dwell": 23,
-        "ctr": 40.4,
+        "ctr": 40.8,
         "code": "KR"
       },
       {
@@ -14327,26 +14327,44 @@
             "unique": 2,
             "ctr": 0,
             "dwell": 0
+          },
+          {
+            "name": "인스타 링크 눌러 옴",
+            "host": "l.instagram.com",
+            "visit": 2,
+            "click": 2,
+            "unique": 2,
+            "ctr": 100,
+            "dwell": 8
+          },
+          {
+            "name": "m.place.naver.com",
+            "host": "m.place.naver.com",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 44
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 2,
-            "click": 0,
-            "unique": 2,
-            "dwell": 0,
-            "ctr": 0
+            "visit": 5,
+            "click": 2,
+            "unique": 5,
+            "dwell": 17,
+            "ctr": 40
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 1,
-            "click": 0,
-            "unique": 1,
-            "dwell": 0,
-            "ctr": 0,
+            "visit": 4,
+            "click": 2,
+            "unique": 4,
+            "dwell": 17,
+            "ctr": 50,
             "code": "KR"
           },
           {
@@ -14361,11 +14379,38 @@
         ],
         "city": [
           {
+            "name": "알 수 없음",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 10,
+            "ctr": 100,
+            "code": "KR"
+          },
+          {
+            "name": "Goyang-si",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 5,
+            "ctr": 100,
+            "code": "KR"
+          },
+          {
             "name": "Incheon",
             "visit": 1,
             "click": 0,
             "unique": 1,
             "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
+            "name": "Yangp'yong",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 44,
             "ctr": 0,
             "code": "KR"
           },
@@ -14379,7 +14424,24 @@
             "code": "NP"
           }
         ],
-        "blocks": []
+        "blocks": [
+          {
+            "key": "CBR1sRX",
+            "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 1
+          },
+          {
+            "key": "OkhXD1v",
+            "name": "수강생 작품보기 (유튜브)",
+            "gone": false,
+            "kind": "site",
+            "img": true,
+            "clicks": 1
+          }
+        ]
       },
       "7": {
         "sources": [
@@ -14395,10 +14457,10 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 187,
-            "click": 155,
-            "unique": 148,
-            "ctr": 82.9,
+            "visit": 189,
+            "click": 157,
+            "unique": 150,
+            "ctr": 83.1,
             "dwell": 32
           },
           {
@@ -14422,11 +14484,11 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 14,
+            "visit": 15,
             "click": 17,
-            "unique": 12,
-            "ctr": 121.4,
-            "dwell": 19
+            "unique": 13,
+            "ctr": 113.3,
+            "dwell": 20
           },
           {
             "name": "pcmap.place.naver.com",
@@ -14495,11 +14557,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 1005,
-            "click": 244,
-            "unique": 707,
+            "visit": 1008,
+            "click": 246,
+            "unique": 710,
             "dwell": 28,
-            "ctr": 24.3
+            "ctr": 24.4
           },
           {
             "name": "데스크탑",
@@ -14521,11 +14583,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 1041,
-            "click": 278,
-            "unique": 729,
+            "visit": 1044,
+            "click": 280,
+            "unique": 732,
             "dwell": 32,
-            "ctr": 26.7,
+            "ctr": 26.8,
             "code": "KR"
           },
           {
@@ -14685,11 +14747,11 @@
           },
           {
             "name": "알 수 없음",
-            "visit": 127,
-            "click": 35,
-            "unique": 84,
+            "visit": 128,
+            "click": 36,
+            "unique": 85,
             "dwell": 14,
-            "ctr": 27.6,
+            "ctr": 28.1,
             "code": "KR"
           },
           {
@@ -14703,11 +14765,11 @@
           },
           {
             "name": "Goyang-si",
-            "visit": 35,
-            "click": 7,
-            "unique": 23,
+            "visit": 36,
+            "click": 8,
+            "unique": 24,
             "dwell": 18,
-            "ctr": 20,
+            "ctr": 22.2,
             "code": "KR"
           },
           {
@@ -14857,20 +14919,20 @@
         ],
         "blocks": [
           {
+            "key": "CBR1sRX",
+            "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 51
+          },
+          {
             "key": "Norn5x4",
             "name": "커리큘럼 페이지",
             "gone": false,
             "kind": "site",
             "img": true,
             "clicks": 51
-          },
-          {
-            "key": "CBR1sRX",
-            "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
-            "gone": false,
-            "kind": "store",
-            "img": true,
-            "clicks": 50
           },
           {
             "key": "418MjcE",
@@ -14902,7 +14964,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 21
+            "clicks": 22
           },
           {
             "key": "O1PZwO3",
@@ -14960,10 +15022,10 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 952,
-            "click": 756,
-            "unique": 741,
-            "ctr": 79.4,
+            "visit": 954,
+            "click": 758,
+            "unique": 743,
+            "ctr": 79.5,
             "dwell": 31
           },
           {
@@ -14987,11 +15049,11 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 45,
+            "visit": 46,
             "click": 45,
-            "unique": 39,
-            "ctr": 100,
-            "dwell": 26
+            "unique": 40,
+            "ctr": 97.8,
+            "dwell": 27
           },
           {
             "name": "pcmap.place.naver.com",
@@ -15069,11 +15131,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3554,
-            "click": 971,
-            "unique": 2479,
+            "visit": 3557,
+            "click": 973,
+            "unique": 2482,
             "dwell": 26,
-            "ctr": 27.3
+            "ctr": 27.4
           },
           {
             "name": "데스크탑",
@@ -15095,9 +15157,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3671,
-            "click": 1065,
-            "unique": 2561,
+            "visit": 3674,
+            "click": 1067,
+            "unique": 2564,
             "dwell": 29,
             "ctr": 29,
             "code": "KR"
@@ -15286,11 +15348,11 @@
           },
           {
             "name": "알 수 없음",
-            "visit": 392,
-            "click": 105,
-            "unique": 267,
+            "visit": 393,
+            "click": 106,
+            "unique": 268,
             "dwell": 15,
-            "ctr": 26.8,
+            "ctr": 27,
             "code": "KR"
           },
           {
@@ -15322,11 +15384,11 @@
           },
           {
             "name": "Goyang-si",
-            "visit": 83,
-            "click": 26,
-            "unique": 59,
+            "visit": 84,
+            "click": 27,
+            "unique": 60,
             "dwell": 19,
-            "ctr": 31.3,
+            "ctr": 32.1,
             "code": "KR"
           },
           {
@@ -15471,7 +15533,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 203
+            "clicks": 204
           },
           {
             "key": "418MjcE",
@@ -15495,7 +15557,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 85
+            "clicks": 86
           },
           {
             "key": "XaZx8ky",
@@ -15551,7 +15613,7 @@
         "sources": [
           {
             "name": "페이스북",
-            "host": "m.facebook.com",
+            "host": "facebook.com",
             "visit": 7445,
             "click": 4,
             "unique": 3601,
@@ -15561,9 +15623,9 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 2476,
-            "click": 1990,
-            "unique": 1476,
+            "visit": 2478,
+            "click": 1992,
+            "unique": 1478,
             "ctr": 80.4,
             "dwell": 28
           },
@@ -15588,10 +15650,10 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 92,
+            "visit": 93,
             "click": 105,
-            "unique": 57,
-            "ctr": 114.1,
+            "unique": 58,
+            "ctr": 112.9,
             "dwell": 23
           },
           {
@@ -15640,15 +15702,6 @@
             "dwell": 35
           },
           {
-            "name": "l.facebook.com",
-            "host": "l.facebook.com",
-            "visit": 4,
-            "click": 1,
-            "unique": 1,
-            "ctr": 25,
-            "dwell": 11
-          },
-          {
             "name": "bit.ly",
             "host": "bit.ly",
             "visit": 4,
@@ -15667,6 +15720,15 @@
             "dwell": 38
           },
           {
+            "name": "l.facebook.com",
+            "host": "l.facebook.com",
+            "visit": 4,
+            "click": 1,
+            "unique": 1,
+            "ctr": 25,
+            "dwell": 11
+          },
+          {
             "name": "business.kakao.com",
             "host": "business.kakao.com",
             "visit": 3,
@@ -15679,11 +15741,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 8459,
-            "click": 1966,
-            "unique": 6095,
+            "visit": 8462,
+            "click": 1968,
+            "unique": 6098,
             "dwell": 22,
-            "ctr": 23.2
+            "ctr": 23.3
           },
           {
             "name": "데스크탑",
@@ -15705,9 +15767,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 8225,
-            "click": 2143,
-            "unique": 5843,
+            "visit": 8228,
+            "click": 2145,
+            "unique": 5846,
             "dwell": 26,
             "ctr": 26.1,
             "code": "KR"
@@ -15896,11 +15958,11 @@
           },
           {
             "name": "알 수 없음",
-            "visit": 783,
-            "click": 175,
-            "unique": 546,
+            "visit": 784,
+            "click": 176,
+            "unique": 547,
             "dwell": 14,
-            "ctr": 22.3,
+            "ctr": 22.4,
             "code": "KR"
           },
           {
@@ -15950,11 +16012,11 @@
           },
           {
             "name": "Goyang-si",
-            "visit": 150,
-            "click": 61,
-            "unique": 108,
+            "visit": 151,
+            "click": 62,
+            "unique": 109,
             "dwell": 23,
-            "ctr": 40.7,
+            "ctr": 41.1,
             "code": "KR"
           },
           {
@@ -16097,7 +16159,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 288
+            "clicks": 289
           },
           {
             "key": "CBR1sRX",
@@ -16105,7 +16167,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 236
+            "clicks": 237
           },
           {
             "key": "bGTonvP",
@@ -16202,11 +16264,11 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 14575,
-            "click": 5432,
-            "unique": 1572,
+            "visit": 14577,
+            "click": 5434,
+            "unique": 1574,
             "ctr": 37.3,
-            "dwell": 34
+            "dwell": 33
           },
           {
             "name": "페이스북",
@@ -16247,11 +16309,11 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 592,
+            "visit": 593,
             "click": 256,
-            "unique": 60,
+            "unique": 61,
             "ctr": 43.2,
-            "dwell": 22
+            "dwell": 23
           },
           {
             "name": "pcmap.place.naver.com",
@@ -16419,9 +16481,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 10542,
-            "click": 3264,
-            "unique": 6327,
+            "visit": 10545,
+            "click": 3266,
+            "unique": 6330,
             "dwell": 21,
             "ctr": 31
           },
@@ -16445,9 +16507,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 22028,
-            "click": 3546,
-            "unique": 6075,
+            "visit": 22031,
+            "click": 3548,
+            "unique": 6078,
             "dwell": 30,
             "ctr": 16.1,
             "code": "KR"
@@ -16636,11 +16698,11 @@
           },
           {
             "name": "알 수 없음",
-            "visit": 864,
-            "click": 222,
-            "unique": 549,
+            "visit": 865,
+            "click": 223,
+            "unique": 550,
             "dwell": 14,
-            "ctr": 25.7,
+            "ctr": 25.8,
             "code": "KR"
           },
           {
@@ -16681,11 +16743,11 @@
           },
           {
             "name": "Goyang-si",
-            "visit": 151,
-            "click": 61,
-            "unique": 108,
+            "visit": 152,
+            "click": 62,
+            "unique": 109,
             "dwell": 23,
-            "ctr": 40.4,
+            "ctr": 40.8,
             "code": "KR"
           },
           {
@@ -16853,7 +16915,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 644
+            "clicks": 645
           },
           {
             "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
@@ -16933,7 +16995,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 236
+            "clicks": 237
           },
           {
             "key": "9vgNefU",
@@ -17235,26 +17297,44 @@
             "unique": 2,
             "ctr": 0,
             "dwell": 0
+          },
+          {
+            "name": "인스타 링크 눌러 옴",
+            "host": "l.instagram.com",
+            "visit": 2,
+            "click": 2,
+            "unique": 2,
+            "ctr": 100,
+            "dwell": 8
+          },
+          {
+            "name": "m.place.naver.com",
+            "host": "m.place.naver.com",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 44
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 2,
-            "click": 0,
-            "unique": 2,
-            "dwell": 0,
-            "ctr": 0
+            "visit": 5,
+            "click": 2,
+            "unique": 5,
+            "dwell": 17,
+            "ctr": 40
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 1,
-            "click": 0,
-            "unique": 1,
-            "dwell": 0,
-            "ctr": 0,
+            "visit": 4,
+            "click": 2,
+            "unique": 4,
+            "dwell": 17,
+            "ctr": 50,
             "code": "KR"
           },
           {
@@ -17269,11 +17349,38 @@
         ],
         "city": [
           {
+            "name": "알 수 없음",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 10,
+            "ctr": 100,
+            "code": "KR"
+          },
+          {
+            "name": "Goyang-si",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 5,
+            "ctr": 100,
+            "code": "KR"
+          },
+          {
             "name": "Incheon",
             "visit": 1,
             "click": 0,
             "unique": 1,
             "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
+            "name": "Yangp'yong",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 44,
             "ctr": 0,
             "code": "KR"
           },
@@ -17287,7 +17394,24 @@
             "code": "NP"
           }
         ],
-        "blocks": []
+        "blocks": [
+          {
+            "key": "CBR1sRX",
+            "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 1
+          },
+          {
+            "key": "OkhXD1v",
+            "name": "수강생 작품보기 (유튜브)",
+            "gone": false,
+            "kind": "site",
+            "img": true,
+            "clicks": 1
+          }
+        ]
       }
     }
   }
