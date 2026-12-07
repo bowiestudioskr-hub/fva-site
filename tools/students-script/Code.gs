@@ -1,56 +1,71 @@
 /**
- * 피바 수강생 명단(자동) — 맥의 tools/students_sync.py 가 스마트스토어 주문을 읽어 보내면
- * 「피바 수강생 명단(자동)」 시트의 과정별 탭을 통째로 다시 쓴다. 손으로 쓰는 수강생 리스트 시트는 건드리지 않는다.
- *
- * 이름·연락처가 들어가므로 열쇠 없이는 받지도 보여주지도 않는다.
- * 열쇠는 처음 보낸 값을 해시로 기억하고(스크립트 속성 KEY), 그 뒤로는 같은 값만 받는다.
- * 권한은 drive.file — 이 스크립트가 만든 시트만 건드린다.
+ * 피바 수강생 리스트 자동 입력 — 맥의 tools/students_sync.py 가 부른다.
+ * 수강생 리스트 시트(MASTER / BASIC / PRO)마다 하나씩 묶어 둔 스크립트다. 권한이 spreadsheets.currentonly 라서
+ * 자기가 묶인 시트 하나만 읽고 쓸 수 있다(계정의 다른 시트는 못 연다).
+ *   read   : 시트 값 읽기
+ *   append : 맨 아래에 새 줄 덧붙이기 (기존 줄은 건드리지 않는다)
+ *   remove : 자동으로 넣은 줄 되돌리기(「자동입력」이 적힌 줄만)
+ *   mark   : 환불 표시 — 지정한 줄의 이름이 기대한 이름과 같을 때만 한 칸을 고친다
+ * 이름·연락처가 오가므로 열쇠(스크립트 속성 KEY 의 해시와 대조) 없이는 아무것도 하지 않는다.
  */
-const SHEET_NAME = '피바 수강생 명단(자동)';
+const TAB = '시트2';
 
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function prop(k, v) { const p = PropertiesService.getScriptProperties(); if (v === undefined) return p.getProperty(k); p.setProperty(k, v); return v; }
 function sha(s) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
-
-function api(method, url, body) {
-  const o = { method: method, muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } };
-  if (body !== undefined) { o.contentType = 'application/json'; o.payload = JSON.stringify(body); }
-  const r = UrlFetchApp.fetch(url, o), t = r.getContentText();
-  if (r.getResponseCode() >= 300) throw new Error(method + ' → ' + r.getResponseCode() + ' ' + t.slice(0, 200));
-  return t ? JSON.parse(t) : {};
-}
-const SS = 'https://sheets.googleapis.com/v4/spreadsheets/';
-
-function sheetId() {
-  return prop('SHEET') || prop('SHEET', api('post', 'https://www.googleapis.com/drive/v3/files?fields=id',
-    { name: SHEET_NAME, mimeType: 'application/vnd.google-apps.spreadsheet' }).id);
-}
-
-function doGet() { return json({ ok: true }); }      // 열쇠 없이는 아무것도 알려주지 않는다
+function text(v) { return [String(v == null ? '' : v)]; }
+function doGet() { return json({ ok: true }); }
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(25000);
     const b = JSON.parse(e.postData.contents);
+    const p = PropertiesService.getScriptProperties();
     if (!b.key || String(b.key).length < 24) return json({ ok: false, 오류: '열쇠 없음' });
-    const saved = prop('KEY');
-    if (!saved) prop('KEY', sha(b.key));
-    else if (saved !== sha(b.key)) return json({ ok: false, 오류: '열쇠가 다름' });
+    if (!p.getProperty('KEY')) p.setProperty('KEY', sha(b.key));
+    else if (p.getProperty('KEY') !== sha(b.key)) return json({ ok: false, 오류: '열쇠가 다름' });
+    const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB);
+    if (!sh) return json({ ok: false, 오류: '탭 없음' });
 
-    const id = sheetId();
-    const have = {};
-    api('get', SS + id + '?fields=sheets.properties').sheets.forEach(function (s) { have[s.properties.title] = s.properties.sheetId; });
-    const names = Object.keys(b.tabs || {});
-    const add = names.filter(function (n) { return !(n in have); })
-      .map(function (n) { return { addSheet: { properties: { title: n } } }; });
-    if (add.length) api('post', SS + id + ':batchUpdate', { requests: add });
-    names.forEach(function (n) {
-      const range = encodeURIComponent("'" + n + "'");
-      api('post', SS + id + '/values/' + range + ':clear', {});
-      api('put', SS + id + '/values/' + range + '!A1?valueInputOption=RAW', { values: b.tabs[n] });   // RAW — 수식으로 읽히지 않게
-    });
-    return json({ ok: true, 시트: 'https://docs.google.com/spreadsheets/d/' + id, 탭: names.map(function (n) { return n + ' ' + (b.tabs[n].length - 1); }) });
+    if (b.action === 'read') return json({ ok: true, rows: sh.getDataRange().getDisplayValues() });
+
+    if (b.action === 'append') {
+      const rows = (b.rows || []).slice(0, 60);
+      if (!rows.length) return json({ ok: true, 넣음: 0 });
+      // 이름 칸 기준 마지막 줄 다음부터. 글자 그대로 넣는다(수식으로 읽히지 않게, 전화번호 앞 0 이 사라지지 않게).
+      const names = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getDisplayValues();
+      let last = names.length; while (last > 1 && !names[last - 1][0]) last--;
+      const w = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+      const vals = rows.map(function (r) { const o = []; for (let i = 0; i < w; i++) o.push(String(r[i] == null ? '' : r[i])); return o; });
+      const rg = sh.getRange(last + 1, 1, vals.length, w);
+      try { rg.setNumberFormat('@'); SpreadsheetApp.flush(); } catch (x) {}   // 「표」로 만든 시트(BASIC·PRO)는 서식 지정이 막혀 있다 — 값만 넣는다
+      rg.setValues(vals);
+      SpreadsheetApp.flush();
+      // 정말 들어갔는지 다시 읽어 본다. 안 들어갔으면 성공이라고 답하지 않는다.
+      const back = sh.getRange(last + 1, 1, vals.length, 1).getDisplayValues();
+      for (let i = 0; i < vals.length; i++) if (back[i][0] !== vals[i][0]) return json({ ok: false, 오류: '쓴 줄이 시트에 남지 않음', 줄: last + 1 + i, 마지막줄: sh.getLastRow(), 최대줄: sh.getMaxRows() });
+      return json({ ok: true, 넣음: vals.length, 첫줄: last + 1 });
+    }
+
+    if (b.action === 'mark') {
+      const row = Number(b.row), col = Number(b.col);
+      if (!(row > 1) || !(col >= 3 && col <= 8)) return json({ ok: false, 오류: '줄·칸 범위 밖' });
+      if (sh.getRange(row, 1).getDisplayValue().trim() !== String(b.name).trim()) return json({ ok: false, 오류: '줄의 이름이 다름 — 건드리지 않음' });
+      const c = sh.getRange(row, col), cur = c.getDisplayValue();
+      if (cur.indexOf(b.value) >= 0) return json({ ok: true, 이미: true });
+      try { c.setNumberFormat('@'); SpreadsheetApp.flush(); } catch (x) {}
+      c.setValue(cur ? cur + ' / ' + b.value : String(b.value));
+      SpreadsheetApp.flush();
+      if (c.getDisplayValue().indexOf(b.value) < 0) return json({ ok: false, 오류: '쓴 값이 남지 않음' });
+      return json({ ok: true });
+    }
+    if (b.action === 'remove') {   // 자동으로 넣은 줄을 되돌릴 때만: 이름이 같고 그 줄에 「자동입력」이 적혀 있어야 지운다
+      const row = Number(b.row); if (!(row > 1)) return json({ ok: false, 오류: '줄 범위 밖' });
+      const v = sh.getRange(row, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+      if (v[0].trim() !== String(b.name).trim() || v.join(' ').indexOf('자동입력') < 0) return json({ ok: false, 오류: '자동으로 넣은 줄이 아님 — 지우지 않음' });
+      sh.deleteRow(row); return json({ ok: true });
+    }
+    return json({ ok: false, 오류: '모르는 동작' });
   } catch (err) {
     return json({ ok: false, 오류: String(err.message || err) });
   } finally {

@@ -13,7 +13,10 @@ import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const IDFILE = join(HERE, '.scriptid');
+const PARENTS = { MASTER: '1taHd_PEIlT5_BlrlyhEB5AisMJLBtXKPO-UgflIhHMg', BASIC: '1fsgooesEyTRb2MWIMlmZyk2GuSW6f6KaRJ0nVTaF_0k', PRO: '1xz4gzas2f2k-ytSA2aQgOtiPEiaLU9NnUSbRRWJj030' };
+const WHICH = process.argv[2];
+if (!PARENTS[WHICH]) { console.error('사용: node deploy.mjs MASTER|BASIC|PRO'); process.exit(1); }
+const IDFILE = join(HERE, '.scriptid-' + WHICH);
 
 const MANIFEST = {
   timeZone: 'Asia/Seoul',
@@ -21,13 +24,8 @@ const MANIFEST = {
   exceptionLogging: 'STACKDRIVER',
   /* 고급 서비스로 적어 두면 스크립트의 기본 GCP 프로젝트에 Drive·Sheets API 가 켜진다.
      안 적으면 REST 호출이 「API has not been used in project」 403 으로 죽는다. */
-  dependencies: { enabledAdvancedServices: [
-    { userSymbol: 'Drive', serviceId: 'drive', version: 'v3' },
-    { userSymbol: 'Sheets', serviceId: 'sheets', version: 'v4' },
-  ] },
   oauthScopes: [
-    'https://www.googleapis.com/auth/script.external_request',
-    'https://www.googleapis.com/auth/drive.file',   // 이 스크립트가 만든 파일·폴더만
+    'https://www.googleapis.com/auth/spreadsheets.currentonly',   // 묶인 시트 하나만
   ],
   webapp: { executeAs: 'USER_DEPLOYING', access: 'ANYONE_ANONYMOUS' },
 };
@@ -59,7 +57,7 @@ const call = async (path, opt = {}) => {
 /* ── 프로젝트 ─────────────────────────────────────────────── */
 let id = existsSync(IDFILE) ? readFileSync(IDFILE, 'utf8').trim() : '';
 if (!id) {
-  const p = await call('projects', { method: 'POST', body: JSON.stringify({ title: '피바 수강생 명단' }) });
+  const p = await call('projects', { method: 'POST', body: JSON.stringify({ title: '수강생 리스트 자동 입력 ' + WHICH, parentId: PARENTS[WHICH] }) });
   id = p.scriptId;
   writeFileSync(IDFILE, id + '\n');
   console.log('프로젝트 새로 만듦', id);

@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
-"""피바 수강생 명단 자동 정리.
-어사이드(CDP 9330)에 로그인된 스마트스토어센터에서 주문을 읽어 「피바 수강생 명단(자동)」 시트의 탭을 다시 쓴다.
-손으로 쓰는 수강생 리스트(MASTER/BASIC/PRO) 시트는 건드리지 않는다.
-  --dry       시트에 쓰지 않고 탭별 줄 수만 출력
-  --selftest  분류 규칙 자체 검사
-연락처는 주문 상세에만 있고 구매확정 뒤에는 네이버가 가린다. 그래서 확정 전 주문만 한 건씩 열어 읽고 로컬에 기억해 둔다
-(매일 돌아야 새 수강생 연락처가 남는다. 이미 확정된 옛 주문의 연락처는 못 채운다).
+"""피바 수강생 리스트 자동 입력.
+어사이드(CDP 9330)에 로그인된 스마트스토어센터에서 주문을 읽어, 손으로 쓰는 수강생 리스트 시트(MASTER / BASIC / PRO)에
+  1) 새 주문만 맨 아래에 한 줄씩 덧붙이고(기존 줄은 건드리지 않는다)
+  2) 환불·취소가 생기면 그 사람 줄에 「환불 MM/DD」만 적는다.
+  --dry       시트에 쓰지 않고 무엇을 넣을지만 출력(이름은 가려서)
+  --selftest  규칙 자체 검사
+네이버는 구매확정된 주문의 이름 가운데 글자와 연락처를 가린다. 그래서 하루 여러 번 돌면서 확정 전에 읽어
+로컬(students_seen.json)에 기억해 둔다. 확정된 뒤에 처음 본 주문은 가려진 이름 그대로 넣고 특이사항에 「확인 필요」를 적는다.
 """
 import asyncio, json, os, re, sys, time, urllib.request
 HOME = os.path.expanduser('~/Library/Application Support/fva')
-WEBAPP = 'https://script.google.com/macros/s/AKfycbxqfl5-FKkosbDsSJ7dbYBQH0TyEO61uWk_2xv2JZCySl4YugrHdUr2d9xyOl9-OkUw/exec'
-PORT, MERCHANT, PHONE_DAYS, WINDOWS = 9330, '511264617', 180, 4      # 180일 x 4 = 2년(셀러센터가 보여주는 한도)
+WEBAPP = {   # 시트마다 묶어 둔 스크립트(자기 시트 하나만 접근). 소스: tools/students-script/
+    'MASTER': 'https://script.google.com/macros/s/AKfycbx-GST6MTdzwjBrRZwoB2UmQkBNJj-3v7dIVUoEZTl7LIwfXdeZFBP1ytDWHXwW1sz-bA/exec',
+    'BASIC': 'https://script.google.com/macros/s/AKfycbxV6cUZwiSQMibwlxRw9AwZI95laNUyg0i4QwxblTFUj9AxXx5MGZHf2P948ngYpyM/exec',
+    'PRO': 'https://script.google.com/macros/s/AKfycbxwXIVBSwWGM4zFPFlsvnmWI3NM5JAhbTliWMffqEp6yWw6N-zrW3VMpJND8CN-zY5c/exec'}
+FIRST_DAYS = 45          # 처음 돌릴 때는 최근 45일 주문만 「새 주문」 후보로 본다. 그 전 것은 이미 손으로 정리된 것으로 친다.
+TERM = {'포트폴리오 워크샵': '3개월 풀코스', '비주얼 디렉팅': '2개월', '기획·연출 이론': '1개월'}   # 시트의 등록기간 표기
+REFUND_COL = {'MASTER': 6, 'BASIC': 4, 'PRO': 4}   # 환불을 적는 칸(MASTER 는 환불 칸이 없어 특이사항)
+PORT, MERCHANT, WINDOWS = 9330, '511264617', 4      # 180일 x 4 = 2년(셀러센터가 보여주는 한도)
 COURSE = {'12653524153': ('MASTER', '포트폴리오 워크샵'), '12653199616': ('MASTER', '기획·연출 이론'),
           '12653512698': ('MASTER', '비주얼 디렉팅'), '13725425855': ('BASIC', 'BASIC'),
           '13819797024': ('PRO', 'PRO CLASS'), '12653596398': ('연장결제', '연장결제'), '9069552448': ('MASTER', '수강권')}   # 9069552448 = 7~14기 옛 수강권 상품
 STATUS = {'PURCHASE_DECIDED': '구매확정', 'DELIVERED': '결제완료', 'DELIVERING': '결제완료', 'PAYED': '결제완료',
           'CANCELED': '취소', 'RETURNED': '환불', 'CANCELED_BY_NOPAYMENT': '미결제 취소', 'PAYMENT_WAITING': '입금 대기'}
-HEAD = ['기수', '반', '이름', '연락처', '과정', '결제일', '상태', '상품주문번호']
 QUERY = '''query q($dateRange_from:String,$dateRange_to:String,$merchantNo:String!,$paging_page:Int,$paging_size:Int,$serviceType:String!,$rangeType:RangeType,$sellerOrderSearchTypes:[SellerOrderSearchType]!){
  orderStatusList: orderStatus_ForOrderStatus(dateRange_from:$dateRange_from,dateRange_to:$dateRange_to,merchantNo:$merchantNo,paging_page:$paging_page,paging_size:$paging_size,serviceType:$serviceType,rangeType:$rangeType,sellerOrderSearchTypes:$sellerOrderSearchTypes){
   elements{orderDateTime orderMemberName orderNo productNo productOrderNo productOptionContents productOrderStatus claimStatus productName}
@@ -53,20 +59,63 @@ def classify(o):
         tab = '취소·환불'
     return tab, [gen, cls, course]
 
-def build(rows, phones):
-    tabs = {k: [] for k in ('MASTER', 'BASIC', 'PRO', '연장결제', '기타', '취소·환불')}
-    seen = set()
-    for o in rows:
-        if o['productOrderNo'] in seen: continue           # 기간 경계에서 두 번 잡힌 주문
-        seen.add(o['productOrderNo'])
-        tab, (gen, cls, course) = classify(o)
-        day = time.strftime('%Y-%m-%d', time.localtime(int(o['orderDateTime']) / 1000))
-        st = STATUS.get(o['productOrderStatus'], o['productOrderStatus'])
-        tabs[tab].append([gen, cls, o.get('orderMemberName') or '', phones.get(o['productOrderNo']) or '', course, day, st, o['productOrderNo']])
-    num = lambda g: int(re.sub(r'\D', '', g) or 0)
-    for t in tabs.values(): t.sort(key=lambda r: (-num(r[0]), r[1], r[5]) if r[0] else (0, r[1], r[5]), reverse=False)
-    for name in ('BASIC', 'PRO', '기타', '취소·환불'): tabs[name].sort(key=lambda r: r[5], reverse=True)   # 기수가 없는 탭은 최근 결제 먼저
-    return {k: [HEAD] + v for k, v in tabs.items()}
+
+def dead(o): return classify(o)[0] == '취소·환불'
+def masked(n): return '*' in n
+def same(a, b):
+    """시트 이름 a 와 주문 이름 b 가 같은 사람으로 볼 만한가(b 는 가운데가 * 로 가려졌을 수 있다)."""
+    a, b = a.strip(), b.strip()
+    if '*' not in b: return a == b
+    return len(a) == len(b) and all(y == '*' or x == y for x, y in zip(a, b))
+def gen_of(cell): m = re.match(r'\d+기', cell.strip()); return m.group(0) if m else ''
+
+def sheet_of(o):
+    t = COURSE.get(str(o['productNo']), ('',))[0]
+    return t if t in WEBAPP else None                       # 연장결제·모르는 상품은 넣지 않는다
+
+def row_for(o, name, tel, sheet, rows):
+    """시트에 덧붙일 한 줄. rows = 그 시트의 지금 내용(반 표기를 맞추는 데 쓴다)."""
+    _, (gen, cls, course) = classify(o)
+    note = '자동입력: 이름·연락처 확인 필요' if masked(name) else ('' if tel else '자동입력: 연락처 확인 필요')
+    if sheet == 'MASTER':
+        # 「21기 금요일 저녁반 (19:00-21:00)」 → 「21기 금요일 19시반」
+        m = re.match(r'(\S+요일)\s+\S+\s+\((\d+):', cls)
+        ban = f'{gen} {m.group(1)} {int(m.group(2))}시반' if m else f'{gen} {cls}'.strip()
+        return [name, tel, ban, TERM.get(course, course), '', note]
+    # BASIC·PRO 는 주문에 기수가 없다 → 시트 맨 아래 줄의 기수를 따른다. 「평일반 (목 19:30-22:30)」 → 「2기 목요일」
+    last = next((gen_of(r[2]) for r in reversed(rows) if len(r) > 2 and gen_of(r[2])), '')
+    m = re.search(r'\(([월화수목금토일]+)', cls)
+    day = (m.group(1) + '요일') if m and len(m.group(1)) == 1 else (m.group(1) + '반' if m else '')
+    return [name, tel, f'{last} {day}'.strip(), '', note]
+
+def find_row(rows, sheet, name, gen):
+    """그 사람의 줄 번호들(1부터). MASTER 는 같은 기수 안에서만 찾는다."""
+    return [i + 1 for i, r in enumerate(rows) if i and r and r[0].strip() and same(r[0], name)
+            and (sheet != 'MASTER' or not gen or gen_of(r[2] if len(r) > 2 else '') == gen)]
+
+def plan(orders, seen, sheets, now_ms, first):
+    """무엇을 할지 계산만 한다. → (덧붙일 줄 {시트: [[주문번호, 줄]]}, 환불 표시 [[시트, 줄번호, 이름, 값, 주문번호]], 새 seen)"""
+    add, marks, out = {k: [] for k in WEBAPP}, [], dict(seen)
+    for o in sorted(orders, key=lambda o: int(o['orderDateTime'])):
+        no, sheet = o['productOrderNo'], sheet_of(o)
+        if not sheet: continue
+        prev = seen.get(no) or {}
+        name = prev.get('name') if prev.get('name') and not masked(prev['name']) else (o.get('orderMemberName') or '')
+        tel = prev.get('tel') or o.get('_tel') or ''
+        rec = {'name': name, 'tel': tel, 'dead': dead(o), 'in': prev.get('in', False)}
+        gen = classify(o)[1][0]
+        if no not in seen:
+            recent = int(o['orderDateTime']) > now_ms - FIRST_DAYS * 864e5
+            if not dead(o) and (recent or not first):
+                if find_row(sheets[sheet] + [r for _, r in add[sheet]], sheet, name, gen): rec['in'] = True     # 이미 손으로 적혀 있음
+                else: add[sheet].append([no, row_for(o, name, tel, sheet, sheets[sheet])]); rec['in'] = True
+        elif dead(o) and not prev.get('dead'):
+            hit = find_row(sheets[sheet], sheet, name, gen)
+            day = time.strftime('%m/%d', time.localtime(now_ms / 1000))
+            if len(hit) == 1: marks.append([sheet, hit[0], sheets[sheet][hit[0] - 1][0].strip(), f'환불 {day}', no])
+            else: rec['dead'] = False; rec['환불미처리'] = len(hit)        # 줄을 하나로 못 집으면 건드리지 않고 다음에 다시 본다
+        out[no] = rec
+    return add, marks, out
 
 async def cdp(jobs):
     """뒤 탭을 하나 열어 jobs(각각 js 문자열을 받아 결과를 돌려주는 호출)를 차례로 실행."""
@@ -92,47 +141,68 @@ async def cdp(jobs):
         finally:
             await call('Target.closeTarget', {'targetId': tid})
 
+
+def post(sheet, body):
+    body = dict(body, key=open(os.path.join(HOME, 'students_key')).read().strip())
+    r = urllib.request.urlopen(urllib.request.Request(WEBAPP[sheet], json.dumps(body).encode(), {'Content-Type': 'text/plain'}), timeout=180).read().decode()
+    res = json.loads(r)
+    if not res.get('ok'): raise SystemExit(f'{sheet} 시트 {body["action"]} 실패: ' + r[:200])
+    return res
+
 def selftest():
-    o = lambda **k: dict({'productNo': '12653524153', 'productOrderNo': '1', 'orderDateTime': '1796658915261', 'productOrderStatus': 'PURCHASE_DECIDED', 'claimStatus': None, 'productName': 'x', 'orderMemberName': '홍'}, **k)
-    assert classify(o(productOptionContents='수강요일 선택: 21기 금요일 저녁반 (19:00-21:00)')) == ('MASTER', ['21기', '금요일 저녁반 (19:00-21:00)', '포트폴리오 워크샵'])
-    assert classify(o(productNo='13725425855', productOptionContents='수강요일 선택: 주말반 (토 13:30-16:30)')) == ('BASIC', ['', '주말반 (토 13:30-16:30)', 'BASIC'])
-    assert classify(o(productNo='12653596398', productOptionContents=None, productName='[수강생 전용] 17기 연장결제'))[1][0] == '17기'
-    assert classify(o(productOrderStatus='RETURNED', claimStatus='RETURN_DONE'))[0] == '취소·환불'
-    assert classify(o(productNo='999', productOptionContents=None))[0] == '기타'
+    o = lambda **k: dict({'productNo': '12653524153', 'productOrderNo': '1', 'orderDateTime': '1796658915261', 'productOrderStatus': 'DELIVERED', 'claimStatus': None, 'productName': 'x', 'orderMemberName': '홍길동',
+                          'productOptionContents': '수강요일 선택: 21기 금요일 저녁반 (19:00-21:00)'}, **k)
+    assert classify(o()) == ('MASTER', ['21기', '금요일 저녁반 (19:00-21:00)', '포트폴리오 워크샵'])
     assert classify(o(productNo='9069552448', productName='피바 아카데미 9기 수강권', productOptionContents='수강기간 선택: 1개월권 (4회) / 수강요일 선택: 토요일 점심반 (13:00-15:00)')) == ('MASTER', ['9기', '토요일 점심반 (13:00-15:00)', '1개월권 (4회)'])
-    t = build([o(productOptionContents='수강요일 선택: 9기 A'), o(productOptionContents='수강요일 선택: 9기 A'), o(productOrderNo='2', productOptionContents='수강요일 선택: 21기 B')], {'2': '010'})
-    assert [r[0] for r in t['MASTER']] == ['기수', '21기', '9기'] and t['MASTER'][1][3] == '010'
+    assert classify(o(productOrderStatus='RETURNED', claimStatus='RETURN_DONE'))[0] == '취소·환불'
+    assert same('홍길동', '홍*동') and not same('홍길동', '홍*순') and not same('홍길동전', '홍*동') and same(' 홍길동 ', '홍길동')
+    M = [['이름', '연락처', '반구분', '등록기간', '추가 연장', '보충'], ['김하나', '1', '21기 금요일 19시반', '3개월 풀코스', '', ''], ['홍길동', '1', '20기 수요일 19시반', '2개월', '', '']]
+    B = [['이름', '연락처', '반구분', '환불', '보충'], ['이둘', '1', '2기 목요일', '', '']]
+    assert row_for(o(), '홍길동', '010-1', 'MASTER', M) == ['홍길동', '010-1', '21기 금요일 19시반', '3개월 풀코스', '', '']
+    assert row_for(o(productNo='13725425855', productOptionContents='수강요일 선택: 평일반 (목 19:30-22:30)'), '박셋', '', 'BASIC', B) == ['박셋', '', '2기 목요일', '', '자동입력: 연락처 확인 필요']
+    assert row_for(o(productNo='13725425855', productOptionContents='수강요일 선택: 주말반 (토일 13:30-15:30)'), '박*셋', '', 'BASIC', B)[2:] == ['2기 토일반', '', '자동입력: 이름·연락처 확인 필요']
+    now = 1796658915261 + 1000; S = {'MASTER': M, 'BASIC': B, 'PRO': [['이름']]}
+    # 처음: 20기 홍길동은 시트에 있지만 이 주문은 21기 → 새 줄. 21기 김하나는 이미 있음 → 안 넣음. 오래된 주문 → 안 넣음.
+    add, marks, seen = plan([o(), o(productOrderNo='2', orderMemberName='김*나'), o(productOrderNo='3', orderMemberName='옛사람', orderDateTime=str(now - 90 * 86400000))], {}, S, now, True)
+    assert [r[1][0] for r in add['MASTER']] == ['홍길동'] and not marks and seen['2']['in'] and not seen['3']['in']
+    # 다음 번: 같은 주문은 다시 안 넣고, 환불되면 그 줄에 표시
+    M2 = M + [add['MASTER'][0][1]]
+    add2, marks2, seen2 = plan([o(productOrderStatus='RETURNED', claimStatus='RETURN_DONE', orderMemberName='홍*동')], seen, dict(S, MASTER=M2), now, False)
+    assert not add2['MASTER'] and marks2 == [['MASTER', 4, '홍길동', '환불 ' + time.strftime('%m/%d', time.localtime(now / 1000)), '1']] and seen2['1']['dead']
     print('자체 검사 통과')
 
 def main():
     if '--selftest' in sys.argv: return selftest()
     dry = '--dry' in sys.argv
-    cache_path = os.path.join(HOME, 'students_phones.json')
-    phones = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
+    path = os.path.join(HOME, 'students_seen.json')
+    seen = json.load(open(path)) if os.path.exists(path) else {}
     async def jobs(run):
         got = await run(JS_LIST)
         if not got or 'rows' not in got: raise SystemExit('주문을 못 읽음(스마트스토어센터 로그인이 풀렸을 수 있음): ' + str(got)[:200])
         rows = got['rows']
-        limit = (time.time() - PHONE_DAYS * 86400) * 1000
-        need = [o['productOrderNo'] for o in rows if int(o['orderDateTime']) > limit and o['productOrderNo'] not in phones and classify(o)[0] != '취소·환불'
-                and o['productOrderStatus'] != 'PURCHASE_DECIDED']   # 구매확정 뒤엔 네이버가 연락처를 가려서 열어도 없다
-        need = list(dict.fromkeys(need))[:150]              # 한 번에 너무 많이 열지 않는다. 남으면 다음 날 이어서.
-        if need and not dry:
-            new = await run(JS_PHONE % json.dumps(need)) or {}
-            phones.update({k: v for k, v in new.items() if v})
-        return rows, len(need)
-    try: rows, asked = asyncio.run(cdp(jobs))
+        # 연락처: 아직 확정 전이고(=상세에 연락처가 남아 있고) 우리가 모르는 주문만 연다
+        need = [o['productOrderNo'] for o in rows if sheet_of(o) and not dead(o) and o['productOrderStatus'] != 'PURCHASE_DECIDED'
+                and not (seen.get(o['productOrderNo']) or {}).get('tel')][:60]
+        tels = (await run(JS_PHONE % json.dumps(need)) or {}) if need else {}
+        for o in rows: o['_tel'] = tels.get(o['productOrderNo']) or ''
+        return rows
+    try: orders = asyncio.run(cdp(jobs))
     except (OSError, urllib.error.URLError) as e: raise SystemExit(f'어사이드가 꺼져 있어 건너뜀: {e}')
-    if not rows: raise SystemExit('주문 0건 — 이상해서 시트를 건드리지 않음')
-    tabs = build(rows, phones)
-    print(time.strftime('%Y-%m-%d %H:%M'), '주문', len(rows), '· 연락처 새로 읽음', 0 if dry else asked, '·', ' '.join(f'{k} {len(v)-1}' for k, v in tabs.items()))
+    if not orders: raise SystemExit('주문 0건 — 이상해서 아무것도 하지 않음')
+    uniq = list({o['productOrderNo']: o for o in orders}.values())
+    sheets = {k: post(k, {'action': 'read'})['rows'] for k in WEBAPP}
+    add, marks, out = plan(uniq, seen, sheets, time.time() * 1000, first=not seen)
+    hide = lambda n: n[:1] + '○' * (len(n) - 1)
+    print(time.strftime('%Y-%m-%d %H:%M'), '주문', len(uniq), '· 새 줄', {k: len(v) for k, v in add.items()}, '· 환불 표시', len(marks), '(미리보기)' if dry else '')
+    for k, v in add.items():
+        for no, r in v: print('  +', k, [hide(r[0]), '연락처 있음' if r[1] else '연락처 없음'] + r[2:])
+    for m in marks: print('  환불', m[0], f'{m[1]}번째 줄', hide(m[2]), m[3])
     if dry: return
-    fd = os.open(cache_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    with os.fdopen(fd, 'w') as f: json.dump(phones, f)
-    body = json.dumps({'key': open(os.path.join(HOME, 'students_key')).read().strip(), 'tabs': tabs}).encode()
-    r = urllib.request.urlopen(urllib.request.Request(WEBAPP, body, {'Content-Type': 'text/plain'}), timeout=180).read().decode()
-    res = json.loads(r)
-    if not res.get('ok'): raise SystemExit('시트 쓰기 실패: ' + r[:200])
-    print('  →', res['시트'])
+    for k, v in add.items():
+        if v: post(k, {'action': 'append', 'rows': [r for _, r in v]})
+    for sheet, row, name, value, no in marks:
+        post(sheet, {'action': 'mark', 'row': row, 'col': REFUND_COL[sheet], 'name': name, 'value': value})
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, 'w') as f: json.dump(out, f, ensure_ascii=False)
 
 if __name__ == '__main__': main()
