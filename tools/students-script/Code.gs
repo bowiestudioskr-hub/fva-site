@@ -65,6 +65,11 @@ function doPost(e) {
       if (v[0].trim() !== String(b.name).trim() || v.join(' ').indexOf('자동입력') < 0) return json({ ok: false, 오류: '자동으로 넣은 줄이 아님 — 지우지 않음' });
       sh.deleteRow(row); return json({ ok: true });
     }
+    if (b.action === 'note') {     // 자동으로 넣은 줄의 표시 문구만 바꾼다(「자동입력」이 적힌 칸만)
+      const c = sh.getRange(Number(b.row), Number(b.col));
+      if (!(Number(b.row) > 1) || sh.getRange(Number(b.row), 1).getDisplayValue().trim() !== String(b.name).trim() || c.getDisplayValue().indexOf('자동입력') < 0) return json({ ok: false, 오류: '자동으로 넣은 줄이 아님 — 건드리지 않음' });
+      c.setValue(String(b.value)); SpreadsheetApp.flush(); return json({ ok: true });
+    }
     return json({ ok: false, 오류: '모르는 동작' });
   } catch (err) {
     return json({ ok: false, 오류: String(err.message || err) });

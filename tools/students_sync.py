@@ -6,7 +6,7 @@
   --dry       시트에 쓰지 않고 무엇을 넣을지만 출력(이름은 가려서)
   --selftest  규칙 자체 검사
 네이버는 구매확정된 주문의 이름 가운데 글자와 연락처를 가린다. 그래서 하루 여러 번 돌면서 확정 전에 읽어
-로컬(students_seen.json)에 기억해 둔다. 확정된 뒤에 처음 본 주문은 가려진 이름 그대로 넣고 특이사항에 「확인 필요」를 적는다.
+로컬(students_seen.json)에 기억해 둔다. 자동으로 넣은 줄은 보충/특이사항 칸에 「* 자동입력, 결제 MM/DD」를 적는다(확인할 것이 있으면 뒤에 덧붙인다).
 """
 import asyncio, json, os, re, sys, time, urllib.request
 HOME = os.path.expanduser('~/Library/Application Support/fva')
@@ -16,7 +16,7 @@ WEBAPP = {   # 시트마다 묶어 둔 스크립트(자기 시트 하나만 접�
     'PRO': 'https://script.google.com/macros/s/AKfycbxwXIVBSwWGM4zFPFlsvnmWI3NM5JAhbTliWMffqEp6yWw6N-zrW3VMpJND8CN-zY5c/exec'}
 FIRST_DAYS = 45          # 처음 돌릴 때는 최근 45일 주문만 「새 주문」 후보로 본다. 그 전 것은 이미 손으로 정리된 것으로 친다.
 TERM = {'포트폴리오 워크샵': '3개월 풀코스', '비주얼 디렉팅': '2개월', '기획·연출 이론': '1개월'}   # 시트의 등록기간 표기
-REFUND_COL = {'MASTER': 6, 'BASIC': 4, 'PRO': 4}   # 환불을 적는 칸(MASTER 는 환불 칸이 없어 특이사항)
+REFUND_COL = {'MASTER': 5, 'BASIC': 4, 'PRO': 4}   # 환불을 적는 칸. MASTER 는 기존 줄들이 「추가 연장」 칸에 「환불 2개월」처럼 적어 왔다
 PORT, MERCHANT, WINDOWS = 9330, '511264617', 4      # 180일 x 4 = 2년(셀러센터가 보여주는 한도)
 COURSE = {'12653524153': ('MASTER', '포트폴리오 워크샵'), '12653199616': ('MASTER', '기획·연출 이론'),
           '12653512698': ('MASTER', '비주얼 디렉팅'), '13725425855': ('BASIC', 'BASIC'),
@@ -64,19 +64,27 @@ def dead(o): return classify(o)[0] == '취소·환불'
 def masked(n): return '*' in n
 def same(a, b):
     """시트 이름 a 와 주문 이름 b 가 같은 사람으로 볼 만한가(b 는 가운데가 * 로 가려졌을 수 있다)."""
-    a, b = a.strip(), b.strip()
-    if '*' not in b: return a == b
-    return len(a) == len(b) and all(y == '*' or x == y for x, y in zip(a, b))
+    b = b.strip()
+    # 시트에는 「송수빈(노영신)」처럼 수강생(결제자)로 적힌 줄이 있다 → 괄호 안팎 이름 어느 쪽과 같아도 같은 사람
+    for a in [p for p in re.split(r'[()（）/,\s]+', a) if p]:
+        if a == b or ('*' in b and len(a) == len(b) and all(y == '*' or x == y for x, y in zip(a, b))): return True
+    return False
 def gen_of(cell): m = re.match(r'\d+기', cell.strip()); return m.group(0) if m else ''
 
 def sheet_of(o):
     t = COURSE.get(str(o['productNo']), ('',))[0]
     return t if t in WEBAPP else None                       # 연장결제·모르는 상품은 넣지 않는다
 
+def note_for(o, name, tel):
+    """보충/특이사항 칸에 적는 표시: 「* 자동입력, 결제 11/25」 (+ 확인할 것이 있으면 덧붙임)"""
+    day = time.strftime('%m/%d', time.localtime(int(o['orderDateTime']) / 1000))
+    need = '이름·연락처 확인 필요' if masked(name) else ('' if tel else '연락처 확인 필요')
+    return f'* 자동입력, 결제 {day}' + (', ' + need if need else '')
+
 def row_for(o, name, tel, sheet, rows):
     """시트에 덧붙일 한 줄. rows = 그 시트의 지금 내용(반 표기를 맞추는 데 쓴다)."""
     _, (gen, cls, course) = classify(o)
-    note = '자동입력: 이름·연락처 확인 필요' if masked(name) else ('' if tel else '자동입력: 연락처 확인 필요')
+    note = note_for(o, name, tel)
     if sheet == 'MASTER':
         # 「21기 금요일 저녁반 (19:00-21:00)」 → 「21기 금요일 19시반」
         m = re.match(r'(\S+요일)\s+\S+\s+\((\d+):', cls)
@@ -155,12 +163,12 @@ def selftest():
     assert classify(o()) == ('MASTER', ['21기', '금요일 저녁반 (19:00-21:00)', '포트폴리오 워크샵'])
     assert classify(o(productNo='9069552448', productName='피바 아카데미 9기 수강권', productOptionContents='수강기간 선택: 1개월권 (4회) / 수강요일 선택: 토요일 점심반 (13:00-15:00)')) == ('MASTER', ['9기', '토요일 점심반 (13:00-15:00)', '1개월권 (4회)'])
     assert classify(o(productOrderStatus='RETURNED', claimStatus='RETURN_DONE'))[0] == '취소·환불'
-    assert same('홍길동', '홍*동') and not same('홍길동', '홍*순') and not same('홍길동전', '홍*동') and same(' 홍길동 ', '홍길동')
+    assert same('송수빈(홍길동)', '홍길동') and same('송수빈(홍길동)', '송*빈') and same('홍길동', '홍*동') and not same('홍길동', '홍*순') and not same('홍길동전', '홍*동') and same(' 홍길동 ', '홍길동')
     M = [['이름', '연락처', '반구분', '등록기간', '추가 연장', '보충'], ['김하나', '1', '21기 금요일 19시반', '3개월 풀코스', '', ''], ['홍길동', '1', '20기 수요일 19시반', '2개월', '', '']]
     B = [['이름', '연락처', '반구분', '환불', '보충'], ['이둘', '1', '2기 목요일', '', '']]
-    assert row_for(o(), '홍길동', '010-1', 'MASTER', M) == ['홍길동', '010-1', '21기 금요일 19시반', '3개월 풀코스', '', '']
-    assert row_for(o(productNo='13725425855', productOptionContents='수강요일 선택: 평일반 (목 19:30-22:30)'), '박셋', '', 'BASIC', B) == ['박셋', '', '2기 목요일', '', '자동입력: 연락처 확인 필요']
-    assert row_for(o(productNo='13725425855', productOptionContents='수강요일 선택: 주말반 (토일 13:30-15:30)'), '박*셋', '', 'BASIC', B)[2:] == ['2기 토일반', '', '자동입력: 이름·연락처 확인 필요']
+    assert row_for(o(), '홍길동', '010-1', 'MASTER', M) == ['홍길동', '010-1', '21기 금요일 19시반', '3개월 풀코스', '', '* 자동입력, 결제 12/08']
+    assert row_for(o(productNo='13725425855', productOptionContents='수강요일 선택: 평일반 (목 19:30-22:30)'), '박셋', '', 'BASIC', B) == ['박셋', '', '2기 목요일', '', '* 자동입력, 결제 12/08, 연락처 확인 필요']
+    assert row_for(o(productNo='13725425855', productOptionContents='수강요일 선택: 주말반 (토일 13:30-15:30)'), '박*셋', '', 'BASIC', B)[2:] == ['2기 토일반', '', '* 자동입력, 결제 12/08, 이름·연락처 확인 필요']
     now = 1796658915261 + 1000; S = {'MASTER': M, 'BASIC': B, 'PRO': [['이름']]}
     # 처음: 20기 홍길동은 시트에 있지만 이 주문은 21기 → 새 줄. 21기 김하나는 이미 있음 → 안 넣음. 오래된 주문 → 안 넣음.
     add, marks, seen = plan([o(), o(productOrderNo='2', orderMemberName='김*나'), o(productOrderNo='3', orderMemberName='옛사람', orderDateTime=str(now - 90 * 86400000))], {}, S, now, True)
