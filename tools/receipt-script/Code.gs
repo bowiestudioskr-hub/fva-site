@@ -10,7 +10,18 @@
 const ROOT_NAME = '피바 영수증';
 const SHEET_NAME = '피바 영수증 장부';
 const HEAD = ['올린 때', '쓴 날', '업체', '금액', '낸 사람', '내용', '파일', '폴더'];
-const OK_TYPES = ['image/jpeg', 'image/png', 'image/heic', 'image/heif', 'image/webp', 'application/pdf'];
+/* 확장자는 보낸 이름을 믿지 않고 여기서 정한다. 내용 첫 바이트도 종류와 맞는지 본다. */
+const EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/heic': '.heic', 'image/heif': '.heif', 'image/webp': '.webp', 'application/pdf': '.pdf' };
+function looksLike(mime, b) {
+  const u = function (i) { return b[i] & 255; };
+  const at = function (i, str) { for (let k = 0; k < str.length; k++) if (u(i + k) !== str.charCodeAt(k)) return false; return true; };
+  if (b.length < 12) return false;
+  if (mime === 'image/jpeg') return u(0) === 0xFF && u(1) === 0xD8 && u(2) === 0xFF;
+  if (mime === 'image/png') return u(0) === 0x89 && at(1, 'PNG');
+  if (mime === 'application/pdf') return at(0, '%PDF');
+  if (mime === 'image/webp') return at(0, 'RIFF') && at(8, 'WEBP');
+  return at(4, 'ftyp');                                   // heic · heif
+}
 const MAX_BYTES = 10 * 1024 * 1024;
 const MAX_PER_DAY = 80;
 
@@ -45,12 +56,13 @@ function sheetId() {
 }
 function appendRow(id, row) {
   api('post', 'https://sheets.googleapis.com/v4/spreadsheets/' + id +
-    '/values/A1:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS', { values: [row] });
+    '/values/A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { values: [row] });
 }
 
 function upload(folder, name, mime, b64) {
   const bytes = Utilities.base64Decode(b64);
-  if (bytes.length > MAX_BYTES) throw new Error('파일이 10MB 를 넘습니다: ' + name);
+  if (bytes.length > MAX_BYTES) throw new Error('파일이 10MB 를 넘습니다');
+  if (!looksLike(mime, bytes)) throw new Error('사진이나 PDF 파일이 아닙니다');
   const meta = api('post', 'https://www.googleapis.com/drive/v3/files?fields=id', { name: name, parents: [folder] });
   api('patch', 'https://www.googleapis.com/upload/drive/v3/files/' + meta.id + '?uploadType=media&fields=id', bytes, mime);
   return 'https://drive.google.com/file/d/' + meta.id + '/view';
@@ -68,13 +80,16 @@ function doPost(e) {
   try {
     lock.waitLock(25000);
     const b = JSON.parse(e.postData.contents);
-    const day = /^\d{4}-\d{2}-\d{2}$/.test(b.날짜) ? b.날짜 : Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
+    const now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
+    // 날짜는 2년 전 ~ 오늘 사이만 받는다. 벗어나면 오늘로 적는다(엉뚱한 월 폴더가 생기지 않게).
+    const okDay = /^\d{4}-\d{2}-\d{2}$/.test(b.날짜) && b.날짜 <= now && b.날짜 >= (Number(now.slice(0, 4)) - 2) + now.slice(4);
+    const day = okDay ? b.날짜 : now;
     const 업체 = clean(b.업체, 40), 낸 = clean(b.낸사람, 20), 내용 = clean(b.내용, 120);
     const 금액 = Number(String(b.금액 || '').replace(/[^\d]/g, '')) || '';
     const files = b.파일 || [];
     if (!업체) throw new Error('업체를 적어 주세요');
     if (!files.length || files.length > 6) throw new Error('파일은 1~6개까지 올릴 수 있습니다');
-    for (const f of files) if (OK_TYPES.indexOf(f.type) < 0) throw new Error('사진이나 PDF 만 올릴 수 있습니다: ' + f.name);
+    for (const f of files) if (!EXT[f.type]) throw new Error('사진이나 PDF 만 올릴 수 있습니다');
 
     const today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd');
     const used = Number(prop('N_' + today) || 0);
@@ -83,8 +98,7 @@ function doPost(e) {
     const folder = monthId(day.slice(0, 7));
     const base = day.slice(5).replace('-', '') + '_' + 업체 + (금액 ? '_' + 금액 : '') + (낸 ? '_' + 낸 : '');
     const links = files.map(function (f, i) {
-      const ext = (String(f.name).match(/\.[A-Za-z0-9]{2,5}$/) || [''])[0].toLowerCase();
-      return upload(folder, base + (files.length > 1 ? '_' + (i + 1) : '') + ext, f.type, f.data);
+      return upload(folder, base + (files.length > 1 ? '_' + (i + 1) : '') + EXT[f.type], f.type, f.data);
     });
     appendRow(sheetId(), [Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm'), day, 업체, 금액, 낸, 내용,
       links.join('\n'), 'https://drive.google.com/drive/folders/' + folder]);
