@@ -33,9 +33,11 @@
       .replace(/\n/g, '<br>');
   }
 
+  /* NEW 배지는 후기 가운데 가장 최근 달에만 붙인다. 달은 list() 가 자료에서 스스로 찾는다
+     (예전엔 '2026.07' 을 손으로 적어 둬서 후기를 넣을 때마다 고쳐야 했다). */
+  var newMonth = '';
   function isNew(date) {
-    var d = date || '';
-    return d.slice(0, 7) === '2026-07' || d.slice(0, 7) === '2026.07';
+    return !!newMonth && (date || '').slice(0, 7).replace('-', '.') === newMonth;
   }
 
   function card(r, i) {
@@ -80,6 +82,10 @@
 
   function list(reviews) {
     var html = '';
+    for (var k = 0; k < reviews.length; k++) {
+      var m = (reviews[k].date || '').slice(0, 7).replace('-', '.');
+      if (m > newMonth) newMonth = m;
+    }
     for (var i = 0; i < reviews.length; i++) html += card(reviews[i], i);
     return html;
   }
