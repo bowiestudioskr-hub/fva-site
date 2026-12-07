@@ -13,6 +13,21 @@ const TAB = '시트2';
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function sha(s) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
 function text(v) { return [String(v == null ? '' : v)]; }
+/* 시트에 걸려 있는 필터를 그대로 다시 건다. 새로 넣은 줄도 다른 줄과 똑같이 필터를 따르게 하려는 것(조건은 바꾸지 않는다). */
+function reapplyFilter(sh) {
+  const out = { 필터: false, 다시건칸: 0 };
+  try {
+    const f = sh.getFilter(); if (!f) return out;
+    out.필터 = true;
+    const r = f.getRange();
+    for (let c = r.getColumn(); c < r.getColumn() + r.getNumColumns(); c++) {
+      const k = f.getColumnFilterCriteria(c);
+      if (k) { f.setColumnFilterCriteria(c, k.copy().build()); out.다시건칸++; }
+    }
+    SpreadsheetApp.flush();
+  } catch (x) { out.오류 = String(x.message || x); }
+  return out;
+}
 function doGet() { return json({ ok: true }); }
 
 function doPost(e) {
@@ -36,16 +51,21 @@ function doPost(e) {
       const names = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getDisplayValues();
       let last = names.length; while (last > 1 && !names[last - 1][0]) last--;
       const w = Math.max.apply(null, rows.map(function (r) { return r.length; }));
-      const vals = rows.map(function (r) { const o = []; for (let i = 0; i < w; i++) o.push(String(r[i] == null ? '' : r[i])); return o; });
+      // 연락처 칸(2번째)은 시트가 「숫자」 칸이라 글자를 넣으면 ## 로 보인다 → 기존 줄들처럼 숫자만 넣는다(앞의 0 은 시트에서 안 보인다).
+      const vals = rows.map(function (r) { const o = []; for (let i = 0; i < w; i++) o.push(String(r[i] == null ? '' : r[i]));
+        const d = o[1].replace(/\D/g, ''); o[1] = d ? Number(d) : ''; return o; });
       const rg = sh.getRange(last + 1, 1, vals.length, w);
-      try { rg.setNumberFormat('@'); SpreadsheetApp.flush(); } catch (x) {}   // 「표」로 만든 시트(BASIC·PRO)는 서식 지정이 막혀 있다 — 값만 넣는다
+      // 세 시트 모두 「표」라서 칸 종류가 정해져 있다. 서식은 건드리지 않고 값만 넣는다. 수식으로 읽히지 않게 = + - @ 로 시작하는 글자는 앞에 ' 를 붙인다.
+      vals.forEach(function (o) { for (let i = 0; i < o.length; i++) if (typeof o[i] === 'string' && /^[=+\-@]/.test(o[i])) o[i] = "'" + o[i]; });
       rg.setValues(vals);
       SpreadsheetApp.flush();
       // 정말 들어갔는지 다시 읽어 본다. 안 들어갔으면 성공이라고 답하지 않는다.
       const back = sh.getRange(last + 1, 1, vals.length, 1).getDisplayValues();
-      for (let i = 0; i < vals.length; i++) if (back[i][0] !== vals[i][0]) return json({ ok: false, 오류: '쓴 줄이 시트에 남지 않음', 줄: last + 1 + i, 마지막줄: sh.getLastRow(), 최대줄: sh.getMaxRows() });
-      return json({ ok: true, 넣음: vals.length, 첫줄: last + 1 });
+      for (let i = 0; i < vals.length; i++) if (back[i][0] !== String(vals[i][0]).replace(/^'/, '')) return json({ ok: false, 오류: '쓴 줄이 시트에 남지 않음', 줄: last + 1 + i, 마지막줄: sh.getLastRow(), 최대줄: sh.getMaxRows() });
+      return json({ ok: true, 넣음: vals.length, 첫줄: last + 1, 필터: reapplyFilter(sh) });
     }
+
+    if (b.action === 'refilter') return json({ ok: true, 필터: reapplyFilter(sh), 숨은줄: (function () { let n = 0; for (let i = 2; i <= sh.getLastRow(); i++) if (sh.isRowHiddenByFilter(i)) n++; return n; })() });
 
     if (b.action === 'mark') {
       const row = Number(b.row), col = Number(b.col);
@@ -69,6 +89,12 @@ function doPost(e) {
       const c = sh.getRange(Number(b.row), Number(b.col));
       if (!(Number(b.row) > 1) || sh.getRange(Number(b.row), 1).getDisplayValue().trim() !== String(b.name).trim() || c.getDisplayValue().indexOf('자동입력') < 0) return json({ ok: false, 오류: '자동으로 넣은 줄이 아님 — 건드리지 않음' });
       c.setValue(String(b.value)); SpreadsheetApp.flush(); return json({ ok: true });
+    }
+    if (b.action === 'fixtel') {   // 자동으로 넣은 줄의 빈 연락처 칸이 ## 로 보이는 것 고치기(일회용)
+      const all = sh.getDataRange().getDisplayValues(); let n = 0;
+      for (let i = 1; i < all.length; i++) if (all[i].join(' ').indexOf('자동입력') >= 0) {
+        const c = sh.getRange(i + 1, 2); c.clearContent(); n++; }
+      SpreadsheetApp.flush(); return json({ ok: true, 고침: n });
     }
     return json({ ok: false, 오류: '모르는 동작' });
   } catch (err) {
