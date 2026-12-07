@@ -1,0 +1,136 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>영수증 올리기</title>
+<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#FFFFFF;--tile:#F5F5F7;--line:#E8E8ED;--ink:#1D1D1F;--sub:#6E6E73;--mute:#AEAEB2;--ok:#1DB954;--late:#FF3B30;--acc:#0071E3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;
+  font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.wrap{max-width:520px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:28px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+.lead{font-size:14px;color:var(--sub);margin:6px 0 28px}
+label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:18px 0 6px}
+label small{font-weight:500;color:var(--mute)}
+input[type=text],input[type=date],input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--tile);border:1px solid transparent;
+  border-radius:12px;padding:13px 14px;outline:0;-webkit-appearance:none;appearance:none;height:50px}
+input:focus{border-color:var(--acc);background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:96px;border:1.5px dashed #C7C7CC;border-radius:16px;
+  background:var(--tile);color:var(--sub);font:inherit;font-weight:600;cursor:pointer;text-align:center;padding:16px}
+.pick:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#files{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.thumbs div{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--tile);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--sub)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.go{width:100%;margin-top:28px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:16px;cursor:pointer;min-height:56px}
+.go:disabled{background:#C7C7CC;cursor:default}
+.msg{margin-top:14px;border-radius:12px;padding:14px;font-size:14px;display:none}
+.msg.ok{display:block;background:#EAF8EF;color:#0E7A36}
+.msg.err{display:block;background:#FFF2F1;color:var(--late)}
+.foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--acc);text-decoration:none;margin-right:14px}
+</style></head><body><div class="wrap">
+<h1>영수증 올리기</h1>
+<p class="lead">사진이나 PDF를 올리면 월별 폴더와 장부에 바로 정리됩니다.</p>
+
+<form id="f" novalidate>
+  <button type="button" class="pick" id="pick">영수증 사진이나 PDF 고르기</button>
+  <input type="file" id="files" accept="image/*,application/pdf" multiple aria-label="영수증 파일">
+  <div class="thumbs" id="thumbs"></div>
+
+  <label for="shop">업체</label>
+  <input type="text" id="shop" placeholder="예: 미소, 메타 광고, 힉스필드" maxlength="40" autocomplete="off" required>
+
+  <div class="two">
+    <div><label for="amt">금액 <small>원</small></label>
+      <input type="tel" id="amt" inputmode="numeric" placeholder="45,000" autocomplete="off"></div>
+    <div><label for="day">쓴 날</label>
+      <input type="date" id="day"></div>
+  </div>
+
+  <label for="who">낸 사람</label>
+  <input type="text" id="who" placeholder="이름" maxlength="20" autocomplete="name">
+
+  <label for="memo">내용 <small>안 적어도 됩니다</small></label>
+  <input type="text" id="memo" placeholder="무엇에 썼는지" maxlength="120" autocomplete="off">
+
+  <button class="go" id="go" type="submit">올리기</button>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+</form>
+
+<div class="foot">
+  <a href="https://drive.google.com/drive/folders/1nd_k1BHPgQhEtXd4Z_AitoJdNGIRZOM3" target="_blank" rel="noopener">모아 둔 폴더</a>
+  <a href="https://docs.google.com/spreadsheets/d/1nbAlEyln8dZIyhi88X6hAZwo1X4R85e177tsesu0WJo" target="_blank" rel="noopener">장부 시트</a>
+</div>
+</div>
+<script>
+/* 저장은 Apps Script(tools/receipt-script/Code.gs)가 한다 — 드라이브 「피바 영수증/월」 폴더 + 장부 시트 한 줄. */
+var API='https://script.google.com/macros/s/AKfycbzzWWWgpwC3MkF59Mz8KxcfhPnSLm8idinxkwaJA4qFeXWCqjVvmIpSSwTD5p3AT4jj6w/exec';
+var MAX=6, picked=[];
+var $=function(id){return document.getElementById(id)};
+function today(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)}
+$('day').value=today();
+try{$('who').value=localStorage.getItem('rc_who')||''}catch(e){}
+$('pick').onclick=function(){$('files').click()};
+$('amt').oninput=function(){var n=this.value.replace(/[^\d]/g,'');this.value=n?Number(n).toLocaleString('ko-KR'):''};
+
+function say(kind,text){var m=$('msg');m.className='msg '+kind;m.textContent=text}
+
+/* 폰 사진은 한 장에 5~10MB 라 그대로 보내면 느리고 한도를 넘는다. 긴 변 2000px JPEG 로 줄여 보낸다. PDF 는 그대로. */
+function shrink(file){
+  return new Promise(function(res,rej){
+    if(file.type==='application/pdf'){
+      var r=new FileReader();r.onload=function(){res({name:file.name,type:file.type,data:String(r.result).split(',')[1]})};r.onerror=rej;r.readAsDataURL(file);return;
+    }
+    var url=URL.createObjectURL(file), img=new Image();
+    img.onload=function(){
+      var k=Math.min(1,2000/Math.max(img.width,img.height)), c=document.createElement('canvas');
+      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      res({name:file.name.replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',data:c.toDataURL('image/jpeg',.85).split(',')[1]});
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('이 사진은 열 수 없습니다: '+file.name))};
+    img.src=url;
+  });
+}
+function draw(){
+  var t=$('thumbs');t.innerHTML='';
+  picked.forEach(function(f,i){
+    var d=document.createElement('div');
+    if(f.type==='application/pdf'){d.textContent='PDF'}
+    else{var im=document.createElement('img');im.alt='고른 영수증 '+(i+1);im.src=URL.createObjectURL(f);d.appendChild(im)}
+    var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','빼기');
+    x.onclick=function(){picked.splice(i,1);draw()};d.appendChild(x);t.appendChild(d);
+  });
+  $('pick').textContent=picked.length?'더 고르기 ('+picked.length+'/'+MAX+')':'영수증 사진이나 PDF 고르기';
+}
+$('files').onchange=function(){
+  for(var i=0;i<this.files.length&&picked.length<MAX;i++) picked.push(this.files[i]);
+  this.value='';draw();$('msg').className='msg';
+};
+$('f').onsubmit=function(e){
+  e.preventDefault();
+  if(!picked.length) return say('err','영수증 파일을 먼저 골라 주세요.');
+  if(!$('shop').value.trim()){$('shop').focus();return say('err','업체를 적어 주세요.')}
+  var go=$('go');go.disabled=true;go.textContent='올리는 중…';$('msg').className='msg';
+  Promise.all(picked.map(shrink)).then(function(files){
+    /* content-type 을 안 붙여 text/plain 으로 보낸다 — 그래야 브라우저가 사전 요청(preflight) 없이 보낸다 */
+    return fetch(API,{method:'POST',body:JSON.stringify({날짜:$('day').value,업체:$('shop').value,금액:$('amt').value,
+      낸사람:$('who').value,내용:$('memo').value,파일:files})});
+  }).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok) throw new Error(j.오류||'저장하지 못했습니다');
+    try{localStorage.setItem('rc_who',$('who').value)}catch(e){}
+    say('ok','올렸습니다. '+j.저장+'개 저장 ('+j.이름+')');
+    picked=[];draw();$('shop').value='';$('amt').value='';$('memo').value='';
+  }).catch(function(err){
+    say('err',(err&&err.message)||'올리지 못했습니다. 잠시 뒤 다시 해 주세요.');
+  }).then(function(){go.disabled=false;go.textContent='올리기'});
+};
+</script>
+</body></html>
