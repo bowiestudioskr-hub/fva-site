@@ -16,6 +16,7 @@ WEBAPP = {   # 시트마다 묶어 둔 스크립트(자기 시트 하나만 접�
     'PRO': 'https://script.google.com/macros/s/AKfycbxwXIVBSwWGM4zFPFlsvnmWI3NM5JAhbTliWMffqEp6yWw6N-zrW3VMpJND8CN-zY5c/exec'}
 FIRST_DAYS = 45          # 처음 돌릴 때는 최근 45일 주문만 「새 주문」 후보로 본다. 그 전 것은 이미 손으로 정리된 것으로 친다.
 TERM = {'포트폴리오 워크샵': '3개월 풀코스', '비주얼 디렉팅': '2개월', '기획·연출 이론': '1개월'}   # 시트의 등록기간 표기
+REFUND_COLOR = '#EA9999'
 REFUND_COL = {'MASTER': 5, 'BASIC': 4, 'PRO': 4}   # 환불을 적는 칸. MASTER 는 기존 줄들이 「추가 연장」 칸에 「환불 2개월」처럼 적어 왔다
 PORT, MERCHANT, WINDOWS = 9330, '511264617', 4      # 180일 x 4 = 2년(셀러센터가 보여주는 한도)
 COURSE = {'12653524153': ('MASTER', '포트폴리오 워크샵'), '12653199616': ('MASTER', '기획·연출 이론'),
@@ -210,6 +211,8 @@ def main():
         if v: post(k, {'action': 'append', 'rows': [r for _, r in v]})
     for sheet, row, name, value, no in marks:
         post(sheet, {'action': 'mark', 'row': row, 'col': REFUND_COL[sheet], 'name': name, 'value': value})
+        try: post(sheet, {'action': 'paint', 'row': row, 'name': name, 'color': REFUND_COLOR})      # 줄 전체 빨간 바탕(감독님 요청 12/8). 색칠이 안 돼도 표시는 남는다
+        except SystemExit as e: print('  색칠 실패', e)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, 'w') as f: json.dump(out, f, ensure_ascii=False)
 

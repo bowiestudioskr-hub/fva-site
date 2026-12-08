@@ -79,6 +79,14 @@ function doPost(e) {
       if (c.getDisplayValue().indexOf(b.value) < 0) return json({ ok: false, 오류: '쓴 값이 남지 않음' });
       return json({ ok: true });
     }
+    if (b.action === 'paint') {    // 환불한 사람 줄 전체에 바탕색 — 줄의 이름이 같을 때만
+      const row = Number(b.row);
+      if (!(row > 1) || !/^#[0-9A-Fa-f]{6}$/.test(String(b.color))) return json({ ok: false, 오류: '줄·색 형식' });
+      if (sh.getRange(row, 1).getDisplayValue().trim() !== String(b.name).trim()) return json({ ok: false, 오류: '줄의 이름이 다름 — 건드리지 않음' });
+      const f = sh.getFilter(); const w = f ? f.getRange().getNumColumns() : sh.getLastColumn();
+      const rg = sh.getRange(row, 1, 1, w); rg.setBackground(String(b.color)); SpreadsheetApp.flush();
+      return json({ ok: true, 칸: w, 색: rg.getBackgrounds()[0] });
+    }
     if (b.action === 'remove') {   // 자동으로 넣은 줄을 되돌릴 때만: 이름이 같고 그 줄에 「자동입력」이 적혀 있어야 지운다
       const row = Number(b.row); if (!(row > 1)) return json({ ok: false, 오류: '줄 범위 밖' });
       const v = sh.getRange(row, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
