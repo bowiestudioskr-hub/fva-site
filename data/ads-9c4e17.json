@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 9. AM 12:08:46",
+  "updated": "2026. 12. 9. AM 12:24:34",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -10170,40 +10170,40 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 9. AM 12:08:40",
+    "updated": "2026. 12. 9. AM 12:24:29",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
       "처음": "2025-07-15",
-      "마지막": "2026-12-08",
-      "일수": 512
+      "마지막": "2026-12-09",
+      "일수": 513
     },
     "byPeriod": {
       "1": {
-        "visit": 0,
-        "click": 0,
-        "unique": 0,
-        "ctr": 0,
-        "dwell": 0
+        "visit": 8,
+        "click": 2,
+        "unique": 6,
+        "ctr": 25,
+        "dwell": 2
       },
       "7": {
-        "visit": 1177,
-        "click": 292,
-        "unique": 838,
+        "visit": 1185,
+        "click": 294,
+        "unique": 844,
         "ctr": 24.8,
         "dwell": 28
       },
       "28": {
-        "visit": 3867,
-        "click": 1083,
-        "unique": 2712,
+        "visit": 3875,
+        "click": 1085,
+        "unique": 2718,
         "ctr": 28,
         "dwell": 31
       },
       "90": {
-        "visit": 12386,
-        "click": 2838,
-        "unique": 6632,
+        "visit": 12394,
+        "click": 2840,
+        "unique": 6638,
         "ctr": 22.9,
         "dwell": 23
       },
@@ -10215,9 +10215,9 @@
         "dwell": 81
       },
       "all": {
-        "visit": 47669,
-        "click": 17476,
-        "unique": 6994,
+        "visit": 47677,
+        "click": 17478,
+        "unique": 7000,
         "ctr": 36.7,
         "dwell": 26
       }
@@ -13294,24 +13294,30 @@
         "visit": 157,
         "click": 20,
         "unique": 119
+      },
+      {
+        "d": "2026-12-09",
+        "visit": 8,
+        "click": 2,
+        "unique": 6
       }
     ],
     "sources": [
       {
         "name": "인스타 링크 눌러 옴",
         "host": "l.instagram.com",
-        "visit": 14543,
-        "click": 5473,
-        "unique": 1608,
+        "visit": 14545,
+        "click": 5475,
+        "unique": 1609,
         "ctr": 37.6,
         "dwell": 33
       },
       {
         "name": "페이스북",
         "host": "facebook.com",
-        "visit": 8501,
+        "visit": 8506,
         "click": 4,
-        "unique": 3839,
+        "unique": 3843,
         "ctr": 0,
         "dwell": 17
       },
@@ -13521,7 +13527,7 @@
         "gone": false,
         "kind": "site",
         "img": true,
-        "clicks": 3704
+        "clicks": 3705
       },
       {
         "key": "bGTonvP",
@@ -13668,19 +13674,19 @@
         "clicks": 187
       },
       {
-        "key": "eg5RtRF",
-        "name": "지운 블럭 (eg5RtRF)",
-        "gone": true,
-        "kind": "etc",
-        "img": false,
-        "clicks": 181
-      },
-      {
         "key": "xI5UCt0",
         "name": "스마트스토어 · HOT 포트폴리오 3개월 풀코스",
         "gone": false,
         "kind": "store",
         "img": true,
+        "clicks": 182
+      },
+      {
+        "key": "eg5RtRF",
+        "name": "지운 블럭 (eg5RtRF)",
+        "gone": true,
+        "kind": "etc",
+        "img": false,
         "clicks": 181
       },
       {
@@ -13935,9 +13941,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 10877,
-        "click": 3335,
-        "unique": 6567,
+        "visit": 10885,
+        "click": 3337,
+        "unique": 6573,
         "dwell": 22,
         "ctr": 30.7
       },
@@ -13961,9 +13967,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 22273,
-        "click": 3624,
-        "unique": 6305,
+        "visit": 22281,
+        "click": 3626,
+        "unique": 6311,
         "dwell": 30,
         "ctr": 16.3,
         "code": "KR"
@@ -14143,9 +14149,9 @@
     "city": [
       {
         "name": "Seoul",
-        "visit": 6773,
-        "click": 2338,
-        "unique": 3666,
+        "visit": 6778,
+        "click": 2340,
+        "unique": 3669,
         "dwell": 33,
         "ctr": 34.5,
         "code": "KR"
@@ -14324,30 +14330,122 @@
     ],
     "byPeriodDetail": {
       "1": {
-        "sources": [],
-        "device": [],
-        "country": [],
-        "city": [],
-        "blocks": []
+        "sources": [
+          {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 5,
+            "click": 0,
+            "unique": 4,
+            "ctr": 0,
+            "dwell": 1
+          },
+          {
+            "name": "인스타 링크 눌러 옴",
+            "host": "l.instagram.com",
+            "visit": 2,
+            "click": 2,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 3
+          }
+        ],
+        "device": [
+          {
+            "name": "모바일",
+            "visit": 8,
+            "click": 2,
+            "unique": 6,
+            "dwell": 2,
+            "ctr": 25
+          }
+        ],
+        "country": [
+          {
+            "name": "KR",
+            "visit": 8,
+            "click": 2,
+            "unique": 6,
+            "dwell": 2,
+            "ctr": 25,
+            "code": "KR"
+          }
+        ],
+        "city": [
+          {
+            "name": "Seoul",
+            "visit": 5,
+            "click": 2,
+            "unique": 3,
+            "dwell": 3,
+            "ctr": 40,
+            "code": "KR"
+          },
+          {
+            "name": "Donghae-si",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
+            "name": "Iksan",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
+            "name": "North Chungcheong",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 1,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
+        "blocks": [
+          {
+            "key": "Norn5x4",
+            "name": "커리큘럼 페이지",
+            "gone": false,
+            "kind": "site",
+            "img": true,
+            "clicks": 1
+          },
+          {
+            "key": "xI5UCt0",
+            "name": "스마트스토어 · HOT 포트폴리오 3개월 풀코스",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 1
+          }
+        ]
       },
       "7": {
         "sources": [
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 718,
+            "visit": 723,
             "click": 1,
-            "unique": 500,
+            "unique": 504,
             "ctr": 0.1,
-            "dwell": 38
+            "dwell": 37
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 180,
-            "click": 162,
-            "unique": 143,
-            "ctr": 90,
+            "visit": 182,
+            "click": 164,
+            "unique": 144,
+            "ctr": 90.1,
             "dwell": 31
           },
           {
@@ -14408,9 +14506,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 1108,
-            "click": 263,
-            "unique": 785,
+            "visit": 1116,
+            "click": 265,
+            "unique": 791,
             "dwell": 25,
             "ctr": 23.7
           },
@@ -14434,10 +14532,10 @@
         "country": [
           {
             "name": "KR",
-            "visit": 1112,
-            "click": 291,
-            "unique": 783,
-            "dwell": 27,
+            "visit": 1120,
+            "click": 293,
+            "unique": 789,
+            "dwell": 26,
             "ctr": 26.2,
             "code": "KR"
           },
@@ -14616,11 +14714,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 501,
-            "click": 120,
-            "unique": 362,
+            "visit": 506,
+            "click": 122,
+            "unique": 365,
             "dwell": 42,
-            "ctr": 24,
+            "ctr": 24.1,
             "code": "KR"
           },
           {
@@ -14802,7 +14900,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 58
+            "clicks": 59
           },
           {
             "key": "CBR1sRX",
@@ -14826,7 +14924,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 41
+            "clicks": 42
           },
           {
             "key": "bGTonvP",
@@ -14891,19 +14989,19 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 2298,
+            "visit": 2303,
             "click": 3,
-            "unique": 1549,
+            "unique": 1553,
             "ctr": 0.1,
             "dwell": 31
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 907,
-            "click": 733,
-            "unique": 715,
-            "ctr": 80.8,
+            "visit": 909,
+            "click": 735,
+            "unique": 716,
+            "ctr": 80.9,
             "dwell": 30
           },
           {
@@ -15009,9 +15107,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3620,
-            "click": 967,
-            "unique": 2526,
+            "visit": 3628,
+            "click": 969,
+            "unique": 2532,
             "dwell": 27,
             "ctr": 26.7
           },
@@ -15035,9 +15133,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3722,
-            "click": 1062,
-            "unique": 2597,
+            "visit": 3730,
+            "click": 1064,
+            "unique": 2603,
             "dwell": 31,
             "ctr": 28.5,
             "code": "KR"
@@ -15217,11 +15315,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 1862,
-            "click": 490,
-            "unique": 1298,
-            "dwell": 46,
-            "ctr": 26.3,
+            "visit": 1867,
+            "click": 492,
+            "unique": 1301,
+            "dwell": 45,
+            "ctr": 26.4,
             "code": "KR"
           },
           {
@@ -15411,7 +15509,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 204
+            "clicks": 205
           },
           {
             "key": "418MjcE",
@@ -15427,7 +15525,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 150
+            "clicks": 151
           },
           {
             "key": "OkhXD1v",
@@ -15492,18 +15590,18 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 7579,
+            "visit": 7584,
             "click": 4,
-            "unique": 3738,
+            "unique": 3742,
             "ctr": 0.1,
             "dwell": 17
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 2484,
-            "click": 1994,
-            "unique": 1505,
+            "visit": 2486,
+            "click": 1996,
+            "unique": 1506,
             "ctr": 80.3,
             "dwell": 28
           },
@@ -15619,9 +15717,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 8686,
-            "click": 2019,
-            "unique": 6252,
+            "visit": 8694,
+            "click": 2021,
+            "unique": 6258,
             "dwell": 23,
             "ctr": 23.2
           },
@@ -15645,9 +15743,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 8443,
-            "click": 2202,
-            "unique": 5991,
+            "visit": 8451,
+            "click": 2204,
+            "unique": 5997,
             "dwell": 26,
             "ctr": 26.1,
             "code": "KR"
@@ -15827,9 +15925,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 4779,
-            "click": 1119,
-            "unique": 3382,
+            "visit": 4784,
+            "click": 1121,
+            "unique": 3385,
             "dwell": 33,
             "ctr": 23.4,
             "code": "KR"
@@ -16013,7 +16111,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 621
+            "clicks": 622
           },
           {
             "key": "bby1R8Y",
@@ -16069,7 +16167,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 181
+            "clicks": 182
           },
           {
             "key": "O1PZwO3",
@@ -16142,18 +16240,18 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 14543,
-            "click": 5473,
-            "unique": 1608,
+            "visit": 14545,
+            "click": 5475,
+            "unique": 1609,
             "ctr": 37.6,
             "dwell": 33
           },
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 8501,
+            "visit": 8506,
             "click": 4,
-            "unique": 3839,
+            "unique": 3843,
             "ctr": 0,
             "dwell": 17
           },
@@ -16359,9 +16457,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 10877,
-            "click": 3335,
-            "unique": 6567,
+            "visit": 10885,
+            "click": 3337,
+            "unique": 6573,
             "dwell": 22,
             "ctr": 30.7
           },
@@ -16385,9 +16483,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 22273,
-            "click": 3624,
-            "unique": 6305,
+            "visit": 22281,
+            "click": 3626,
+            "unique": 6311,
             "dwell": 30,
             "ctr": 16.3,
             "code": "KR"
@@ -16567,9 +16665,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 6773,
-            "click": 2338,
-            "unique": 3666,
+            "visit": 6778,
+            "click": 2340,
+            "unique": 3669,
             "dwell": 33,
             "ctr": 34.5,
             "code": "KR"
@@ -16753,7 +16851,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 3704
+            "clicks": 3705
           },
           {
             "key": "bGTonvP",
@@ -16900,19 +16998,19 @@
             "clicks": 187
           },
           {
-            "key": "eg5RtRF",
-            "name": "옛 버튼 (eg5RtRF)",
-            "gone": true,
-            "kind": "etc",
-            "img": false,
-            "clicks": 181
-          },
-          {
             "key": "xI5UCt0",
             "name": "스마트스토어 · HOT 포트폴리오 3개월 풀코스",
             "gone": false,
             "kind": "store",
             "img": true,
+            "clicks": 182
+          },
+          {
+            "key": "eg5RtRF",
+            "name": "옛 버튼 (eg5RtRF)",
+            "gone": true,
+            "kind": "etc",
+            "img": false,
             "clicks": 181
           },
           {
@@ -17166,11 +17264,103 @@
         ]
       },
       "y": {
-        "sources": [],
-        "device": [],
-        "country": [],
-        "city": [],
-        "blocks": []
+        "sources": [
+          {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 5,
+            "click": 0,
+            "unique": 4,
+            "ctr": 0,
+            "dwell": 1
+          },
+          {
+            "name": "인스타 링크 눌러 옴",
+            "host": "l.instagram.com",
+            "visit": 2,
+            "click": 2,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 3
+          }
+        ],
+        "device": [
+          {
+            "name": "모바일",
+            "visit": 8,
+            "click": 2,
+            "unique": 6,
+            "dwell": 2,
+            "ctr": 25
+          }
+        ],
+        "country": [
+          {
+            "name": "KR",
+            "visit": 8,
+            "click": 2,
+            "unique": 6,
+            "dwell": 2,
+            "ctr": 25,
+            "code": "KR"
+          }
+        ],
+        "city": [
+          {
+            "name": "Seoul",
+            "visit": 5,
+            "click": 2,
+            "unique": 3,
+            "dwell": 3,
+            "ctr": 40,
+            "code": "KR"
+          },
+          {
+            "name": "Donghae-si",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
+            "name": "Iksan",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
+            "name": "North Chungcheong",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 1,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
+        "blocks": [
+          {
+            "key": "Norn5x4",
+            "name": "커리큘럼 페이지",
+            "gone": false,
+            "kind": "site",
+            "img": true,
+            "clicks": 1
+          },
+          {
+            "key": "xI5UCt0",
+            "name": "스마트스토어 · HOT 포트폴리오 3개월 풀코스",
+            "gone": false,
+            "kind": "store",
+            "img": true,
+            "clicks": 1
+          }
+        ]
       }
     }
   }
