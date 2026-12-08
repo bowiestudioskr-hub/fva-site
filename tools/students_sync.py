@@ -18,7 +18,9 @@ FIRST_DAYS = 45          # 처음 돌릴 때는 최근 45일 주문만 「새 �
 TERM = {'포트폴리오 워크샵': '3개월 풀코스', '비주얼 디렉팅': '2개월', '기획·연출 이론': '1개월'}   # 시트의 등록기간 표기
 REFUND_COLOR = '#EA9999'
 REFUND_COL = {'MASTER': 5, 'BASIC': 4, 'PRO': 4}   # 환불을 적는 칸. MASTER 는 기존 줄들이 「추가 연장」 칸에 「환불 2개월」처럼 적어 왔다
-PORT, MERCHANT, WINDOWS = 9330, '511264617', 4      # 180일 x 4 = 2년(셀러센터가 보여주는 한도)
+PORT, MERCHANT = 9330, '511264617'
+# 1분마다 돌므로 평소엔 최근 180일만 읽고, 매시 정각 무렵과 --full 일 때만 2년(180일 x 4, 셀러센터 한도)을 다 읽는다
+WINDOWS = 4 if '--full' in sys.argv or time.localtime().tm_min == 0 else 1
 COURSE = {'12653524153': ('MASTER', '포트폴리오 워크샵'), '12653199616': ('MASTER', '기획·연출 이론'),
           '12653512698': ('MASTER', '비주얼 디렉팅'), '13725425855': ('BASIC', 'BASIC'),
           '13819797024': ('PRO', 'PRO CLASS'), '12653596398': ('연장결제', '연장결제'), '9069552448': ('MASTER', '수강권')}   # 9069552448 = 7~14기 옛 수강권 상품
@@ -120,7 +122,7 @@ def plan(orders, seen, sheets, now_ms, first):
                 else: add[sheet].append([no, row_for(o, name, tel, sheet, sheets[sheet])]); rec['in'] = True
         elif dead(o) and not prev.get('dead'):
             hit = find_row(sheets[sheet], sheet, name, gen)
-            day = time.strftime('%m/%d', time.localtime(now_ms / 1000))
+            day = time.strftime('%m/%d %H:%M', time.localtime(now_ms / 1000))     # 스마트스토어에 환불 시각이 안 남아 알아챈 시각을 적는다(1분마다 돌아 거의 같다)
             if len(hit) == 1: marks.append([sheet, hit[0], sheets[sheet][hit[0] - 1][0].strip(), f'환불 {day}', no])
             else: rec['dead'] = False; rec['환불미처리'] = len(hit)        # 줄을 하나로 못 집으면 건드리지 않고 다음에 다시 본다
         out[no] = rec
@@ -177,7 +179,7 @@ def selftest():
     # 다음 번: 같은 주문은 다시 안 넣고, 환불되면 그 줄에 표시
     M2 = M + [add['MASTER'][0][1]]
     add2, marks2, seen2 = plan([o(productOrderStatus='RETURNED', claimStatus='RETURN_DONE', orderMemberName='홍*동')], seen, dict(S, MASTER=M2), now, False)
-    assert not add2['MASTER'] and marks2 == [['MASTER', 4, '홍길동', '환불 ' + time.strftime('%m/%d', time.localtime(now / 1000)), '1']] and seen2['1']['dead']
+    assert not add2['MASTER'] and marks2 == [['MASTER', 4, '홍길동', '환불 ' + time.strftime('%m/%d %H:%M', time.localtime(now / 1000)), '1']] and seen2['1']['dead']
     print('자체 검사 통과')
 
 def main():
@@ -210,7 +212,10 @@ def main():
     for k, v in add.items():
         if v: post(k, {'action': 'append', 'rows': [r for _, r in v]})
     for sheet, row, name, value, no in marks:
-        post(sheet, {'action': 'mark', 'row': row, 'col': REFUND_COL[sheet], 'name': name, 'value': value})
+        c = REFUND_COL[sheet]; cur = sheets[sheet][row - 1]
+        # 환불 칸은 드롭다운이라 기존 값 「환불」로만 맞춘다(이미 뭔가 적혀 있으면 그대로 둔다). 언제 환불인지는 보충/특이사항 칸에.
+        if not (cur[c - 1] if len(cur) >= c else '').strip(): post(sheet, {'action': 'mark', 'row': row, 'col': c, 'name': name, 'value': '환불'})
+        post(sheet, {'action': 'mark', 'row': row, 'col': c + 1, 'name': name, 'value': value})
         try: post(sheet, {'action': 'paint', 'row': row, 'name': name, 'color': REFUND_COLOR})      # 줄 전체 빨간 바탕(감독님 요청 12/8). 색칠이 안 돼도 표시는 남는다
         except SystemExit as e: print('  색칠 실패', e)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
