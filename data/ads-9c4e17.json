@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 10. AM 5:56:35",
+  "updated": "2026. 12. 10. AM 6:12:07",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -23,14 +23,14 @@
         "cost": 0
       },
       "28": {
-        "imp": 718,
-        "clk": 50,
-        "cost": 3981
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       "90": {
-        "imp": 3507,
-        "clk": 249,
-        "cost": 21541
+        "imp": 0,
+        "clk": 0,
+        "cost": 0
       },
       "y": {
         "imp": 0,
@@ -10170,7 +10170,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 10. AM 5:56:30",
+    "updated": "2026. 12. 10. AM 6:12:05",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10180,30 +10180,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 16,
-        "click": 6,
-        "unique": 12,
-        "ctr": 37.5,
+        "visit": 18,
+        "click": 7,
+        "unique": 13,
+        "ctr": 38.9,
         "dwell": 22
       },
       "7": {
-        "visit": 1268,
-        "click": 318,
-        "unique": 901,
+        "visit": 1270,
+        "click": 319,
+        "unique": 902,
         "ctr": 25.1,
         "dwell": 28
       },
       "28": {
-        "visit": 3936,
-        "click": 1104,
-        "unique": 2758,
-        "ctr": 28,
+        "visit": 3938,
+        "click": 1105,
+        "unique": 2759,
+        "ctr": 28.1,
         "dwell": 31
       },
       "90": {
-        "visit": 12371,
-        "click": 2880,
-        "unique": 6768,
+        "visit": 12373,
+        "click": 2881,
+        "unique": 6769,
         "ctr": 23.3,
         "dwell": 23
       },
@@ -10215,9 +10215,9 @@
         "dwell": 28
       },
       "all": {
-        "visit": 47880,
-        "click": 17538,
-        "unique": 7137,
+        "visit": 47882,
+        "click": 17539,
+        "unique": 7138,
         "ctr": 36.6,
         "dwell": 26
       }
@@ -13303,18 +13303,18 @@
       },
       {
         "d": "2026-12-10",
-        "visit": 16,
-        "click": 6,
-        "unique": 12
+        "visit": 18,
+        "click": 7,
+        "unique": 13
       }
     ],
     "sources": [
       {
         "name": "인스타 링크 눌러 옴",
         "host": "l.instagram.com",
-        "visit": 14552,
-        "click": 5520,
-        "unique": 1637,
+        "visit": 14553,
+        "click": 5521,
+        "unique": 1638,
         "ctr": 37.9,
         "dwell": 33
       },
@@ -13348,7 +13348,7 @@
       {
         "name": "리틀리 안에서",
         "host": "litt.ly",
-        "visit": 709,
+        "visit": 710,
         "click": 21,
         "unique": 2,
         "ctr": 3,
@@ -13573,7 +13573,7 @@
         "gone": false,
         "kind": "site",
         "img": true,
-        "clicks": 657
+        "clicks": 658
       },
       {
         "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
@@ -13947,9 +13947,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 11072,
-        "click": 3391,
-        "unique": 6695,
+        "visit": 11074,
+        "click": 3392,
+        "unique": 6696,
         "dwell": 23,
         "ctr": 30.6
       },
@@ -13973,9 +13973,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 22434,
-        "click": 3683,
-        "unique": 6437,
+        "visit": 22436,
+        "click": 3684,
+        "unique": 6438,
         "dwell": 30,
         "ctr": 16.4,
         "code": "KR"
@@ -14155,9 +14155,9 @@
     "city": [
       {
         "name": "Seoul",
-        "visit": 6859,
-        "click": 2374,
-        "unique": 3724,
+        "visit": 6861,
+        "click": 2375,
+        "unique": 3725,
         "dwell": 33,
         "ctr": 34.6,
         "code": "KR"
@@ -14340,11 +14340,11 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 7,
-            "click": 5,
-            "unique": 5,
-            "ctr": 71.4,
-            "dwell": 28
+            "visit": 8,
+            "click": 6,
+            "unique": 6,
+            "ctr": 75,
+            "dwell": 27
           },
           {
             "name": "페이스북",
@@ -14372,26 +14372,35 @@
             "unique": 1,
             "ctr": 0,
             "dwell": 0
+          },
+          {
+            "name": "리틀리 안에서",
+            "host": "litt.ly",
+            "visit": 1,
+            "click": 0,
+            "unique": 0,
+            "ctr": 0,
+            "dwell": 0
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 16,
-            "click": 6,
-            "unique": 12,
+            "visit": 18,
+            "click": 7,
+            "unique": 13,
             "dwell": 22,
-            "ctr": 37.5
+            "ctr": 38.9
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 14,
-            "click": 6,
-            "unique": 11,
+            "visit": 16,
+            "click": 7,
+            "unique": 12,
             "dwell": 22,
-            "ctr": 42.9,
+            "ctr": 43.8,
             "code": "KR"
           },
           {
@@ -14407,11 +14416,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 7,
-            "click": 6,
-            "unique": 5,
-            "dwell": 29,
-            "ctr": 85.7,
+            "visit": 9,
+            "click": 7,
+            "unique": 6,
+            "dwell": 28,
+            "ctr": 77.8,
             "code": "KR"
           },
           {
@@ -14479,6 +14488,14 @@
             "clicks": 2
           },
           {
+            "key": "OkhXD1v",
+            "name": "수강생 작품보기 (유튜브)",
+            "gone": false,
+            "kind": "site",
+            "img": true,
+            "clicks": 2
+          },
+          {
             "key": "CBR1sRX",
             "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
             "gone": false,
@@ -14492,14 +14509,6 @@
             "gone": false,
             "kind": "chat",
             "img": false,
-            "clicks": 1
-          },
-          {
-            "key": "OkhXD1v",
-            "name": "수강생 작품보기 (유튜브)",
-            "gone": false,
-            "kind": "site",
-            "img": true,
             "clicks": 1
           },
           {
@@ -14526,10 +14535,10 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 195,
-            "click": 181,
-            "unique": 152,
-            "ctr": 92.8,
+            "visit": 196,
+            "click": 182,
+            "unique": 153,
+            "ctr": 92.9,
             "dwell": 27
           },
           {
@@ -14560,20 +14569,20 @@
             "dwell": 16
           },
           {
+            "name": "리틀리 안에서",
+            "host": "litt.ly",
+            "visit": 2,
+            "click": 0,
+            "unique": 0,
+            "ctr": 0,
+            "dwell": 0
+          },
+          {
             "name": "l.facebook.com",
             "host": "l.facebook.com",
             "visit": 1,
             "click": 0,
             "unique": 1,
-            "ctr": 0,
-            "dwell": 0
-          },
-          {
-            "name": "리틀리 안에서",
-            "host": "litt.ly",
-            "visit": 1,
-            "click": 0,
-            "unique": 0,
             "ctr": 0,
             "dwell": 0
           },
@@ -14590,11 +14599,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 1193,
-            "click": 289,
-            "unique": 840,
+            "visit": 1195,
+            "click": 290,
+            "unique": 841,
             "dwell": 26,
-            "ctr": 24.2
+            "ctr": 24.3
           },
           {
             "name": "데스크탑",
@@ -14616,9 +14625,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 1190,
-            "click": 314,
-            "unique": 837,
+            "visit": 1192,
+            "click": 315,
+            "unique": 838,
             "dwell": 27,
             "ctr": 26.4,
             "code": "KR"
@@ -14798,11 +14807,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 536,
-            "click": 144,
-            "unique": 387,
+            "visit": 538,
+            "click": 145,
+            "unique": 388,
             "dwell": 45,
-            "ctr": 26.9,
+            "ctr": 27,
             "code": "KR"
           },
           {
@@ -15011,16 +15020,16 @@
             "clicks": 43
           },
           {
-            "key": "bGTonvP",
-            "name": "온라인 강의 페이지",
+            "key": "OkhXD1v",
+            "name": "수강생 작품보기 (유튜브)",
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 25
+            "clicks": 26
           },
           {
-            "key": "OkhXD1v",
-            "name": "수강생 작품보기 (유튜브)",
+            "key": "bGTonvP",
+            "name": "온라인 강의 페이지",
             "gone": false,
             "kind": "site",
             "img": true,
@@ -15082,9 +15091,9 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 910,
-            "click": 751,
-            "unique": 715,
+            "visit": 911,
+            "click": 752,
+            "unique": 716,
             "ctr": 82.5,
             "dwell": 30
           },
@@ -15127,10 +15136,10 @@
           {
             "name": "리틀리 안에서",
             "host": "litt.ly",
-            "visit": 9,
+            "visit": 10,
             "click": 1,
             "unique": 1,
-            "ctr": 11.1,
+            "ctr": 10,
             "dwell": 5
           },
           {
@@ -15191,9 +15200,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3687,
-            "click": 988,
-            "unique": 2566,
+            "visit": 3689,
+            "click": 989,
+            "unique": 2567,
             "dwell": 28,
             "ctr": 26.8
           },
@@ -15217,9 +15226,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3778,
-            "click": 1081,
-            "unique": 2634,
+            "visit": 3780,
+            "click": 1082,
+            "unique": 2635,
             "dwell": 31,
             "ctr": 28.6,
             "code": "KR"
@@ -15399,9 +15408,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 1869,
-            "click": 503,
-            "unique": 1300,
+            "visit": 1871,
+            "click": 504,
+            "unique": 1301,
             "dwell": 46,
             "ctr": 26.9,
             "code": "KR"
@@ -15617,7 +15626,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 86
+            "clicks": 87
           },
           {
             "key": "XaZx8ky",
@@ -15683,9 +15692,9 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 2507,
-            "click": 2029,
-            "unique": 1533,
+            "visit": 2508,
+            "click": 2030,
+            "unique": 1534,
             "ctr": 80.9,
             "dwell": 28
           },
@@ -15728,10 +15737,10 @@
           {
             "name": "리틀리 안에서",
             "host": "litt.ly",
-            "visit": 23,
+            "visit": 24,
             "click": 5,
             "unique": 1,
-            "ctr": 21.7,
+            "ctr": 20.8,
             "dwell": 7
           },
           {
@@ -15801,9 +15810,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 8870,
-            "click": 2074,
-            "unique": 6374,
+            "visit": 8872,
+            "click": 2075,
+            "unique": 6375,
             "dwell": 23,
             "ctr": 23.4
           },
@@ -15827,9 +15836,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 8635,
-            "click": 2260,
-            "unique": 6121,
+            "visit": 8637,
+            "click": 2261,
+            "unique": 6122,
             "dwell": 26,
             "ctr": 26.2,
             "code": "KR"
@@ -16009,11 +16018,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 4865,
-            "click": 1155,
-            "unique": 3440,
+            "visit": 4867,
+            "click": 1156,
+            "unique": 3441,
             "dwell": 34,
-            "ctr": 23.7,
+            "ctr": 23.8,
             "code": "KR"
           },
           {
@@ -16211,7 +16220,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 289
+            "clicks": 290
           },
           {
             "key": "4rFKEfH",
@@ -16324,9 +16333,9 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 14552,
-            "click": 5520,
-            "unique": 1637,
+            "visit": 14553,
+            "click": 5521,
+            "unique": 1638,
             "ctr": 37.9,
             "dwell": 33
           },
@@ -16360,7 +16369,7 @@
           {
             "name": "리틀리 안에서",
             "host": "litt.ly",
-            "visit": 709,
+            "visit": 710,
             "click": 21,
             "unique": 2,
             "ctr": 3,
@@ -16541,9 +16550,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 11072,
-            "click": 3391,
-            "unique": 6695,
+            "visit": 11074,
+            "click": 3392,
+            "unique": 6696,
             "dwell": 23,
             "ctr": 30.6
           },
@@ -16567,9 +16576,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 22434,
-            "click": 3683,
-            "unique": 6437,
+            "visit": 22436,
+            "click": 3684,
+            "unique": 6438,
             "dwell": 30,
             "ctr": 16.4,
             "code": "KR"
@@ -16749,9 +16758,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 6859,
-            "click": 2374,
-            "unique": 3724,
+            "visit": 6861,
+            "click": 2375,
+            "unique": 3725,
             "dwell": 33,
             "ctr": 34.6,
             "code": "KR"
@@ -16975,7 +16984,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 657
+            "clicks": 658
           },
           {
             "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
@@ -17352,11 +17361,11 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 7,
-            "click": 5,
-            "unique": 5,
-            "ctr": 71.4,
-            "dwell": 28
+            "visit": 8,
+            "click": 6,
+            "unique": 6,
+            "ctr": 75,
+            "dwell": 27
           },
           {
             "name": "페이스북",
@@ -17384,26 +17393,35 @@
             "unique": 1,
             "ctr": 0,
             "dwell": 0
+          },
+          {
+            "name": "리틀리 안에서",
+            "host": "litt.ly",
+            "visit": 1,
+            "click": 0,
+            "unique": 0,
+            "ctr": 0,
+            "dwell": 0
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 16,
-            "click": 6,
-            "unique": 12,
+            "visit": 18,
+            "click": 7,
+            "unique": 13,
             "dwell": 22,
-            "ctr": 37.5
+            "ctr": 38.9
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 14,
-            "click": 6,
-            "unique": 11,
+            "visit": 16,
+            "click": 7,
+            "unique": 12,
             "dwell": 22,
-            "ctr": 42.9,
+            "ctr": 43.8,
             "code": "KR"
           },
           {
@@ -17419,11 +17437,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 7,
-            "click": 6,
-            "unique": 5,
-            "dwell": 29,
-            "ctr": 85.7,
+            "visit": 9,
+            "click": 7,
+            "unique": 6,
+            "dwell": 28,
+            "ctr": 77.8,
             "code": "KR"
           },
           {
@@ -17491,6 +17509,14 @@
             "clicks": 2
           },
           {
+            "key": "OkhXD1v",
+            "name": "수강생 작품보기 (유튜브)",
+            "gone": false,
+            "kind": "site",
+            "img": true,
+            "clicks": 2
+          },
+          {
             "key": "CBR1sRX",
             "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
             "gone": false,
@@ -17504,14 +17530,6 @@
             "gone": false,
             "kind": "chat",
             "img": false,
-            "clicks": 1
-          },
-          {
-            "key": "OkhXD1v",
-            "name": "수강생 작품보기 (유튜브)",
-            "gone": false,
-            "kind": "site",
-            "img": true,
             "clicks": 1
           },
           {
