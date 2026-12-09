@@ -113,17 +113,30 @@ def plan(orders, seen, sheets, now_ms, first):
         prev = seen.get(no) or {}
         name = prev.get('name') if prev.get('name') and not masked(prev['name']) else (o.get('orderMemberName') or '')
         tel = prev.get('tel') or o.get('_tel') or ''
-        rec = {'name': name, 'tel': tel, 'dead': dead(o), 'in': prev.get('in', False)}
+        paid = time.strftime('%m/%d', time.localtime(int(o['orderDateTime']) / 1000))
+        rec = {'name': name, 'tel': tel, 'dead': dead(o), 'in': prev.get('in', False), 'sheet': sheet, 'paid': prev.get('paid') or paid}
         gen = classify(o)[1][0]
+        rows = sheets[sheet]
+        refunded = lambda h: h <= len(rows) and '환불' in ' '.join(rows[h - 1])
+        # 같은 사람(같은 시트)의 다른 주문들 = 재주문 판단용
+        others = [v for k, v in out.items() if k != no and isinstance(v, dict) and v.get('name') == name and v.get('sheet', sheet) == sheet and v.get('in')]
         if no not in seen:
             recent = int(o['orderDateTime']) > now_ms - FIRST_DAYS * 864e5
             if not dead(o) and (recent or not first):
-                if find_row(sheets[sheet] + [r for _, r in add[sheet]], sheet, name, gen): rec['in'] = True     # 이미 손으로 적혀 있음
-                else: add[sheet].append([no, row_for(o, name, tel, sheet, sheets[sheet])]); rec['in'] = True
+                hit = find_row(rows + [r for _, r in add[sheet]], sheet, name, gen)
+                live = [h for h in hit if not refunded(h)]
+                # 감독님이 손으로 먼저 적어 둔 줄이면(이 사람의 다른 주문 기록이 없고, 환불 아닌 줄이 있음) 새로 안 쓴다.
+                # 그 밖(환불된 줄만 있음, 또는 이미 다른 주문이 있는 사람의 새 주문 = 재주문)은 맨 아래 새 줄.
+                if live and not others: rec['in'] = True
+                else: add[sheet].append([no, row_for(o, name, tel, sheet, rows)]); rec['in'] = True
         elif dead(o) and not prev.get('dead'):
-            hit = find_row(sheets[sheet], sheet, name, gen)
+            hit = [h for h in find_row(rows, sheet, name, gen) if not refunded(h)]
+            if len(hit) > 1:    # 재주문 줄이 따로 있으면: 살아 있는 다른 주문의 「결제 MM/DD」가 적힌 줄은 빼고, 이 주문 결제일이 적힌 줄을 고른다
+                keep = [h for h in hit if not any(v.get('paid') and not v.get('dead') and f"결제 {v['paid']}" in ' '.join(rows[h - 1]) for v in others)]
+                mine = [h for h in keep if f"결제 {rec['paid']}" in ' '.join(rows[h - 1])]
+                hit = mine if len(mine) == 1 else keep
             day = time.strftime('%m/%d %H:%M', time.localtime(int(o.get('_done') or now_ms) / 1000))     # 커머스API는 취소·반품 완료 시각을 준다. 셀러센터 화면에서 읽을 때는 없어서 알아챈 시각을 적는다
-            if len(hit) == 1: marks.append([sheet, hit[0], sheets[sheet][hit[0] - 1][0].strip(), f'환불 {day}', no])
+            if len(hit) == 1: marks.append([sheet, hit[0], rows[hit[0] - 1][0].strip(), f'환불 {day}', no])
             else: rec['dead'] = False; rec['환불미처리'] = len(hit)        # 줄을 하나로 못 집으면 건드리지 않고 다음에 다시 본다
         out[no] = rec
     return add, marks, out
@@ -150,12 +163,24 @@ def api_orders(cfg):
         if data is not None: h['Content-Type'] = 'application/x-www-form-urlencoded' if form else 'application/json'
         body = None if data is None else (urllib.parse.urlencode(data) if form else json.dumps(data)).encode()
         return json.loads(urllib.request.urlopen(urllib.request.Request(API + path, body, h), timeout=30).read().decode())
-    token = call('/oauth2/token', {'client_id': cfg['id'], 'timestamp': ts, 'client_secret_sign': sign, 'grant_type': 'client_credentials', 'type': 'SELF'}, form=True)['access_token']
+    tok_path = os.path.join(HOME, 'commerce_token.json')      # 토큰은 유효시간 동안 다시 쓴다(매번 새로 받지 않음)
+    try: tk = json.load(open(tok_path))
+    except (OSError, ValueError): tk = {}
+    if tk.get('exp', 0) < time.time() + 120:
+        r = call('/oauth2/token', {'client_id': cfg['id'], 'timestamp': ts, 'client_secret_sign': sign, 'grant_type': 'client_credentials', 'type': 'SELF'}, form=True)
+        tk = {'token': r['access_token'], 'exp': time.time() + int(r.get('expires_in') or 3600)}
+        fd = os.open(tok_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, 'w') as f: json.dump(tk, f)
+    token = tk['token']
     cur_path = os.path.join(HOME, 'students_cursor')
     iso = lambda t: time.strftime('%Y-%m-%dT%H:%M:%S.000+09:00', time.localtime(t))
     start = float(open(cur_path).read()) if os.path.exists(cur_path) else time.time() - 86400
-    end = min(time.time() - 5, start + 86400)
-    got = call('/pay-order/seller/product-orders/last-changed-statuses?' + urllib.parse.urlencode({'lastChangedFrom': iso(start), 'lastChangedTo': iso(end)}), token=token)
+    end = min(int(time.time()) - 5, start + 86400)
+    if end - start < 2: return [], (cur_path, start)      # 바로 앞에서 본 구간이면 건너뛴다(구간 시작=끝이면 네이버가 400으로 거절)
+    try: got = call('/pay-order/seller/product-orders/last-changed-statuses?' + urllib.parse.urlencode({'lastChangedFrom': iso(start), 'lastChangedTo': iso(end)}), token=token)
+    except urllib.error.HTTPError as e:
+        if e.code == 401: os.remove(tok_path)      # 토큰이 일찍 끊겼으면 다음 번에 새로 받는다
+        raise
     ids = list({x['productOrderId'] for x in (got.get('data') or {}).get('lastChangeStatuses') or []})[:300]
     rows = [api_row(d) for d in (call('/pay-order/seller/product-orders/query', {'productOrderIds': ids}, token)['data'] if ids else [])]
     return rows, (cur_path, end if not (got.get('data') or {}).get('more') else start)      # 300건을 넘겨 잘렸으면 다음에 같은 구간을 다시 본다
@@ -215,6 +240,21 @@ def selftest():
     # 다음 번: 같은 주문은 다시 안 넣고, 환불되면 그 줄에 표시
     M2 = M + [add['MASTER'][0][1]]
     add2, marks2, seen2 = plan([o(productOrderStatus='RETURNED', claimStatus='RETURN_DONE', orderMemberName='홍*동')], seen, dict(S, MASTER=M2), now, False)
+    # 재주문 먼저 → 환불 나중: 옛 줄에 환불 표시, 재주문은 새 줄
+    P = [['이름', '연락처', '반구분', '환불', '보충'], ['배셋', '1', '1기', '', '']]
+    pro = lambda **k: o(**dict(dict(productNo='13725425855', productOptionContents='수강요일 선택: 평일반 (목 19:30-22:30)', orderMemberName='배셋'), **k))
+    S2 = dict(S, BASIC=P)
+    a1, m1, s1 = plan([pro(productOrderNo='a', orderDateTime=str(now - 5 * 86400000))], {}, S2, now, False)
+    assert not a1['BASIC'] and not m1, '손으로 적힌 줄의 첫 주문은 새로 안 쓴다'
+    a2, _m, s2 = plan([pro(productOrderNo='b')], s1, S2, now, False)
+    assert len(a2['BASIC']) == 1, '이미 주문이 있는 사람이 또 주문하면(재주문) 새 줄'
+    P2 = P + [a2['BASIC'][0][1]]
+    _a, m3, _s = plan([pro(productOrderNo='a', orderDateTime=str(now - 5 * 86400000), productOrderStatus='RETURNED', claimStatus='RETURN_DONE')], s2, dict(S, BASIC=P2), now, False)
+    assert [m[1] for m in m3] == [2], '환불 표시는 옛 줄(2행)에만, 재주문 줄은 그대로'
+    # 환불 먼저 → 재주문 나중: 환불 줄은 두고 새 줄
+    P3 = [P[0], ['배셋', '1', '1기', '환불', '환불 12/07 20:49']]
+    a4, m4, _s = plan([pro(productOrderNo='c')], {}, dict(S, BASIC=P3), now, False)
+    assert len(a4['BASIC']) == 1 and not m4, '환불된 줄만 있는 사람의 새 주문은 새 줄'
     assert not add2['MASTER'] and marks2 == [['MASTER', 4, '홍길동', '환불 ' + time.strftime('%m/%d %H:%M', time.localtime(now / 1000)), '1']] and seen2['1']['dead']
     print('자체 검사 통과')
 
@@ -241,9 +281,11 @@ def main():
         except (OSError, urllib.error.URLError) as e: raise SystemExit(f'어사이드가 꺼져 있어 건너뜀: {e}')
         if not orders: raise SystemExit('주문 0건 — 이상해서 아무것도 하지 않음')
     uniq = list({o['productOrderNo']: o for o in orders}.values())
+    if cursor and not uniq and not dry:      # 바뀐 주문이 없으면 시트를 읽지 않고 「여기까지 봤다」만 옮긴다(자주 돌려도 가볍게)
+        open(cursor[0], 'w').write(str(cursor[1])); return
     sheets = {k: post(k, {'action': 'read'})['rows'] for k in WEBAPP}
     add, marks, out = plan(uniq, seen, sheets, time.time() * 1000, first=not seen)
-    hide = lambda n: n[:1] + '○' * (len(n) - 1)
+    hide = lambda n: n      # 12/9 정환님 「왜 이름이 안 보임」 → 기록에 전체 이름(비서실장 피바 탭에서 봄)
     print(time.strftime('%Y-%m-%d %H:%M'), '주문', len(uniq), '· 새 줄', {k: len(v) for k, v in add.items()}, '· 환불 표시', len(marks), '(미리보기)' if dry else '')
     for k, v in add.items():
         for no, r in v: print('  +', k, [hide(r[0]), '연락처 있음' if r[1] else '연락처 없음'] + r[2:])
