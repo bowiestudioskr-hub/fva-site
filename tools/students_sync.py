@@ -9,7 +9,7 @@
 로컬(students_seen.json)에 기억해 둔다. 자동으로 넣은 줄은 보충/특이사항 칸에 「* 자동입력, 결제 MM/DD」를 적는다(확인할 것이 있으면 뒤에 덧붙인다).
 """
 import asyncio, json, os, re, sys, time, urllib.request
-HOME = os.path.expanduser('~/Library/Application Support/fva')
+HOME = os.environ.get('FVA_HOME') or os.path.expanduser('~/Library/Application Support/fva')     # 서버에서는 FVA_HOME 으로 폴더를 정한다
 WEBAPP = {   # 시트마다 묶어 둔 스크립트(자기 시트 하나만 접근). 소스: tools/students-script/
     'MASTER': 'https://script.google.com/macros/s/AKfycbx-GST6MTdzwjBrRZwoB2UmQkBNJj-3v7dIVUoEZTl7LIwfXdeZFBP1ytDWHXwW1sz-bA/exec',
     'BASIC': 'https://script.google.com/macros/s/AKfycbxV6cUZwiSQMibwlxRw9AwZI95laNUyg0i4QwxblTFUj9AxXx5MGZHf2P948ngYpyM/exec',
@@ -122,11 +122,43 @@ def plan(orders, seen, sheets, now_ms, first):
                 else: add[sheet].append([no, row_for(o, name, tel, sheet, sheets[sheet])]); rec['in'] = True
         elif dead(o) and not prev.get('dead'):
             hit = find_row(sheets[sheet], sheet, name, gen)
-            day = time.strftime('%m/%d %H:%M', time.localtime(now_ms / 1000))     # 스마트스토어에 환불 시각이 안 남아 알아챈 시각을 적는다(1분마다 돌아 거의 같다)
+            day = time.strftime('%m/%d %H:%M', time.localtime(int(o.get('_done') or now_ms) / 1000))     # 커머스API는 취소·반품 완료 시각을 준다. 셀러센터 화면에서 읽을 때는 없어서 알아챈 시각을 적는다
             if len(hit) == 1: marks.append([sheet, hit[0], sheets[sheet][hit[0] - 1][0].strip(), f'환불 {day}', no])
             else: rec['dead'] = False; rec['환불미처리'] = len(hit)        # 줄을 하나로 못 집으면 건드리지 않고 다음에 다시 본다
         out[no] = rec
     return add, marks, out
+
+def api_row(d):
+    """커머스API 「상품 주문 상세 내역 조회」 한 건 → 셀러센터 화면에서 읽던 것과 같은 모양."""
+    o, p = d.get('order') or {}, d.get('productOrder') or {}
+    ms = lambda t: str(int(time.mktime(time.strptime(t[:19], '%Y-%m-%dT%H:%M:%S')) * 1000)) if t else '0'     # 서버 시간대는 한국(Asia/Seoul)으로 맞춘다
+    done = (d.get('cancel') or {}).get('cancelCompletedDate') or (d.get('return') or {}).get('returnCompletedDate') or ''
+    return {'orderDateTime': ms(o.get('paymentDate') or o.get('orderDate')), 'orderMemberName': o.get('ordererName') or '', 'orderNo': o.get('orderId'),
+            'productNo': str(p.get('productId') or ''), 'productOrderNo': str(p.get('productOrderId') or ''), 'productOptionContents': p.get('productOption') or '',
+            'productOrderStatus': p.get('productOrderStatus'), 'claimStatus': p.get('claimStatus'), 'productName': p.get('productName') or '',
+            '_tel': re.sub(r'\D', '', o.get('ordererTel') or ''), '_done': ms(done) if done else ''}
+
+def api_orders(cfg):
+    """커머스API로 「마지막으로 본 뒤 바뀐 주문」만 읽는다. cfg = {id, secret}. 어디까지 봤는지는 students_cursor 에 적는다.
+    ponytail: 한 번에 24시간·300건까지만 본다. 하루 넘게 서버가 멈췄다 켜지면 여러 번 돌면서 따라잡는다(2분마다 도니 금방)."""
+    import base64, bcrypt, urllib.parse
+    API = 'https://api.commerce.naver.com/external/v1'
+    ts = str(int(time.time() * 1000))
+    sign = base64.b64encode(bcrypt.hashpw(f"{cfg['id']}_{ts}".encode(), cfg['secret'].encode())).decode()
+    def call(path, data=None, token=None, form=False):
+        h = {'Authorization': 'Bearer ' + token} if token else {}
+        if data is not None: h['Content-Type'] = 'application/x-www-form-urlencoded' if form else 'application/json'
+        body = None if data is None else (urllib.parse.urlencode(data) if form else json.dumps(data)).encode()
+        return json.loads(urllib.request.urlopen(urllib.request.Request(API + path, body, h), timeout=30).read().decode())
+    token = call('/oauth2/token', {'client_id': cfg['id'], 'timestamp': ts, 'client_secret_sign': sign, 'grant_type': 'client_credentials', 'type': 'SELF'}, form=True)['access_token']
+    cur_path = os.path.join(HOME, 'students_cursor')
+    iso = lambda t: time.strftime('%Y-%m-%dT%H:%M:%S.000+09:00', time.localtime(t))
+    start = float(open(cur_path).read()) if os.path.exists(cur_path) else time.time() - 86400
+    end = min(time.time() - 5, start + 86400)
+    got = call('/pay-order/seller/product-orders/last-changed-statuses?' + urllib.parse.urlencode({'lastChangedFrom': iso(start), 'lastChangedTo': iso(end)}), token=token)
+    ids = list({x['productOrderId'] for x in (got.get('data') or {}).get('lastChangeStatuses') or []})[:300]
+    rows = [api_row(d) for d in (call('/pay-order/seller/product-orders/query', {'productOrderIds': ids}, token)['data'] if ids else [])]
+    return rows, (cur_path, end if not (got.get('data') or {}).get('more') else start)      # 300건을 넘겨 잘렸으면 다음에 같은 구간을 다시 본다
 
 async def cdp(jobs):
     """뒤 탭을 하나 열어 jobs(각각 js 문자열을 받아 결과를 돌려주는 호출)를 차례로 실행."""
@@ -167,6 +199,10 @@ def selftest():
     assert classify(o(productNo='9069552448', productName='피바 아카데미 9기 수강권', productOptionContents='수강기간 선택: 1개월권 (4회) / 수강요일 선택: 토요일 점심반 (13:00-15:00)')) == ('MASTER', ['9기', '토요일 점심반 (13:00-15:00)', '1개월권 (4회)'])
     assert classify(o(productOrderStatus='RETURNED', claimStatus='RETURN_DONE'))[0] == '취소·환불'
     assert same('송수빈(홍길동)', '홍길동') and same('송수빈(홍길동)', '송*빈') and same('홍길동', '홍*동') and not same('홍길동', '홍*순') and not same('홍길동전', '홍*동') and same(' 홍길동 ', '홍길동')
+    r = api_row({'order': {'paymentDate': '2026-11-24T15:10:17.0+09:00', 'ordererName': '홍길동', 'ordererTel': '010-1234-5678', 'orderId': '9'},
+                 'productOrder': {'productId': 13725425855, 'productOrderId': '1', 'productOption': '수강요일 선택: 평일반 (목 19:30-22:30)', 'productOrderStatus': 'CANCELED', 'claimStatus': 'ADMIN_CANCEL_DONE'},
+                 'cancel': {'cancelCompletedDate': '2026-12-08T18:10:00.0+09:00'}})
+    assert sheet_of(dict(r, productOrderStatus='PAYED', claimStatus=None)) == 'BASIC' and dead(r) and r['_tel'] == '01012345678' and time.strftime('%m/%d %H:%M', time.localtime(int(r['_done']) / 1000)) == '12/08 18:10'
     M = [['이름', '연락처', '반구분', '등록기간', '추가 연장', '보충'], ['김하나', '1', '21기 금요일 19시반', '3개월 풀코스', '', ''], ['홍길동', '1', '20기 수요일 19시반', '2개월', '', '']]
     B = [['이름', '연락처', '반구분', '환불', '보충'], ['이둘', '1', '2기 목요일', '', '']]
     assert row_for(o(), '홍길동', '010-1', 'MASTER', M) == ['홍길동', '010-1', '21기 금요일 19시반', '3개월 풀코스', '', '* 자동입력, 결제 12/08']
@@ -197,9 +233,13 @@ def main():
         tels = (await run(JS_PHONE % json.dumps(need)) or {}) if need else {}
         for o in rows: o['_tel'] = tels.get(o['productOrderNo']) or ''
         return rows
-    try: orders = asyncio.run(cdp(jobs))
-    except (OSError, urllib.error.URLError) as e: raise SystemExit(f'어사이드가 꺼져 있어 건너뜀: {e}')
-    if not orders: raise SystemExit('주문 0건 — 이상해서 아무것도 하지 않음')
+    api_path, cursor = os.path.join(HOME, 'commerce_api.json'), None
+    if os.path.exists(api_path):                                   # 커머스API 열쇠가 있으면 브라우저 없이 읽는다
+        orders, cursor = api_orders(json.load(open(api_path)))
+    else:
+        try: orders = asyncio.run(cdp(jobs))
+        except (OSError, urllib.error.URLError) as e: raise SystemExit(f'어사이드가 꺼져 있어 건너뜀: {e}')
+        if not orders: raise SystemExit('주문 0건 — 이상해서 아무것도 하지 않음')
     uniq = list({o['productOrderNo']: o for o in orders}.values())
     sheets = {k: post(k, {'action': 'read'})['rows'] for k in WEBAPP}
     add, marks, out = plan(uniq, seen, sheets, time.time() * 1000, first=not seen)
@@ -220,5 +260,6 @@ def main():
         except SystemExit as e: print('  색칠 실패', e)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, 'w') as f: json.dump(out, f, ensure_ascii=False)
+    if cursor: open(cursor[0], 'w').write(str(cursor[1]))      # 시트에 다 반영한 뒤에만 「여기까지 봤다」를 옮긴다
 
 if __name__ == '__main__': main()
