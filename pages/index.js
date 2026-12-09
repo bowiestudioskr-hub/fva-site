@@ -207,7 +207,7 @@ module.exports = ({ PUBL, REVIEWS, KAKAO, SITE, read }) => [
       <p class="also-lede">영상 공모전 5연속 수상. 수강생 팀이 만든 작품이 실제로 상을 받고 있습니다.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="/works.html">수강생 작품 보기</a>
-        <a class="btn-ghost" href="${REVIEWS}" target="_blank" rel="noopener">수강 후기 134건</a>
+        <a class="btn-ghost" href="${REVIEWS}" target="_blank" rel="noopener">수강 후기 155건</a>
       </div>
     </div>
   </section>

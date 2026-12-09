@@ -19,6 +19,26 @@ const RC = require(path.join(SITE, 'js/review-card.js'));
 const START = '<!-- BUILD:REVIEWS — tools/build_reviews.js 가 채운다. 손으로 고치지 말 것 -->';
 const END = '<!-- /BUILD:REVIEWS -->';
 
+// 후기 수·평균 평점이 글자로 박힌 곳(제목·검색 설명·구글 구조화 데이터·버튼 문구)을 reviews.json 에 맞춘다.
+// 12/10 자동 연동이 155건을 올렸는데 제목·버튼은 134건으로 남아 있었다.
+const COUNT_FILES = ['reviews.html', 'index.html', 'online.html', 'pages/_home.html', 'pages/index.js'];
+function syncCounts(reviews) {
+  const n = reviews.length;
+  const avg = (reviews.reduce((a, r) => a + Number(r.score ?? r.rating ?? 5), 0) / n).toFixed(2);
+  for (const f of COUNT_FILES) {
+    const file = path.join(SITE, f);
+    if (!fs.existsSync(file)) continue;
+    const before = fs.readFileSync(file, 'utf8');
+    const after = before
+      .replace(/(후기 )\d{2,4}(건)/g, `$1${n}$2`)
+      .replace(/("reviewCount": ?)\d+/g, `$1${n}`)
+      .replace(/(평점 (?:평균 )?)\d\.\d\d/g, `$1${avg}`)
+      .replace(/("ratingValue": ?)\d\.\d\d\b/g, `$1${avg}`)        // 전체 평균(소수 둘째 자리)만 — 후기 하나하나는 5.0
+      .replace(/<b>\d\.\d\d<\/b>(<span>／ 5\.0)/g, `<b>${avg}</b>$1`);
+    if (after !== before) { fs.writeFileSync(file, after); console.log(`  ✓ ${f} — 후기 ${n}건 · 평점 ${avg}`); }
+  }
+}
+
 function build() {
   const reviews = JSON.parse(fs.readFileSync(path.join(SITE, 'assets/data/reviews.json'), 'utf8'));
   const file = path.join(SITE, 'reviews.html');
@@ -45,6 +65,7 @@ function build() {
 
   fs.writeFileSync(file, html);
 
+  syncCounts(reviews);
   const withPhoto = reviews.filter(r => r.photo).length;
   console.log(`  ✓ reviews.html — 후기 ${reviews.length}건 정적 렌더 (사진 ${withPhoto}건)`);
   return reviews.length;

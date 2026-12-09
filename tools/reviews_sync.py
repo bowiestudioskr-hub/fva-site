@@ -174,8 +174,9 @@ def main():
     html = open(os.path.join(CLONE, 'reviews.html'), encoding='utf-8').read()
     assert len(json.load(open(path, encoding='utf-8'))) == len(old) + len(new)
     assert html.count('class="card"') == len(out), '정적 카드 수가 후기 수와 다름'
+    assert f'후기 {len(out)}건' in html, '제목의 후기 수가 안 바뀜'
     assert all(r['reviewer'] in html for r in new)
-    git('add', 'assets/data/reviews.json', 'reviews.html')
+    git('add', '-u')   # reviews.json·reviews.html + 후기 수가 박힌 페이지들(build_reviews.js syncCounts)
     git('-c', 'user.name=fva-bot', '-c', 'user.email=bowiestudios.kr@gmail.com', 'commit', '-q', '-m',
         f'후기 {len(new)}건 자동 추가 (총 {len(out)}건)')
     git('push', '-q', 'origin', 'HEAD:main', token=token)
