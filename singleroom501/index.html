@@ -645,7 +645,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '08-30 21:10';</script>
+<script>window.__BUILD = '12-10 02:35';</script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
    ⚠ 연락처는 서버에서 이미 가려서 온다. 여기서 원본을 다루지 않는다. */
@@ -973,6 +973,20 @@ $('next').onclick = () => shift(1);
 $('now').onclick = () => loadCal(Math.floor(TODAY / 10000), Math.floor(TODAY / 100) % 100);
 
 /* ── 목록 ─────────────────────────────────────────────── */
+
+/* 12/10: 서버 캐시(최대 5분 남짓) 때문에 방금 취소한 예약이 그대로 보였다.
+   캐시본을 먼저 보여 주고, 뒤에서 스페이스클라우드를 직접 다시 읽어 덮는다.
+   앱으로 돌아올 때도 한 번(1분에 한 번까지). */
+let 마지막새로 = 0;
+function 새로읽기() {
+  if (Date.now() - 마지막새로 < 60e3) return;
+  마지막새로 = Date.now();
+  const y = curY, m = curM;
+  fetch(feed('fresh=1&t=' + Date.now())).then(r => r.json()).then(v => { if (v && v.ok) render(v); }).catch(() => {});
+  if (y) fetch(feed(`cal=${y}-${String(m).padStart(2, '0')}&fresh=1`)).then(r => r.json())
+    .then(d => { if (d && d.ok && curY === y && curM === m) { cal = d; renderCal(); } }).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && KEY) 새로읽기(); });
 const stat = (label, color, value, unit) => `<div class="stat">
   <div class="lb" style="color:${color}"><i></i>${label}</div>
   <div class="vl">${value}${unit ? `<span>${unit}</span>` : ''}</div></div>`;
@@ -1262,7 +1276,7 @@ else {
   renderGuest();
   fetch(feed('t=' + Date.now()))
   .then(r => r.json())
-  .then(d => { if (d.열쇠필요) { try { localStorage.removeItem(KEYNAME); } catch {} return askKey('비밀번호가 틀렸습니다.'); } render(d); })
+  .then(d => { if (d.열쇠필요) { try { localStorage.removeItem(KEYNAME); } catch {} return askKey('비밀번호가 틀렸습니다.'); } render(d); 새로읽기(); })
   .catch(() => {
     $('alarm').innerHTML =
       `<div class="warnbox"><b>연결하지 못했습니다.</b><br>
