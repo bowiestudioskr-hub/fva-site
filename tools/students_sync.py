@@ -258,6 +258,28 @@ def selftest():
     assert not add2['MASTER'] and marks2 == [['MASTER', 4, '홍길동', '환불 ' + time.strftime('%m/%d %H:%M', time.localtime(now / 1000)), '1']] and seen2['1']['dead']
     print('자체 검사 통과')
 
+def sms_after(add, orders, seen, first_row):
+    """명단에 새로 들어간 주문에 구매 안내 문자(tools/purchase_sms.py). 실제로 보내면 그 줄 메모 칸에 「문자 보냄」을 덧붙인다."""
+    import purchase_sms as ps
+    if not os.path.exists(os.path.join(HOME, 'solapi.json')): return
+    by = {o['productOrderNo']: o for o in orders}
+    new, rowno = [], {}
+    for k, v in add.items():
+        for i, (no, r) in enumerate(v):
+            o = by.get(no)
+            if not o or k not in ps.COURSE: continue
+            _, (gen, cls, _c) = classify(o)
+            new.append({'no': no, 'sheet': k, 'gen': gen, 'cls': cls, 'name': r[0], 'tel': re.sub(r'\D', '', o.get('_tel') or str(r[1]))})
+            if first_row.get(k): rowno[no] = (k, first_row[k] + i, r[0], len(r))
+    queued = os.path.exists(os.path.join(HOME, 'purchase_sms_queue.json')) and json.load(open(os.path.join(HOME, 'purchase_sms_queue.json')))
+    if not new and not queued: return
+    sched = post('MASTER', {'action': 'schedule'})['rows']
+    for no, live in ps.run(new, sched, lambda n: not (seen.get(n) or {}).get('dead')):
+        if live and no in rowno:
+            k, row, name, width = rowno[no]
+            try: post(k, {'action': 'mark', 'row': row, 'col': width, 'name': name, 'value': '문자 보냄 ' + time.strftime('%m/%d %H:%M')})
+            except SystemExit as e: print('  문자 표시 실패', e)
+
 def main():
     if '--selftest' in sys.argv: return selftest()
     dry = '--dry' in sys.argv
@@ -291,8 +313,11 @@ def main():
         for no, r in v: print('  +', k, [hide(r[0]), '연락처 있음' if r[1] else '연락처 없음'] + r[2:])
     for m in marks: print('  환불', m[0], f'{m[1]}번째 줄', hide(m[2]), m[3])
     if dry: return
+    first_row = {}
     for k, v in add.items():
-        if v: post(k, {'action': 'append', 'rows': [r for _, r in v]})
+        if v: first_row[k] = post(k, {'action': 'append', 'rows': [r for _, r in v]}).get('첫줄')
+    try: sms_after(add, uniq, out, first_row)          # 구매 안내 문자(12/10). 실패해도 명단 일은 막지 않는다
+    except Exception as e: print('  구매 문자 오류', str(e)[:200])
     for sheet, row, name, value, no in marks:
         c = REFUND_COL[sheet]; cur = sheets[sheet][row - 1]
         # 환불 칸은 드롭다운이라 기존 값 「환불」로만 맞춘다(이미 뭔가 적혀 있으면 그대로 둔다). 언제 환불인지는 보충/특이사항 칸에.
