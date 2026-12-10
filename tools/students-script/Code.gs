@@ -81,6 +81,19 @@ function doPost(e) {
     }
     /* 개강 일정 탭(12/10) — 구매 문자가 옵션별 개강 일시·장소를 여기서 읽는다.
        없을 때만 만들고 처음 줄들을 채운다. 이미 있으면 사람이 적은 값을 절대 덮지 않고 읽기만 한다. */
+    /* 개강 일정 탭 통째로 고쳐 쓰기 — 지금 내용이 expect 와 글자 하나까지 같을 때만(사람이 그새 고쳤으면 안 건드림). */
+    if (b.action === 'schedule_set') {
+      const t = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('개강 일정');
+      if (!t) return json({ ok: false, 오류: '개강 일정 탭 없음' });
+      if (JSON.stringify(t.getDataRange().getDisplayValues()) !== JSON.stringify(b.expect)) return json({ ok: false, 오류: '탭 내용이 그새 바뀜 — 건드리지 않음' });
+      const vals = b.rows.map(function (r) { return r.map(function (v) { return String(v == null ? '' : v); }); });
+      const old = t.getDataRange();
+      t.getRange(2, 1, Math.max(old.getNumRows() - 1, 1), old.getNumColumns()).clearContent();
+      t.getRange(1, 1, vals.length, vals[0].length).setNumberFormat('@').setValues(vals);
+      SpreadsheetApp.flush();
+      return json({ ok: true, rows: t.getDataRange().getDisplayValues() });
+    }
+
     if (b.action === 'schedule') {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       let t = ss.getSheetByName('개강 일정'), 새로 = false;
