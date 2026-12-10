@@ -90,10 +90,13 @@ function doPost(e) {
         t.getRange(1, 1, vals.length, vals[0].length).setNumberFormat('@').setValues(vals);
         t.getRange(1, 1, 1, vals[0].length).setFontWeight('bold').setBackground('#EEF3EE');
         t.setFrozenRows(1);
-        [150, 230, 170, 260, 220].forEach(function (w, i) { if (i < vals[0].length) t.setColumnWidth(i + 1, w); });
+        [150, 230, 280, 260, 220].forEach(function (w, i) { if (i < vals[0].length) t.setColumnWidth(i + 1, w); });
         SpreadsheetApp.flush();
       }
       if (!t) return json({ ok: false, 오류: '개강 일정 탭 없음' });
+      /* 다른 명단 탭처럼 제목 줄에 필터를 건다(12/10 정환님 요청). 이미 있으면 그대로 둔다. */
+      if (!t.getFilter()) { t.getRange(1, 1, Math.max(t.getMaxRows(), 2), t.getLastColumn()).createFilter(); SpreadsheetApp.flush(); }
+      if (t.getColumnWidth(3) < 280) t.setColumnWidth(3, 280);
       return json({ ok: true, 새로: 새로, gid: t.getSheetId(), url: ss.getUrl() + '#gid=' + t.getSheetId(), rows: t.getDataRange().getDisplayValues() });
     }
 
