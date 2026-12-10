@@ -32,7 +32,7 @@ def when_text(s):
 
 def body(row):
     return ('안녕하세요 FVA아카데미 입니다!\n'
-            f'{row[1].strip()} 수강 신청이 확인되었습니다.\n\n'
+            f"{('베이직 클래스 ' if row[0].strip() == '베이직' else '') + row[1].strip()} 수강 신청이 확인되었습니다.\n\n"
             f'개강 일정 : {when_text(row[2])}\n'
             f'장소 : {row[3].strip()}\n\n'
             "문의사항은 카카오채널 '피바아카데미'로 부탁드립니다.")
@@ -179,6 +179,8 @@ def selftest():
     assert match(S, 'MASTER', '21기', '금요일 저녁반 (19:00-21:00)')[1] == '21기 금요일 저녁반'
     assert match(S, 'MASTER', '20기', '금요일 저녁반 (19:00-21:00)') is None
     assert match(S, 'PRO', '', '')[1] == 'PROFESSIONAL CLASS'
+    assert match(S + [['베이직', '평일반', '2026-12-17 19:30', '연희', '']], 'BASIC', '', '평일반 (목 19:30-22:30)')[1] == '평일반'
+    assert '베이직 클래스 평일반 수강' in body(['베이직', '평일반', '2026-12-17 19:30', '연희', ''])
     assert when_text('2027-01-08 19:00') == '2027년 1월 8일(금) 19시' and when_text('2026-12-19 09:30') == '2026년 12월 19일(토) 9시 30분'
     out = []
     snd = lambda to, t, s='': out.append((to, t))
