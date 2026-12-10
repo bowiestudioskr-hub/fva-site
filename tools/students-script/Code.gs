@@ -79,6 +79,24 @@ function doPost(e) {
       if (c.getDisplayValue().indexOf(b.value) < 0) return json({ ok: false, 오류: '쓴 값이 남지 않음' });
       return json({ ok: true });
     }
+    /* 개강 일정 탭(12/10) — 구매 문자가 옵션별 개강 일시·장소를 여기서 읽는다.
+       없을 때만 만들고 처음 줄들을 채운다. 이미 있으면 사람이 적은 값을 절대 덮지 않고 읽기만 한다. */
+    if (b.action === 'schedule') {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let t = ss.getSheetByName('개강 일정'), 새로 = false;
+      if (!t && b.rows && b.rows.length) {
+        t = ss.insertSheet('개강 일정'); 새로 = true;
+        const vals = b.rows.map(function (r) { return r.map(function (v) { return String(v == null ? '' : v); }); });
+        t.getRange(1, 1, vals.length, vals[0].length).setNumberFormat('@').setValues(vals);
+        t.getRange(1, 1, 1, vals[0].length).setFontWeight('bold').setBackground('#EEF3EE');
+        t.setFrozenRows(1);
+        [150, 230, 170, 260, 220].forEach(function (w, i) { if (i < vals[0].length) t.setColumnWidth(i + 1, w); });
+        SpreadsheetApp.flush();
+      }
+      if (!t) return json({ ok: false, 오류: '개강 일정 탭 없음' });
+      return json({ ok: true, 새로: 새로, gid: t.getSheetId(), url: ss.getUrl() + '#gid=' + t.getSheetId(), rows: t.getDataRange().getDisplayValues() });
+    }
+
     if (b.action === 'paint') {    // 환불한 사람 줄 전체에 바탕색 — 줄의 이름이 같을 때만
       const row = Number(b.row);
       if (!(row > 1) || !/^#[0-9A-Fa-f]{6}$/.test(String(b.color))) return json({ ok: false, 오류: '줄·색 형식' });
