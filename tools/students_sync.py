@@ -303,6 +303,16 @@ def main():
         except (OSError, urllib.error.URLError) as e: raise SystemExit(f'어사이드가 꺼져 있어 건너뜀: {e}')
         if not orders: raise SystemExit('주문 0건 — 이상해서 아무것도 하지 않음')
     uniq = list({o['productOrderNo']: o for o in orders}.values())
+    if not dry and os.path.exists(os.path.join(HOME, 'purchase_sms_log.json')):
+        try: import purchase_sms; purchase_sms.check()          # 보낸 구매 문자의 최종 결과 → 건마다 확인 메일(12/10)
+        except Exception as e: print('  구매 문자 확인 오류', str(e)[:200])
+    if not dry and os.path.exists(os.path.join(HOME, 'solapi.json')) and time.localtime().tm_hour >= 9:
+        try:
+            import purchase_sms
+            if purchase_sms.load('schedule_audit.json', {}).get('day') != time.strftime('%Y-%m-%d'):     # 개강 일정 탭 하루 한 번 점검(12/10)
+                st = purchase_sms.audit(post('MASTER', {'action': 'schedule'})['rows'])
+                print('  개강 일정 점검', len(st.get('probs', [])), '건 확인 필요')
+        except Exception as e: print('  개강 일정 점검 오류', str(e)[:200])
     if cursor and not uniq and not dry:      # 바뀐 주문이 없으면 시트를 읽지 않고 「여기까지 봤다」만 옮긴다(자주 돌려도 가볍게)
         open(cursor[0], 'w').write(str(cursor[1])); return
     sheets = {k: post(k, {'action': 'read'})['rows'] for k in WEBAPP}

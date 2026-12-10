@@ -46,6 +46,75 @@ def send(to, text, subject='FVA아카데미 개강 안내'):
     r = urllib.request.urlopen(urllib.request.Request('https://api.solapi.com/messages/v4/send', json.dumps({'message': msg}).encode(), h), timeout=30)
     return json.loads(r.read())
 
+MAIL_URL = 'https://script.google.com/macros/s/AKfycbxWKkz5rS112O8ePWYgFqEl9S5Cb-gZjLcxS3eTpnhzloGA2dtr3rN00rOso-0Mwo0/exec'   # 501 스크립트의 메일 통로(같은 피바 계정, 받는 주소 고정)
+
+def mail(subject, text):
+    k = open(os.path.join(HOME, 'oh501_admin_key')).read().strip()
+    r = urllib.request.urlopen(urllib.request.Request(MAIL_URL, json.dumps({'install': k, 'fvamail': 1, 'subject': subject, 'body': text}).encode(), {'Content-Type': 'text/plain'}), timeout=60)
+    res = json.loads(r.read())
+    if not res.get('ok'): raise RuntimeError('메일 실패: ' + str(res)[:150])
+
+def status_of(mid):
+    """솔라피에서 메시지 하나의 지금 상태 → (코드, 이유). 4000 = 수신 완료, 2000·3000 = 아직 가는 중."""
+    C = json.load(open(os.path.join(HOME, 'solapi.json')))
+    date = datetime.datetime.now(datetime.timezone.utc).isoformat(); salt = uuid.uuid4().hex
+    sig = hmac.new(C['secret'].encode(), (date + salt).encode(), hashlib.sha256).hexdigest()
+    h = {'Authorization': f"HMAC-SHA256 apiKey={C['key']}, date={date}, salt={salt}, signature={sig}"}
+    d = json.loads(urllib.request.urlopen(urllib.request.Request('https://api.solapi.com/messages/v4/list?messageId=' + mid, None, h), timeout=30).read())
+    m = next(iter((d.get('messageList') or {}).values()), {})
+    return str(m.get('statusCode') or ''), m.get('reason') or m.get('statusMessage') or ''
+
+def check(now=None, look=status_of, mailer=mail):
+    """보낸 문자의 최종 결과를 확인해 건마다 메일 1통. 501 안내 확인 메일과 같은 방식. 기록은 purchase_sms_log.json(비서실장 피바 탭이 읽음)."""
+    now = now or time.time()
+    log = load('purchase_sms_log.json', [])
+    changed = False
+    for e in log:
+        if e.get('mailed') or not e.get('mid'): continue
+        try: code, why = look(e['mid'])
+        except Exception as x: print('  문자 결과 확인 실패', str(x)[:120]); continue
+        late = now - e['t'] > 1800
+        if code in ('2000', '3000', '') and not late: continue
+        e['status'] = '수신 완료' if code == '4000' else ('결과 안 나옴(30분)' if code in ('2000', '3000', '') else f'실패 {code} {why}'.strip())
+        head = '✅' if code == '4000' else '⚠️'
+        try:
+            mailer(f"[피바 구매 문자] {head} {e['name']} · {e['ban']} · {e['status']}",
+                   f"받는 사람 : {e['name']} {e['tel']}\n반 : {e['ban']}\n개강 : {e['when']}\n보낸 시각 : {e['at']}\n결과 : {e['status']}" + ('' if e['live'] else '\n\n(시험 모드 — 실제로는 정환님 번호로 감)') + '\n\n보낸 내용\n' + e['text'])
+            e['mailed'] = True
+        except Exception as x: print('  확인 메일 실패', str(x)[:120])
+        changed = True
+    if changed: save('purchase_sms_log.json', log[-200:])
+
+def audit(sched, now=None, mailer=None):
+    """「개강 일정」 탭 하루 한 번 점검(12/10 정환님 「엑셀도 주기적으로 체크」). 문제나 바뀐 내용이 있으면 메일 1통.
+    ponytail: 스토어에서 지금 파는 반 목록과 맞춰 보진 못한다(커머스API 열쇠에 상품 읽기 권한 없음). 권한 추가하면 그때 비교."""
+    mailer = mailer or mail
+    now = now or time.time(); today = time.strftime('%Y-%m-%d', time.localtime(now))
+    st = load('schedule_audit.json', {})
+    if st.get('day') == today: return st
+    rows = [r + [''] * 5 for r in sched[1:] if any(c.strip() for c in r)]
+    probs = []
+    for r in rows:
+        name = f"{r[0].strip()} {r[1].strip()}".strip()
+        m = re.match(r'\s*(\d{4})-(\d{1,2})-(\d{1,2})', r[2])
+        if not r[1].strip() or not r[0].strip() in COURSE.values(): probs.append(f'{name}: 과정·반 칸 확인(과정은 마스터/베이직/프로)')
+        elif not when_text(r[2]): probs.append(f'{name}: 개강 일시 형식이 「2027-01-08 19:00」 꼴이 아님 → 이 반 결제는 문자가 안 나감')
+        elif not r[3].strip(): probs.append(f'{name}: 장소가 비어 있음 → 이 반 결제는 문자가 안 나감')
+        else:
+            left = (datetime.date(*map(int, m.groups())) - datetime.date.fromtimestamp(now)).days
+            if left < 0: probs.append(f'{name}: 개강일({r[2].strip()[:10]})이 지남 → 다음 기수 일정을 넣어 주세요. 그 전 결제는 지난 날짜로 안내됨')
+    sig = json.dumps(rows, ensure_ascii=False)
+    changed = st.get('sig') not in (None, sig)
+    if probs or changed:
+        body = ('확인할 것\n' + '\n'.join('· ' + p for p in probs) + '\n\n' if probs else '') + ('개강 일정 탭이 어제와 달라졌습니다.\n\n' if changed else '') + \
+               '지금 탭 내용\n' + '\n'.join(f'· {r[0]} | {r[1]} | {r[2]} | {r[3]}' for r in rows) + \
+               '\n\nhttps://docs.google.com/spreadsheets/d/1taHd_PEIlT5_BlrlyhEB5AisMJLBtXKPO-UgflIhHMg/edit#gid=354688540'
+        try: mailer('[피바 개강 일정] ' + (f'⚠️ 확인 {len(probs)}건' if probs else '바뀐 내용'), body)
+        except Exception as x: print('  일정 점검 메일 실패', str(x)[:120]); return st
+    st = {'day': today, 'sig': sig, 'probs': probs, 'rows': [r[:4] for r in rows]}
+    save('schedule_audit.json', st)
+    return st
+
 def quiet(t=None):
     h = time.localtime(t).tm_hour
     return h >= 21 or h < 9
@@ -74,18 +143,28 @@ def run(new, sched, alive, sender=send, now=None):
         if not row or not when_text(row[2]) or not row[3].strip():
             k = f"{n['sheet']} {n['gen']} {n['cls']}"
             if warned.get(k) != today:
-                sender(ADMIN, f'[피바 구매 문자] 「{k}」 개강 일정이 비어 있어 {n["name"]}님께 문자를 못 보냈습니다. 개강 일정 탭을 채우면 다음 확인 때 나갑니다.', '피바 구매 문자 확인 필요')
+                msg = f'[피바 구매 문자] 「{k}」 개강 일정이 비어 있어 {n["name"]}님께 문자를 못 보냈습니다. 개강 일정 탭을 채우면 다음 확인 때 나갑니다.'
+                sender(ADMIN, msg, '피바 구매 문자 확인 필요')
+                try: mail('[피바 구매 문자] ⚠️ 개강 일정 비어 있음 · ' + n['name'], msg)
+                except Exception as x: print('  메일 실패', str(x)[:100])
                 warned[k] = today
             keep.append(n); continue
         if not n['tel']:
             if warned.get('tel' + n['no']) != today:
-                sender(ADMIN, f'[피바 구매 문자] {n["name"]}님 연락처가 없어 문자를 못 보냈습니다(주문 {n["no"]}).', '피바 구매 문자 확인 필요')
+                msg = f'[피바 구매 문자] {n["name"]}님 연락처가 없어 문자를 못 보냈습니다(주문 {n["no"]}).'
+                sender(ADMIN, msg, '피바 구매 문자 확인 필요')
+                try: mail('[피바 구매 문자] ⚠️ 연락처 없음 · ' + n['name'], msg)
+                except Exception as x: print('  메일 실패', str(x)[:100])
                 warned['tel' + n['no']] = today
             continue
         to = n['tel'] if live else SMS_TEST
         text = body(row) if live else f'[시험 · 실제 받을 사람 {n["name"]} {n["tel"]}]\n\n' + body(row)
-        try: sender(to, text)
+        try: res = sender(to, text) or {}
         except Exception as e: print('  문자 실패', n['no'], str(e)[:150]); keep.append(n); continue
+        log = load('purchase_sms_log.json', [])
+        log.append({'t': now, 'at': time.strftime('%m/%d %H:%M', time.localtime(now)), 'no': n['no'], 'name': n['name'], 'tel': n['tel'],
+                    'ban': row[1].strip(), 'when': when_text(row[2]), 'live': live, 'mid': res.get('messageId', ''), 'status': '보내는 중', 'text': text})
+        save('purchase_sms_log.json', log[-200:])
         sent[n['no']] = {'at': time.strftime('%m/%d %H:%M', time.localtime(now)), 'to': 'live' if live else 'test'}
         done.append([n['no'], live])
         print('  문자', '보냄' if live else '시험(정환님께)', n['name'], row[1])
@@ -93,8 +172,8 @@ def run(new, sched, alive, sender=send, now=None):
     return done
 
 def selftest():
-    global HOME
-    import tempfile; HOME = tempfile.mkdtemp()
+    global HOME, mail
+    import tempfile; HOME = tempfile.mkdtemp(); mails = []; mail = lambda s, b: mails.append(s)
     S = [['과정', '반', '개강 일시', '장소', '메모'], ['마스터', '21기 금요일 저녁반', '2027-01-08 19:00', '마포', ''],
          ['마스터', '21기 토요일 점심반', '', '마포', ''], ['프로', 'PROFESSIONAL CLASS', '2026-12-19 09:00', '종로', '']]
     assert match(S, 'MASTER', '21기', '금요일 저녁반 (19:00-21:00)')[1] == '21기 금요일 저녁반'
@@ -115,6 +194,21 @@ def selftest():
     open(os.path.join(HOME, 'purchase_sms_live'), 'w').close()
     c = dict(a, no='3'); d = dict(a, no='4')
     assert run([c, d], S, lambda n: n != '4', snd, day) == [['3', True]] and out[-1][0] == '01011112222' and '[시험' not in out[-1][1], '실제 모드 · 취소 건 제외'
+    # 결과 확인: 가는 중이면 기다리고, 수신 완료면 메일 1통, 다시는 안 보냄
+    ms = []; mailer = lambda s, b: ms.append(s)
+    L = load('purchase_sms_log.json', []); L[-1]['mid'] = 'M1'; save('purchase_sms_log.json', L)
+    check(day + 60, lambda m: ('3000', ''), mailer); assert not ms, '가는 중이면 메일 안 함'
+    check(day + 60, lambda m: ('4000', ''), mailer); assert len(ms) == 1 and '수신 완료' in ms[0]
+    check(day + 60, lambda m: ('4000', ''), mailer); assert len(ms) == 1, '한 번만'
+    L = load('purchase_sms_log.json', []); L.append(dict(L[-1], mid='M2', mailed=False, t=day)); save('purchase_sms_log.json', L)
+    check(day + 4000, lambda m: ('3000', ''), mailer); assert '30분' in ms[-1], '오래 안 끝나면 알림'
+    # 개강 일정 점검: 지난 개강일·빈 장소를 잡고, 하루 한 번만, 바뀌면 알림
+    am = []; ml = lambda s, b: am.append((s, b))
+    st = audit(S, day, ml); assert len(am) == 1 and '장소' not in am[0][1].split('지금 탭')[0] and '형식' in am[0][1], am
+    audit(S, day + 60, ml); assert len(am) == 1, '하루 한 번'
+    S2 = S + [['프로', 'PRO 2기', '2026-12-25 09:00', '', ''], ['프로', 'PRO 0기', '2026-12-01 09:00', '종로', '']]
+    audit(S2, day + 86400, ml); assert len(am) == 2 and '지남' in am[1][1]
+    assert '장소가 비어' in am[1][1] and '달라졌' in am[1][1]
     print('자체 검사 통과')
 
 if __name__ == '__main__':
