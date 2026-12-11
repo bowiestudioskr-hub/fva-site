@@ -26,7 +26,7 @@ COURSE = {'12653524153': ('MASTER', '포트폴리오 워크샵'), '12653199616':
           '13819797024': ('PRO', 'PRO CLASS'), '12653596398': ('연장결제', '연장결제'), '9069552448': ('MASTER', '수강권')}   # 9069552448 = 7~14기 옛 수강권 상품
 STATUS = {'PURCHASE_DECIDED': '구매확정', 'DELIVERED': '결제완료', 'DELIVERING': '결제완료', 'PAYED': '결제완료',
           'CANCELED': '취소', 'RETURNED': '환불', 'CANCELED_BY_NOPAYMENT': '미결제 취소', 'PAYMENT_WAITING': '입금 대기'}
-WAIT_SHIP = ('PAYED', 'PAYMENT_WAITING')      # 아직 발송 처리 전
+WAIT_SHIP = ('PAYED', 'PAYMENT_WAITING', 'DELIVERING')      # 아직 배송완료 전
 QUERY = '''query q($dateRange_from:String,$dateRange_to:String,$merchantNo:String!,$paging_page:Int,$paging_size:Int,$serviceType:String!,$rangeType:RangeType,$sellerOrderSearchTypes:[SellerOrderSearchType]!){
  orderStatusList: orderStatus_ForOrderStatus(dateRange_from:$dateRange_from,dateRange_to:$dateRange_to,merchantNo:$merchantNo,paging_page:$paging_page,paging_size:$paging_size,serviceType:$serviceType,rangeType:$rangeType,sellerOrderSearchTypes:$sellerOrderSearchTypes){
   elements{orderDateTime orderMemberName orderNo productNo productOrderNo productOptionContents productOrderStatus claimStatus productName}
@@ -111,7 +111,7 @@ def plan(orders, seen, sheets, now_ms, first):
     for o in sorted(orders, key=lambda o: int(o['orderDateTime'])):
         no, sheet = o['productOrderNo'], sheet_of(o)
         if not sheet: continue
-        # 12/11 감독님: 결제만 하면 아직 넣지 않는다. 「발송 처리」된 뒤에(배송중·배송완료·구매확정) 명단과 문자가 나간다.
+        # 12/11 감독님: 결제만 하면 아직 넣지 않는다. 발송 처리되어 「배송완료」(또는 구매확정)가 된 뒤에 명단과 문자가 나간다.
         # 기록(seen)에도 안 남겨서, 발송 처리로 상태가 바뀌어 다시 들어오면 그때 새 주문으로 본다.
         if no not in seen and o['productOrderStatus'] in WAIT_SHIP: continue
         prev = seen.get(no) or {}
@@ -186,6 +186,10 @@ def api_orders(cfg):
         if e.code == 401: os.remove(tok_path)      # 토큰이 일찍 끊겼으면 다음 번에 새로 받는다
         raise
     ids = list({x['productOrderId'] for x in (got.get('data') or {}).get('lastChangeStatuses') or []})[:300]
+    # 배송중 → 배송완료는 「바뀐 주문」 목록에 안 나올 수 있어, 배송중이던 주문은 2분마다 직접 다시 본다
+    wp = os.path.join(HOME, 'students_wait.json')
+    if os.path.exists(wp) and time.time() - os.path.getmtime(wp) > 120:
+        ids = list(dict.fromkeys(json.load(open(wp))[-100:] + ids))[:300]
     rows = [api_row(d) for d in (call('/pay-order/seller/product-orders/query', {'productOrderIds': ids}, token)['data'] if ids else [])]
     return rows, (cur_path, end if not (got.get('data') or {}).get('more') else start)      # 300건을 넘겨 잘렸으면 다음에 같은 구간을 다시 본다
 
@@ -259,10 +263,11 @@ def selftest():
     P3 = [P[0], ['배셋', '1', '1기', '환불', '환불 12/07 20:49']]
     a4, m4, _s = plan([pro(productOrderNo='c')], {}, dict(S, BASIC=P3), now, False)
     assert len(a4['BASIC']) == 1 and not m4, '환불된 줄만 있는 사람의 새 주문은 새 줄'
-    # 결제만 된 주문은 아무것도 안 하고, 발송 처리되면 그때 한 번 넣는다. 발송 전 취소는 안 넣는다.
+    # 결제만 된 주문은 아무것도 안 하고, 배송완료가 되면 그때 한 번 넣는다. 발송 전 취소는 안 넣는다.
     w = dict(S, MASTER=M[:1])
     a5, _m, s5 = plan([o(productOrderStatus='PAYED')], {}, w, now, False); assert not a5['MASTER'] and '1' not in s5
-    a6, _m, s6 = plan([o(productOrderStatus='DELIVERING')], s5, w, now, False); assert len(a6['MASTER']) == 1
+    a6, _m, s6 = plan([o(productOrderStatus='DELIVERING')], s5, w, now, False); assert not a6['MASTER'] and '1' not in s6
+    a6, _m, s6 = plan([o(productOrderStatus='DELIVERED')], s6, w, now, False); assert len(a6['MASTER']) == 1
     a7, _m, _s = plan([o(productOrderStatus='PURCHASE_DECIDED')], s6, w, now, False); assert not a7['MASTER']
     a8, m8, _s = plan([o(productOrderStatus='CANCELED')], s5, w, now, False); assert not a8['MASTER'] and not m8
     a9, _m, _s = plan([o(productOrderStatus='PAYED')], {'1': {'in': True, 'name': '홍길동'}}, w, now, False); assert not a9['MASTER']
@@ -333,7 +338,8 @@ def main():
     sheets = {k: post(k, {'action': 'read'})['rows'] for k in WEBAPP}
     add, marks, out = plan(uniq, seen, sheets, time.time() * 1000, first=not seen)
     hide = lambda n: n      # 12/9 정환님 「왜 이름이 안 보임」 → 기록에 전체 이름(비서실장 피바 탭에서 봄)
-    print(time.strftime('%Y-%m-%d %H:%M'), '주문', len(uniq), '· 새 줄', {k: len(v) for k, v in add.items()}, '· 환불 표시', len(marks), '(미리보기)' if dry else '')
+    if dry or marks or any(add.values()):      # 배송완료를 기다리며 다시 볼 때마다 빈 기록이 쌓이지 않게
+        print(time.strftime('%Y-%m-%d %H:%M'), '주문', len(uniq), '· 새 줄', {k: len(v) for k, v in add.items()}, '· 환불 표시', len(marks), '(미리보기)' if dry else '')
     for k, v in add.items():
         for no, r in v: print('  +', k, [hide(r[0]), '연락처 있음' if r[1] else '연락처 없음'] + r[2:])
     for m in marks: print('  환불', m[0], f'{m[1]}번째 줄', hide(m[2]), m[3])
@@ -352,6 +358,11 @@ def main():
         except SystemExit as e: print('  색칠 실패', e)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, 'w') as f: json.dump(out, f, ensure_ascii=False)
+    wp = os.path.join(HOME, 'students_wait.json')
+    old = json.load(open(wp)) if os.path.exists(wp) else []
+    ship = [o['productOrderNo'] for o in uniq if o['productOrderStatus'] == 'DELIVERING' and o['productOrderNo'] not in out and sheet_of(o)]
+    got = {o['productOrderNo'] for o in uniq}
+    json.dump([n for n in old if n not in got] + ship, open(wp, 'w'))
     if cursor: open(cursor[0], 'w').write(str(cursor[1]))      # 시트에 다 반영한 뒤에만 「여기까지 봤다」를 옮긴다
 
 if __name__ == '__main__': main()
