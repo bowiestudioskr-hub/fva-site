@@ -123,6 +123,10 @@ def save(name, v):
     fd = os.open(os.path.join(HOME, name), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, 'w') as f: json.dump(v, f, ensure_ascii=False)
 
+def hold(new):
+    sent, queue = load('purchase_sms_sent.json', {}), load('purchase_sms_queue.json', [])
+    save('purchase_sms_queue.json', queue + [n for n in new if n['no'] not in sent and all(q['no'] != n['no'] for q in queue)])
+
 def run(new, sched, alive, sender=send, now=None):
     """new = [{no, sheet, gen, cls, name, tel}] 이번에 명단에 새로 들어간 주문. alive(no) = 아직 취소·환불 아닌가.
     → 보낸 것 [[no, 받은번호]] (시트 표시용)."""
@@ -138,7 +142,8 @@ def run(new, sched, alive, sender=send, now=None):
             k = f"{n['sheet']} {n['gen']} {n['cls']}"
             if warned.get(k) != today:
                 msg = f'[피바 구매 문자] 「{k}」 개강 일정이 비어 있어 {n["name"]}님께 문자를 못 보냈습니다. 개강 일정 탭을 채우면 다음 확인 때 나갑니다.'
-                sender(ADMIN, msg, '피바 구매 문자 확인 필요')
+                try: sender(ADMIN, msg, '피바 구매 문자 확인 필요')
+                except Exception as x: print('  알림 문자 실패', str(x)[:100])
                 try: mail('[피바 구매 문자] ⚠️ 개강 일정 비어 있음 · ' + n['name'], msg)
                 except Exception as x: print('  메일 실패', str(x)[:100])
                 warned[k] = today
@@ -146,7 +151,8 @@ def run(new, sched, alive, sender=send, now=None):
         if not n['tel']:
             if warned.get('tel' + n['no']) != today:
                 msg = f'[피바 구매 문자] {n["name"]}님 연락처가 없어 문자를 못 보냈습니다(주문 {n["no"]}).'
-                sender(ADMIN, msg, '피바 구매 문자 확인 필요')
+                try: sender(ADMIN, msg, '피바 구매 문자 확인 필요')
+                except Exception as x: print('  알림 문자 실패', str(x)[:100])
                 try: mail('[피바 구매 문자] ⚠️ 연락처 없음 · ' + n['name'], msg)
                 except Exception as x: print('  메일 실패', str(x)[:100])
                 warned['tel' + n['no']] = today
@@ -155,11 +161,12 @@ def run(new, sched, alive, sender=send, now=None):
         text = body(row) if live else f'[시험 · 실제 받을 사람 {n["name"]} {n["tel"]}]\n\n' + body(row)
         try: res = sender(to, text) or {}
         except Exception as e: print('  문자 실패', n['no'], str(e)[:150]); keep.append(n); continue
+        sent[n['no']] = {'at': time.strftime('%m/%d %H:%M', time.localtime(now)), 'to': 'live' if live else 'test'}
+        save('purchase_sms_sent.json', sent)      # 보내자마자 적는다 — 뒤에서 멈춰도 같은 사람에게 두 번 안 가게
         log = load('purchase_sms_log.json', [])
         log.append({'t': now, 'at': time.strftime('%m/%d %H:%M', time.localtime(now)), 'no': n['no'], 'name': n['name'], 'tel': n['tel'],
                     'ban': row[1].strip(), 'when': when_text(row[2]), 'live': live, 'mid': res.get('messageId', ''), 'status': '보내는 중', 'text': text})
         save('purchase_sms_log.json', log[-200:])
-        sent[n['no']] = {'at': time.strftime('%m/%d %H:%M', time.localtime(now)), 'to': 'live' if live else 'test'}
         done.append([n['no'], live])
         print('  문자', '보냄' if live else '시험(정환님께)', n['name'], row[1])
     save('purchase_sms_sent.json', sent); save('purchase_sms_queue.json', keep); save('purchase_sms_warned.json', warned)

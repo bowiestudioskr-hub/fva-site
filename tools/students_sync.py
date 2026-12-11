@@ -289,6 +289,7 @@ def sms_after(add, orders, seen, first_row):
             if first_row.get(k): rowno[no] = (k, first_row[k] + i, r[0], len(r))
     queued = os.path.exists(os.path.join(HOME, 'purchase_sms_queue.json')) and json.load(open(os.path.join(HOME, 'purchase_sms_queue.json')))
     if not new and not queued: return
+    ps.hold(new)      # 개강 일정 탭을 읽다 실패해도 이 문자들이 사라지지 않게 먼저 적어 둔다(다음에 다시 보냄)
     sched = post('MASTER', {'action': 'schedule'})['rows']
     for no, live in ps.run(new, sched, lambda n: not (seen.get(n) or {}).get('dead')):
         if live and no in rowno:
