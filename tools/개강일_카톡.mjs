@@ -119,9 +119,13 @@ if (!await 누르기(`x.innerText.replace(/\\s+/g,'')==='저장하기'`, 4500))
   { console.log('✗ 저장하기 버튼을 못 찾았다'); await 끝(1); }
 await 누르기(`x.innerText.replace(/\\s+/g,'')==='확인'`, 3000);
 
-/* 되읽어 확인한다 — 저장됐다는 말만 믿지 않는다 */
-await 가기(목록, 9000);
-const 확인 = await ev(`(()=>{const a=[...document.querySelectorAll('a')].filter(x=>x.innerText.includes('개강일 안내'))[0];
-  return a? a.innerText.replace(/\\s+/g,' ').slice(0,80) : null;})()`);
-console.log('\n○ 저장 확인:', 확인 || '✗ 목록에서 못 찾음');
+/* 되읽어 확인한다 — 저장된 본문이 새 문안과 글자까지 같아야 성공 */
+await 가기(줄주소, 9000);
+let 확인 = null;
+for (let i = 0; i < 20 && 확인 == null; i++) {
+  확인 = await ev(`(()=>{const t=[...document.querySelectorAll('textarea')].filter(x=>x.offsetParent)[0]; return t? t.value : null;})()`);
+  if (확인 == null) await 잠깐(1000);
+}
+if (String(확인 || '').trim() !== 나온것) { console.log('✗ 저장했지만 다시 읽어 보니 새 문안과 다르다'); await 끝(1); }
+console.log('\n○ 저장 확인: 새 문안과 같음');
 await 끝(0);

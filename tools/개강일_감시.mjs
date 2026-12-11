@@ -179,7 +179,7 @@ if (!결과.some(x => x.바뀜)) {
 if (!적용) { 남기기('  (--적용 을 붙이면 사이트와 카톡을 맞춘다)'); process.exit(0); }
 
 /* ── 5. 저장·밀어넣기 ───────────────────────────── */
-const 미리 = execFileSync('git', ['status', '--porcelain'], { cwd: SITE, encoding: 'utf8' }).trim();
+const 미리 = execFileSync('git', ['status', '--porcelain', '--untracked-files=no'], { cwd: SITE, encoding: 'utf8' }).trim();
 if (미리) { 남기기('멈춤: 사이트 폴더에 커밋 안 된 손작업이 있다 — 사람이 정리할 것'); process.exit(0); }
 for (const x of 결과) if (x.바뀜) writeFileSync(x.p, x.s);
 if (process.argv.includes('--미리')) { 남기기('  (--미리: 파일만 고쳐 두고 멈춤)'); process.exit(0); }

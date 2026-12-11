@@ -158,7 +158,9 @@ function 카톡문안_리틀리() {
           '베이직과 마스터는 다른 요일로 보강 가능합니다.'].join('\n');
 }
 if (process.argv.includes('--문안만')) {
-  const 문 = 카톡문안_리틀리() || 카톡문안(모음);
+  /* 12/11 정환님: 개강일 원본은 마스터 시트의 개강 일정 탭(개강일_시트.py 가 문안을 만들어 둔다). 없을 때만 리틀리. */
+  const 시트 = join(process.env.HOME, 'Library', 'Application Support', 'fva', '개강일_시트문안.txt');
+  const 문 = (existsSync(시트) && readFileSync(시트, 'utf8').trim()) || 카톡문안_리틀리() || 카톡문안(모음);
   if ([...문].length > 400) { console.error('400자 넘음: ' + [...문].length); process.exit(1); }
   process.stdout.write(문);
   process.exit(0);
