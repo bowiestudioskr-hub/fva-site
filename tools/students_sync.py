@@ -26,6 +26,7 @@ COURSE = {'12653524153': ('MASTER', '포트폴리오 워크샵'), '12653199616':
           '13819797024': ('PRO', 'PRO CLASS'), '12653596398': ('연장결제', '연장결제'), '9069552448': ('MASTER', '수강권')}   # 9069552448 = 7~14기 옛 수강권 상품
 STATUS = {'PURCHASE_DECIDED': '구매확정', 'DELIVERED': '결제완료', 'DELIVERING': '결제완료', 'PAYED': '결제완료',
           'CANCELED': '취소', 'RETURNED': '환불', 'CANCELED_BY_NOPAYMENT': '미결제 취소', 'PAYMENT_WAITING': '입금 대기'}
+WAIT_SHIP = ('PAYED', 'PAYMENT_WAITING')      # 아직 발송 처리 전
 QUERY = '''query q($dateRange_from:String,$dateRange_to:String,$merchantNo:String!,$paging_page:Int,$paging_size:Int,$serviceType:String!,$rangeType:RangeType,$sellerOrderSearchTypes:[SellerOrderSearchType]!){
  orderStatusList: orderStatus_ForOrderStatus(dateRange_from:$dateRange_from,dateRange_to:$dateRange_to,merchantNo:$merchantNo,paging_page:$paging_page,paging_size:$paging_size,serviceType:$serviceType,rangeType:$rangeType,sellerOrderSearchTypes:$sellerOrderSearchTypes){
   elements{orderDateTime orderMemberName orderNo productNo productOrderNo productOptionContents productOrderStatus claimStatus productName}
@@ -110,6 +111,9 @@ def plan(orders, seen, sheets, now_ms, first):
     for o in sorted(orders, key=lambda o: int(o['orderDateTime'])):
         no, sheet = o['productOrderNo'], sheet_of(o)
         if not sheet: continue
+        # 12/11 감독님: 결제만 하면 아직 넣지 않는다. 「발송 처리」된 뒤에(배송중·배송완료·구매확정) 명단과 문자가 나간다.
+        # 기록(seen)에도 안 남겨서, 발송 처리로 상태가 바뀌어 다시 들어오면 그때 새 주문으로 본다.
+        if no not in seen and o['productOrderStatus'] in WAIT_SHIP: continue
         prev = seen.get(no) or {}
         name = prev.get('name') if prev.get('name') and not masked(prev['name']) else (o.get('orderMemberName') or '')
         tel = prev.get('tel') or o.get('_tel') or ''
@@ -255,6 +259,13 @@ def selftest():
     P3 = [P[0], ['배셋', '1', '1기', '환불', '환불 12/07 20:49']]
     a4, m4, _s = plan([pro(productOrderNo='c')], {}, dict(S, BASIC=P3), now, False)
     assert len(a4['BASIC']) == 1 and not m4, '환불된 줄만 있는 사람의 새 주문은 새 줄'
+    # 결제만 된 주문은 아무것도 안 하고, 발송 처리되면 그때 한 번 넣는다. 발송 전 취소는 안 넣는다.
+    w = dict(S, MASTER=M[:1])
+    a5, _m, s5 = plan([o(productOrderStatus='PAYED')], {}, w, now, False); assert not a5['MASTER'] and '1' not in s5
+    a6, _m, s6 = plan([o(productOrderStatus='DELIVERING')], s5, w, now, False); assert len(a6['MASTER']) == 1
+    a7, _m, _s = plan([o(productOrderStatus='PURCHASE_DECIDED')], s6, w, now, False); assert not a7['MASTER']
+    a8, m8, _s = plan([o(productOrderStatus='CANCELED')], s5, w, now, False); assert not a8['MASTER'] and not m8
+    a9, _m, _s = plan([o(productOrderStatus='PAYED')], {'1': {'in': True, 'name': '홍길동'}}, w, now, False); assert not a9['MASTER']
     assert not add2['MASTER'] and marks2 == [['MASTER', 4, '홍길동', '환불 ' + time.strftime('%m/%d %H:%M', time.localtime(now / 1000)), '1']] and seen2['1']['dead']
     print('자체 검사 통과')
 
