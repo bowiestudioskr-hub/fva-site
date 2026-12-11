@@ -312,7 +312,11 @@ def main():
             if purchase_sms.load('schedule_audit.json', {}).get('day') != time.strftime('%Y-%m-%d'):     # 개강 일정 탭 하루 한 번 점검(12/10)
                 st = purchase_sms.audit(post('MASTER', {'action': 'schedule'})['rows'])
                 print('  개강 일정 점검', len(st.get('probs', [])), '건 확인 필요')
-        except Exception as e: print('  개강 일정 점검 오류', str(e)[:200])
+        except (Exception, SystemExit) as e: print('  개강 일정 점검 오류', str(e)[:200])
+    qf = os.path.join(HOME, 'purchase_sms_queue.json')
+    if not uniq and not dry and 9 <= time.localtime().tm_hour < 21 and os.path.exists(qf) and time.time() - os.path.getmtime(qf) > 300 and open(qf).read().strip() not in ('', '[]'):
+        try: sms_after({}, [], seen, {})     # 밤에 모아 둔 문자: 새 주문이 없어도 9시 넘으면 보낸다(못 보내고 남은 건 5분마다 다시)
+        except (Exception, SystemExit) as e: print('  구매 문자 오류', str(e)[:200])
     if cursor and not uniq and not dry:      # 바뀐 주문이 없으면 시트를 읽지 않고 「여기까지 봤다」만 옮긴다(자주 돌려도 가볍게)
         open(cursor[0], 'w').write(str(cursor[1])); return
     sheets = {k: post(k, {'action': 'read'})['rows'] for k in WEBAPP}
@@ -327,7 +331,7 @@ def main():
     for k, v in add.items():
         if v: first_row[k] = post(k, {'action': 'append', 'rows': [r for _, r in v]}).get('첫줄')
     try: sms_after(add, uniq, out, first_row)          # 구매 안내 문자(12/10). 실패해도 명단 일은 막지 않는다
-    except Exception as e: print('  구매 문자 오류', str(e)[:200])
+    except (Exception, SystemExit) as e: print('  구매 문자 오류', str(e)[:200])
     for sheet, row, name, value, no in marks:
         c = REFUND_COL[sheet]; cur = sheets[sheet][row - 1]
         # 환불 칸은 드롭다운이라 기존 값 「환불」로만 맞춘다(이미 뭔가 적혀 있으면 그대로 둔다). 언제 환불인지는 보충/특이사항 칸에.

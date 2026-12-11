@@ -9,6 +9,22 @@
  * 이름·연락처가 오가므로 열쇠(스크립트 속성 KEY 의 해시와 대조) 없이는 아무것도 하지 않는다.
  */
 const TAB = '시트2';
+const SCHED_GID = 354688540;   // MASTER 시트의 개강 일정 탭
+/* 탭은 이름이 아니라 고유번호로 찾는다(12/11 정환님이 탭 이름을 바꾸자 멈춤). 명단 탭 번호는 처음 찾았을 때 기억해 둔다. */
+function tabById(id) { return SpreadsheetApp.getActiveSpreadsheet().getSheets().filter(function (x) { return String(x.getSheetId()) === String(id); })[0] || null; }
+function listTab(p) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet(), known = p.getProperty('LIST_GID');
+  let t = known ? tabById(known) : null;
+  if (!t && !known) {
+    t = ss.getSheetByName(TAB);
+    if (!t) {
+      const hit = ss.getSheets().filter(function (x) { return String(x.getRange(1, 1).getDisplayValue()).trim() === '이름' && x.getSheetId() !== SCHED_GID; });
+      t = hit.length === 1 ? hit[0] : null;      // 하나로 정해지지 않으면 아무 데도 쓰지 않는다
+    }
+    if (t) p.setProperty('LIST_GID', String(t.getSheetId()));
+  }
+  return t;
+}
 
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function sha(s) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
@@ -39,8 +55,8 @@ function doPost(e) {
     if (!b.key || String(b.key).length < 24) return json({ ok: false, 오류: '열쇠 없음' });
     if (!p.getProperty('KEY')) p.setProperty('KEY', sha(b.key));
     else if (p.getProperty('KEY') !== sha(b.key)) return json({ ok: false, 오류: '열쇠가 다름' });
-    const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB);
-    if (!sh) return json({ ok: false, 오류: '탭 없음' });
+    const sh = listTab(p);
+    if (!sh) return json({ ok: false, 오류: '탭 없음', 탭: SpreadsheetApp.getActiveSpreadsheet().getSheets().map(function (x) { return x.getName() + '=' + x.getSheetId() + '/' + x.getRange(1, 1).getDisplayValue(); }) });
 
     if (b.action === 'read') return json({ ok: true, rows: sh.getDataRange().getDisplayValues() });
 
@@ -83,7 +99,7 @@ function doPost(e) {
        없을 때만 만들고 처음 줄들을 채운다. 이미 있으면 사람이 적은 값을 절대 덮지 않고 읽기만 한다. */
     /* 개강 일정 탭 통째로 고쳐 쓰기 — 지금 내용이 expect 와 글자 하나까지 같을 때만(사람이 그새 고쳤으면 안 건드림). */
     if (b.action === 'schedule_set') {
-      const t = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('개강 일정');
+      const t = tabById(SCHED_GID);
       if (!t) return json({ ok: false, 오류: '개강 일정 탭 없음' });
       if (JSON.stringify(t.getDataRange().getDisplayValues()) !== JSON.stringify(b.expect)) return json({ ok: false, 오류: '탭 내용이 그새 바뀜 — 건드리지 않음' });
       const vals = b.rows.map(function (r) { return r.map(function (v) { return String(v == null ? '' : v); }); });
@@ -96,7 +112,7 @@ function doPost(e) {
 
     if (b.action === 'schedule') {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
-      let t = ss.getSheetByName('개강 일정'), 새로 = false;
+      let t = tabById(SCHED_GID) || ss.getSheetByName('개강 일정'), 새로 = false;
       if (!t && b.rows && b.rows.length) {
         t = ss.insertSheet('개강 일정'); 새로 = true;
         const vals = b.rows.map(function (r) { return r.map(function (v) { return String(v == null ? '' : v); }); });
