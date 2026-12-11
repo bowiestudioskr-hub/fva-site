@@ -121,6 +121,9 @@ def plan(orders, seen, sheets, now_ms, first):
         rec = {'name': name, 'tel': tel, 'dead': dead(o), 'in': prev.get('in', False), 'sheet': sheet, 'paid': prev.get('paid') or paid}
         gen = classify(o)[1][0]
         rows = sheets[sheet]
+        payer = o.get('_payer') or prev.get('payer') or ''
+        if payer: rec['payer'] = payer
+        payer_rows = lambda: [h for h in find_row(rows, sheet, payer, gen) if rows[h - 1][0].strip() == payer] if payer else []      # 손으로 결제자 이름만 적어 둔 줄
         refunded = lambda h: h <= len(rows) and '환불' in ' '.join(rows[h - 1])
         # 같은 사람(같은 시트)의 다른 주문들 = 재주문 판단용
         others = [v for k, v in out.items() if k != no and isinstance(v, dict) and v.get('name') == name and v.get('sheet', sheet) == sheet and v.get('in')]
@@ -128,15 +131,14 @@ def plan(orders, seen, sheets, now_ms, first):
             recent = int(o['orderDateTime']) > now_ms - FIRST_DAYS * 864e5
             if not dead(o) and (recent or not first):
                 hit = find_row(rows + [r for _, r in add[sheet]], sheet, name, gen)
-                payer = o.get('_payer') or ''
-                if payer: hit += [h for h in find_row(rows, sheet, payer, gen) if rows[h - 1][0].strip() == payer]      # 손으로 결제자 이름만 적어 둔 줄
+                hit += [h for h in payer_rows() if h not in hit]
                 live = [h for h in hit if h > len(rows) or not refunded(h)]
                 # 감독님이 손으로 먼저 적어 둔 줄이면(이 사람의 다른 주문 기록이 없고, 환불 아닌 줄이 있음) 새로 안 쓴다.
                 # 그 밖(환불된 줄만 있음, 또는 이미 다른 주문이 있는 사람의 새 주문 = 재주문)은 맨 아래 새 줄.
                 if live and not others: rec['in'] = True
                 else: add[sheet].append([no, row_for(o, f'{name}({payer})' if payer else name, tel, sheet, rows)]); rec['in'] = True
         elif dead(o) and not prev.get('dead'):
-            hit = [h for h in find_row(rows, sheet, name, gen) if not refunded(h)]
+            hit = [h for h in find_row(rows, sheet, name, gen) if not refunded(h)] or [h for h in payer_rows() if not refunded(h)]
             if len(hit) > 1:    # 재주문 줄이 따로 있으면: 살아 있는 다른 주문의 「결제 MM/DD」가 적힌 줄은 빼고, 이 주문 결제일이 적힌 줄을 고른다
                 keep = [h for h in hit if not any(v.get('paid') and not v.get('dead') and f"결제 {v['paid']}" in ' '.join(rows[h - 1]) for v in others)]
                 mine = [h for h in keep if f"결제 {rec['paid']}" in ' '.join(rows[h - 1])]
@@ -283,6 +285,8 @@ def selftest():
     assert r1[:2] == ['김자녀(김엄마)', '0102']
     _a, b2, _s = plan([dict(x, productOrderStatus='RETURNED')], t1, dict(w, MASTER=M[:1] + [r1]), time.time() * 1000, False); assert b2 and b2[0][2] == '김자녀(김엄마)'
     b3, _m, _s = plan([x], {}, dict(w, MASTER=M[:1] + [['김엄마'] + r1[1:]]), time.time() * 1000, False); assert not b3['MASTER']
+    b4, b5, _s = plan([dict(x, productOrderStatus='RETURNED')], _s, dict(w, MASTER=M[:1] + [['김엄마'] + r1[1:]]), time.time() * 1000, False); assert b5 and b5[0][2] == '김엄마'      # 결제자 이름 줄의 환불
+    _b, b6, t6 = plan([dict(x, productOrderStatus='RETURNED')], t1, dict(w, MASTER=M[:1] + [r1, r1]), time.time() * 1000, False); assert not b6 and t6['77']['환불미처리'] == 2      # 애매하면 안 건드림
     d['productOrder']['shippingAddress'] = {'name': '김엄마', 'tel1': '010-3'}; x = api_row(d); assert (x['orderMemberName'], x['_payer'], x['_tel']) == ('김엄마', '', '0103')
     d['productOrder'].pop('shippingAddress'); x = api_row(d); assert (x['orderMemberName'], x['_payer'], x['_tel']) == ('김엄마', '', '0101')
     assert not add2['MASTER'] and marks2 == [['MASTER', 4, '홍길동', '환불 ' + time.strftime('%m/%d %H:%M', time.localtime(now / 1000)), '1']] and seen2['1']['dead']
@@ -364,6 +368,10 @@ def main():
         if v: first_row[k] = post(k, {'action': 'append', 'rows': [r for _, r in v]}).get('첫줄')
     try: sms_after(add, uniq, out, first_row)          # 구매 안내 문자(12/10). 실패해도 명단 일은 막지 않는다
     except (Exception, SystemExit) as e: print('  구매 문자 오류', str(e)[:200])
+    for no, v in out.items():      # 환불됐는데 줄을 하나로 못 찾은 주문: 커머스API는 다시 알려 주지 않으므로 바로 알린다
+        if isinstance(v, dict) and '환불미처리' in v and '환불미처리' not in (seen.get(no) or {}):
+            try: import purchase_sms as ps; ps.mail('[피바 환불] ⚠️ 엑셀에서 직접 표시 필요 · ' + v['name'], f"{v['name']}님 주문이 환불·취소됐는데, {v.get('sheet')} 명단에서 맞는 줄을 하나로 찾지 못해({v['환불미처리']}줄) 손대지 않았습니다.\n엑셀에서 직접 환불 표시를 해 주세요.")
+            except Exception as e: print('  환불 알림 실패', str(e)[:120])
     for sheet, row, name, value, no in marks:
         c = REFUND_COL[sheet]; cur = sheets[sheet][row - 1]
         # 환불 칸은 드롭다운이라 기존 값 「환불」로만 맞춘다(이미 뭔가 적혀 있으면 그대로 둔다). 언제 환불인지는 보충/특이사항 칸에.
