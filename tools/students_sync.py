@@ -142,13 +142,14 @@ def plan(orders, seen, sheets, now_ms, first):
             # 결제자 이름 줄은 수강생 줄이 아예 없고, 그 결제자 본인 이름의 살아 있는 주문도 없을 때만(부모님 본인 수강 줄을 잘못 건드리지 않게)
             if not found and not any(isinstance(v, dict) and v.get('name') == payer and not v.get('dead') for v in {**seen, **out}.values()): found = payer_rows()
             hit = [h for h in found if not refunded(h)]
+            already = bool(found) and not hit
             if len(hit) > 1:    # 재주문 줄이 따로 있으면: 살아 있는 다른 주문의 「결제 MM/DD」가 적힌 줄은 빼고, 이 주문 결제일이 적힌 줄을 고른다
                 keep = [h for h in hit if not any(v.get('paid') and not v.get('dead') and f"결제 {v['paid']}" in ' '.join(rows[h - 1]) for v in others)]
                 mine = [h for h in keep if f"결제 {rec['paid']}" in ' '.join(rows[h - 1])]
                 hit = mine if len(mine) == 1 else keep
             day = time.strftime('%m/%d %H:%M', time.localtime(int(o.get('_done') or now_ms) / 1000))     # 커머스API는 취소·반품 완료 시각을 준다. 셀러센터 화면에서 읽을 때는 없어서 알아챈 시각을 적는다
             if len(hit) == 1: marks.append([sheet, hit[0], rows[hit[0] - 1][0].strip(), f'환불 {day}', no])
-            elif found and not hit: pass      # 사람이 이미 환불로 표시해 둠
+            elif already and not any(not v.get('dead') for v in others): pass      # 사람이 이미 환불로 표시해 둠
             else: rec['dead'] = False; rec['환불미처리'] = len(hit)        # 줄을 하나로 못 집으면 건드리지 않고 다음에 다시 본다
         out[no] = rec
     return add, marks, out
@@ -294,6 +295,8 @@ def selftest():
     mom = ['김엄마'] + r1[1:]; ref = r1[:4] + ['환불'] + r1[5:]
     _b, b7, t7 = plan([dict(x, productOrderStatus='RETURNED')], t1, dict(w, MASTER=M[:1] + [ref, mom]), time.time() * 1000, False); assert not b7 and '환불미처리' not in t7['77']      # 이미 환불 표시됨 → 엄마 줄은 안 건드림
     _b, b8, t8 = plan([dict(x, productOrderStatus='RETURNED')], dict(t1, z={'name': '김엄마', 'dead': False, 'in': True, 'sheet': 'MASTER'}), dict(w, MASTER=M[:1] + [mom]), time.time() * 1000, False); assert not b8 and t8['77']['환불미처리'] == 0
+    two = dict(t1, z=dict(t1['77'])); _b, b9, t9 = plan([dict(x, productOrderStatus='RETURNED')], two, dict(w, MASTER=M[:1] + [r1, r1]), time.time() * 1000, False); assert not b9 and '환불미처리' in t9['77']      # 같은 날 두 주문 중 하나 환불 → 애매하니 알린다
+    _b, _c, t10 = plan([dict(x, productOrderStatus='RETURNED')], two, dict(w, MASTER=M[:1] + [ref]), time.time() * 1000, False); assert '환불미처리' in t10['77']
     d['productOrder']['shippingAddress'] = {'name': '김엄마', 'tel1': '010-3'}; x = api_row(d); assert (x['orderMemberName'], x['_payer'], x['_tel']) == ('김엄마', '', '0103')
     d['productOrder'].pop('shippingAddress'); x = api_row(d); assert (x['orderMemberName'], x['_payer'], x['_tel']) == ('김엄마', '', '0101')
     assert not add2['MASTER'] and marks2 == [['MASTER', 4, '홍길동', '환불 ' + time.strftime('%m/%d %H:%M', time.localtime(now / 1000)), '1']] and seen2['1']['dead']
