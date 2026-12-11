@@ -3,7 +3,7 @@
 마스터 시트 「개강 일정」 탭에서 옵션에 맞는 줄을 찾아 「배정 반 / 개강 일시 / 장소」를 솔라피 문자로 보낸다.
   - 시험 모드(기본): 손님 대신 SMS_TEST 번호로만 보낸다. HOME/purchase_sms_live 파일이 있으면 실제 손님에게.
   - 개강일이 비었거나 맞는 줄이 없으면 보내지 않고 정환님께 알림(하루 한 번).
-  - 21시~09시에 들어온 건은 모아 뒀다가 9시 넘어 보낸다. 같은 주문은 두 번 안 보낸다. 보내기 전 취소된 건은 뺀다.
+  - 밤에도 바로 보낸다(12/11 정환님). 같은 주문은 두 번 안 보낸다. 보내기 전 취소된 건은 뺀다.
   --selftest 규칙 검사
 """
 import json, os, re, sys, time, hmac, hashlib, uuid, datetime, urllib.request
@@ -115,10 +115,6 @@ def audit(sched, now=None, mailer=None):
     save('schedule_audit.json', st)
     return st
 
-def quiet(t=None):
-    h = time.localtime(t).tm_hour
-    return h >= 21 or h < 9
-
 def load(name, default):
     try: return json.load(open(os.path.join(HOME, name)))
     except (OSError, ValueError): return default
@@ -134,8 +130,6 @@ def run(new, sched, alive, sender=send, now=None):
     live = os.path.exists(os.path.join(HOME, 'purchase_sms_live'))
     sent, queue, warned = load('purchase_sms_sent.json', {}), load('purchase_sms_queue.json', []), load('purchase_sms_warned.json', {})
     queue += [n for n in new if n['no'] not in sent and all(q['no'] != n['no'] for q in queue)]
-    if quiet(now):
-        save('purchase_sms_queue.json', queue); return []
     done, keep, today = [], [], time.strftime('%Y-%m-%d', time.localtime(now))
     for n in queue:
         if n['no'] in sent or not alive(n['no']): continue
@@ -187,9 +181,8 @@ def selftest():
     day = time.mktime((2026, 12, 10, 11, 0, 0, 0, 0, -1)); night = time.mktime((2026, 12, 10, 22, 0, 0, 0, 0, -1))
     a = {'no': '1', 'sheet': 'MASTER', 'gen': '21기', 'cls': '금요일 저녁반 (19:00-21:00)', 'name': '홍길동', 'tel': '01011112222'}
     b = dict(a, no='2', cls='토요일 점심반 (13:00-15:00)')
-    assert run([a], S, lambda n: True, snd, night) == [] and not out, '밤에는 모아 둔다'
-    r = run([], S, lambda n: True, snd, day)
-    assert r == [['1', False]] and out[0][0] == SMS_TEST and '홍길동' in out[0][1] and '1월 8일(금) 19시' in out[0][1], '아침에 시험 번호로'
+    r = run([a], S, lambda n: True, snd, night)
+    assert r == [['1', False]] and out[0][0] == SMS_TEST and '홍길동' in out[0][1] and '1월 8일(금) 19시' in out[0][1], '밤에도 바로(시험 번호로)'
     out.clear(); assert run([a], S, lambda n: True, snd, day) == [] and not out, '같은 주문 두 번 안 보냄'
     assert run([b], S, lambda n: True, snd, day) == [] and len(out) == 1 and out[0][0] == ADMIN and '비어 있어' in out[0][1], '개강일 빈 반은 알림만'
     out.clear(); run([], S, lambda n: True, snd, day); assert not out, '알림은 하루 한 번'

@@ -330,8 +330,8 @@ def main():
                 print('  개강 일정 점검', len(st.get('probs', [])), '건 확인 필요')
         except (Exception, SystemExit) as e: print('  개강 일정 점검 오류', str(e)[:200])
     qf = os.path.join(HOME, 'purchase_sms_queue.json')
-    if not uniq and not dry and 9 <= time.localtime().tm_hour < 21 and os.path.exists(qf) and time.time() - os.path.getmtime(qf) > 300 and open(qf).read().strip() not in ('', '[]'):
-        try: sms_after({}, [], seen, {})     # 밤에 모아 둔 문자: 새 주문이 없어도 9시 넘으면 보낸다(못 보내고 남은 건 5분마다 다시)
+    if not uniq and not dry and os.path.exists(qf) and time.time() - os.path.getmtime(qf) > 300 and open(qf).read().strip() not in ('', '[]'):
+        try: sms_after({}, [], seen, {})     # 못 보내고 남은 문자는 새 주문이 없어도 5분마다 다시
         except (Exception, SystemExit) as e: print('  구매 문자 오류', str(e)[:200])
     if cursor and not uniq and not dry:      # 바뀐 주문이 없으면 시트를 읽지 않고 「여기까지 봤다」만 옮긴다(자주 돌려도 가볍게)
         open(cursor[0], 'w').write(str(cursor[1])); return
