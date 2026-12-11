@@ -128,11 +128,13 @@ def plan(orders, seen, sheets, now_ms, first):
             recent = int(o['orderDateTime']) > now_ms - FIRST_DAYS * 864e5
             if not dead(o) and (recent or not first):
                 hit = find_row(rows + [r for _, r in add[sheet]], sheet, name, gen)
-                live = [h for h in hit if not refunded(h)]
+                payer = o.get('_payer') or ''
+                if payer: hit += [h for h in find_row(rows, sheet, payer, gen) if rows[h - 1][0].strip() == payer]      # 손으로 결제자 이름만 적어 둔 줄
+                live = [h for h in hit if h > len(rows) or not refunded(h)]
                 # 감독님이 손으로 먼저 적어 둔 줄이면(이 사람의 다른 주문 기록이 없고, 환불 아닌 줄이 있음) 새로 안 쓴다.
                 # 그 밖(환불된 줄만 있음, 또는 이미 다른 주문이 있는 사람의 새 주문 = 재주문)은 맨 아래 새 줄.
                 if live and not others: rec['in'] = True
-                else: add[sheet].append([no, row_for(o, name, tel, sheet, rows)]); rec['in'] = True
+                else: add[sheet].append([no, row_for(o, f'{name}({payer})' if payer else name, tel, sheet, rows)]); rec['in'] = True
         elif dead(o) and not prev.get('dead'):
             hit = [h for h in find_row(rows, sheet, name, gen) if not refunded(h)]
             if len(hit) > 1:    # 재주문 줄이 따로 있으면: 살아 있는 다른 주문의 「결제 MM/DD」가 적힌 줄은 빼고, 이 주문 결제일이 적힌 줄을 고른다
@@ -149,11 +151,15 @@ def api_row(d):
     """커머스API 「상품 주문 상세 내역 조회」 한 건 → 셀러센터 화면에서 읽던 것과 같은 모양."""
     o, p = d.get('order') or {}, d.get('productOrder') or {}
     ms = lambda t: str(int(time.mktime(time.strptime(t[:19], '%Y-%m-%dT%H:%M:%S')) * 1000)) if t else '0'     # 서버 시간대는 한국(Asia/Seoul)으로 맞춘다
+    # 12/11 감독님: 부모님이 결제하는 경우가 많다 → 이름·연락처는 수취인(수강생) 기준. 결제자가 다르면 시트에 「수강생(결제자)」로 적는다
+    ship = p.get('shippingAddress') or {}
+    payer, name = (o.get('ordererName') or '').strip(), (ship.get('name') or '').strip()
+    tel = re.sub(r'\D', '', ship.get('tel1') or '') or re.sub(r'\D', '', o.get('ordererTel') or '')
     done = (d.get('cancel') or {}).get('cancelCompletedDate') or (d.get('return') or {}).get('returnCompletedDate') or ''
-    return {'orderDateTime': ms(o.get('paymentDate') or o.get('orderDate')), 'orderMemberName': o.get('ordererName') or '', 'orderNo': o.get('orderId'),
+    return {'orderDateTime': ms(o.get('paymentDate') or o.get('orderDate')), 'orderMemberName': name or payer, '_payer': payer if name and name != payer else '', 'orderNo': o.get('orderId'),
             'productNo': str(p.get('productId') or ''), 'productOrderNo': str(p.get('productOrderId') or ''), 'productOptionContents': p.get('productOption') or '',
             'productOrderStatus': p.get('productOrderStatus'), 'claimStatus': p.get('claimStatus'), 'productName': p.get('productName') or '',
-            '_tel': re.sub(r'\D', '', o.get('ordererTel') or ''), '_done': ms(done) if done else ''}
+            '_tel': tel, '_done': ms(done) if done else ''}
 
 def api_orders(cfg):
     """커머스API로 「마지막으로 본 뒤 바뀐 주문」만 읽는다. cfg = {id, secret}. 어디까지 봤는지는 students_cursor 에 적는다.
@@ -271,6 +277,14 @@ def selftest():
     a7, _m, _s = plan([o(productOrderStatus='PURCHASE_DECIDED')], s6, w, now, False); assert not a7['MASTER']
     a8, m8, _s = plan([o(productOrderStatus='CANCELED')], s5, w, now, False); assert not a8['MASTER'] and not m8
     a9, _m, _s = plan([o(productOrderStatus='PAYED')], {'1': {'in': True, 'name': '홍길동'}}, w, now, False); assert not a9['MASTER']
+    # 부모님 결제: 수취인 이름·번호로, 시트에는 「수강생(결제자)」. 환불도 그 줄을 찾는다. 결제자 이름만 손으로 적어 둔 줄이 있으면 새로 안 쓴다.
+    d = {'order': {'ordererName': '김엄마', 'ordererTel': '010-1', 'paymentDate': time.strftime('%Y-%m-%dT%H:%M:%S')}, 'productOrder': {'productId': '12653524153', 'productOrderId': '77', 'productOrderStatus': 'DELIVERED', 'productOption': '수강요일 선택: 21기 금요일 저녁반 (19:00-21:00)', 'shippingAddress': {'name': '김자녀', 'tel1': '010-2'}}}
+    x = api_row(d); b1, _m, t1 = plan([x], {}, w, time.time() * 1000, False); r1 = b1['MASTER'][0][1]
+    assert r1[:2] == ['김자녀(김엄마)', '0102']
+    _a, b2, _s = plan([dict(x, productOrderStatus='RETURNED')], t1, dict(w, MASTER=M[:1] + [r1]), time.time() * 1000, False); assert b2 and b2[0][2] == '김자녀(김엄마)'
+    b3, _m, _s = plan([x], {}, dict(w, MASTER=M[:1] + [['김엄마'] + r1[1:]]), time.time() * 1000, False); assert not b3['MASTER']
+    d['productOrder']['shippingAddress'] = {'name': '김엄마', 'tel1': '010-3'}; x = api_row(d); assert (x['orderMemberName'], x['_payer'], x['_tel']) == ('김엄마', '', '0103')
+    d['productOrder'].pop('shippingAddress'); x = api_row(d); assert (x['orderMemberName'], x['_payer'], x['_tel']) == ('김엄마', '', '0101')
     assert not add2['MASTER'] and marks2 == [['MASTER', 4, '홍길동', '환불 ' + time.strftime('%m/%d %H:%M', time.localtime(now / 1000)), '1']] and seen2['1']['dead']
     print('자체 검사 통과')
 
