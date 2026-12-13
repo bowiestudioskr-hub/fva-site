@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import purchase_sms as ps
 WD = '월화수목금토일'
 HEAD = [('베이직', 'BASIC CLASS · 왕초보 · 주 1회'), ('마스터', 'MASTER CLASS{기수} · 주 1회'), ('프로', 'PROFESSIONAL CLASS · 주말 이틀 캠프')]
+LINK = '\n\n최신 일정 보기\nhttps://litt.ly/bowiestudios'
 OUT = os.path.join(ps.HOME, '개강일_시트문안.txt')      # 개강일.mjs --문안만 이 이걸 읽는다
 
 def make(sched, today):
@@ -40,8 +41,9 @@ def make(sched, today):
     if not blocks: raise ValueError('앞으로 열릴 반이 하나도 없음')
     tail = [x for x in ('베이직', '마스터') if x in by]
     text = '📅 개강일 안내\n\n' + '\n\n'.join(blocks) + (f"\n\n{'베이직과 마스터는' if len(tail) == 2 else tail[0] + (' 클래스는')} 다른 요일로 보강 가능합니다." if tail else '')
+    text += LINK      # 맥이 꺼져 문구가 늦어도 손님은 최신 일정을 볼 수 있다(리틀리는 서버가 바꾼다)
     # 길면 뜻이 안 바뀌는 것부터 차례로 줄인다. 주소·반·시간·날짜는 절대 안 뺀다(12/13 정환님 「주소 줄 빠지면 안되는데」)
-    for a, b in ((r'(\d\d:\d\d) - (\d\d:\d\d)', r'\1-\2'), (r'(→ \S+) 개강', r'\1'), (r' · (왕초보|주 1회|주말 이틀 캠프)', ''), (r'\n\n[^\n]*보강 가능합니다\.$', ''), (r'([월화수목금토일])요일 ', r'\1 '), (r'(?m)^(· ([월화수목금토일]) .*)\(\2\)$', r'\1'), (r'(?m)^· ', ''), (r' → ', ' ')):
+    for a, b in ((r'(\d\d:\d\d) - (\d\d:\d\d)', r'\1-\2'), (r'(→ \S+) 개강', r'\1'), (r' · (왕초보|주 1회|주말 이틀 캠프)', ''), (r'\n\n[^\n]*보강 가능합니다\.', ''), (r'([월화수목금토일])요일 ', r'\1 '), (r'(?m)^(· ([월화수목금토일]) .*)\(\2\)$', r'\1'), (r'(?m)^· ', ''), (r' → ', ' '), (re.escape(LINK), '')):
         if len(text.encode('utf-16-le')) // 2 > 400: text = re.sub(a, b, text)
     if len(text.encode('utf-16-le')) // 2 > 400: raise ValueError('카톡 안내문이 400자를 넘음')
     return text
