@@ -26,6 +26,12 @@ function listTab(p) {
   return t;
 }
 
+/* 개강 일정 탭에서 실제로 적힌 줄만: 과정 제목 줄(■)과 아직 안 적은 빈 줄은 뺀다. */
+function schedRows(t) {
+  const v = t.getDataRange().getDisplayValues();
+  return v.filter(function (r, i) { return i === 0 || (r[0].trim().charAt(0) !== '■' && r.slice(1, 5).some(function (c) { return c.trim(); })); });
+}
+
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function sha(s) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
 function text(v) { return [String(v == null ? '' : v)]; }
@@ -110,6 +116,39 @@ function doPost(e) {
       return json({ ok: true, rows: t.getDataRange().getDisplayValues() });
     }
 
+    /* 과정별 칸으로 나눠 다시 쓰기(12/13 정환님 「엑셀에서도 안 섞이게」). 적힌 줄은 글자 그대로 옮긴다. 지금 내용이 expect 와 같을 때만. */
+    if (b.action === 'schedule_split') {
+      const t = tabById(SCHED_GID);
+      if (!t) return json({ ok: false, 오류: '개강 일정 탭 없음' });
+      const raw = t.getDataRange().getDisplayValues();
+      if (JSON.stringify(raw) !== JSON.stringify(b.expect)) return json({ ok: false, 오류: '탭 내용이 그새 바뀜 — 건드리지 않음' });
+      const W = raw[0].length, rows = schedRows(t).slice(1), pad = function (a) { while (a.length < W) a.push(''); return a; };
+      const SEC = [['베이직', '베이직 클래스', '#1E7B34', '#EAF6EC'], ['마스터', '마스터 클래스', '#1F4E9E', '#EAF0FA'], ['프로', '프로페셔널 클래스', '#8A4B08', '#FBF1E4']];
+      if (rows.some(function (r) { return !SEC.some(function (s) { return s[0] === r[0].trim(); }); })) return json({ ok: false, 오류: '과정 이름이 다른 줄이 있음' });
+      const vals = [raw[0]], at = [];
+      SEC.forEach(function (s) {
+        const mine = rows.filter(function (r) { return r[0].trim() === s[0]; }), from = vals.length + 1;
+        vals.push(pad(['■ ' + s[1]])); mine.forEach(function (r) { vals.push(r); });
+        for (let i = 0; i < 6; i++) vals.push(pad([s[0]]));      // 다음 기수를 적을 빈 줄
+        at.push([from, mine.length + 6, s[2], s[3]]); vals.push(pad([]));
+      });
+      if (t.getFilter()) t.getFilter().remove();
+      if (t.getMaxRows() < vals.length) t.insertRowsAfter(t.getMaxRows(), vals.length - t.getMaxRows());
+      const all = t.getRange(1, 1, vals.length, W);
+      t.getDataRange().clearContent(); t.getRange(2, 1, t.getMaxRows() - 1, t.getMaxColumns()).clearFormat().clearDataValidations();
+      all.setNumberFormat('@').setValues(vals).setVerticalAlignment('middle');
+      at.forEach(function (a) {
+        t.getRange(a[0], 1, 1, W).setBackground(a[2]).setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(12);
+        t.getRange(a[0] + 1, 1, a[1], W).setBackground(a[3]).setBorder(true, true, true, true, true, true, '#D5D9DE', SpreadsheetApp.BorderStyle.SOLID);
+        const c = t.getRange(a[0] + 1, 3, a[1], 1), one = 'C' + (a[0] + 1);
+        c.setDataValidation(SpreadsheetApp.newDataValidation().requireFormulaSatisfied('=REGEXMATCH(' + one + '&"","^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}$")').setAllowInvalid(false).setHelpText('2027-01-08 19:00 처럼 적어 주세요').build());
+      });
+      const past = t.getRange(2, 1, t.getMaxRows() - 1, W);
+      t.setConditionalFormatRules([SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=AND(REGEXMATCH($C2&"","^\\d{4}-"),LEFT($C2&"",10)<TEXT(TODAY(),"yyyy-mm-dd"))').setFontColor('#A6ABB2').setRanges([past]).build()]);
+      SpreadsheetApp.flush();
+      return json({ ok: true, rows: schedRows(t), raw: t.getDataRange().getDisplayValues() });
+    }
+
     if (b.action === 'schedule') {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       let t = tabById(SCHED_GID) || ss.getSheetByName('개강 일정'), 새로 = false;
@@ -123,10 +162,8 @@ function doPost(e) {
         SpreadsheetApp.flush();
       }
       if (!t) return json({ ok: false, 오류: '개강 일정 탭 없음' });
-      /* 다른 명단 탭처럼 제목 줄에 필터를 건다(12/10 정환님 요청). 이미 있으면 그대로 둔다. */
-      if (!t.getFilter()) { t.getRange(1, 1, Math.max(t.getMaxRows(), 2), t.getLastColumn()).createFilter(); SpreadsheetApp.flush(); }
-      if (t.getColumnWidth(3) < 280) t.setColumnWidth(3, 280);
-      return json({ ok: true, 새로: 새로, gid: t.getSheetId(), url: ss.getUrl() + '#gid=' + t.getSheetId(), rows: t.getDataRange().getDisplayValues() });
+      /* 12/13 과정별 칸으로 나눔. 정렬하면 다시 섞이므로 필터는 걸지 않는다. */
+      return json({ ok: true, 새로: 새로, gid: t.getSheetId(), url: ss.getUrl() + '#gid=' + t.getSheetId(), rows: b.raw ? t.getDataRange().getDisplayValues() : schedRows(t) });
     }
 
     if (b.action === 'paint') {    // 환불한 사람 줄 전체에 바탕색 — 줄의 이름이 같을 때만

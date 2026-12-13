@@ -15,12 +15,42 @@ WD = '월화수목금토일'
 
 def norm(s): return re.sub(r'\([^)]*\)|\s', '', s or '')
 
-def match(sched, sheet, gen, cls):
+def day_of(s):
+    m = re.match(r'\s*(\d{4})-(\d{1,2})-(\d{1,2})', s or '')
+    return datetime.date(*map(int, m.groups())) if m else None
+
+def current(sched, today=None):
+    """과정마다 지금 보여줄 기수의 줄만(12/13 정환님: 21기가 끝나면 엑셀에 적힌 22기로 저절로). 리틀리 그림·카톡 자동응답이 같이 쓴다.
+    아직 안 열린 기수 중 가장 빠른 것. 다음 기수가 아직 안 적혔으면 마지막 기수를 그대로 둔다. 일시가 빈 줄은 아직 안 정해진 것으로 보고 건너뛴다.
+    기수 = 마스터는 「21기」, 나머지는 개강일이 13일 안으로 붙어 있는 줄끼리."""
+    today = today or datetime.date.today(); out = [sched[0]]
+    by = {c: [] for c in ('베이직', '마스터', '프로')}
+    for r in [list(x) + [''] * 5 for x in sched[1:] if any(c.strip() for c in x)]:
+        c = r[0].strip()
+        if c not in by: raise ValueError(f'과정 이름 확인: {c} {r[1].strip()}')
+        if not r[2].strip(): continue
+        try: d = day_of(r[2]) if when_text(r[2]) else None
+        except ValueError: d = None
+        if not d: raise ValueError(f'개강 일시 확인: {r[1].strip()} 「{r[2].strip()}」')
+        by[c].append((d, r))
+    for c, rows in by.items():
+        groups = []
+        for d, r in sorted(rows, key=lambda x: x[0]):
+            g = re.match(r'\d+기', r[1].strip()) if c == '마스터' else None
+            hit = next((x for x in groups if x['g'] == g.group(0)), None) if g else (groups[-1] if groups and not groups[-1]['g'] and (d - groups[-1]['end']).days <= 13 else None)
+            if not hit: groups.append(hit := {'g': g and g.group(0), 'rows': []})
+            hit['rows'].append(r); hit['end'] = d
+        if groups: out += next((x for x in groups if x['end'] >= today), groups[-1])['rows']
+    return out
+
+def match(sched, sheet, gen, cls, today=None):
     """개강 일정 탭 줄들 중 이 주문에 맞는 한 줄. 옵션 「금요일 저녁반 (19:00-21:00)」 + 기수 「21기」 ↔ 탭 「21기 금요일 저녁반」."""
     rows = [r for r in sched[1:] if len(r) >= 4 and r[0].strip() == COURSE.get(sheet)]
     key = norm(gen + cls)
     hit = [r for r in rows if norm(r[1]) and key.startswith(norm(r[1]))]
-    if not hit and len(rows) == 1 and sheet == 'PRO': hit = rows          # 프로는 옵션이 없다 → 한 줄뿐이면 그 줄
+    if not hit and sheet == 'PRO': hit = rows          # 프로는 옵션이 없다
+    if len(hit) > 1:      # 같은 반의 지난 줄·다음 줄이 같이 있으면 앞으로 열릴 것 중 가장 빠른 줄
+        hit = sorted((r for r in hit if when_text(r[2]) and day_of(r[2]) >= (today or datetime.date.today())), key=lambda r: day_of(r[2]))[:1]
     return hit[0] if len(hit) == 1 else None
 
 def when_text(s):
@@ -102,10 +132,11 @@ def audit(sched, now=None, mailer=None):
         elif not r[3].strip(): probs.append(f'{name}: 장소가 비어 있음 → 이 반 결제는 문자가 안 나감')
         else:
             left = (datetime.date(*map(int, m.groups())) - datetime.date.fromtimestamp(now)).days
-            if left < 0: probs.append(f'{name}: 개강일({r[2].strip()[:10]})이 지남 → 다음 기수 일정을 넣어 주세요. 그 전 결제는 지난 날짜로 안내됨')
+            nxt = any(x is not r and x[0].strip() == r[0].strip() and (day_of(x[2]) or datetime.date.min) >= datetime.date.fromtimestamp(now) for x in rows)
+            if left < 0 and not nxt: probs.append(f'{name}: 개강일({r[2].strip()[:10]})이 지남 → 다음 기수 일정을 넣어 주세요. 그 전 결제는 지난 날짜로 안내됨')
     sig = json.dumps(rows, ensure_ascii=False)
     changed = st.get('sig') not in (None, sig)
-    if probs or changed:
+    if changed or (probs and (probs != st.get('probs') or time.localtime(now).tm_wday == 0)):      # 같은 문제는 월요일에만 다시 알림
         body = ('확인할 것\n' + '\n'.join('· ' + p for p in probs) + '\n\n' if probs else '') + ('개강 일정 탭이 어제와 달라졌습니다.\n\n' if changed else '') + \
                '지금 탭 내용\n' + '\n'.join(f'· {r[0]} | {r[1]} | {r[2]} | {r[3]}' for r in rows) + \
                '\n\nhttps://docs.google.com/spreadsheets/d/1taHd_PEIlT5_BlrlyhEB5AisMJLBtXKPO-UgflIhHMg/edit#gid=354688540'
@@ -208,9 +239,21 @@ def selftest():
     am = []; ml = lambda s, b: am.append((s, b))
     st = audit(S, day, ml); assert len(am) == 1 and '장소' not in am[0][1].split('지금 탭')[0] and '형식' in am[0][1], am
     audit(S, day + 60, ml); assert len(am) == 1, '하루 한 번'
-    S2 = S + [['프로', 'PRO 2기', '2026-12-25 09:00', '', ''], ['프로', 'PRO 0기', '2026-12-01 09:00', '종로', '']]
+    S2 = S + [['프로', 'PRO 2기', '2026-12-25 09:00', '', ''], ['베이직', '평일반', '2026-12-01 09:00', '종로', '']]
     audit(S2, day + 86400, ml); assert len(am) == 2 and '지남' in am[1][1]
     assert '장소가 비어' in am[1][1] and '달라졌' in am[1][1]
+    # 기수 넘어가기
+    D = datetime.date; H = S[0]
+    T = [H, ['마스터', '21기 금', '2027-01-08 19:00', '', ''], ['마스터', '21기 토', '2027-01-09 13:00', '', ''], ['마스터', '22기 금', '2027-04-02 19:00', '', ''], ['마스터', '23기 금', '', '', ''],
+         ['베이직', '평일반', '2026-12-17 19:30', '', ''], ['베이직', '주말반', '2026-12-19 13:30', '', ''], ['프로', 'P', '2027-01-16 09:00', '', ''], ['', '', '', '', '']]
+    pick = lambda t, d: [(r[1], r[2][5:10]) for r in current(t, d)[1:]]
+    assert pick(T, D(2026, 12, 18)) == [('평일반', '12-17'), ('주말반', '12-19'), ('21기 금', '01-08'), ('21기 토', '01-09'), ('P', '01-16')]
+    assert ('21기 금', '01-08') in pick(T, D(2027, 1, 9)) and ('22기 금', '04-02') in pick(T, D(2027, 1, 10)) and ('21기 토', '01-09') not in pick(T, D(2027, 1, 10))
+    assert ('평일반', '12-17') in pick(T, D(2027, 3, 1)) and ('22기 금', '04-02') in pick(T, D(2027, 6, 1)), '다음 기수가 없으면 마지막 기수 유지'
+    U = T + [['베이직', '평일반', '2027-02-11 19:30', '', ''], ['프로', 'P 2기', '2027-03-06 09:00', '', '']]
+    assert pick(U, D(2026, 12, 19))[:2] == [('평일반', '12-17'), ('주말반', '12-19')] and pick(U, D(2026, 12, 20))[0] == ('평일반', '02-11') and pick(U, D(2027, 1, 17))[-1] == ('P 2기', '03-06')
+    assert match(U, 'BASIC', '', '평일반 (목 19:30-22:30)', D(2026, 12, 18))[2][:7] == '2027-02' and match(U, 'BASIC', '', '평일반 (목)', D(2026, 12, 17))[2][:7] == '2026-12'
+    assert match(U, 'PRO', '', '', D(2027, 1, 20))[1] == 'P 2기' and match(U, 'MASTER', '22기', '금 (19:00)')[2][:7] == '2027-04'
     print('자체 검사 통과')
 
 if __name__ == '__main__':

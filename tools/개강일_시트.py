@@ -12,7 +12,7 @@ OUT = os.path.join(ps.HOME, '개강일_시트문안.txt')      # 개강일.mjs -
 
 def make(sched, today):
     """탭 내용 → 문안. 이상한 줄이 하나라도 있으면 ValueError(반쯤 맞은 안내를 내보내지 않는다). 지난 개강은 뺀다."""
-    by = {}
+    by = {}; sched = ps.current(sched, today)
     for r in [x + [''] * 5 for x in sched[1:] if any(c.strip() for c in x)]:
         course, ban, when, place, memo = (c.strip() for c in r[:5])
         if course not in dict(HEAD) or not ban or not place: raise ValueError(f'과정·반·장소 확인: {course} {ban}')
