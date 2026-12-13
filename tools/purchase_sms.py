@@ -27,7 +27,9 @@ def current(sched, today=None):
     by = {c: [] for c in ('베이직', '마스터', '프로')}
     for r in [list(x) + [''] * 5 for x in sched[1:] if any(c.strip() for c in x)]:
         c = r[0].strip()
-        if c not in by: raise ValueError(f'과정 이름 확인: {c} {r[1].strip()}')
+        if not c: raise ValueError(f'과정 이름 확인: {r[1].strip()}')
+        if 'OO' in c: continue      # 아직 이름을 안 정한 새 클래스 칸
+        by.setdefault(c, [])
         if not r[2].strip() or '마감' in r[4]: continue      # 메모에 「마감」 = 안내에서만 뺀다(구매 문자는 그대로)
         try: d = day_of(r[2]) if when_text(r[2]) else None
         except ValueError: d = None
@@ -127,7 +129,7 @@ def audit(sched, now=None, mailer=None):
     for r in rows:
         name = f"{r[0].strip()} {r[1].strip()}".strip()
         m = re.match(r'\s*(\d{4})-(\d{1,2})-(\d{1,2})', r[2])
-        if not r[1].strip() or not r[0].strip() in COURSE.values(): probs.append(f'{name}: 과정·반 칸 확인(과정은 마스터/베이직/프로)')
+        if not r[1].strip() or not r[0].strip() or 'OO' in r[0]: probs.append(f'{name}: 반 이름이 비었거나 새 클래스 제목이 아직 「OO」임')
         elif not when_text(r[2]): probs.append(f'{name}: 개강 일시 형식이 「2027-01-08 19:00」 꼴이 아님 → 이 반 결제는 문자가 안 나감')
         elif not r[3].strip(): probs.append(f'{name}: 장소가 비어 있음 → 이 반 결제는 문자가 안 나감')
         else:
@@ -251,6 +253,7 @@ def selftest():
     assert ('21기 금', '01-08') in pick(T, D(2027, 1, 9)) and ('22기 금', '04-02') in pick(T, D(2027, 1, 10)) and ('21기 토', '01-09') not in pick(T, D(2027, 1, 10))
     assert ('평일반', '12-17') in pick(T, D(2027, 3, 1)) and ('22기 금', '04-02') in pick(T, D(2027, 6, 1)), '다음 기수가 없으면 마지막 기수 유지'
     assert pick([r[:4] + ['토 13:30-16:30 마감'] if r[1] == '주말반' else r for r in T], D(2026, 12, 13))[:2] == [('평일반', '12-17'), ('21기 금', '01-08')], '마감은 뺀다'
+    assert pick(T + [['AI 클래스', '토요반', '2027-02-06 13:00', '', ''], ['OO 클래스', 'x', '2027-02-06 13:00', '', '']], D(2026, 12, 13))[-2:] == [('P', '01-16'), ('토요반', '02-06')], '새 클래스'
     U = T + [['베이직', '평일반', '2027-02-11 19:30', '', ''], ['프로', 'P 2기', '2027-03-06 09:00', '', '']]
     assert pick(U, D(2026, 12, 19))[:2] == [('평일반', '12-17'), ('주말반', '12-19')] and pick(U, D(2026, 12, 20))[0] == ('평일반', '02-11') and pick(U, D(2027, 1, 17))[-1] == ('P 2기', '03-06')
     assert match(U, 'BASIC', '', '평일반 (목 19:30-22:30)', D(2026, 12, 18))[2][:7] == '2027-02' and match(U, 'BASIC', '', '평일반 (목)', D(2026, 12, 17))[2][:7] == '2026-12'

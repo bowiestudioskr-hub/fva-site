@@ -28,8 +28,14 @@ function listTab(p) {
 
 /* 개강 일정 탭에서 실제로 적힌 줄만: 과정 제목 줄(■)과 아직 안 적은 빈 줄은 뺀다. */
 function schedRows(t) {
-  const v = t.getDataRange().getDisplayValues();
-  return v.filter(function (r, i) { return i === 0 || (r[0].trim().charAt(0) !== '■' && r.slice(1, 5).some(function (c) { return c.trim(); })); });
+  /* 과정 이름은 그 줄이 들어 있는 칸의 제목(■)에서 가져온다. 새 클래스 칸은 제목만 고치면 된다. */
+  let sec = '';
+  return t.getDataRange().getDisplayValues().filter(function (r, i) {
+    const a = r[0].trim();
+    if (a.charAt(0) === '■') { const n = a.slice(1).trim(); sec = ['베이직', '마스터', '프로'].filter(function (k) { return n.indexOf(k) === 0; })[0] || n; return false; }
+    if (i > 0 && sec) r[0] = sec;
+    return i === 0 || r.slice(1, 5).some(function (c) { return c.trim(); });
+  });
 }
 
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -124,13 +130,16 @@ function doPost(e) {
       if (JSON.stringify(raw) !== JSON.stringify(b.expect)) return json({ ok: false, 오류: '탭 내용이 그새 바뀜 — 건드리지 않음' });
       const W = raw[0].length, rows = schedRows(t).slice(1), pad = function (a) { while (a.length < W) a.push(''); return a; };
       const SEC = [['베이직', '베이직 클래스', '#1E7B34', '#EAF6EC'], ['마스터', '마스터 클래스', '#1F4E9E', '#EAF0FA'], ['프로', '프로페셔널 클래스', '#8A4B08', '#FBF1E4']];
+      const etc = raw.map(function (r) { return r[0].trim(); }).filter(function (a) { return a.charAt(0) === '■' && !/^■ *(베이직|마스터|프로)/.test(a); }).map(function (a) { return a.slice(1).trim(); });
+      (etc.length ? etc : ['OO 클래스']).forEach(function (n) { SEC.push([n, n, '#5B3A8E', '#F2EDFA', true]); });      // 새 클래스용
       if (rows.some(function (r) { return !SEC.some(function (s) { return s[0] === r[0].trim(); }); })) return json({ ok: false, 오류: '과정 이름이 다른 줄이 있음' });
       const vals = [raw[0]], at = [];
       SEC.forEach(function (s) {
         const mine = rows.filter(function (r) { return r[0].trim() === s[0]; }), from = vals.length + 1;
+        const spare = s[0] === '프로' ? Math.max(3 - mine.length, 2) : Math.max(6 - mine.length, 3);      // 한 칸에 6줄(프로는 3줄), 빈 줄은 최소 3줄(프로 2줄)
         vals.push(pad(['■ ' + s[1]])); mine.forEach(function (r) { vals.push(r); });
-        for (let i = 0; i < 6; i++) vals.push(pad([s[0]]));      // 다음 기수를 적을 빈 줄
-        at.push([from, mine.length + 6, s[2], s[3]]); vals.push(pad([]));
+        for (let i = 0; i < spare; i++) vals.push(pad([s[0]]));      // 다음 기수를 적을 빈 줄
+        at.push([from, mine.length + spare, s[2], s[3], s[4]]); vals.push(pad([]));
       });
       if (t.getFilter()) t.getFilter().remove();
       if (t.getMaxRows() < vals.length) t.insertRowsAfter(t.getMaxRows(), vals.length - t.getMaxRows());
@@ -140,6 +149,7 @@ function doPost(e) {
       at.forEach(function (a) {
         t.getRange(a[0], 1, 1, W).setBackground(a[2]).setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(12);
         t.getRange(a[0] + 1, 1, a[1], W).setBackground(a[3]).setBorder(true, true, true, true, true, true, '#D5D9DE', SpreadsheetApp.BorderStyle.SOLID);
+        if (a[4]) t.getRange(a[0] + 1, 1, a[1], 1).setNumberFormat('General').setFormula('=TRIM(SUBSTITUTE($A$' + a[0] + ',"■",""))');      // 제목을 고치면 과정 칸도 따라온다
         const c = t.getRange(a[0] + 1, 3, a[1], 1), one = 'C' + (a[0] + 1);
         c.setDataValidation(SpreadsheetApp.newDataValidation().requireFormulaSatisfied('=REGEXMATCH(' + one + '&"","^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}$")').setAllowInvalid(false).setHelpText('2027-01-08 19:00 처럼 적어 주세요').build());
       });

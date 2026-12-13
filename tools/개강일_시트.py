@@ -15,13 +15,13 @@ def make(sched, today):
     by = {}; sched = ps.current(sched, today)
     for r in [x + [''] * 5 for x in sched[1:] if any(c.strip() for c in x)]:
         course, ban, when, place, memo = (c.strip() for c in r[:5])
-        if course not in dict(HEAD) or not ban or not place: raise ValueError(f'과정·반·장소 확인: {course} {ban}')
+        if not ban or not place: raise ValueError(f'과정·반·장소 확인: {course} {ban}')
         m = re.fullmatch(r'(\d{4})-(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})', when)
         if not m: raise ValueError(f'개강 일시 확인: {ban} {when}')
         y, mo, d, h, mi = map(int, m.groups()); t = datetime.datetime(y, mo, d, h, mi)
         if t.date() >= today: by.setdefault(course, []).append((t, ban, place, memo))
     blocks = []
-    for course, head in HEAD:
+    for course, head in HEAD + [(c, c.replace('{', '').replace('}', '')) for c in by if c not in dict(HEAD)]:
         rows = sorted(by.get(course, []))
         if not rows: continue
         places = list(dict.fromkeys(x[2] for x in rows))
@@ -40,7 +40,9 @@ def make(sched, today):
     if not blocks: raise ValueError('앞으로 열릴 반이 하나도 없음')
     tail = [x for x in ('베이직', '마스터') if x in by]
     text = '📅 개강일 안내\n\n' + '\n\n'.join(blocks) + (f"\n\n{'베이직과 마스터는' if len(tail) == 2 else tail[0] + (' 클래스는')} 다른 요일로 보강 가능합니다." if tail else '')
-    if len(text.encode('utf-16-le')) // 2 > 400: raise ValueError('400자 넘음')
+    if len(text.encode('utf-16-le')) // 2 > 400:      # 길면 장소 줄부터 뺀다
+        for r in sched[1:]: text = text.replace('\n' + r[3].strip() + '\n', '\n')
+    if len(text.encode('utf-16-le')) // 2 > 400: raise ValueError('카톡 안내문이 400자를 넘음')
     return text
 
 def main():
@@ -85,9 +87,10 @@ def selftest():
     t = make(S, D(2026, 12, 11))
     assert '· 평일반 19:30 - 22:30 → 12/17(목) 개강' in t and 'MASTER CLASS 21기' in t and '· 금요일 저녁반 19:00 - 21:00 → 1/8(금) 개강' in t and '· 12/19(토) 09:00 시작' in t
     t = make(S, D(2026, 12, 20)); assert 'BASIC' not in t and 'PROFESSIONAL' not in t and 'MASTER' in t
-    for bad in (['베이직', '평일반', '내일', '연희', ''], ['마스터', '21기 X', '2027-01-09 13:00', '딴곳', ''], ['마스타', 'x', '2027-01-09 13:00', 'a', '']):
+    for bad in (['베이직', '평일반', '내일', '연희', ''], ['마스터', '21기 X', '2027-01-09 13:00', '딴곳', '']):
         try: make(S + [bad], D(2026, 12, 11)); assert False, bad
         except ValueError: pass
+    t = make(S + [['AI 클래스', '토요반', '2027-02-06 13:00', '마포', '13:00-15:00']], D(2026, 12, 11)); assert '▪ AI 클래스' in t and '· 토요반 13:00 - 15:00 → 2/6(토) 개강' in t
     print('자체 검사 통과')
 
 if __name__ == '__main__': selftest() if '--selftest' in sys.argv else main()
