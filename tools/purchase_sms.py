@@ -112,6 +112,49 @@ def status_of(mid):
     m = next(iter((d.get('messageList') or {}).values()), {})
     return str(m.get('statusCode') or ''), m.get('reason') or m.get('statusMessage') or ''
 
+def solapi(path, body=None):
+    C = json.load(open(os.path.join(HOME, 'solapi.json')))
+    date = datetime.datetime.now(datetime.timezone.utc).isoformat(); salt = uuid.uuid4().hex
+    sig = hmac.new(C['secret'].encode(), (date + salt).encode(), hashlib.sha256).hexdigest()
+    h = {'Authorization': f"HMAC-SHA256 apiKey={C['key']}, date={date}, salt={salt}, signature={sig}", 'Content-Type': 'application/json'}
+    return json.loads(urllib.request.urlopen(urllib.request.Request('https://api.solapi.com' + path, json.dumps(body).encode() if body else None, h), timeout=30).read())
+
+def team(now=None, look=status_of, mailer=mail, api=solapi):
+    """구매 문자 결과가 나오면 팀 네 명에게 카톡(알림톡) 1통씩(12/13 정환님). 받는 번호·템플릿은 HOME/team_alert.json(저장소에 안 올림).
+    카카오 심사가 끝나기 전 것은 보내지 않는다. 승인되면 저절로 켜진다. 한 사람이 실패해도 나머지는 보내고, 실패는 비서실장에 뜬다."""
+    now = now or time.time(); conf = load('team_alert.json', None)
+    if not conf: return
+    st = load('team_state.json', {})
+    if st.get('status') != 'APPROVED':
+        if now - st.get('at', 0) < 600: return
+        new = api('/kakao/v2/templates/' + conf['tpl']).get('status') or ''
+        if new in ('APPROVED', 'REJECTED') and new != st.get('status'):
+            try: mailer('[피바 문자 카톡 알림] ' + ('✅ 카카오 승인, 켜졌습니다' if new == 'APPROVED' else '⚠️ 카카오 심사 반려'), '피바 구매 문자가 나가면 네 명에게 카톡이 갑니다.' if new == 'APPROVED' else '문구를 고쳐 다시 심사를 넣어야 합니다.')
+            except Exception as x: print('  메일 실패', str(x)[:120]); return
+        st = {'status': new, 'at': now, 'on': now if new == 'APPROVED' else None}; save('team_state.json', st)
+        if new != 'APPROVED': return
+    log = load('purchase_sms_log.json', [])
+    for e in log:
+        if not e.get('live') or not e.get('mailed') or e['t'] < st['on'] - 1800: continue      # 켜지기 전 것은 몰아서 보내지 않는다
+        T = e.setdefault('team', {})
+        for to in conf['to']:
+            r = T.setdefault(to, {'n': 0, 'at': 0, 'ok': None})
+            if r['ok'] is None and r.get('mid') and now - r['at'] > 60:      # 정말 도착했는지 한 번 더 본다
+                try: code, why = look(r['mid'])
+                except Exception: continue
+                if code in ('2000', '3000', '') and now - r['at'] < 1800: continue
+                r['ok'] = code == '4000'; r['why'] = '' if r['ok'] else (code + ' ' + why).strip() or '응답 없음'; save('purchase_sms_log.json', log[-200:])
+            elif r['ok'] is None and not r.get('mid') and now - r['at'] > 60:
+                r['n'] += 1; r['at'] = now; save('purchase_sms_log.json', log[-200:])      # 보내기 전에 적는다
+                try:
+                    r['mid'] = (api('/messages/v4/send', {'message': {'to': to, 'from': load('solapi.json', {}).get('from', ''), 'kakaoOptions': {'pfId': conf['pf'], 'templateId': conf['tpl'], 'disableSms': True,
+                        'variables': {'#{이름}': e['name'], '#{반}': e['ban'], '#{개강일시}': e['when'], '#{결과}': e['status']}}}}) or {}).get('messageId') or ''
+                    if not r['mid']: raise RuntimeError('발송 번호 없음')
+                except Exception as x:
+                    print('  팀 카톡 실패', str(x)[:120])
+                    if r['n'] >= 3: r['ok'] = False; r['why'] = str(x)[:80]
+                save('purchase_sms_log.json', log[-200:])
+
 def check(now=None, look=status_of, mailer=mail):
     """보낸 문자의 최종 결과를 확인해 건마다 메일 1통. 501 안내 확인 메일과 같은 방식. 기록은 purchase_sms_log.json(비서실장 피바 탭이 읽음)."""
     now = now or time.time()
@@ -270,6 +313,21 @@ def selftest():
     check(day + 60, lambda m: ('4000', ''), mailer); assert len(ms) == 1, '한 번만'
     L = load('purchase_sms_log.json', []); L.append(dict(L[-1], mid='M2', mailed=False, t=day)); save('purchase_sms_log.json', L)
     check(day + 4000, lambda m: ('3000', ''), mailer); assert '30분' in ms[-1], '오래 안 끝나면 알림'
+    # 팀 카톡: 승인 전엔 안 보냄 → 승인되면 켜짐 → 네 명에게 한 번씩, 실패는 그 사람만
+    team(day, None, mailer, None)
+    save('team_alert.json', {'to': ['01', '02', '03', '04'], 'tpl': 'T', 'pf': 'P'}); got = []; state = ['INSPECTING']
+    def api(p, b=None):
+        if not b: return {'status': state[0]}
+        to = b['message']['to']; got.append(to)
+        if to == '03': raise OSError('x')
+        return {'messageId': 'K' + to}
+    ok = lambda m: ('4000', '')
+    team(day, ok, mailer, api); assert not got; state[0] = 'APPROVED'
+    team(day + 60, ok, mailer, api); assert not got, '10분마다만 확인'
+    team(day + 700, ok, mailer, api); assert got == ['01', '02', '03', '04'] * 2, (got, '로그 두 건')
+    for i in range(6): team(day + 800 + i * 100, ok, mailer, api)
+    assert got.count('01') == 2 and got.count('03') == 6, got
+    assert [load('purchase_sms_log.json', [])[-1]['team'][k]['ok'] for k in ('01', '02', '03', '04')] == [True, True, False, True]
     # 개강 일정 점검: 지난 개강일·빈 장소를 잡고, 하루 한 번만, 바뀌면 알림
     am = []; ml = lambda s, b: am.append((s, b))
     st = audit(S, day, ml); assert len(am) == 1 and '장소' not in am[0][1].split('지금 탭')[0] and '형식' in am[0][1], am

@@ -368,6 +368,8 @@ def main():
     if not dry and os.path.exists(os.path.join(HOME, 'purchase_sms_log.json')):
         try: import purchase_sms; purchase_sms.check()          # 보낸 구매 문자의 최종 결과 → 건마다 확인 메일(12/10)
         except Exception as e: print('  구매 문자 확인 오류', str(e)[:200])
+        try: purchase_sms.team()          # 같은 결과를 팀 네 명에게 카톡으로(12/13)
+        except Exception as e: print('  팀 카톡 오류', str(e)[:200])
     if not dry and os.path.exists(os.path.join(HOME, 'solapi.json')) and time.localtime().tm_hour >= 9:
         try:
             import purchase_sms
