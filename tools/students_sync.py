@@ -79,6 +79,17 @@ def sheet_of(o):
     t = COURSE.get(str(o['productNo']), ('',))[0]
     return t if t in WEBAPP else None                       # 연장결제·모르는 상품은 넣지 않는다
 
+def is_new(o): return str(o['productNo']) not in COURSE      # 코드에 없는 상품 = 새 클래스일 수 있음(12/13). 명단 시트는 없고 구매 문자만 보낸다
+
+def new_orders(orders, seen, now_ms):
+    """새 클래스 주문의 기록. → {주문번호: 기록}. 배송완료 뒤, 최근 45일 결제만. 취소되면 dead 로 바꿔 대기 문자를 막는다."""
+    out = {}
+    for o in orders:
+        no = o['productOrderNo']
+        if not is_new(o) or (no not in seen and (dead(o) or o['productOrderStatus'] in WAIT_SHIP or int(o['orderDateTime']) < now_ms - FIRST_DAYS * 864e5)): continue
+        out[no] = {'name': o.get('orderMemberName') or '', 'tel': o.get('_tel') or '', 'dead': dead(o), 'in': False, 'sheet': 'NEW', 'paid': time.strftime('%m/%d', time.localtime(int(o['orderDateTime']) / 1000))}
+    return out
+
 def note_for(o, name, tel):
     """보충/특이사항 칸에 적는 표시: 「* 자동입력, 결제 11/25」 (+ 확인할 것이 있으면 덧붙임)"""
     day = time.strftime('%m/%d', time.localtime(int(o['orderDateTime']) / 1000))
@@ -300,9 +311,12 @@ def selftest():
     d['productOrder']['shippingAddress'] = {'name': '김엄마', 'tel1': '010-3'}; x = api_row(d); assert (x['orderMemberName'], x['_payer'], x['_tel']) == ('김엄마', '', '0103')
     d['productOrder'].pop('shippingAddress'); x = api_row(d); assert (x['orderMemberName'], x['_payer'], x['_tel']) == ('김엄마', '', '0101')
     assert not add2['MASTER'] and marks2 == [['MASTER', 4, '홍길동', '환불 ' + time.strftime('%m/%d %H:%M', time.localtime(now / 1000)), '1']] and seen2['1']['dead']
+    n1 = o(productNo='999', productOrderNo='n', orderDateTime=str(now - 86400000)); r1 = new_orders([n1], {}, now)
+    assert r1['n']['sheet'] == 'NEW' and not r1['n']['dead'] and not new_orders([dict(n1, productOrderStatus='PAYED')], {}, now) and not new_orders([o()], {}, now)
+    assert new_orders([dict(n1, productOrderStatus='CANCELED')], r1, now)['n']['dead'] and not new_orders([dict(n1, productOrderStatus='CANCELED')], {}, now)
     print('자체 검사 통과')
 
-def sms_after(add, orders, seen, first_row):
+def sms_after(add, orders, seen, first_row, fresh=()):
     """명단에 새로 들어간 주문에 구매 안내 문자(tools/purchase_sms.py). 실제로 보내면 그 줄 메모 칸에 「문자 보냄」을 덧붙인다."""
     import purchase_sms as ps
     if not os.path.exists(os.path.join(HOME, 'solapi.json')): return
@@ -315,6 +329,9 @@ def sms_after(add, orders, seen, first_row):
             _, (gen, cls, _c) = classify(o)
             new.append({'no': no, 'sheet': k, 'gen': gen, 'cls': cls, 'name': r[0], 'tel': re.sub(r'\D', '', o.get('_tel') or str(r[1]))})
             if first_row.get(k): rowno[no] = (k, first_row[k] + i, r[0], len(r))
+    for no in fresh:      # 새 클래스: 옵션 이름표가 무엇이든 값만 모아 반 이름을 찾는다
+        o = by[no]; opt = ' '.join(p.split(':', 1)[-1].strip() for p in (o.get('productOptionContents') or '').split(' / '))
+        new.append({'no': no, 'sheet': 'NEW', 'gen': (re.search(r'\d+기', opt) or re.search(r'\d+기', o.get('productName') or '') or [''])[0], 'cls': opt, 'product': o.get('productName') or '', 't': time.time(), 'name': seen[no]['name'], 'tel': re.sub(r'\D', '', seen[no]['tel'])})
     queued = os.path.exists(os.path.join(HOME, 'purchase_sms_queue.json')) and json.load(open(os.path.join(HOME, 'purchase_sms_queue.json')))
     if not new and not queued: return
     ps.hold(new)      # 개강 일정 탭을 읽다 실패해도 이 문자들이 사라지지 않게 먼저 적어 둔다(다음에 다시 보냄)
@@ -366,6 +383,8 @@ def main():
         open(cursor[0], 'w').write(str(cursor[1])); return
     sheets = {k: post(k, {'action': 'read'})['rows'] for k in WEBAPP}
     add, marks, out = plan(uniq, seen, sheets, time.time() * 1000, first=not seen)
+    extra = new_orders(uniq, seen, time.time() * 1000); out.update(extra); fresh = [no for no in extra if no not in seen]
+    for no in fresh: print('  + 새 클래스 상품', extra[no]['name'])
     hide = lambda n: n      # 12/9 정환님 「왜 이름이 안 보임」 → 기록에 전체 이름(비서실장 피바 탭에서 봄)
     if dry or marks or any(add.values()):      # 배송완료를 기다리며 다시 볼 때마다 빈 기록이 쌓이지 않게
         print(time.strftime('%Y-%m-%d %H:%M'), '주문', len(uniq), '· 새 줄', {k: len(v) for k, v in add.items()}, '· 환불 표시', len(marks), '(미리보기)' if dry else '')
@@ -376,7 +395,7 @@ def main():
     first_row = {}
     for k, v in add.items():
         if v: first_row[k] = post(k, {'action': 'append', 'rows': [r for _, r in v]}).get('첫줄')
-    try: sms_after(add, uniq, out, first_row)          # 구매 안내 문자(12/10). 실패해도 명단 일은 막지 않는다
+    try: sms_after(add, uniq, out, first_row, fresh)          # 구매 안내 문자(12/10). 실패해도 명단 일은 막지 않는다
     except (Exception, SystemExit) as e: print('  구매 문자 오류', str(e)[:200])
     for no, v in out.items():      # 환불됐는데 줄을 하나로 못 찾은 주문: 커머스API는 다시 알려 주지 않으므로 바로 알린다
         if isinstance(v, dict) and '환불미처리' in v and '환불미처리' not in (seen.get(no) or {}):
@@ -393,7 +412,7 @@ def main():
     with os.fdopen(fd, 'w') as f: json.dump(out, f, ensure_ascii=False)
     wp = os.path.join(HOME, 'students_wait.json')
     old = json.load(open(wp)) if os.path.exists(wp) else []
-    ship = [o['productOrderNo'] for o in uniq if o['productOrderStatus'] == 'DELIVERING' and o['productOrderNo'] not in out and sheet_of(o)]
+    ship = [o['productOrderNo'] for o in uniq if o['productOrderStatus'] == 'DELIVERING' and o['productOrderNo'] not in out and (sheet_of(o) or is_new(o))]
     got = {o['productOrderNo'] for o in uniq}
     json.dump([n for n in old if n not in got] + ship, open(wp, 'w'))
     if cursor: open(cursor[0], 'w').write(str(cursor[1]))      # 시트에 다 반영한 뒤에만 「여기까지 봤다」를 옮긴다

@@ -55,6 +55,22 @@ def match(sched, sheet, gen, cls, today=None):
         hit = sorted((r for r in hit if when_text(r[2]) and day_of(r[2]) >= (today or datetime.date.today())), key=lambda r: day_of(r[2]))[:1]
     return hit[0] if len(hit) == 1 else None
 
+def new_class(sched, product):
+    """새 클래스(엑셀 보라색 칸): 스토어 상품 이름에 들어 있는 과정 이름. 없으면 None. 여럿이면 가장 긴 이름."""
+    names = {r[0].strip() for r in sched[1:] if r[0].strip() and 'OO' not in r[0] and r[0].strip() not in COURSE.values()}
+    return max((c for c in names if norm(c).lower() in norm(product).lower()), key=len, default=None)
+
+def match_new(sched, course, gen, cls, today=None):
+    """새 클래스 주문에 맞는 한 줄. 반 이름이 옵션에 들어 있어야 하고, 옵션이 없으면 반이 하나뿐일 때만. 헷갈리면 None(안 보냄)."""
+    bare = lambda b: re.sub(r'^\d+기', '', norm(b))
+    def ok(r):
+        g = re.match(r'\d+기', norm(r[1]))
+        return r[0].strip() == course and r[1].strip() and not (g and gen and g.group(0) != gen) and (not norm(cls) or bare(r[1]) in norm(cls))
+    hit = [r for r in sched[1:] if ok(r)]
+    if len({bare(r[1]) for r in hit}) != 1: return None
+    if len(hit) > 1: hit = sorted((r for r in hit if when_text(r[2]) and day_of(r[2]) >= (today or datetime.date.today())), key=lambda r: day_of(r[2]))[:1]
+    return hit[0] if hit else None
+
 def when_text(s):
     m = re.match(r'\s*(\d{4})-(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})', s or '')
     if not m: return None
@@ -64,7 +80,7 @@ def when_text(s):
 
 def body(row):
     return ('안녕하세요 FVA아카데미 입니다!\n'
-            f"{('베이직 클래스 ' if row[0].strip() == '베이직' else '') + row[1].strip()} 수강 신청이 확인되었습니다.\n\n"
+            f"{('베이직 클래스 ' if row[0].strip() == '베이직' else '' if row[0].strip() in COURSE.values() or row[0].strip() in row[1] else row[0].strip() + ' ') + row[1].strip()} 수강 신청이 확인되었습니다.\n\n"
             f'개강 일정 : {when_text(row[2])}\n'
             f'장소 : {row[3].strip()}\n\n'
             "문의사항은 카카오채널 '피바아카데미'로 부탁드립니다.")
@@ -170,11 +186,23 @@ def run(new, sched, alive, sender=send, now=None):
     done, keep, today = [], [], time.strftime('%Y-%m-%d', time.localtime(now))
     for n in queue:
         if n['no'] in sent or not alive(n['no']): continue
-        row = match(sched, n['sheet'], n['gen'], n['cls'])
+        if n['sheet'] == 'NEW':
+            c = new_class(sched, n['product'])
+            if not c:      # 엑셀에 없는 상품: 상품마다 한 번만 알리고, 제목을 맞추면 나가게 14일 들고 있는다
+                k = 'new' + n['product']
+                if k not in warned:
+                    try:
+                        mail('[피바 구매 문자] ⚠️ 엑셀에 없는 새 상품 · ' + n['product'][:40], f"{n['name']}님이 「{n['product']}」을 샀는데, 개강 일정 탭에 이 상품 이름에 들어 있는 클래스 제목이 없어 문자를 안 보냈습니다.\n수업이면 보라색 칸 제목을 상품 이름과 맞춰 주세요. 14일 안에 맞추면 저절로 나갑니다. 수업이 아니면 그냥 두시면 됩니다.")
+                        warned[k] = today
+                    except Exception as x: print('  메일 실패', str(x)[:100])
+                if now - n['t'] < 14 * 86400: keep.append(n)
+                continue
+            row = match_new(sched, c, n['gen'], n['cls'])
+        else: row = match(sched, n['sheet'], n['gen'], n['cls'])
         if not row or not when_text(row[2]) or not row[3].strip():
-            k = f"{n['sheet']} {n['gen']} {n['cls']}"
+            k = f"{n.get('product') or n['sheet']} {n['gen']} {n['cls']}"
             if warned.get(k) != today:
-                msg = f'[피바 구매 문자] 「{k}」 개강 일정이 비어 있어 {n["name"]}님께 문자를 못 보냈습니다. 개강 일정 탭을 채우면 다음 확인 때 나갑니다.'
+                msg = f'[피바 구매 문자] 「{k}」 개강 일정에서 맞는 반을 못 찾아(비었거나 반 이름이 다름) {n["name"]}님께 문자를 못 보냈습니다. 개강 일정 탭을 채우면 다음 확인 때 나갑니다.'
                 try: sender(ADMIN, msg, '피바 구매 문자 확인 필요')
                 except Exception as x: print('  알림 문자 실패', str(x)[:100])
                 try: mail('[피바 구매 문자] ⚠️ 개강 일정 비어 있음 · ' + n['name'], msg)
@@ -224,7 +252,7 @@ def selftest():
     r = run([a], S, lambda n: True, snd, night)
     assert r == [['1', False]] and out[0][0] == SMS_TEST and '홍길동' in out[0][1] and '1월 8일(금) 19시' in out[0][1], '밤에도 바로(시험 번호로)'
     out.clear(); assert run([a], S, lambda n: True, snd, day) == [] and not out, '같은 주문 두 번 안 보냄'
-    assert run([b], S, lambda n: True, snd, day) == [] and len(out) == 1 and out[0][0] == ADMIN and '비어 있어' in out[0][1], '개강일 빈 반은 알림만'
+    assert run([b], S, lambda n: True, snd, day) == [] and len(out) == 1 and out[0][0] == ADMIN and '못 찾아' in out[0][1], '개강일 빈 반은 알림만'
     out.clear(); run([], S, lambda n: True, snd, day); assert not out, '알림은 하루 한 번'
     open(os.path.join(HOME, 'purchase_sms_live'), 'w').close()
     c = dict(a, no='3'); d = dict(a, no='4')
@@ -254,6 +282,12 @@ def selftest():
     assert ('평일반', '12-17') in pick(T, D(2027, 3, 1)) and ('22기 금', '04-02') in pick(T, D(2027, 6, 1)), '다음 기수가 없으면 마지막 기수 유지'
     assert pick([r[:4] + ['토 13:30-16:30 마감'] if r[1] == '주말반' else r for r in T], D(2026, 12, 13))[:2] == [('평일반', '12-17'), ('21기 금', '01-08')], '마감은 뺀다'
     assert pick(T + [['AI 클래스', '토요반', '2027-02-06 13:00', '', ''], ['OO 클래스', 'x', '2027-02-06 13:00', '', '']], D(2026, 12, 13))[-2:] == [('P', '01-16'), ('토요반', '02-06')], '새 클래스'
+    N = T + [['AI 영상 클래스', '1기 토요일 점심반', '2027-02-06 13:00', '마포', ''], ['AI 영상 클래스', '1기 수요일 저녁반', '2027-02-03 19:00', '마포', ''], ['AI 영상 클래스', '2기 토요일 점심반', '2027-05-01 13:00', '마포', ''], ['OO 클래스', 'x', '2027-02-06 13:00', 'a', '']]
+    assert new_class(N, '[피바] ai 영상클래스 (4주)') == 'AI 영상 클래스' and new_class(N, 'OO 클래스') is None and new_class(N, 'FVA 티셔츠') is None
+    mn = lambda g, c, t=D(2026, 12, 13): (match_new(N, 'AI 영상 클래스', g, c, t) or ['', None])[1]
+    assert mn('', '토요일 점심반 (13:00-15:00)') == '1기 토요일 점심반' and mn('', '토요일 점심반', D(2027, 2, 7)) == '2기 토요일 점심반' and mn('2기', '토요일 점심반') == '2기 토요일 점심반'
+    assert mn('', '') is None and mn('', '일요일반') is None and mn('3기', '토요일 점심반') is None, '헷갈리면 안 보낸다'
+    assert 'AI 영상 클래스 1기 토요일 점심반 수강' in body(N[-4]) and '\n21기 금 수강' in body(['마스터', '21기 금', '2027-01-08 19:00', 'a'])
     U = T + [['베이직', '평일반', '2027-02-11 19:30', '', ''], ['프로', 'P 2기', '2027-03-06 09:00', '', '']]
     assert pick(U, D(2026, 12, 19))[:2] == [('평일반', '12-17'), ('주말반', '12-19')] and pick(U, D(2026, 12, 20))[0] == ('평일반', '02-11') and pick(U, D(2027, 1, 17))[-1] == ('P 2기', '03-06')
     assert match(U, 'BASIC', '', '평일반 (목 19:30-22:30)', D(2026, 12, 18))[2][:7] == '2027-02' and match(U, 'BASIC', '', '평일반 (목)', D(2026, 12, 17))[2][:7] == '2026-12'

@@ -40,8 +40,9 @@ def make(sched, today):
     if not blocks: raise ValueError('앞으로 열릴 반이 하나도 없음')
     tail = [x for x in ('베이직', '마스터') if x in by]
     text = '📅 개강일 안내\n\n' + '\n\n'.join(blocks) + (f"\n\n{'베이직과 마스터는' if len(tail) == 2 else tail[0] + (' 클래스는')} 다른 요일로 보강 가능합니다." if tail else '')
-    if len(text.encode('utf-16-le')) // 2 > 400:      # 길면 장소 줄부터 뺀다
-        for r in sched[1:]: text = text.replace('\n' + r[3].strip() + '\n', '\n')
+    # 길면 뜻이 안 바뀌는 것부터 차례로 줄인다. 주소·반·시간·날짜는 절대 안 뺀다(12/13 정환님 「주소 줄 빠지면 안되는데」)
+    for a, b in ((r'(\d\d:\d\d) - (\d\d:\d\d)', r'\1-\2'), (r'(→ \S+) 개강', r'\1'), (r' · (왕초보|주 1회|주말 이틀 캠프)', ''), (r'\n\n[^\n]*보강 가능합니다\.$', ''), (r'([월화수목금토일])요일 ', r'\1 '), (r'(?m)^· ', '')):
+        if len(text.encode('utf-16-le')) // 2 > 400: text = re.sub(a, b, text)
     if len(text.encode('utf-16-le')) // 2 > 400: raise ValueError('카톡 안내문이 400자를 넘음')
     return text
 
@@ -91,6 +92,8 @@ def selftest():
         try: make(S + [bad], D(2026, 12, 11)); assert False, bad
         except ValueError: pass
     t = make(S + [['AI 클래스', '토요반', '2027-02-06 13:00', '마포', '13:00-15:00']], D(2026, 12, 11)); assert '▪ AI 클래스' in t and '· 토요반 13:00 - 15:00 → 2/6(토) 개강' in t
+    L = [S[0]] + [[c, b, f'2027-01-0{i + 4} 19:00', '서울 마포구 독막로6길 6 현영빌딩 5층 ' + c, '19:00-21:00'] for c in ('베이직', '마스터', 'AI 영상 클래스') for i, b in enumerate(('금요일 저녁반', '토요일 점심반', '토요일 저녁반'))]
+    t = make(L, D(2026, 12, 11)); assert len(t) <= 400 and all(r[3] in t for r in L[1:]) and t.count('19:00-21:00') == 9, '길어도 주소·반·시간은 남는다'
     print('자체 검사 통과')
 
 if __name__ == '__main__': selftest() if '--selftest' in sys.argv else main()
