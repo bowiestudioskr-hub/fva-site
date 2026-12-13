@@ -67,6 +67,7 @@ def main():
     seen, st['seen'] = st.get('seen'), text
     stable = seen == text
     need = stable and (st.get('done') != text or st.get('checked') != today)
+    if stable and not need: st.pop('warned', None)
     if need and time.time() - st.get('tried', 0) > 1500:      # 실패하면 30분쯤 뒤 다시
         st['tried'] = time.time()
         with open(OUT, 'w') as f: f.write(text)

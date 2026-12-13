@@ -133,15 +133,9 @@ def check(now=None, look=status_of, mailer=mail):
         changed = True
     if changed: save('purchase_sms_log.json', log[-200:])
 
-def audit(sched, now=None, mailer=None):
-    """「개강 일정」 탭 하루 한 번 점검(12/10 정환님 「엑셀도 주기적으로 체크」). 문제나 바뀐 내용이 있으면 메일 1통.
-    ponytail: 스토어에서 지금 파는 반 목록과 맞춰 보진 못한다(커머스API 열쇠에 상품 읽기 권한 없음). 권한 추가하면 그때 비교."""
-    mailer = mailer or mail
-    now = now or time.time(); today = time.strftime('%Y-%m-%d', time.localtime(now))
-    st = load('schedule_audit.json', {})
-    if st.get('day') == today: return st
-    rows = [r + [''] * 5 for r in sched[1:] if any(c.strip() for c in r)]
-    probs = []
+def problems(sched, now=None):
+    """개강 일정 탭에서 지금 고쳐야 할 것 목록(메일 점검과 비서실장이 같이 쓴다)."""
+    now = now or time.time(); rows = [r + [''] * 5 for r in sched if any(c.strip() for c in r)]; probs = []
     for r in rows:
         name = f"{r[0].strip()} {r[1].strip()}".strip()
         m = re.match(r'\s*(\d{4})-(\d{1,2})-(\d{1,2})', r[2])
@@ -152,6 +146,17 @@ def audit(sched, now=None, mailer=None):
             left = (datetime.date(*map(int, m.groups())) - datetime.date.fromtimestamp(now)).days
             nxt = any(x is not r and x[0].strip() == r[0].strip() and (day_of(x[2]) or datetime.date.min) >= datetime.date.fromtimestamp(now) for x in rows)
             if left < 0 and not nxt: probs.append(f'{name}: 개강일({r[2].strip()[:10]})이 지남 → 다음 기수 일정을 넣어 주세요. 그 전 결제는 지난 날짜로 안내됨')
+    return probs
+
+def audit(sched, now=None, mailer=None):
+    """「개강 일정」 탭 하루 한 번 점검(12/10 정환님 「엑셀도 주기적으로 체크」). 문제나 바뀐 내용이 있으면 메일 1통.
+    ponytail: 스토어에서 지금 파는 반 목록과 맞춰 보진 못한다(커머스API 열쇠에 상품 읽기 권한 없음). 권한 추가하면 그때 비교."""
+    mailer = mailer or mail
+    now = now or time.time(); today = time.strftime('%Y-%m-%d', time.localtime(now))
+    st = load('schedule_audit.json', {})
+    if st.get('day') == today: return st
+    rows = [r + [''] * 5 for r in sched[1:] if any(c.strip() for c in r)]
+    probs = problems(sched[1:], now)
     sig = json.dumps(rows, ensure_ascii=False)
     changed = st.get('sig') not in (None, sig)
     if changed or (probs and (probs != st.get('probs') or time.localtime(now).tm_wday == 0)):      # 같은 문제는 월요일에만 다시 알림
