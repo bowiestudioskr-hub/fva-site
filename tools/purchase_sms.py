@@ -28,7 +28,7 @@ def current(sched, today=None):
     for r in [list(x) + [''] * 5 for x in sched[1:] if any(c.strip() for c in x)]:
         c = r[0].strip()
         if c not in by: raise ValueError(f'과정 이름 확인: {c} {r[1].strip()}')
-        if not r[2].strip(): continue
+        if not r[2].strip() or '마감' in r[4]: continue      # 메모에 「마감」 = 안내에서만 뺀다(구매 문자는 그대로)
         try: d = day_of(r[2]) if when_text(r[2]) else None
         except ValueError: d = None
         if not d: raise ValueError(f'개강 일시 확인: {r[1].strip()} 「{r[2].strip()}」')
@@ -250,6 +250,7 @@ def selftest():
     assert pick(T, D(2026, 12, 18)) == [('평일반', '12-17'), ('주말반', '12-19'), ('21기 금', '01-08'), ('21기 토', '01-09'), ('P', '01-16')]
     assert ('21기 금', '01-08') in pick(T, D(2027, 1, 9)) and ('22기 금', '04-02') in pick(T, D(2027, 1, 10)) and ('21기 토', '01-09') not in pick(T, D(2027, 1, 10))
     assert ('평일반', '12-17') in pick(T, D(2027, 3, 1)) and ('22기 금', '04-02') in pick(T, D(2027, 6, 1)), '다음 기수가 없으면 마지막 기수 유지'
+    assert pick([r[:4] + ['토 13:30-16:30 마감'] if r[1] == '주말반' else r for r in T], D(2026, 12, 13))[:2] == [('평일반', '12-17'), ('21기 금', '01-08')], '마감은 뺀다'
     U = T + [['베이직', '평일반', '2027-02-11 19:30', '', ''], ['프로', 'P 2기', '2027-03-06 09:00', '', '']]
     assert pick(U, D(2026, 12, 19))[:2] == [('평일반', '12-17'), ('주말반', '12-19')] and pick(U, D(2026, 12, 20))[0] == ('평일반', '02-11') and pick(U, D(2027, 1, 17))[-1] == ('P 2기', '03-06')
     assert match(U, 'BASIC', '', '평일반 (목 19:30-22:30)', D(2026, 12, 18))[2][:7] == '2027-02' and match(U, 'BASIC', '', '평일반 (목)', D(2026, 12, 17))[2][:7] == '2026-12'
