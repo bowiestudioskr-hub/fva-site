@@ -136,6 +136,7 @@ def moved(conf, key, label, now, mailer, api):
     nx = conf.get('next_' + key)
     if nx and approved(nx['tpl'], f'next_{key}_state.json', label, now, mailer, api):
         conf = load('team_alert.json', conf); conf[key] = nx['tpl']; conf['pf_' + key] = nx['pf']; conf.pop('next_' + key, None); save('team_alert.json', conf)
+        save({'tpl': 'team_state.json', 'tpl_sched': 'team_sched_state.json'}[key], {'status': 'APPROVED', 'at': now, 'on': now})      # 새 채널로 켜진 때부터만 보낸다(밀린 것 몰아 보내지 않음)
     return conf
 
 def deliver(e, conf, tpl, variables, now, look, api, keep):
@@ -163,6 +164,7 @@ def team(now=None, look=status_of, mailer=mail, api=solapi, excel=None):
     excel(e) = 그 사람 줄이 명단 엑셀에 정말 있는지(12/14 「엑셀 기입 완료」). 못 읽으면 30분까지 다시 보고, 그래도 안 되면 「확인 필요」."""
     now = now or time.time(); conf = load('team_alert.json', None)
     if conf: conf = moved(conf, 'tpl', '피바 문자 카톡 알림', now, mailer, api)
+    if conf and conf.get('stop_old') and not conf.get('pf_tpl'): return      # 12/14 정환님 「오공일 방에 오는건 중지해줘」: 피바 채널 승인 전엔 안 보낸다
     on = conf and approved(conf['tpl'], 'team_state.json', '피바 문자 카톡 알림', now, mailer, api)
     if not on: return
     log = load('purchase_sms_log.json', [])
@@ -281,7 +283,7 @@ def notice(rows, now=None, mailer=None, api=None, look=None):
     save('schedule_change.json', st)
     conf = load('team_alert.json', None) or {}
     conf = moved(conf, 'tpl_sched', '피바 개강 일정 카톡 알림', now, mailer or mail, api or solapi)
-    on = conf.get('tpl_sched') and approved(conf['tpl_sched'], 'team_sched_state.json', '피바 개강 일정 카톡 알림', now, mailer or mail, api or solapi)
+    on = conf.get('tpl_sched') and not (conf.get('stop_old') and not conf.get('pf_tpl_sched')) and approved(conf['tpl_sched'], 'team_sched_state.json', '피바 개강 일정 카톡 알림', now, mailer or mail, api or solapi)
     for e in st['q'] if on else []:
         if e['t'] >= on - 1800: deliver(e, conf, conf['tpl_sched'], {'#{과정}': e['what'], '#{구분}': e['kind'], '#{내용}': e['text']}, now, look or status_of, api or solapi, lambda: save('schedule_change.json', st))
 
@@ -426,8 +428,9 @@ def selftest():
     save('team_alert.json', {'to': ['01'], 'tpl': 'T', 'pf': 'P', 'next_tpl': {'tpl': 'N', 'pf': 'Q'}}); save('team_state.json', {'status': 'APPROVED', 'at': 0, 'on': 1})
     E1 = {'t': day, 'live': True, 'mailed': True, 'name': '가', 'ban': '반', 'when': 'w', 'status': '수신 완료', 'tel': '01'}
     save('purchase_sms_log.json', [dict(E1)]); team(day, ok, nml, api2, lambda e: True); k0 = out[0]['kakaoOptions']; assert (k0['pfId'], k0['templateId']) == ('P', 'T') and '#{개강일시}' in k0['variables']
-    st8[0] = 'APPROVED'; save('purchase_sms_log.json', [dict(E1), dict(E1, name='나', status='실패 3104')]); team(day + 700, ok, nml, api2, lambda e: e['name'] == '가')
-    k1, k2 = out[1]['kakaoOptions'], out[2]['kakaoOptions']; assert (k1['pfId'], k1['templateId'], k1['variables']['#{엑셀}']) == ('Q', 'N', '완료') and '#{개강일시}' not in k1['variables']
+    save('team_alert.json', dict(load('team_alert.json', {}), stop_old=True)); save('purchase_sms_log.json', [dict(E1)]); team(day + 60, ok, nml, api2, lambda e: True); assert len(out) == 1, '중지했으면 옛 채널로 안 보낸다'
+    st8[0] = 'APPROVED'; save('purchase_sms_log.json', [dict(E1, t=day - 9000), dict(E1), dict(E1, name='나', status='실패 3104')]); team(day + 700, ok, nml, api2, lambda e: e['name'] == '가')
+    assert len(out) == 3, '밀린 것은 안 보낸다'; k1, k2 = out[1]['kakaoOptions'], out[2]['kakaoOptions']; assert (k1['pfId'], k1['templateId'], k1['variables']['#{엑셀}']) == ('Q', 'N', '완료') and '#{개강일시}' not in k1['variables']
     assert k2['variables']['#{엑셀}'] == '확인 필요' and '직접 안내' in k2['variables']['#{결과}'] and 'next_tpl' not in load('team_alert.json', {})
     # 기수 넘어가기
     D = datetime.date; H = S[0]
