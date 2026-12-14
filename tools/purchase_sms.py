@@ -218,7 +218,7 @@ def audit(sched, now=None, mailer=None):
     return st
 
 def diff(old, new):
-    """개강 일정 줄들을 비교해 [{what, before, after}] (12/14 정환님 「어떤게 어떻게 바꼈는지도」). 바뀐 칸만 적는다."""
+    """개강 일정 줄들을 비교해 [{what, kind, before, after, text}]. 추가·빠짐은 전/후가 없다 (12/14 정환님 「어떤게 어떻게 바꼈는지도」). 바뀐 칸만 적는다."""
     cut = lambda rs: [[str(c).strip() for c in (list(r) + [''] * 5)[:5]] for r in rs if any(str(c).strip() for c in r) and 'OO' not in str(r[0])]
     old, new = cut(old), cut(new)
     for r in list(old):
@@ -232,11 +232,12 @@ def diff(old, new):
             if b: old.remove(a); new.remove(b); pairs.append((a, b))
     for a, b in pairs:
         ch = [i for i in range(1, 5) if a[i] != b[i]]
-        out.append({'what': name(b), 'before': ', '.join(tell(a, i) for i in ch), 'after': ', '.join(tell(b, i) for i in ch)})
+        out.append({'what': name(b), 'kind': '변경', 'before': ', '.join(tell(a, i) for i in ch), 'after': ', '.join(tell(b, i) for i in ch),
+                    'text': ', '.join(tell(a, i) + ' → ' + re.sub(r'^(개강|장소|메모|반 이름) ', '', tell(b, i)) for i in ch)})
     full = lambda r: ', '.join(tell(r, i) for i in (2, 3))
-    return out + [{'what': name(r), 'before': full(r), 'after': '엑셀에서 빠짐'} for r in old] + [{'what': name(r), 'before': '없던 반', 'after': full(r)} for r in new]
+    return out + [{'what': name(r), 'kind': '빠짐', 'text': full(r)} for r in old] + [{'what': name(r), 'kind': '새로 추가', 'text': full(r)} for r in new]
 
-def diff_text(ch): return '\n\n'.join(f"■ {c['what']}\n전 : {c['before']}\n후 : {c['after']}" for c in ch)
+def diff_text(ch): return '\n\n'.join(f"■ {c['what']} ({c['kind']})\n" + (f"전 : {c['before']}\n후 : {c['after']}" if c['kind'] == '변경' else c['text']) for c in ch)
 
 def shown_change(st, rows):
     """리틀리·카톡 자동답변 메일 앞에 붙일 「바뀐 내용」. st['rows'] = 지난번에 걸린 줄들."""
@@ -253,17 +254,17 @@ def notice(rows, now=None, mailer=None, api=None, look=None):
     elif rows != st['base'] and now - st['since'] >= 300:
         ch = diff(st['base'], rows)
         if ch:
-            (mailer or mail)(f"[피바 개강 일정] {ch[0]['what']}" + (f' 외 {len(ch) - 1}건' if len(ch) > 1 else '') + ' 바뀜',
-                   diff_text(ch) + '\n\n이미 등록한 수강생이 있으면 직접 안내가 필요합니다.\n\n지금 엑셀 내용\n' + '\n'.join('· ' + ' | '.join(r[:4]) for r in rows if any(r)) +
+            (mailer or mail)(f"[피바 개강 일정] {ch[0]['what']}" + (f" 외 {len(ch) - 1}건 바뀜" if len(ch) > 1 else ' ' + ch[0]['kind']),
+                   diff_text(ch) + ('\n\n이미 등록한 수강생이 있으면 직접 안내가 필요합니다.' if any(c['kind'] != '새로 추가' for c in ch) else '') + '\n\n지금 엑셀 내용\n' + '\n'.join('· ' + ' | '.join(r[:4]) for r in rows if any(r)) +
                    '\n\nhttps://docs.google.com/spreadsheets/d/1taHd_PEIlT5_BlrlyhEB5AisMJLBtXKPO-UgflIhHMg/edit#gid=354688540')
-            if len(ch) > 3: ch = ch[:2] + [{'what': f'그 외 {len(ch) - 2}건', 'before': '메일 참고', 'after': '개강 일정 엑셀에서 확인'}]
+            if len(ch) > 3: ch = ch[:2] + [{'what': f'그 외 {len(ch) - 2}건', 'kind': '변경', 'text': '메일이나 개강 일정 엑셀에서 확인'}]
             st['q'] = (st['q'] + [dict(c, t=now) for c in ch])[-30:]
         st['base'] = rows
     save('schedule_change.json', st)
     conf = load('team_alert.json', None) or {}
     on = conf.get('tpl_sched') and approved(conf['tpl_sched'], 'team_sched_state.json', '피바 개강 일정 카톡 알림', now, mailer or mail, api or solapi)
     for e in st['q'] if on else []:
-        if e['t'] >= on - 1800: deliver(e, conf, conf['tpl_sched'], {'#{과정}': e['what'], '#{변경전}': e['before'], '#{변경후}': e['after']}, now, look or status_of, api or solapi, lambda: save('schedule_change.json', st))
+        if e['t'] >= on - 1800: deliver(e, conf, conf['tpl_sched'], {'#{과정}': e['what'], '#{구분}': e['kind'], '#{내용}': e['text']}, now, look or status_of, api or solapi, lambda: save('schedule_change.json', st))
 
 def load(name, default):
     try: return json.load(open(os.path.join(HOME, name)))
@@ -391,8 +392,8 @@ def selftest():
     # 바뀐 내용: 전→후, 5분 안정 뒤 메일 1통, 카톡은 승인 뒤 네 명에게
     A = [['베이직', '평일반', '2026-12-17 19:30', '연희', 'm'], ['프로', 'PRO', '2026-12-19 09:00', '종로', ''], ['마스터', '21기 금', '2027-01-08 19:00', '마포', '']]
     B = [A[0], ['프로', 'PRO', '2027-01-16 09:00', '종로', ''], ['마스터', '21기 금요일', '2027-01-08 19:00', '마포', ''], ['마스터', '22기 금', '', '마포', '']]
-    assert diff(A, A[::-1]) == [] and diff(A, B)[0] == {'what': '프로 PRO', 'before': '개강 2026년 12월 19일(토) 9시', 'after': '개강 2027년 1월 16일(토) 9시'}
-    assert diff(A, B)[1]['before'] == '반 이름 21기 금' and diff(A, B)[2]['before'] == '없던 반' and '미정' in diff(A, B)[2]['after'] and diff(A, A[1:])[0]['after'] == '엑셀에서 빠짐'
+    assert diff(A, A[::-1]) == [] and diff(A, B)[0]['text'] == '개강 2026년 12월 19일(토) 9시 → 2027년 1월 16일(토) 9시'
+    assert diff(A, B)[1]['before'] == '반 이름 21기 금' and diff(A, B)[2]['kind'] == '새로 추가' and '미정' in diff(A, B)[2]['text'] and diff(A, A[1:])[0]['kind'] == '빠짐' and '전 :' not in diff_text(diff(A, A[1:]))
     save('team_alert.json', {'to': ['01', '02', '03', '04'], 'tpl': 'T', 'pf': 'P', 'tpl_sched': 'S'}); got.clear(); nm = []; nml = lambda s, b: nm.append((s, b))
     for t, rs in ((0, A), (120, B), (240, B), (430, B), (560, B), (2000, B), (2200, B)): notice(rs, day + t, nml, api, ok)
     assert [x for x in nm if '바뀜' in x[0]] == [nm[1]] and '외 2건 바뀜' in nm[1][0] and '전 : 개강 2026년 12월 19일(토) 9시\n후 : 개강 2027년 1월 16일(토) 9시' in nm[1][1], nm
