@@ -159,6 +159,23 @@ function doPost(e) {
       return json({ ok: true, rows: schedRows(t), raw: t.getDataRange().getDisplayValues() });
     }
 
+    /* 한 과정 칸의 맨 아래에 빈 줄 늘리기(12/15 정환님). 적힌 줄은 안 건드린다. 지금 내용이 expect 와 같을 때만. */
+    if (b.action === 'schedule_more') {
+      const t = tabById(SCHED_GID), n = Number(b.n);
+      if (!t || !(n >= 1 && n <= 10)) return json({ ok: false, 오류: '탭·줄 수 확인' });
+      const raw = t.getDataRange().getDisplayValues(), W = raw[0].length;
+      if (JSON.stringify(raw) !== JSON.stringify(b.expect)) return json({ ok: false, 오류: '탭 내용이 그새 바뀜 — 건드리지 않음' });
+      const h = raw.map(function (r) { return r[0].trim(); }).findIndex(function (a) { return a.charAt(0) === '■' && a.slice(1).trim().indexOf(b.course) === 0; });
+      if (h < 0) return json({ ok: false, 오류: '과정 칸 없음' });
+      let last = h; while (last + 1 < raw.length && raw[last + 1][0].trim() === b.course) last++;
+      if (last === h) return json({ ok: false, 오류: '과정 줄 없음' });
+      t.insertRowsAfter(last + 1, n);
+      t.getRange(last + 1, 1, 1, W).copyTo(t.getRange(last + 2, 1, n, W));      // 색·테두리·날짜 형식 검사까지 같은 줄로
+      if (W > 1) t.getRange(last + 2, 2, n, W - 1).clearContent();
+      SpreadsheetApp.flush();
+      return json({ ok: true, 첫줄: last + 2, rows: t.getDataRange().getDisplayValues(), 색: t.getRange(last + 1, 1, n + 1, 1).getBackgrounds(), 검사: t.getRange(last + 1, 3, n + 1, 1).getDataValidations().map(function (r) { return r[0] ? r[0].getCriteriaValues()[0] : null; }), 높이: [t.getRowHeight(last + 1), t.getRowHeight(last + 2)] });
+    }
+
     if (b.action === 'schedule') {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       let t = tabById(SCHED_GID) || ss.getSheetByName('개강 일정'), 새로 = false;
