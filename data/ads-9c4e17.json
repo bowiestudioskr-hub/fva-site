@@ -1,13 +1,13 @@
 {
-  "updated": "2026. 12. 15. AM 2:40:42",
+  "updated": "2026. 12. 15. AM 3:12:22",
   "naver": {
     "start": "2026-08-16",
     "live": true,
     "state": "운영",
-    "charged": 0,
+    "charged": 88,
     "pending": 88,
     "dailyBudget": 2500,
-    "balance": 103876,
+    "balance": 103788,
     "imp": 0,
     "clk": 0,
     "cost": 0,
@@ -10973,7 +10973,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 15. AM 2:40:35",
+    "updated": "2026. 12. 15. AM 3:12:17",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10983,30 +10983,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 5,
-        "click": 2,
-        "unique": 3,
-        "ctr": 40,
-        "dwell": 30
+        "visit": 6,
+        "click": 3,
+        "unique": 4,
+        "ctr": 50,
+        "dwell": 29
       },
       "7": {
-        "visit": 1046,
-        "click": 244,
-        "unique": 715,
-        "ctr": 23.3,
+        "visit": 1047,
+        "click": 245,
+        "unique": 716,
+        "ctr": 23.4,
         "dwell": 32
       },
       "28": {
-        "visit": 3849,
-        "click": 1024,
-        "unique": 2682,
+        "visit": 3850,
+        "click": 1025,
+        "unique": 2683,
         "ctr": 26.6,
         "dwell": 30
       },
       "90": {
-        "visit": 12196,
-        "click": 2939,
-        "unique": 7164,
+        "visit": 12197,
+        "click": 2940,
+        "unique": 7165,
         "ctr": 24.1,
         "dwell": 24
       },
@@ -11018,9 +11018,9 @@
         "dwell": 25
       },
       "all": {
-        "visit": 48558,
-        "click": 17700,
-        "unique": 7590,
+        "visit": 48559,
+        "click": 17701,
+        "unique": 7591,
         "ctr": 36.5,
         "dwell": 26
       }
@@ -14136,9 +14136,9 @@
       },
       {
         "d": "2026-12-15",
-        "visit": 5,
-        "click": 2,
-        "unique": 3
+        "visit": 6,
+        "click": 3,
+        "unique": 4
       }
     ],
     "sources": [
@@ -14172,10 +14172,10 @@
       {
         "name": "우리 사이트",
         "host": "fva.co.kr",
-        "visit": 831,
-        "click": 626,
-        "unique": 339,
-        "ctr": 75.3,
+        "visit": 832,
+        "click": 627,
+        "unique": 340,
+        "ctr": 75.4,
         "dwell": 34
       },
       {
@@ -14462,7 +14462,7 @@
         "gone": false,
         "kind": "store",
         "img": true,
-        "clicks": 277
+        "clicks": 278
       },
       {
         "key": "hPz8a5Y",
@@ -14756,9 +14756,9 @@
       },
       {
         "name": "데스크탑",
-        "visit": 871,
-        "click": 445,
-        "unique": 442,
+        "visit": 872,
+        "click": 446,
+        "unique": 443,
         "dwell": 89,
         "ctr": 51.1
       },
@@ -14774,9 +14774,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 22893,
-        "click": 3845,
-        "unique": 6860,
+        "visit": 22894,
+        "click": 3846,
+        "unique": 6861,
         "dwell": 30,
         "ctr": 16.8,
         "code": "KR"
@@ -15146,6 +15146,15 @@
             "unique": 3,
             "ctr": 40,
             "dwell": 30
+          },
+          {
+            "name": "우리 사이트",
+            "host": "fva.co.kr",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 27
           }
         ],
         "device": [
@@ -15156,16 +15165,24 @@
             "unique": 3,
             "dwell": 30,
             "ctr": 40
+          },
+          {
+            "name": "데스크탑",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 27,
+            "ctr": 100
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 5,
-            "click": 2,
-            "unique": 3,
-            "dwell": 30,
-            "ctr": 40,
+            "visit": 6,
+            "click": 3,
+            "unique": 4,
+            "dwell": 29,
+            "ctr": 50,
             "code": "KR"
           }
         ],
@@ -15196,6 +15213,15 @@
             "dwell": 43,
             "ctr": 100,
             "code": "KR"
+          },
+          {
+            "name": "Hanam",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 27,
+            "ctr": 100,
+            "code": "KR"
           }
         ],
         "blocks": [
@@ -15204,6 +15230,14 @@
             "name": "온라인 강의 페이지",
             "gone": false,
             "kind": "site",
+            "img": true,
+            "clicks": 1
+          },
+          {
+            "key": "CBR1sRX",
+            "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
+            "gone": false,
+            "kind": "store",
             "img": true,
             "clicks": 1
           },
@@ -15240,11 +15274,11 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 92,
-            "click": 54,
-            "unique": 56,
-            "ctr": 58.7,
-            "dwell": 46
+            "visit": 93,
+            "click": 55,
+            "unique": 57,
+            "ctr": 59.1,
+            "dwell": 45
           },
           {
             "name": "인스타 (앱 미리보기)",
@@ -15312,11 +15346,11 @@
           },
           {
             "name": "데스크탑",
-            "visit": 94,
-            "click": 50,
-            "unique": 63,
-            "dwell": 51,
-            "ctr": 53.2
+            "visit": 95,
+            "click": 51,
+            "unique": 64,
+            "dwell": 50,
+            "ctr": 53.7
           },
           {
             "name": "태블릿",
@@ -15330,11 +15364,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 980,
-            "click": 241,
-            "unique": 665,
+            "visit": 981,
+            "click": 242,
+            "unique": 666,
             "dwell": 32,
-            "ctr": 24.6,
+            "ctr": 24.7,
             "code": "KR"
           },
           {
@@ -15682,16 +15716,16 @@
             "clicks": 42
           },
           {
-            "key": "418MjcE",
-            "name": "스마트스토어 · 60일 영화 만들기",
+            "key": "CBR1sRX",
+            "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 32
+            "clicks": 33
           },
           {
-            "key": "CBR1sRX",
-            "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
+            "key": "418MjcE",
+            "name": "스마트스토어 · 60일 영화 만들기",
             "gone": false,
             "kind": "store",
             "img": true,
@@ -15778,10 +15812,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 265,
-            "click": 183,
-            "unique": 153,
-            "ctr": 69.1,
+            "visit": 266,
+            "click": 184,
+            "unique": 154,
+            "ctr": 69.2,
             "dwell": 32
           },
           {
@@ -15886,11 +15920,11 @@
           },
           {
             "name": "데스크탑",
-            "visit": 242,
-            "click": 119,
-            "unique": 175,
+            "visit": 243,
+            "click": 120,
+            "unique": 176,
             "dwell": 63,
-            "ctr": 49.2
+            "ctr": 49.4
           },
           {
             "name": "태블릿",
@@ -15904,9 +15938,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3679,
-            "click": 1015,
-            "unique": 2546,
+            "visit": 3680,
+            "click": 1016,
+            "unique": 2547,
             "dwell": 30,
             "ctr": 27.6,
             "code": "KR"
@@ -16280,7 +16314,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 173
+            "clicks": 174
           },
           {
             "key": "418MjcE",
@@ -16379,9 +16413,9 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 576,
-            "click": 421,
-            "unique": 323,
+            "visit": 577,
+            "click": 422,
+            "unique": 324,
             "ctr": 73.1,
             "dwell": 31
           },
@@ -16496,11 +16530,11 @@
           },
           {
             "name": "데스크탑",
-            "visit": 520,
-            "click": 275,
-            "unique": 393,
+            "visit": 521,
+            "click": 276,
+            "unique": 394,
             "dwell": 56,
-            "ctr": 52.9
+            "ctr": 53
           },
           {
             "name": "태블릿",
@@ -16514,9 +16548,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 9236,
-            "click": 2356,
-            "unique": 6514,
+            "visit": 9237,
+            "click": 2357,
+            "unique": 6515,
             "dwell": 26,
             "ctr": 25.5,
             "code": "KR"
@@ -16898,7 +16932,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 277
+            "clicks": 278
           },
           {
             "key": "bby1R8Y",
@@ -17038,10 +17072,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 831,
-            "click": 626,
-            "unique": 339,
-            "ctr": 75.3,
+            "visit": 832,
+            "click": 627,
+            "unique": 340,
+            "ctr": 75.4,
             "dwell": 34
           },
           {
@@ -17236,9 +17270,9 @@
           },
           {
             "name": "데스크탑",
-            "visit": 871,
-            "click": 445,
-            "unique": 442,
+            "visit": 872,
+            "click": 446,
+            "unique": 443,
             "dwell": 89,
             "ctr": 51.1
           },
@@ -17254,9 +17288,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 22893,
-            "click": 3845,
-            "unique": 6860,
+            "visit": 22894,
+            "click": 3846,
+            "unique": 6861,
             "dwell": 30,
             "ctr": 16.8,
             "code": "KR"
@@ -17718,7 +17752,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 277
+            "clicks": 278
           },
           {
             "key": "hPz8a5Y",
@@ -18012,6 +18046,15 @@
             "unique": 3,
             "ctr": 40,
             "dwell": 30
+          },
+          {
+            "name": "우리 사이트",
+            "host": "fva.co.kr",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 27
           }
         ],
         "device": [
@@ -18022,16 +18065,24 @@
             "unique": 3,
             "dwell": 30,
             "ctr": 40
+          },
+          {
+            "name": "데스크탑",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 27,
+            "ctr": 100
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 5,
-            "click": 2,
-            "unique": 3,
-            "dwell": 30,
-            "ctr": 40,
+            "visit": 6,
+            "click": 3,
+            "unique": 4,
+            "dwell": 29,
+            "ctr": 50,
             "code": "KR"
           }
         ],
@@ -18062,6 +18113,15 @@
             "dwell": 43,
             "ctr": 100,
             "code": "KR"
+          },
+          {
+            "name": "Hanam",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "dwell": 27,
+            "ctr": 100,
+            "code": "KR"
           }
         ],
         "blocks": [
@@ -18070,6 +18130,14 @@
             "name": "온라인 강의 페이지",
             "gone": false,
             "kind": "site",
+            "img": true,
+            "clicks": 1
+          },
+          {
+            "key": "CBR1sRX",
+            "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
+            "gone": false,
+            "kind": "store",
             "img": true,
             "clicks": 1
           },
