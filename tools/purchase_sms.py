@@ -119,41 +119,47 @@ def solapi(path, body=None):
     h = {'Authorization': f"HMAC-SHA256 apiKey={C['key']}, date={date}, salt={salt}, signature={sig}", 'Content-Type': 'application/json'}
     return json.loads(urllib.request.urlopen(urllib.request.Request('https://api.solapi.com' + path, json.dumps(body).encode() if body else None, h), timeout=30).read())
 
+def approved(tpl, name, label, now, mailer, api):
+    """카카오 심사 상태. 승인됐으면 켜진 시각, 아니면 None. 10분마다만 묻고, 승인·반려 때 메일 1통."""
+    st = load(name, {})
+    if st.get('status') == 'APPROVED': return st['on']
+    if now - st.get('at', 0) < 600: return None
+    new = api('/kakao/v2/templates/' + tpl).get('status') or ''
+    if new in ('APPROVED', 'REJECTED') and new != st.get('status'):
+        try: mailer(f'[{label}] ' + ('✅ 카카오 승인, 켜졌습니다' if new == 'APPROVED' else '⚠️ 카카오 심사 반려'), '이제 네 명에게 카톡이 갑니다.' if new == 'APPROVED' else '문구를 고쳐 다시 심사를 넣어야 합니다.')
+        except Exception as x: print('  메일 실패', str(x)[:120]); return None
+    st = {'status': new, 'at': now, 'on': now if new == 'APPROVED' else None}; save(name, st)
+    return st['on']
+
+def deliver(e, conf, tpl, variables, now, look, api, keep):
+    """e 한 건을 팀 네 명에게 한 번씩. 사람마다 기록(e['team'])하고 한 사람이 실패해도 나머지는 보낸다. keep() = 기록 저장."""
+    T = e.setdefault('team', {})
+    for to in conf['to']:
+        r = T.setdefault(to, {'n': 0, 'at': 0, 'ok': None})
+        if r['ok'] is not None or now - r['at'] <= 60: continue
+        if r.get('mid'):      # 정말 도착했는지 한 번 더 본다
+            try: code, why = look(r['mid'])
+            except Exception: continue
+            if code in ('2000', '3000', '') and now - r['at'] < 1800: continue
+            r['ok'] = code == '4000'; r['why'] = '' if r['ok'] else (code + ' ' + why).strip() or '응답 없음'; keep(); continue
+        r['n'] += 1; r['at'] = now; keep()      # 보내기 전에 적는다
+        try:
+            r['mid'] = (api('/messages/v4/send', {'message': {'to': to, 'from': load('solapi.json', {}).get('from', ''), 'kakaoOptions': {'pfId': conf['pf'], 'templateId': tpl, 'disableSms': True, 'variables': variables}}}) or {}).get('messageId') or ''
+            if not r['mid']: raise RuntimeError('발송 번호 없음')
+        except Exception as x:
+            print('  팀 카톡 실패', str(x)[:120])
+            if r['n'] >= 3: r['ok'] = False; r['why'] = str(x)[:80]
+        keep()
+
 def team(now=None, look=status_of, mailer=mail, api=solapi):
-    """구매 문자 결과가 나오면 팀 네 명에게 카톡(알림톡) 1통씩(12/13 정환님). 받는 번호·템플릿은 HOME/team_alert.json(저장소에 안 올림).
-    카카오 심사가 끝나기 전 것은 보내지 않는다. 승인되면 저절로 켜진다. 한 사람이 실패해도 나머지는 보내고, 실패는 비서실장에 뜬다."""
+    """구매 문자 결과가 나오면 팀 네 명에게 카톡(알림톡) 1통씩(12/13 정환님). 받는 번호·템플릿은 HOME/team_alert.json(저장소에 안 올림)."""
     now = now or time.time(); conf = load('team_alert.json', None)
-    if not conf: return
-    st = load('team_state.json', {})
-    if st.get('status') != 'APPROVED':
-        if now - st.get('at', 0) < 600: return
-        new = api('/kakao/v2/templates/' + conf['tpl']).get('status') or ''
-        if new in ('APPROVED', 'REJECTED') and new != st.get('status'):
-            try: mailer('[피바 문자 카톡 알림] ' + ('✅ 카카오 승인, 켜졌습니다' if new == 'APPROVED' else '⚠️ 카카오 심사 반려'), '피바 구매 문자가 나가면 네 명에게 카톡이 갑니다.' if new == 'APPROVED' else '문구를 고쳐 다시 심사를 넣어야 합니다.')
-            except Exception as x: print('  메일 실패', str(x)[:120]); return
-        st = {'status': new, 'at': now, 'on': now if new == 'APPROVED' else None}; save('team_state.json', st)
-        if new != 'APPROVED': return
+    on = conf and approved(conf['tpl'], 'team_state.json', '피바 문자 카톡 알림', now, mailer, api)
+    if not on: return
     log = load('purchase_sms_log.json', [])
     for e in log:
-        if not e.get('live') or not e.get('mailed') or e['t'] < st['on'] - 1800: continue      # 켜지기 전 것은 몰아서 보내지 않는다
-        T = e.setdefault('team', {})
-        for to in conf['to']:
-            r = T.setdefault(to, {'n': 0, 'at': 0, 'ok': None})
-            if r['ok'] is None and r.get('mid') and now - r['at'] > 60:      # 정말 도착했는지 한 번 더 본다
-                try: code, why = look(r['mid'])
-                except Exception: continue
-                if code in ('2000', '3000', '') and now - r['at'] < 1800: continue
-                r['ok'] = code == '4000'; r['why'] = '' if r['ok'] else (code + ' ' + why).strip() or '응답 없음'; save('purchase_sms_log.json', log[-200:])
-            elif r['ok'] is None and not r.get('mid') and now - r['at'] > 60:
-                r['n'] += 1; r['at'] = now; save('purchase_sms_log.json', log[-200:])      # 보내기 전에 적는다
-                try:
-                    r['mid'] = (api('/messages/v4/send', {'message': {'to': to, 'from': load('solapi.json', {}).get('from', ''), 'kakaoOptions': {'pfId': conf['pf'], 'templateId': conf['tpl'], 'disableSms': True,
-                        'variables': {'#{이름}': e['name'], '#{반}': e['ban'], '#{개강일시}': e['when'], '#{결과}': e['status']}}}}) or {}).get('messageId') or ''
-                    if not r['mid']: raise RuntimeError('발송 번호 없음')
-                except Exception as x:
-                    print('  팀 카톡 실패', str(x)[:120])
-                    if r['n'] >= 3: r['ok'] = False; r['why'] = str(x)[:80]
-                save('purchase_sms_log.json', log[-200:])
+        if e.get('live') and e.get('mailed') and e['t'] >= on - 1800:      # 켜지기 전 것은 몰아서 보내지 않는다
+            deliver(e, conf, conf['tpl'], {'#{이름}': e['name'], '#{반}': e['ban'], '#{개강일시}': e['when'], '#{결과}': e['status']}, now, look, api, lambda: save('purchase_sms_log.json', log[-200:]))
 
 def check(now=None, look=status_of, mailer=mail):
     """보낸 문자의 최종 결과를 확인해 건마다 메일 1통. 501 안내 확인 메일과 같은 방식. 기록은 purchase_sms_log.json(비서실장 피바 탭이 읽음)."""
@@ -192,7 +198,7 @@ def problems(sched, now=None):
     return probs
 
 def audit(sched, now=None, mailer=None):
-    """「개강 일정」 탭 하루 한 번 점검(12/10 정환님 「엑셀도 주기적으로 체크」). 문제나 바뀐 내용이 있으면 메일 1통.
+    """「개강 일정」 탭 하루 한 번 점검(12/10 정환님 「엑셀도 주기적으로 체크」). 문제가 있으면 메일 1통. 바뀐 내용은 notice()가 바로 알린다.
     ponytail: 스토어에서 지금 파는 반 목록과 맞춰 보진 못한다(커머스API 열쇠에 상품 읽기 권한 없음). 권한 추가하면 그때 비교."""
     mailer = mailer or mail
     now = now or time.time(); today = time.strftime('%Y-%m-%d', time.localtime(now))
@@ -201,16 +207,63 @@ def audit(sched, now=None, mailer=None):
     rows = [r + [''] * 5 for r in sched[1:] if any(c.strip() for c in r)]
     probs = problems(sched[1:], now)
     sig = json.dumps(rows, ensure_ascii=False)
-    changed = st.get('sig') not in (None, sig)
-    if changed or (probs and (probs != st.get('probs') or time.localtime(now).tm_wday == 0)):      # 같은 문제는 월요일에만 다시 알림
-        body = ('확인할 것\n' + '\n'.join('· ' + p for p in probs) + '\n\n' if probs else '') + ('개강 일정 탭이 어제와 달라졌습니다.\n\n' if changed else '') + \
+    if probs and (probs != st.get('probs') or time.localtime(now).tm_wday == 0):      # 같은 문제는 월요일에만 다시 알림
+        body = '확인할 것\n' + '\n'.join('· ' + p for p in probs) + '\n\n' + \
                '지금 탭 내용\n' + '\n'.join(f'· {r[0]} | {r[1]} | {r[2]} | {r[3]}' for r in rows) + \
                '\n\nhttps://docs.google.com/spreadsheets/d/1taHd_PEIlT5_BlrlyhEB5AisMJLBtXKPO-UgflIhHMg/edit#gid=354688540'
-        try: mailer('[피바 개강 일정] ' + (f'⚠️ 확인 {len(probs)}건' if probs else '바뀐 내용'), body)
+        try: mailer(f'[피바 개강 일정] ⚠️ 확인 {len(probs)}건', body)
         except Exception as x: print('  일정 점검 메일 실패', str(x)[:120]); return st
     st = {'day': today, 'sig': sig, 'probs': probs, 'rows': [r[:4] for r in rows]}
     save('schedule_audit.json', st)
     return st
+
+def diff(old, new):
+    """개강 일정 줄들을 비교해 [{what, before, after}] (12/14 정환님 「어떤게 어떻게 바꼈는지도」). 바뀐 칸만 적는다."""
+    cut = lambda rs: [[str(c).strip() for c in (list(r) + [''] * 5)[:5]] for r in rs if any(str(c).strip() for c in r) and 'OO' not in str(r[0])]
+    old, new = cut(old), cut(new)
+    for r in list(old):
+        if r in new: old.remove(r); new.remove(r)
+    name = lambda r: f'{r[0]} {r[1]}'.strip()
+    tell = lambda r, i: ('개강 ' + (when_text(r[2]) or r[2] or '미정'), '장소 ' + (r[3] or '비어 있음'), '메모 ' + (r[4] or '없음'))[i - 2] if i > 1 else '반 이름 ' + r[1]
+    out, pairs = [], []
+    for same in (lambda a, b: a[:2] == b[:2], lambda a, b: a[0] == b[0] and a[2] == b[2] and a[2]):      # 같은 반 먼저, 다음은 시각이 같은 반(이름만 고침)
+        for a in list(old):
+            b = next((b for b in new if same(a, b)), None)
+            if b: old.remove(a); new.remove(b); pairs.append((a, b))
+    for a, b in pairs:
+        ch = [i for i in range(1, 5) if a[i] != b[i]]
+        out.append({'what': name(b), 'before': ', '.join(tell(a, i) for i in ch), 'after': ', '.join(tell(b, i) for i in ch)})
+    full = lambda r: ', '.join(tell(r, i) for i in (2, 3))
+    return out + [{'what': name(r), 'before': full(r), 'after': '엑셀에서 빠짐'} for r in old] + [{'what': name(r), 'before': '없던 반', 'after': full(r)} for r in new]
+
+def diff_text(ch): return '\n\n'.join(f"■ {c['what']}\n전 : {c['before']}\n후 : {c['after']}" for c in ch)
+
+def shown_change(st, rows):
+    """리틀리·카톡 자동답변 메일 앞에 붙일 「바뀐 내용」. st['rows'] = 지난번에 걸린 줄들."""
+    ch = diff(st['rows'], rows) if st.get('rows') is not None else []
+    return '바뀐 내용\n' + diff_text(ch) + '\n\n' if ch else ''
+
+def notice(rows, now=None, mailer=None, api=None, look=None):
+    """엑셀 개강 일정이 바뀌면 5분 동안 더 안 바뀔 때 한 번만 메일 1통 + 팀 카톡. 리틀리 자동화(서버 2분마다)가 부른다."""
+    now = now or time.time(); st = load('schedule_change.json', {})
+    rows = [[str(c) for c in r[:5]] for r in rows]
+    if not any(any(r) for r in rows): return      # 엑셀을 빈 채로 읽은 것 — 「전부 빠짐」으로 잘못 알리지 않는다
+    if 'base' not in st: st = {'base': rows, 'seen': rows, 'since': now, 'q': []}
+    elif rows != st['seen']: st.update(seen=rows, since=now)
+    elif rows != st['base'] and now - st['since'] >= 300:
+        ch = diff(st['base'], rows)
+        if ch:
+            (mailer or mail)(f"[피바 개강 일정] {ch[0]['what']}" + (f' 외 {len(ch) - 1}건' if len(ch) > 1 else '') + ' 바뀜',
+                   diff_text(ch) + '\n\n이미 등록한 수강생이 있으면 직접 안내가 필요합니다.\n\n지금 엑셀 내용\n' + '\n'.join('· ' + ' | '.join(r[:4]) for r in rows if any(r)) +
+                   '\n\nhttps://docs.google.com/spreadsheets/d/1taHd_PEIlT5_BlrlyhEB5AisMJLBtXKPO-UgflIhHMg/edit#gid=354688540')
+            if len(ch) > 3: ch = ch[:2] + [{'what': f'그 외 {len(ch) - 2}건', 'before': '메일 참고', 'after': '개강 일정 엑셀에서 확인'}]
+            st['q'] = (st['q'] + [dict(c, t=now) for c in ch])[-30:]
+        st['base'] = rows
+    save('schedule_change.json', st)
+    conf = load('team_alert.json', None) or {}
+    on = conf.get('tpl_sched') and approved(conf['tpl_sched'], 'team_sched_state.json', '피바 개강 일정 카톡 알림', now, mailer or mail, api or solapi)
+    for e in st['q'] if on else []:
+        if e['t'] >= on - 1800: deliver(e, conf, conf['tpl_sched'], {'#{과정}': e['what'], '#{변경전}': e['before'], '#{변경후}': e['after']}, now, look or status_of, api or solapi, lambda: save('schedule_change.json', st))
 
 def load(name, default):
     try: return json.load(open(os.path.join(HOME, name)))
@@ -334,7 +387,17 @@ def selftest():
     audit(S, day + 60, ml); assert len(am) == 1, '하루 한 번'
     S2 = S + [['프로', 'PRO 2기', '2026-12-25 09:00', '', ''], ['베이직', '평일반', '2026-12-01 09:00', '종로', '']]
     audit(S2, day + 86400, ml); assert len(am) == 2 and '지남' in am[1][1]
-    assert '장소가 비어' in am[1][1] and '달라졌' in am[1][1]
+    assert '장소가 비어' in am[1][1]
+    # 바뀐 내용: 전→후, 5분 안정 뒤 메일 1통, 카톡은 승인 뒤 네 명에게
+    A = [['베이직', '평일반', '2026-12-17 19:30', '연희', 'm'], ['프로', 'PRO', '2026-12-19 09:00', '종로', ''], ['마스터', '21기 금', '2027-01-08 19:00', '마포', '']]
+    B = [A[0], ['프로', 'PRO', '2027-01-16 09:00', '종로', ''], ['마스터', '21기 금요일', '2027-01-08 19:00', '마포', ''], ['마스터', '22기 금', '', '마포', '']]
+    assert diff(A, A[::-1]) == [] and diff(A, B)[0] == {'what': '프로 PRO', 'before': '개강 2026년 12월 19일(토) 9시', 'after': '개강 2027년 1월 16일(토) 9시'}
+    assert diff(A, B)[1]['before'] == '반 이름 21기 금' and diff(A, B)[2]['before'] == '없던 반' and '미정' in diff(A, B)[2]['after'] and diff(A, A[1:])[0]['after'] == '엑셀에서 빠짐'
+    save('team_alert.json', {'to': ['01', '02', '03', '04'], 'tpl': 'T', 'pf': 'P', 'tpl_sched': 'S'}); got.clear(); nm = []; nml = lambda s, b: nm.append((s, b))
+    for t, rs in ((0, A), (120, B), (240, B), (430, B), (560, B), (2000, B), (2200, B)): notice(rs, day + t, nml, api, ok)
+    assert [x for x in nm if '바뀜' in x[0]] == [nm[1]] and '외 2건 바뀜' in nm[1][0] and '전 : 개강 2026년 12월 19일(토) 9시\n후 : 개강 2027년 1월 16일(토) 9시' in nm[1][1], nm
+    assert got.count('01') == 3 and [q['team']['01']['ok'] for q in load('schedule_change.json', {})['q']] == [True] * 3, got
+    notice(A, day + 3000, nml, api, ok); notice(B, day + 3100, nml, api, ok); notice(B, day + 3500, nml, api, ok); assert len(nm) == 2, '고쳤다 되돌리면 알리지 않는다'
     # 기수 넘어가기
     D = datetime.date; H = S[0]
     T = [H, ['마스터', '21기 금', '2027-01-08 19:00', '', ''], ['마스터', '21기 토', '2027-01-09 13:00', '', ''], ['마스터', '22기 금', '2027-04-02 19:00', '', ''], ['마스터', '23기 금', '', '', ''],

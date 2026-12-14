@@ -64,7 +64,8 @@ def main():
         st['bad'] = str(e); ps.save('개강일_시트상태.json', st); return
     st.pop('bad', None)
     if '--문안' in sys.argv: print(text); return
-    seen, st['seen'] = st.get('seen'), text
+    seen, st['seen'] = st.get('seen'), text; rows = [r[:5] for r in ps.current(sched, datetime.date.today())[1:]]
+    if st.get('done') == text: st.setdefault('rows', rows)
     stable = seen == text
     need = stable and (st.get('done') != text or st.get('checked') != today)
     if stable and not need: st.pop('warned', None)
@@ -79,7 +80,8 @@ def main():
             changed = '이미 같은' not in r.stdout
             st.update(done=text, checked=today, tried=0); st.pop('warned', None)
             print(time.strftime('%F %H:%M'), '자동응답', '바꿈' if changed else '이미 같음')
-            if changed: ps.mail('[피바 개강일 카톡] ✅ 자동응답을 새 개강일로 바꿈', '카톡 채널 「개강일이 궁금해요」 답변을 이렇게 바꿨습니다.\n\n' + text)
+            if changed: ps.mail('[피바 개강일 카톡] ✅ 자동응답을 새 개강일로 바꿈', ps.shown_change(st, rows) + '카톡 채널 「개강일이 궁금해요」 답변을 이렇게 바꿨습니다.\n\n' + text)
+            st['rows'] = rows
         else:
             warn('카톡 채널 자동응답을 새 개강일로 바꾸지 못했습니다.\n이유: ' + why + '\n\n로그인이 풀렸으면 어사이드에서 https://business.kakao.com 에 로그인해 주세요. 그 뒤 자동으로 다시 시도합니다.')
     ps.save('개강일_시트상태.json', st)
