@@ -131,6 +131,13 @@ def approved(tpl, name, label, now, mailer, api):
     st = {'status': new, 'at': now, 'on': now if new == 'APPROVED' else None}; save(name, st)
     return st['on']
 
+def moved(conf, key, label, now, mailer, api):
+    """새 문구·새 채널(conf['next_'+key] = {tpl, pf})이 승인되면 그쪽으로 저절로 넘어간다. 그전까지는 쓰던 것으로 계속 보낸다(12/14 501 → 피바 채널)."""
+    nx = conf.get('next_' + key)
+    if nx and approved(nx['tpl'], f'next_{key}_state.json', label, now, mailer, api):
+        conf = load('team_alert.json', conf); conf[key] = nx['tpl']; conf['pf_' + key] = nx['pf']; conf.pop('next_' + key, None); save('team_alert.json', conf)
+    return conf
+
 def deliver(e, conf, tpl, variables, now, look, api, keep):
     """e 한 건을 팀 네 명에게 한 번씩. 사람마다 기록(e['team'])하고 한 사람이 실패해도 나머지는 보낸다. keep() = 기록 저장."""
     T = e.setdefault('team', {})
@@ -144,22 +151,33 @@ def deliver(e, conf, tpl, variables, now, look, api, keep):
             r['ok'] = code == '4000'; r['why'] = '' if r['ok'] else (code + ' ' + why).strip() or '응답 없음'; keep(); continue
         r['n'] += 1; r['at'] = now; keep()      # 보내기 전에 적는다
         try:
-            r['mid'] = (api('/messages/v4/send', {'message': {'to': to, 'from': load('solapi.json', {}).get('from', ''), 'kakaoOptions': {'pfId': conf['pf'], 'templateId': tpl, 'disableSms': True, 'variables': variables}}}) or {}).get('messageId') or ''
+            r['mid'] = (api('/messages/v4/send', {'message': {'to': to, 'from': load('solapi.json', {}).get('from', ''), 'kakaoOptions': {'pfId': conf.get('pf_tpl_sched' if tpl == conf.get('tpl_sched') else 'pf_tpl') or conf['pf'], 'templateId': tpl, 'disableSms': True, 'variables': variables}}}) or {}).get('messageId') or ''
             if not r['mid']: raise RuntimeError('발송 번호 없음')
         except Exception as x:
             print('  팀 카톡 실패', str(x)[:120])
             if r['n'] >= 3: r['ok'] = False; r['why'] = str(x)[:80]
         keep()
 
-def team(now=None, look=status_of, mailer=mail, api=solapi):
-    """구매 문자 결과가 나오면 팀 네 명에게 카톡(알림톡) 1통씩(12/13 정환님). 받는 번호·템플릿은 HOME/team_alert.json(저장소에 안 올림)."""
+def team(now=None, look=status_of, mailer=mail, api=solapi, excel=None):
+    """구매 문자 결과가 나오면 팀 네 명에게 카톡(알림톡) 1통씩(12/13 정환님). 받는 번호·템플릿은 HOME/team_alert.json(저장소에 안 올림).
+    excel(e) = 그 사람 줄이 명단 엑셀에 정말 있는지(12/14 「엑셀 기입 완료」). 못 읽으면 30분까지 다시 보고, 그래도 안 되면 「확인 필요」."""
     now = now or time.time(); conf = load('team_alert.json', None)
+    if conf: conf = moved(conf, 'tpl', '피바 문자 카톡 알림', now, mailer, api)
     on = conf and approved(conf['tpl'], 'team_state.json', '피바 문자 카톡 알림', now, mailer, api)
     if not on: return
     log = load('purchase_sms_log.json', [])
     for e in log:
         if e.get('live') and e.get('mailed') and e['t'] >= on - 1800:      # 켜지기 전 것은 몰아서 보내지 않는다
-            deliver(e, conf, conf['tpl'], {'#{이름}': e['name'], '#{반}': e['ban'], '#{개강일시}': e['when'], '#{결과}': e['status']}, now, look, api, lambda: save('purchase_sms_log.json', log[-200:]))
+            V = {'#{이름}': e['name'], '#{반}': e['ban'], '#{개강일시}': e['when'], '#{결과}': e['status']}
+            if conf.get('pf_tpl'):      # 짧은 문구
+                if 'xl' not in e and not e.get('team'):
+                    try: e['xl'] = '완료' if excel and excel(e) else '확인 필요'
+                    except (Exception, SystemExit) as x:
+                        print('  엑셀 확인 실패', str(x)[:100])
+                        if now - e['t'] < 1800: continue
+                        e['xl'] = '확인 필요'
+                V = {'#{이름}': e['name'], '#{반}': e['ban'], '#{결과}': e['status'] + ('' if e['status'] == '수신 완료' else ' (직접 안내 필요)'), '#{엑셀}': e.get('xl', '확인 필요')}
+            deliver(e, conf, conf['tpl'], V, now, look, api, lambda: save('purchase_sms_log.json', log[-200:]))
 
 def check(now=None, look=status_of, mailer=mail):
     """보낸 문자의 최종 결과를 확인해 건마다 메일 1통. 501 안내 확인 메일과 같은 방식. 기록은 purchase_sms_log.json(비서실장 피바 탭이 읽음)."""
@@ -262,6 +280,7 @@ def notice(rows, now=None, mailer=None, api=None, look=None):
         st['base'] = rows
     save('schedule_change.json', st)
     conf = load('team_alert.json', None) or {}
+    conf = moved(conf, 'tpl_sched', '피바 개강 일정 카톡 알림', now, mailer or mail, api or solapi)
     on = conf.get('tpl_sched') and approved(conf['tpl_sched'], 'team_sched_state.json', '피바 개강 일정 카톡 알림', now, mailer or mail, api or solapi)
     for e in st['q'] if on else []:
         if e['t'] >= on - 1800: deliver(e, conf, conf['tpl_sched'], {'#{과정}': e['what'], '#{구분}': e['kind'], '#{내용}': e['text']}, now, look or status_of, api or solapi, lambda: save('schedule_change.json', st))
@@ -399,6 +418,17 @@ def selftest():
     assert [x for x in nm if '바뀜' in x[0]] == [nm[1]] and '외 2건 바뀜' in nm[1][0] and '전 : 개강 2026년 12월 19일(토) 9시\n후 : 개강 2027년 1월 16일(토) 9시' in nm[1][1], nm
     assert got.count('01') == 3 and [q['team']['01']['ok'] for q in load('schedule_change.json', {})['q']] == [True] * 3, got
     notice(A, day + 3000, nml, api, ok); notice(B, day + 3100, nml, api, ok); notice(B, day + 3500, nml, api, ok); assert len(nm) == 2, '고쳤다 되돌리면 알리지 않는다'
+    # 채널 옮기기: 심사 중엔 옛 문구, 승인되면 새 채널·짧은 문구·엑셀 확인
+    st8 = ['INSPECTING']; out = []
+    def api2(p, b=None):
+        if b: out.append(b['message']); return {'messageId': 'm%d' % len(out)}
+        return {'status': st8[0] if p.endswith('N') else 'APPROVED'}
+    save('team_alert.json', {'to': ['01'], 'tpl': 'T', 'pf': 'P', 'next_tpl': {'tpl': 'N', 'pf': 'Q'}}); save('team_state.json', {'status': 'APPROVED', 'at': 0, 'on': 1})
+    E1 = {'t': day, 'live': True, 'mailed': True, 'name': '가', 'ban': '반', 'when': 'w', 'status': '수신 완료', 'tel': '01'}
+    save('purchase_sms_log.json', [dict(E1)]); team(day, ok, nml, api2, lambda e: True); k0 = out[0]['kakaoOptions']; assert (k0['pfId'], k0['templateId']) == ('P', 'T') and '#{개강일시}' in k0['variables']
+    st8[0] = 'APPROVED'; save('purchase_sms_log.json', [dict(E1), dict(E1, name='나', status='실패 3104')]); team(day + 700, ok, nml, api2, lambda e: e['name'] == '가')
+    k1, k2 = out[1]['kakaoOptions'], out[2]['kakaoOptions']; assert (k1['pfId'], k1['templateId'], k1['variables']['#{엑셀}']) == ('Q', 'N', '완료') and '#{개강일시}' not in k1['variables']
+    assert k2['variables']['#{엑셀}'] == '확인 필요' and '직접 안내' in k2['variables']['#{결과}'] and 'next_tpl' not in load('team_alert.json', {})
     # 기수 넘어가기
     D = datetime.date; H = S[0]
     T = [H, ['마스터', '21기 금', '2027-01-08 19:00', '', ''], ['마스터', '21기 토', '2027-01-09 13:00', '', ''], ['마스터', '22기 금', '2027-04-02 19:00', '', ''], ['마스터', '23기 금', '', '', ''],

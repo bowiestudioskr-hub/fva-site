@@ -316,6 +316,14 @@ def selftest():
     assert new_orders([dict(n1, productOrderStatus='CANCELED')], r1, now)['n']['dead'] and not new_orders([dict(n1, productOrderStatus='CANCELED')], {}, now)
     print('자체 검사 통과')
 
+def in_sheet(e):
+    """문자 나간 사람의 줄이 명단 엑셀에 정말 있나: 이름과 번호가 같고, 기수가 있으면 기수까지 같은 줄."""
+    d = lambda s: re.sub(r'\D', '', str(s or '')).lstrip('0'); gen = re.match(r'\d+기', e['ban'])
+    for k in WEBAPP:
+        for r in post(k, {'action': 'read'})['rows']:
+            if r and str(r[0]).strip() == e['name'] and any(d(c) and d(c) == d(e['tel']) for c in r) and (not gen or any(gen.group(0) in str(c) for c in r)): return True
+    return False
+
 def sms_after(add, orders, seen, first_row, fresh=()):
     """명단에 새로 들어간 주문에 구매 안내 문자(tools/purchase_sms.py). 실제로 보내면 그 줄 메모 칸에 「문자 보냄」을 덧붙인다."""
     import purchase_sms as ps
@@ -368,7 +376,7 @@ def main():
     if not dry and os.path.exists(os.path.join(HOME, 'purchase_sms_log.json')):
         try: import purchase_sms; purchase_sms.check()          # 보낸 구매 문자의 최종 결과 → 건마다 확인 메일(12/10)
         except Exception as e: print('  구매 문자 확인 오류', str(e)[:200])
-        try: purchase_sms.team()          # 같은 결과를 팀 네 명에게 카톡으로(12/13)
+        try: purchase_sms.team(excel=in_sheet)          # 같은 결과를 팀 네 명에게 카톡으로(12/13)
         except Exception as e: print('  팀 카톡 오류', str(e)[:200])
     if not dry and os.path.exists(os.path.join(HOME, 'solapi.json')) and time.localtime().tm_hour >= 9:
         try:
