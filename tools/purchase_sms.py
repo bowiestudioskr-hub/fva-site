@@ -207,14 +207,10 @@ def problems(sched, now=None):
     now = now or time.time(); rows = [r + [''] * 5 for r in sched if any(c.strip() for c in r)]; probs = []
     for r in rows:
         name = f"{r[0].strip()} {r[1].strip()}".strip()
-        m = re.match(r'\s*(\d{4})-(\d{1,2})-(\d{1,2})', r[2])
         if not r[1].strip() or not r[0].strip() or 'OO' in r[0]: probs.append(f'{name}: 반 이름이 비었거나 새 클래스 제목이 아직 「OO」임')
         elif not when_text(r[2]): probs.append(f'{name}: 개강 일시 형식이 「2027-01-08 19:00」 꼴이 아님 → 이 반 결제는 문자가 안 나감')
         elif not r[3].strip(): probs.append(f'{name}: 장소가 비어 있음 → 이 반 결제는 문자가 안 나감')
-        else:
-            left = (datetime.date(*map(int, m.groups())) - datetime.date.fromtimestamp(now)).days
-            nxt = any(x is not r and x[0].strip() == r[0].strip() and (day_of(x[2]) or datetime.date.min) >= datetime.date.fromtimestamp(now) for x in rows)
-            if left < 0 and not nxt: probs.append(f'{name}: 개강일({r[2].strip()[:10]})이 지남 → 다음 기수 일정을 넣어 주세요. 그 전 결제는 지난 날짜로 안내됨')
+        # 개강일이 지난 반은 문제로 안 본다(12/15 정환님 「일정이 빠져도 됨」). 그 반이 팔리면 run()이 문자를 멈추고 알린다
     return probs
 
 def audit(sched, now=None, mailer=None):
@@ -332,6 +328,15 @@ def run(new, sched, alive, sender=send, now=None):
                 except Exception as x: print('  메일 실패', str(x)[:100])
                 warned[k] = today
             keep.append(n); continue
+        if day_of(row[2]) < datetime.date.fromtimestamp(now):      # 12/15 다음 일정이 아직 없을 때 지난 개강일로 안내하지 않는다. 주문마다 한 번만 알리고 30일 들고 있는다
+            if 'past' + n['no'] not in warned:
+                msg = f'[피바 구매 문자] {n["name"]}님이 「{row[0].strip()} {row[1].strip()}」을 샀는데 엑셀의 개강일({row[2].strip()[:10]})이 지나 안내 문자를 안 보냈습니다. 직접 안내해 주세요. 30일 안에 새 개강일을 적으면 그 날짜로 문자가 저절로 나갑니다.'
+                try:
+                    mail('[피바 구매 문자] ⚠️ 개강일이 지나 안 보냄 · ' + n['name'], msg); warned['past' + n['no']] = today
+                    sender(ADMIN, msg, '피바 구매 문자 확인 필요')
+                except Exception as x: print('  알림 실패', str(x)[:100])
+            if now - n.setdefault('t', now) < 30 * 86400: keep.append(n)
+            continue
         if not n['tel']:
             if warned.get('tel' + n['no']) != today:
                 msg = f'[피바 구매 문자] {n["name"]}님 연락처가 없어 문자를 못 보냈습니다(주문 {n["no"]}).'
@@ -380,6 +385,13 @@ def selftest():
     open(os.path.join(HOME, 'purchase_sms_live'), 'w').close()
     c = dict(a, no='3'); d = dict(a, no='4')
     assert run([c, d], S, lambda n: n != '4', snd, day) == [['3', True]] and out[-1][0] == '01011112222' and '[시험' not in out[-1][1], '실제 모드 · 취소 건 제외'
+    # 개강일이 지난 반: 손님께 안 보내고 한 번만 알림 → 새 날짜가 적히면 나감. 개강 당일은 그대로 보냄
+    W = S[:1] + [['베이직', '평일반', '2026-12-17 19:30', '연희', '']]; w = dict(a, no='9', sheet='BASIC', gen='', cls='평일반 (목 19:30-22:30)', tel='01099998888'); d17 = time.mktime((2026, 12, 17, 20, 0, 0, 0, 0, -1)); w['t'] = d17 + 86400
+    save('purchase_sms_queue.json', []); out.clear(); assert run([w], W, lambda n: True, snd, d17 + 86400) == [] and [o[0] for o in out] == [ADMIN] and '지나' in out[0][1]
+    assert run([], W, lambda n: True, snd, d17 + 2 * 86400) == [] and len(out) == 1, '한 번만 알림'
+    assert run([], S[:1] + [['베이직', '평일반', '2027-02-04 19:30', '연희', '']], lambda n: True, snd, d17 + 3 * 86400) == [['9', True]] and out[-1][0] == '01099998888' and '2월 4일' in out[-1][1]
+    assert run([dict(w, no='10')], W, lambda n: True, snd, d17) == [['10', True]], '당일은 보냄'
+    save('purchase_sms_log.json', [e for e in load('purchase_sms_log.json', []) if e['no'] not in ('9', '10')])
     # 결과 확인: 가는 중이면 기다리고, 수신 완료면 메일 1통, 다시는 안 보냄
     ms = []; mailer = lambda s, b: ms.append(s)
     L = load('purchase_sms_log.json', []); L[-1]['mid'] = 'M1'; save('purchase_sms_log.json', L)
@@ -408,7 +420,7 @@ def selftest():
     st = audit(S, day, ml); assert len(am) == 1 and '장소' not in am[0][1].split('지금 탭')[0] and '형식' in am[0][1], am
     audit(S, day + 60, ml); assert len(am) == 1, '하루 한 번'
     S2 = S + [['프로', 'PRO 2기', '2026-12-25 09:00', '', ''], ['베이직', '평일반', '2026-12-01 09:00', '종로', '']]
-    audit(S2, day + 86400, ml); assert len(am) == 2 and '지남' in am[1][1]
+    audit(S2, day + 86400, ml); assert len(am) == 2 and '지남' not in am[1][1]
     assert '장소가 비어' in am[1][1]
     # 바뀐 내용: 전→후, 5분 안정 뒤 메일 1통, 카톡은 승인 뒤 네 명에게
     A = [['베이직', '평일반', '2026-12-17 19:30', '연희', 'm'], ['프로', 'PRO', '2026-12-19 09:00', '종로', ''], ['마스터', '21기 금', '2027-01-08 19:00', '마포', '']]
