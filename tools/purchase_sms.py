@@ -135,7 +135,9 @@ def moved(conf, key, label, now, mailer, api):
     """새 문구·새 채널(conf['next_'+key] = {tpl, pf})이 승인되면 그쪽으로 저절로 넘어간다. 그전까지는 쓰던 것으로 계속 보낸다(12/14 501 → 피바 채널)."""
     nx = conf.get('next_' + key)
     if nx and approved(nx['tpl'], f'next_{key}_state.json', label, now, mailer, api):
-        conf = load('team_alert.json', conf); conf[key] = nx['tpl']; conf['pf_' + key] = nx['pf']; conf.pop('next_' + key, None); save('team_alert.json', conf)
+        conf = load('team_alert.json', conf); conf[key] = nx['tpl']; conf['pf_' + key] = nx['pf']; conf.pop('next_' + key, None)
+        if nx.get('full'): conf['full'] = True
+        save('team_alert.json', conf); save(f'next_{key}_state.json', {})      # 다음에 또 바꿀 때 옛 승인이 남아 있지 않게
         save({'tpl': 'team_state.json', 'tpl_sched': 'team_sched_state.json'}[key], {'status': 'APPROVED', 'at': now, 'on': now})      # 새 채널로 켜진 때부터만 보낸다(밀린 것 몰아 보내지 않음)
     return conf
 
@@ -179,6 +181,9 @@ def team(now=None, look=status_of, mailer=mail, api=solapi, excel=None):
                         if now - e['t'] < 1800: continue
                         e['xl'] = '확인 필요'
                 V = {'#{이름}': e['name'], '#{반}': e['ban'], '#{결과}': e['status'] + ('' if e['status'] == '수신 완료' else ' (직접 안내 필요)'), '#{엑셀}': e.get('xl', '확인 필요')}
+                if conf.get('full'):      # 12/15 감독님 「개강일이랑 시간 장소 잘 보내졌는지 더블체크」: 엑셀이 아니라 실제로 나간 문자에서 꺼낸다
+                    pick = lambda k: (re.search(rf'(?m)^{k} : (.+)$', e.get('text') or '') or ['', '확인 필요'])[1].strip()
+                    V.update({'#{개강일시}': pick('개강 일정'), '#{장소}': pick('장소')})
             deliver(e, conf, conf['tpl'], V, now, look, api, lambda: save('purchase_sms_log.json', log[-200:]))
 
 def check(now=None, look=status_of, mailer=mail):
@@ -444,6 +449,12 @@ def selftest():
     st8[0] = 'APPROVED'; save('purchase_sms_log.json', [dict(E1, t=day - 9000), dict(E1), dict(E1, name='나', status='실패 3104')]); team(day + 700, ok, nml, api2, lambda e: e['name'] == '가')
     assert len(out) == 3, '밀린 것은 안 보낸다'; k1, k2 = out[1]['kakaoOptions'], out[2]['kakaoOptions']; assert (k1['pfId'], k1['templateId'], k1['variables']['#{엑셀}']) == ('Q', 'N', '완료') and '#{개강일시}' not in k1['variables']
     assert k2['variables']['#{엑셀}'] == '확인 필요' and '직접 안내' in k2['variables']['#{결과}'] and 'next_tpl' not in load('team_alert.json', {})
+    # 짧은 문구 → 개강일·장소 넣은 문구: 옛 승인 기록에 속지 않고, 승인되면 실제 문자에 적힌 값으로
+    st8[0] = 'INSPECTING'; out.clear(); save('team_alert.json', dict(load('team_alert.json', {}), next_tpl={'tpl': 'FN', 'pf': 'Q', 'full': True}))
+    E2 = dict(E1, t=day + 5000, text=body(['마스터', '21기 금요일 저녁반', '2027-01-08 19:00', '마포 5층', '']))
+    save('purchase_sms_log.json', [dict(E2)]); team(day + 5000, ok, nml, api2, lambda e: True); assert out[0]['kakaoOptions']['templateId'] == 'N' and '#{장소}' not in out[0]['kakaoOptions']['variables']
+    st8[0] = 'APPROVED'; save('purchase_sms_log.json', [dict(E2, t=day + 6000)]); team(day + 6000, ok, nml, api2, lambda e: True); k3 = out[1]['kakaoOptions']
+    assert (k3['pfId'], k3['templateId'], k3['variables']['#{개강일시}'], k3['variables']['#{장소}']) == ('Q', 'FN', '2027년 1월 8일(금) 19시', '마포 5층'), k3
     # 기수 넘어가기
     D = datetime.date; H = S[0]
     T = [H, ['마스터', '21기 금', '2027-01-08 19:00', '', ''], ['마스터', '21기 토', '2027-01-09 13:00', '', ''], ['마스터', '22기 금', '2027-04-02 19:00', '', ''], ['마스터', '23기 금', '', '', ''],
