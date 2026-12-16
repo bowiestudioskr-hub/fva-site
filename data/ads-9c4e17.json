@@ -1,34 +1,34 @@
 {
-  "updated": "2026. 12. 16. PM 12:02:27",
+  "updated": "2026. 12. 16. PM 12:51:57",
   "naver": {
     "start": "2026-08-16",
     "live": true,
     "state": "운영",
-    "charged": 165,
-    "pending": 164,
+    "charged": 253,
+    "pending": 88,
     "dailyBudget": 2500,
-    "balance": 103008,
+    "balance": 102920,
     "imp": 0,
     "clk": 0,
     "cost": 0,
     "byPeriod": {
       "1": {
-        "imp": 1195,
+        "imp": 1358,
         "clk": 1,
         "cost": 164
       },
       "7": {
-        "imp": 8307,
+        "imp": 8470,
         "clk": 31,
         "cost": 2968
       },
       "28": {
-        "imp": 8753,
+        "imp": 8916,
         "clk": 60,
         "cost": 5255
       },
       "90": {
-        "imp": 11599,
+        "imp": 11762,
         "clk": 268,
         "cost": 23515
       },
@@ -119,7 +119,7 @@
       },
       {
         "d": "2026-12-16",
-        "imp": 1195,
+        "imp": 1358,
         "clk": 1,
         "cost": 164
       }
@@ -10973,7 +10973,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 16. PM 12:02:17",
+    "updated": "2026. 12. 16. PM 12:51:49",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10983,30 +10983,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 56,
-        "click": 24,
-        "unique": 40,
-        "ctr": 42.9,
-        "dwell": 26
+        "visit": 67,
+        "click": 27,
+        "unique": 48,
+        "ctr": 40.3,
+        "dwell": 27
       },
       "7": {
-        "visit": 1048,
-        "click": 276,
-        "unique": 710,
+        "visit": 1059,
+        "click": 279,
+        "unique": 718,
         "ctr": 26.3,
         "dwell": 25
       },
       "28": {
-        "visit": 3892,
-        "click": 1030,
-        "unique": 2712,
+        "visit": 3903,
+        "click": 1033,
+        "unique": 2720,
         "ctr": 26.5,
         "dwell": 29
       },
       "90": {
-        "visit": 12224,
-        "click": 2957,
-        "unique": 7272,
+        "visit": 12235,
+        "click": 2960,
+        "unique": 7280,
         "ctr": 24.2,
         "dwell": 24
       },
@@ -11018,9 +11018,9 @@
         "dwell": 25
       },
       "all": {
-        "visit": 48717,
-        "click": 17752,
-        "unique": 7704,
+        "visit": 48728,
+        "click": 17755,
+        "unique": 7712,
         "ctr": 36.4,
         "dwell": 26
       }
@@ -14142,27 +14142,27 @@
       },
       {
         "d": "2026-12-16",
-        "visit": 56,
-        "click": 24,
-        "unique": 40
+        "visit": 67,
+        "click": 27,
+        "unique": 48
       }
     ],
     "sources": [
       {
         "name": "인스타 링크 눌러 옴",
         "host": "l.instagram.com",
-        "visit": 14557,
-        "click": 5648,
-        "unique": 1768,
+        "visit": 14559,
+        "click": 5649,
+        "unique": 1770,
         "ctr": 38.8,
         "dwell": 33
       },
       {
         "name": "페이스북",
         "host": "facebook.com",
-        "visit": 9114,
+        "visit": 9120,
         "click": 4,
-        "unique": 4236,
+        "unique": 4240,
         "ctr": 0,
         "dwell": 17
       },
@@ -14178,10 +14178,10 @@
       {
         "name": "우리 사이트",
         "host": "fva.co.kr",
-        "visit": 845,
-        "click": 631,
-        "unique": 350,
-        "ctr": 74.7,
+        "visit": 847,
+        "click": 632,
+        "unique": 351,
+        "ctr": 74.6,
         "dwell": 34
       },
       {
@@ -14196,10 +14196,10 @@
       {
         "name": "m.place.naver.com",
         "host": "m.place.naver.com",
-        "visit": 596,
-        "click": 268,
-        "unique": 69,
-        "ctr": 45,
+        "visit": 597,
+        "click": 269,
+        "unique": 70,
+        "ctr": 45.1,
         "dwell": 23
       },
       {
@@ -14412,7 +14412,7 @@
         "gone": false,
         "kind": "site",
         "img": true,
-        "clicks": 671
+        "clicks": 672
       },
       {
         "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
@@ -14420,7 +14420,7 @@
         "gone": false,
         "kind": "chat",
         "img": false,
-        "clicks": 484
+        "clicks": 485
       },
       {
         "key": "bby1R8Y",
@@ -14548,7 +14548,7 @@
         "gone": false,
         "kind": "store",
         "img": true,
-        "clicks": 120
+        "clicks": 121
       },
       {
         "key": "7B6wmTP",
@@ -14754,9 +14754,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 11821,
-        "click": 3558,
-        "unique": 7207,
+        "visit": 11832,
+        "click": 3561,
+        "unique": 7215,
         "dwell": 22,
         "ctr": 30.1
       },
@@ -14780,9 +14780,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 23029,
-        "click": 3897,
-        "unique": 6967,
+        "visit": 23040,
+        "click": 3900,
+        "unique": 6975,
         "dwell": 30,
         "ctr": 16.9,
         "code": "KR"
@@ -14962,20 +14962,20 @@
     "city": [
       {
         "name": "Seoul",
-        "visit": 7257,
-        "click": 2493,
-        "unique": 3987,
+        "visit": 7260,
+        "click": 2494,
+        "unique": 3990,
         "dwell": 33,
         "ctr": 34.4,
         "code": "KR"
       },
       {
         "name": "알 수 없음",
-        "visit": 1015,
-        "click": 253,
-        "unique": 653,
+        "visit": 1018,
+        "click": 254,
+        "unique": 655,
         "dwell": 14,
-        "ctr": 24.9,
+        "ctr": 25,
         "code": "KR"
       },
       {
@@ -14989,11 +14989,11 @@
       },
       {
         "name": "Yongin-si",
-        "visit": 336,
+        "visit": 338,
         "click": 160,
-        "unique": 172,
+        "unique": 173,
         "dwell": 14,
-        "ctr": 47.6,
+        "ctr": 47.3,
         "code": "KR"
       },
       {
@@ -15097,11 +15097,11 @@
       },
       {
         "name": "Daegu",
-        "visit": 77,
-        "click": 30,
-        "unique": 54,
-        "dwell": 22,
-        "ctr": 39,
+        "visit": 78,
+        "click": 31,
+        "unique": 55,
+        "dwell": 21,
+        "ctr": 39.7,
         "code": "KR"
       },
       {
@@ -15124,11 +15124,11 @@
       },
       {
         "name": "Cheongju-si",
-        "visit": 56,
+        "visit": 58,
         "click": 15,
-        "unique": 36,
+        "unique": 37,
         "dwell": 28,
-        "ctr": 26.8,
+        "ctr": 25.9,
         "code": "KR"
       },
       {
@@ -15147,48 +15147,48 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 26,
+            "visit": 32,
             "click": 0,
-            "unique": 16,
+            "unique": 20,
             "ctr": 0,
             "dwell": 6
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 20,
-            "click": 20,
-            "unique": 16,
-            "ctr": 100,
-            "dwell": 29
+            "visit": 22,
+            "click": 21,
+            "unique": 18,
+            "ctr": 95.5,
+            "dwell": 27
           },
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 4,
-            "click": 1,
-            "unique": 2,
-            "ctr": 25,
+            "visit": 6,
+            "click": 2,
+            "unique": 3,
+            "ctr": 33.3,
             "dwell": 22
           },
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 1,
-            "click": 2,
-            "unique": 1,
-            "ctr": 200,
-            "dwell": 63
+            "visit": 2,
+            "click": 3,
+            "unique": 2,
+            "ctr": 150,
+            "dwell": 82
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 51,
-            "click": 23,
-            "unique": 36,
+            "visit": 62,
+            "click": 26,
+            "unique": 44,
             "dwell": 27,
-            "ctr": 45.1
+            "ctr": 41.9
           },
           {
             "name": "데스크탑",
@@ -15202,11 +15202,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 54,
-            "click": 24,
-            "unique": 38,
-            "dwell": 26,
-            "ctr": 44.4,
+            "visit": 65,
+            "click": 27,
+            "unique": 46,
+            "dwell": 27,
+            "ctr": 41.5,
             "code": "KR"
           },
           {
@@ -15222,20 +15222,20 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 26,
-            "click": 5,
-            "unique": 18,
-            "dwell": 22,
-            "ctr": 19.2,
+            "visit": 29,
+            "click": 6,
+            "unique": 21,
+            "dwell": 27,
+            "ctr": 20.7,
             "code": "KR"
           },
           {
             "name": "알 수 없음",
-            "visit": 10,
-            "click": 1,
-            "unique": 7,
-            "dwell": 18,
-            "ctr": 10,
+            "visit": 13,
+            "click": 2,
+            "unique": 9,
+            "dwell": 20,
+            "ctr": 15.4,
             "code": "KR"
           },
           {
@@ -15248,6 +15248,15 @@
             "code": "KR"
           },
           {
+            "name": "Daegu",
+            "visit": 3,
+            "click": 1,
+            "unique": 2,
+            "dwell": 13,
+            "ctr": 33.3,
+            "code": "KR"
+          },
+          {
             "name": "Incheon",
             "visit": 3,
             "click": 3,
@@ -15257,7 +15266,16 @@
             "code": "KR"
           },
           {
-            "name": "Daegu",
+            "name": "Yongin-si",
+            "visit": 3,
+            "click": 0,
+            "unique": 2,
+            "dwell": 10,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
+            "name": "Cheongju-si",
             "visit": 2,
             "click": 0,
             "unique": 1,
@@ -15338,15 +15356,6 @@
             "code": "KR"
           },
           {
-            "name": "Yongin-si",
-            "visit": 1,
-            "click": 0,
-            "unique": 1,
-            "dwell": 10,
-            "ctr": 0,
-            "code": "KR"
-          },
-          {
             "name": "알 수 없음",
             "visit": 1,
             "click": 0,
@@ -15400,10 +15409,26 @@
             "clicks": 3
           },
           {
+            "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
+            "name": "🙋 카카오 채널로 수강상담 하러가기",
+            "gone": false,
+            "kind": "chat",
+            "img": false,
+            "clicks": 3
+          },
+          {
             "key": "Norn5x4",
             "name": "커리큘럼 페이지",
             "gone": false,
             "kind": "site",
+            "img": true,
+            "clicks": 3
+          },
+          {
+            "key": "XaZx8ky",
+            "name": "스마트스토어 · 포트폴리오 1개월",
+            "gone": false,
+            "kind": "store",
             "img": true,
             "clicks": 3
           },
@@ -15416,18 +15441,10 @@
             "clicks": 2
           },
           {
-            "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
-            "name": "🙋 카카오 채널로 수강상담 하러가기",
+            "key": "OkhXD1v",
+            "name": "수강생 작품보기 (유튜브)",
             "gone": false,
-            "kind": "chat",
-            "img": false,
-            "clicks": 2
-          },
-          {
-            "key": "XaZx8ky",
-            "name": "스마트스토어 · 포트폴리오 1개월",
-            "gone": false,
-            "kind": "store",
+            "kind": "site",
             "img": true,
             "clicks": 2
           },
@@ -15438,14 +15455,6 @@
             "kind": "store",
             "img": true,
             "clicks": 2
-          },
-          {
-            "key": "OkhXD1v",
-            "name": "수강생 작품보기 (유튜브)",
-            "gone": false,
-            "kind": "site",
-            "img": true,
-            "clicks": 1
           }
         ]
       },
@@ -15454,29 +15463,29 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 615,
+            "visit": 621,
             "click": 0,
-            "unique": 397,
+            "unique": 401,
             "ctr": 0,
             "dwell": 14
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 206,
-            "click": 175,
-            "unique": 160,
-            "ctr": 85,
+            "visit": 208,
+            "click": 176,
+            "unique": 162,
+            "ctr": 84.6,
             "dwell": 25
           },
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 99,
-            "click": 56,
-            "unique": 62,
-            "ctr": 56.6,
-            "dwell": 44
+            "visit": 101,
+            "click": 57,
+            "unique": 63,
+            "ctr": 56.4,
+            "dwell": 43
           },
           {
             "name": "인스타 (앱 미리보기)",
@@ -15499,11 +15508,11 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 6,
-            "click": 7,
-            "unique": 5,
-            "ctr": 116.7,
-            "dwell": 28
+            "visit": 7,
+            "click": 8,
+            "unique": 6,
+            "ctr": 114.3,
+            "dwell": 40
           },
           {
             "name": "리틀리 안에서",
@@ -15536,11 +15545,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 944,
-            "click": 223,
-            "unique": 640,
+            "visit": 955,
+            "click": 226,
+            "unique": 648,
             "dwell": 21,
-            "ctr": 23.6
+            "ctr": 23.7
           },
           {
             "name": "데스크탑",
@@ -15562,9 +15571,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 985,
-            "click": 273,
-            "unique": 662,
+            "visit": 996,
+            "click": 276,
+            "unique": 670,
             "dwell": 25,
             "ctr": 27.7,
             "code": "KR"
@@ -15717,20 +15726,20 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 484,
-            "click": 155,
-            "unique": 321,
+            "visit": 487,
+            "click": 156,
+            "unique": 324,
             "dwell": 31,
             "ctr": 32,
             "code": "KR"
           },
           {
             "name": "알 수 없음",
-            "visit": 120,
-            "click": 23,
-            "unique": 82,
+            "visit": 123,
+            "click": 24,
+            "unique": 84,
             "dwell": 18,
-            "ctr": 19.2,
+            "ctr": 19.5,
             "code": "KR"
           },
           {
@@ -15761,6 +15770,15 @@
             "code": "KR"
           },
           {
+            "name": "Yongin-si",
+            "visit": 22,
+            "click": 3,
+            "unique": 15,
+            "dwell": 7,
+            "ctr": 13.6,
+            "code": "KR"
+          },
+          {
             "name": "Incheon",
             "visit": 21,
             "click": 3,
@@ -15775,15 +15793,6 @@
             "click": 3,
             "unique": 14,
             "dwell": 21,
-            "ctr": 15,
-            "code": "KR"
-          },
-          {
-            "name": "Yongin-si",
-            "visit": 20,
-            "click": 3,
-            "unique": 14,
-            "dwell": 7,
             "ctr": 15,
             "code": "KR"
           },
@@ -15807,11 +15816,20 @@
           },
           {
             "name": "Cheongju-si",
-            "visit": 14,
+            "visit": 16,
             "click": 2,
-            "unique": 9,
+            "unique": 10,
             "dwell": 39,
-            "ctr": 14.3,
+            "ctr": 12.5,
+            "code": "KR"
+          },
+          {
+            "name": "Daegu",
+            "visit": 14,
+            "click": 4,
+            "unique": 10,
+            "dwell": 46,
+            "ctr": 28.6,
             "code": "KR"
           },
           {
@@ -15821,15 +15839,6 @@
             "unique": 10,
             "dwell": 14,
             "ctr": 28.6,
-            "code": "KR"
-          },
-          {
-            "name": "Daegu",
-            "visit": 13,
-            "click": 3,
-            "unique": 9,
-            "dwell": 55,
-            "ctr": 23.1,
             "code": "KR"
           },
           {
@@ -15935,19 +15944,19 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 29
-          },
-          {
-            "key": "bGTonvP",
-            "name": "온라인 강의 페이지",
-            "gone": false,
-            "kind": "site",
-            "img": true,
-            "clicks": 22
+            "clicks": 30
           },
           {
             "key": "OkhXD1v",
             "name": "수강생 작품보기 (유튜브)",
+            "gone": false,
+            "kind": "site",
+            "img": true,
+            "clicks": 23
+          },
+          {
+            "key": "bGTonvP",
+            "name": "온라인 강의 페이지",
             "gone": false,
             "kind": "site",
             "img": true,
@@ -15959,7 +15968,7 @@
             "gone": false,
             "kind": "chat",
             "img": false,
-            "clicks": 9
+            "clicks": 10
           },
           {
             "key": "O1PZwO3",
@@ -15992,28 +16001,28 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 2353,
+            "visit": 2359,
             "click": 3,
-            "unique": 1577,
+            "unique": 1581,
             "ctr": 0.1,
             "dwell": 29
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 797,
-            "click": 668,
-            "unique": 625,
-            "ctr": 83.8,
+            "visit": 799,
+            "click": 669,
+            "unique": 627,
+            "ctr": 83.7,
             "dwell": 28
           },
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 269,
-            "click": 180,
-            "unique": 160,
-            "ctr": 66.9,
+            "visit": 271,
+            "click": 181,
+            "unique": 161,
+            "ctr": 66.8,
             "dwell": 31
           },
           {
@@ -16028,11 +16037,11 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 50,
-            "click": 47,
-            "unique": 42,
-            "ctr": 94,
-            "dwell": 26
+            "visit": 51,
+            "click": 48,
+            "unique": 43,
+            "ctr": 94.1,
+            "dwell": 27
           },
           {
             "name": "리틀리 안에서",
@@ -16110,9 +16119,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3616,
-            "click": 900,
-            "unique": 2511,
+            "visit": 3627,
+            "click": 903,
+            "unique": 2519,
             "dwell": 27,
             "ctr": 24.9
           },
@@ -16136,9 +16145,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3715,
-            "click": 1022,
-            "unique": 2570,
+            "visit": 3726,
+            "click": 1025,
+            "unique": 2578,
             "dwell": 29,
             "ctr": 27.5,
             "code": "KR"
@@ -16318,20 +16327,20 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 1806,
-            "click": 493,
-            "unique": 1246,
+            "visit": 1809,
+            "click": 494,
+            "unique": 1249,
             "dwell": 44,
             "ctr": 27.3,
             "code": "KR"
           },
           {
             "name": "알 수 없음",
-            "visit": 402,
-            "click": 87,
-            "unique": 273,
+            "visit": 405,
+            "click": 88,
+            "unique": 275,
             "dwell": 14,
-            "ctr": 21.6,
+            "ctr": 21.7,
             "code": "KR"
           },
           {
@@ -16345,11 +16354,11 @@
           },
           {
             "name": "Yongin-si",
-            "visit": 112,
+            "visit": 114,
             "click": 58,
-            "unique": 73,
+            "unique": 74,
             "dwell": 12,
-            "ctr": 51.8,
+            "ctr": 50.9,
             "code": "KR"
           },
           {
@@ -16407,21 +16416,21 @@
             "code": "KR"
           },
           {
+            "name": "Daegu",
+            "visit": 46,
+            "click": 14,
+            "unique": 31,
+            "dwell": 23,
+            "ctr": 30.4,
+            "code": "KR"
+          },
+          {
             "name": "Gwangju",
             "visit": 46,
             "click": 9,
             "unique": 28,
             "dwell": 13,
             "ctr": 19.6,
-            "code": "KR"
-          },
-          {
-            "name": "Daegu",
-            "visit": 45,
-            "click": 13,
-            "unique": 30,
-            "dwell": 24,
-            "ctr": 28.9,
             "code": "KR"
           },
           {
@@ -16453,11 +16462,11 @@
           },
           {
             "name": "Cheongju-si",
-            "visit": 33,
+            "visit": 35,
             "click": 7,
-            "unique": 22,
+            "unique": 23,
             "dwell": 34,
-            "ctr": 21.2,
+            "ctr": 20,
             "code": "KR"
           },
           {
@@ -16536,7 +16545,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 85
+            "clicks": 86
           },
           {
             "key": "OkhXD1v",
@@ -16544,7 +16553,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 83
+            "clicks": 84
           },
           {
             "key": "bGTonvP",
@@ -16568,7 +16577,7 @@
             "gone": false,
             "kind": "chat",
             "img": false,
-            "clicks": 25
+            "clicks": 26
           },
           {
             "key": "7o53vHx",
@@ -16593,28 +16602,28 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 7404,
+            "visit": 7410,
             "click": 4,
-            "unique": 4090,
+            "unique": 4094,
             "ctr": 0.1,
             "dwell": 18
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 2563,
-            "click": 2084,
-            "unique": 1656,
+            "visit": 2565,
+            "click": 2085,
+            "unique": 1658,
             "ctr": 81.3,
             "dwell": 28
           },
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 583,
-            "click": 411,
-            "unique": 334,
-            "ctr": 70.5,
+            "visit": 585,
+            "click": 412,
+            "unique": 335,
+            "ctr": 70.4,
             "dwell": 31
           },
           {
@@ -16629,11 +16638,11 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 92,
-            "click": 100,
-            "unique": 66,
-            "ctr": 108.7,
-            "dwell": 24
+            "visit": 93,
+            "click": 101,
+            "unique": 67,
+            "ctr": 108.6,
+            "dwell": 25
           },
           {
             "name": "pcmap.place.naver.com",
@@ -16720,9 +16729,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9547,
-            "click": 2174,
-            "unique": 6828,
+            "visit": 9558,
+            "click": 2177,
+            "unique": 6836,
             "dwell": 23,
             "ctr": 22.8
           },
@@ -16746,9 +16755,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 9383,
-            "click": 2407,
-            "unique": 6617,
+            "visit": 9394,
+            "click": 2410,
+            "unique": 6625,
             "dwell": 26,
             "ctr": 25.7,
             "code": "KR"
@@ -16928,18 +16937,18 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 5263,
-            "click": 1209,
-            "unique": 3703,
+            "visit": 5266,
+            "click": 1210,
+            "unique": 3706,
             "dwell": 34,
             "ctr": 23,
             "code": "KR"
           },
           {
             "name": "알 수 없음",
-            "visit": 917,
-            "click": 206,
-            "unique": 635,
+            "visit": 920,
+            "click": 207,
+            "unique": 637,
             "dwell": 14,
             "ctr": 22.5,
             "code": "KR"
@@ -16964,11 +16973,11 @@
           },
           {
             "name": "Yongin-si",
-            "visit": 269,
+            "visit": 271,
             "click": 125,
-            "unique": 160,
+            "unique": 161,
             "dwell": 12,
-            "ctr": 46.5,
+            "ctr": 46.1,
             "code": "KR"
           },
           {
@@ -17054,11 +17063,11 @@
           },
           {
             "name": "Daegu",
-            "visit": 74,
-            "click": 28,
-            "unique": 54,
-            "dwell": 22,
-            "ctr": 37.8,
+            "visit": 75,
+            "click": 29,
+            "unique": 55,
+            "dwell": 21,
+            "ctr": 38.7,
             "code": "KR"
           },
           {
@@ -17089,21 +17098,21 @@
             "code": "US"
           },
           {
+            "name": "Cheongju-si",
+            "visit": 55,
+            "click": 13,
+            "unique": 37,
+            "dwell": 28,
+            "ctr": 23.6,
+            "code": "KR"
+          },
+          {
             "name": "Anyang-si",
             "visit": 54,
             "click": 9,
             "unique": 45,
             "dwell": 14,
             "ctr": 16.7,
-            "code": "KR"
-          },
-          {
-            "name": "Cheongju-si",
-            "visit": 53,
-            "click": 13,
-            "unique": 36,
-            "dwell": 28,
-            "ctr": 24.5,
             "code": "KR"
           }
         ],
@@ -17130,7 +17139,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 283
+            "clicks": 284
           },
           {
             "key": "bby1R8Y",
@@ -17186,7 +17195,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 120
+            "clicks": 121
           },
           {
             "key": "EJVYl6C",
@@ -17202,7 +17211,7 @@
             "gone": false,
             "kind": "chat",
             "img": false,
-            "clicks": 65
+            "clicks": 66
           },
           {
             "key": "qHImjnR",
@@ -17243,18 +17252,18 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 14557,
-            "click": 5648,
-            "unique": 1768,
+            "visit": 14559,
+            "click": 5649,
+            "unique": 1770,
             "ctr": 38.8,
             "dwell": 33
           },
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 9114,
+            "visit": 9120,
             "click": 4,
-            "unique": 4236,
+            "unique": 4240,
             "ctr": 0,
             "dwell": 17
           },
@@ -17270,10 +17279,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 845,
-            "click": 631,
-            "unique": 350,
-            "ctr": 74.7,
+            "visit": 847,
+            "click": 632,
+            "unique": 351,
+            "ctr": 74.6,
             "dwell": 34
           },
           {
@@ -17288,10 +17297,10 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 596,
-            "click": 268,
-            "unique": 69,
-            "ctr": 45,
+            "visit": 597,
+            "click": 269,
+            "unique": 70,
+            "ctr": 45.1,
             "dwell": 23
           },
           {
@@ -17460,9 +17469,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 11821,
-            "click": 3558,
-            "unique": 7207,
+            "visit": 11832,
+            "click": 3561,
+            "unique": 7215,
             "dwell": 22,
             "ctr": 30.1
           },
@@ -17486,9 +17495,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 23029,
-            "click": 3897,
-            "unique": 6967,
+            "visit": 23040,
+            "click": 3900,
+            "unique": 6975,
             "dwell": 30,
             "ctr": 16.9,
             "code": "KR"
@@ -17668,20 +17677,20 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 7257,
-            "click": 2493,
-            "unique": 3987,
+            "visit": 7260,
+            "click": 2494,
+            "unique": 3990,
             "dwell": 33,
             "ctr": 34.4,
             "code": "KR"
           },
           {
             "name": "알 수 없음",
-            "visit": 1015,
-            "click": 253,
-            "unique": 653,
+            "visit": 1018,
+            "click": 254,
+            "unique": 655,
             "dwell": 14,
-            "ctr": 24.9,
+            "ctr": 25,
             "code": "KR"
           },
           {
@@ -17695,11 +17704,11 @@
           },
           {
             "name": "Yongin-si",
-            "visit": 336,
+            "visit": 338,
             "click": 160,
-            "unique": 172,
+            "unique": 173,
             "dwell": 14,
-            "ctr": 47.6,
+            "ctr": 47.3,
             "code": "KR"
           },
           {
@@ -17803,11 +17812,11 @@
           },
           {
             "name": "Daegu",
-            "visit": 77,
-            "click": 30,
-            "unique": 54,
-            "dwell": 22,
-            "ctr": 39,
+            "visit": 78,
+            "click": 31,
+            "unique": 55,
+            "dwell": 21,
+            "ctr": 39.7,
             "code": "KR"
           },
           {
@@ -17830,11 +17839,11 @@
           },
           {
             "name": "Cheongju-si",
-            "visit": 56,
+            "visit": 58,
             "click": 15,
-            "unique": 36,
+            "unique": 37,
             "dwell": 28,
-            "ctr": 26.8,
+            "ctr": 25.9,
             "code": "KR"
           },
           {
@@ -17894,7 +17903,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 671
+            "clicks": 672
           },
           {
             "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
@@ -17902,7 +17911,7 @@
             "gone": false,
             "kind": "chat",
             "img": false,
-            "clicks": 484
+            "clicks": 485
           },
           {
             "key": "bby1R8Y",
@@ -18030,7 +18039,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 120
+            "clicks": 121
           },
           {
             "key": "7B6wmTP",
@@ -18239,48 +18248,48 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 26,
+            "visit": 32,
             "click": 0,
-            "unique": 16,
+            "unique": 20,
             "ctr": 0,
             "dwell": 6
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 20,
-            "click": 20,
-            "unique": 16,
-            "ctr": 100,
-            "dwell": 29
+            "visit": 22,
+            "click": 21,
+            "unique": 18,
+            "ctr": 95.5,
+            "dwell": 27
           },
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 4,
-            "click": 1,
-            "unique": 2,
-            "ctr": 25,
+            "visit": 6,
+            "click": 2,
+            "unique": 3,
+            "ctr": 33.3,
             "dwell": 22
           },
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 1,
-            "click": 2,
-            "unique": 1,
-            "ctr": 200,
-            "dwell": 63
+            "visit": 2,
+            "click": 3,
+            "unique": 2,
+            "ctr": 150,
+            "dwell": 82
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 51,
-            "click": 23,
-            "unique": 36,
+            "visit": 62,
+            "click": 26,
+            "unique": 44,
             "dwell": 27,
-            "ctr": 45.1
+            "ctr": 41.9
           },
           {
             "name": "데스크탑",
@@ -18294,11 +18303,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 54,
-            "click": 24,
-            "unique": 38,
-            "dwell": 26,
-            "ctr": 44.4,
+            "visit": 65,
+            "click": 27,
+            "unique": 46,
+            "dwell": 27,
+            "ctr": 41.5,
             "code": "KR"
           },
           {
@@ -18314,20 +18323,20 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 26,
-            "click": 5,
-            "unique": 18,
-            "dwell": 22,
-            "ctr": 19.2,
+            "visit": 29,
+            "click": 6,
+            "unique": 21,
+            "dwell": 27,
+            "ctr": 20.7,
             "code": "KR"
           },
           {
             "name": "알 수 없음",
-            "visit": 10,
-            "click": 1,
-            "unique": 7,
-            "dwell": 18,
-            "ctr": 10,
+            "visit": 13,
+            "click": 2,
+            "unique": 9,
+            "dwell": 20,
+            "ctr": 15.4,
             "code": "KR"
           },
           {
@@ -18340,6 +18349,15 @@
             "code": "KR"
           },
           {
+            "name": "Daegu",
+            "visit": 3,
+            "click": 1,
+            "unique": 2,
+            "dwell": 13,
+            "ctr": 33.3,
+            "code": "KR"
+          },
+          {
             "name": "Incheon",
             "visit": 3,
             "click": 3,
@@ -18349,7 +18367,16 @@
             "code": "KR"
           },
           {
-            "name": "Daegu",
+            "name": "Yongin-si",
+            "visit": 3,
+            "click": 0,
+            "unique": 2,
+            "dwell": 10,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
+            "name": "Cheongju-si",
             "visit": 2,
             "click": 0,
             "unique": 1,
@@ -18430,15 +18457,6 @@
             "code": "KR"
           },
           {
-            "name": "Yongin-si",
-            "visit": 1,
-            "click": 0,
-            "unique": 1,
-            "dwell": 10,
-            "ctr": 0,
-            "code": "KR"
-          },
-          {
             "name": "알 수 없음",
             "visit": 1,
             "click": 0,
@@ -18492,10 +18510,26 @@
             "clicks": 3
           },
           {
+            "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
+            "name": "🙋 카카오 채널로 수강상담 하러가기",
+            "gone": false,
+            "kind": "chat",
+            "img": false,
+            "clicks": 3
+          },
+          {
             "key": "Norn5x4",
             "name": "커리큘럼 페이지",
             "gone": false,
             "kind": "site",
+            "img": true,
+            "clicks": 3
+          },
+          {
+            "key": "XaZx8ky",
+            "name": "스마트스토어 · 포트폴리오 1개월",
+            "gone": false,
+            "kind": "store",
             "img": true,
             "clicks": 3
           },
@@ -18508,18 +18542,10 @@
             "clicks": 2
           },
           {
-            "key": "eSdsdeGFdi7VuvznXvPAcogrO3kClkhF",
-            "name": "🙋 카카오 채널로 수강상담 하러가기",
+            "key": "OkhXD1v",
+            "name": "수강생 작품보기 (유튜브)",
             "gone": false,
-            "kind": "chat",
-            "img": false,
-            "clicks": 2
-          },
-          {
-            "key": "XaZx8ky",
-            "name": "스마트스토어 · 포트폴리오 1개월",
-            "gone": false,
-            "kind": "store",
+            "kind": "site",
             "img": true,
             "clicks": 2
           },
@@ -18530,14 +18556,6 @@
             "kind": "store",
             "img": true,
             "clicks": 2
-          },
-          {
-            "key": "OkhXD1v",
-            "name": "수강생 작품보기 (유튜브)",
-            "gone": false,
-            "kind": "site",
-            "img": true,
-            "clicks": 1
           }
         ]
       }
