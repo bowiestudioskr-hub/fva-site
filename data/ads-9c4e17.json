@@ -1,13 +1,13 @@
 {
-  "updated": "2026. 12. 17. AM 12:30:08",
+  "updated": "2026. 12. 17. AM 12:46:15",
   "naver": {
     "start": "2026-08-16",
     "live": true,
     "state": "운영",
-    "charged": 0,
-    "pending": 255,
+    "charged": 88,
+    "pending": 88,
     "dailyBudget": 2500,
-    "balance": 102456,
+    "balance": 102368,
     "imp": 0,
     "clk": 0,
     "cost": 0,
@@ -18,22 +18,22 @@
         "cost": 0
       },
       "7": {
-        "imp": 11491,
+        "imp": 11756,
         "clk": 35,
         "cost": 3520
       },
       "28": {
-        "imp": 11899,
+        "imp": 12164,
         "clk": 54,
         "cost": 5015
       },
       "90": {
-        "imp": 14763,
+        "imp": 15028,
         "clk": 272,
         "cost": 24067
       },
       "y": {
-        "imp": 4379,
+        "imp": 4644,
         "clk": 5,
         "cost": 716
       }
@@ -113,7 +113,7 @@
       },
       {
         "d": "2026-12-16",
-        "imp": 4379,
+        "imp": 4644,
         "clk": 5,
         "cost": 716
       },
@@ -10973,7 +10973,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 17. AM 12:30:02",
+    "updated": "2026. 12. 17. AM 12:46:09",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10983,30 +10983,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 1,
+        "visit": 2,
         "click": 0,
-        "unique": 1,
+        "unique": 2,
         "ctr": 0,
-        "dwell": 5
+        "dwell": 7
       },
       "7": {
-        "visit": 919,
+        "visit": 920,
         "click": 233,
-        "unique": 624,
-        "ctr": 25.4,
+        "unique": 625,
+        "ctr": 25.3,
         "dwell": 23
       },
       "28": {
-        "visit": 3832,
+        "visit": 3833,
         "click": 1005,
-        "unique": 2673,
+        "unique": 2674,
         "ctr": 26.2,
         "dwell": 29
       },
       "90": {
-        "visit": 12159,
+        "visit": 12160,
         "click": 2959,
-        "unique": 7256,
+        "unique": 7257,
         "ctr": 24.3,
         "dwell": 24
       },
@@ -11018,9 +11018,9 @@
         "dwell": 20
       },
       "all": {
-        "visit": 48783,
+        "visit": 48784,
         "click": 17765,
-        "unique": 7749,
+        "unique": 7750,
         "ctr": 36.4,
         "dwell": 26
       }
@@ -14148,9 +14148,9 @@
       },
       {
         "d": "2026-12-17",
-        "visit": 1,
+        "visit": 2,
         "click": 0,
-        "unique": 1
+        "unique": 2
       }
     ],
     "sources": [
@@ -14184,10 +14184,10 @@
       {
         "name": "우리 사이트",
         "host": "fva.co.kr",
-        "visit": 853,
+        "visit": 854,
         "click": 634,
-        "unique": 355,
-        "ctr": 74.3,
+        "unique": 356,
+        "ctr": 74.2,
         "dwell": 33
       },
       {
@@ -14760,9 +14760,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 11883,
+        "visit": 11884,
         "click": 3567,
-        "unique": 7249,
+        "unique": 7250,
         "dwell": 22,
         "ctr": 30
       },
@@ -14786,9 +14786,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 23046,
+        "visit": 23047,
         "click": 3910,
-        "unique": 7011,
+        "unique": 7012,
         "dwell": 30,
         "ctr": 17,
         "code": "KR"
@@ -15151,6 +15151,15 @@
       "1": {
         "sources": [
           {
+            "name": "우리 사이트",
+            "host": "fva.co.kr",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 9
+          },
+          {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
             "visit": 1,
@@ -15163,25 +15172,34 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 1,
+            "visit": 2,
             "click": 0,
-            "unique": 1,
-            "dwell": 5,
+            "unique": 2,
+            "dwell": 7,
             "ctr": 0
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 1,
+            "visit": 2,
             "click": 0,
-            "unique": 1,
-            "dwell": 5,
+            "unique": 2,
+            "dwell": 7,
             "ctr": 0,
             "code": "KR"
           }
         ],
         "city": [
+          {
+            "name": "Namyangju",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          },
           {
             "name": "Seoul",
             "visit": 1,
@@ -15217,10 +15235,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 90,
+            "visit": 91,
             "click": 50,
-            "unique": 55,
-            "ctr": 55.6,
+            "unique": 56,
+            "ctr": 54.9,
             "dwell": 41
           },
           {
@@ -15281,9 +15299,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 827,
+            "visit": 828,
             "click": 182,
-            "unique": 566,
+            "unique": 567,
             "dwell": 19,
             "ctr": 22
           },
@@ -15307,9 +15325,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 868,
+            "visit": 869,
             "click": 233,
-            "unique": 585,
+            "unique": 586,
             "dwell": 24,
             "ctr": 26.8,
             "code": "KR"
@@ -15728,10 +15746,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 262,
+            "visit": 263,
             "click": 170,
-            "unique": 154,
-            "ctr": 64.9,
+            "unique": 155,
+            "ctr": 64.6,
             "dwell": 31
           },
           {
@@ -15828,9 +15846,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3560,
+            "visit": 3561,
             "click": 875,
-            "unique": 2475,
+            "unique": 2476,
             "dwell": 27,
             "ctr": 24.6
           },
@@ -15854,9 +15872,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3654,
+            "visit": 3655,
             "click": 997,
-            "unique": 2531,
+            "unique": 2532,
             "dwell": 29,
             "ctr": 27.3,
             "code": "KR"
@@ -16329,10 +16347,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 590,
+            "visit": 591,
             "click": 413,
-            "unique": 339,
-            "ctr": 70,
+            "unique": 340,
+            "ctr": 69.9,
             "dwell": 30
           },
           {
@@ -16438,9 +16456,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9531,
+            "visit": 9532,
             "click": 2182,
-            "unique": 6810,
+            "unique": 6811,
             "dwell": 22,
             "ctr": 22.9
           },
@@ -16464,9 +16482,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 9371,
+            "visit": 9372,
             "click": 2419,
-            "unique": 6603,
+            "unique": 6604,
             "dwell": 26,
             "ctr": 25.8,
             "code": "KR"
@@ -16988,10 +17006,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 853,
+            "visit": 854,
             "click": 634,
-            "unique": 355,
-            "ctr": 74.3,
+            "unique": 356,
+            "ctr": 74.2,
             "dwell": 33
           },
           {
@@ -17178,9 +17196,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 11883,
+            "visit": 11884,
             "click": 3567,
-            "unique": 7249,
+            "unique": 7250,
             "dwell": 22,
             "ctr": 30
           },
@@ -17204,9 +17222,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 23046,
+            "visit": 23047,
             "click": 3910,
-            "unique": 7011,
+            "unique": 7012,
             "dwell": 30,
             "ctr": 17,
             "code": "KR"
@@ -17955,6 +17973,15 @@
       "y": {
         "sources": [
           {
+            "name": "우리 사이트",
+            "host": "fva.co.kr",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 9
+          },
+          {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
             "visit": 1,
@@ -17967,25 +17994,34 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 1,
+            "visit": 2,
             "click": 0,
-            "unique": 1,
-            "dwell": 5,
+            "unique": 2,
+            "dwell": 7,
             "ctr": 0
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 1,
+            "visit": 2,
             "click": 0,
-            "unique": 1,
-            "dwell": 5,
+            "unique": 2,
+            "dwell": 7,
             "ctr": 0,
             "code": "KR"
           }
         ],
         "city": [
+          {
+            "name": "Namyangju",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          },
           {
             "name": "Seoul",
             "visit": 1,
