@@ -409,7 +409,9 @@ def main():
     except (Exception, SystemExit) as e: print('  구매 문자 오류', str(e)[:200])
     for no, v in out.items():      # 환불됐는데 줄을 하나로 못 찾은 주문: 커머스API는 다시 알려 주지 않으므로 바로 알린다
         if isinstance(v, dict) and '환불미처리' in v and '환불미처리' not in (seen.get(no) or {}):
-            try: import purchase_sms as ps; ps.mail('[피바 환불] ⚠️ 엑셀에서 직접 표시 필요 · ' + v['name'], f"{v['name']}님 주문이 환불·취소됐는데, {v.get('sheet')} 명단에서 맞는 줄을 하나로 찾지 못해({v['환불미처리']}줄) 손대지 않았습니다.\n엑셀에서 직접 환불 표시를 해 주세요.")
+            try:
+                import purchase_sms as ps; ps.send(ps.ADMIN, f"[피바 환불] {v['name']}님이 환불·취소됐는데 {v.get('sheet')} 명단에서 줄을 하나로 못 찾아 손대지 않았습니다. 엑셀에 직접 환불 표시를 해 주세요.", '피바 환불 확인 필요')      # 12/17 메일을 꺼서 문자로
+                ps.mail('[피바 환불] ⚠️ 엑셀에서 직접 표시 필요 · ' + v['name'], f"{v['name']}님 주문이 환불·취소됐는데, {v.get('sheet')} 명단에서 맞는 줄을 하나로 찾지 못해({v['환불미처리']}줄) 손대지 않았습니다.\n엑셀에서 직접 환불 표시를 해 주세요.")
             except Exception as e: print('  환불 알림 실패', str(e)[:120])
     for sheet, row, name, value, no in marks:
         c = REFUND_COL[sheet]; cur = sheets[sheet][row - 1]

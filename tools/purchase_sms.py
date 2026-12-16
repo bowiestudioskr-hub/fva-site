@@ -317,6 +317,7 @@ def run(new, sched, alive, sender=send, now=None):
                 if k not in warned:
                     try:
                         mail('[피바 구매 문자] ⚠️ 엑셀에 없는 새 상품 · ' + n['product'][:40], f"{n['name']}님이 「{n['product']}」을 샀는데, 개강 일정 탭에 이 상품 이름에 들어 있는 클래스 제목이 없어 문자를 안 보냈습니다.\n수업이면 보라색 칸 제목을 상품 이름과 맞춰 주세요. 14일 안에 맞추면 저절로 나갑니다. 수업이 아니면 그냥 두시면 됩니다.")
+                        sender(ADMIN, f"[피바 구매 문자] {n['name']}님이 산 「{n['product'][:40]}」이 개강 일정 엑셀에 없어 안내 문자를 안 보냈습니다. 수업이면 엑셀 제목을 상품 이름과 맞춰 주세요(14일 안이면 저절로 나갑니다).", '피바 구매 문자 확인 필요')      # 12/17 메일을 꺼서 문자로
                         warned[k] = today
                     except Exception as x: print('  메일 실패', str(x)[:100])
                 if now - n['t'] < 14 * 86400: keep.append(n)
