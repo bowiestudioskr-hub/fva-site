@@ -122,6 +122,16 @@ function doPost(e) {
       return json({ ok: true, rows: t.getDataRange().getDisplayValues() });
     }
 
+    /* 개강 일정 탭에서 칸 몇 개만 바꾸기(12/17 베이직 장소 층수). cells=[[줄,칸,지금값,새값]] 지금 값이 모두 같을 때만. */
+    if (b.action === 'schedule_cells') {
+      const t = tabById(SCHED_GID);
+      if (!t) return json({ ok: false, 오류: '개강 일정 탭 없음' });
+      if (!b.cells.every(function (c) { return c[0] > 1 && t.getRange(c[0], c[1]).getDisplayValue() === c[2]; })) return json({ ok: false, 오류: '칸 내용이 다름 — 건드리지 않음' });
+      b.cells.forEach(function (c) { t.getRange(c[0], c[1]).setValue(c[3]); });
+      SpreadsheetApp.flush();
+      return json({ ok: true, rows: t.getDataRange().getDisplayValues() });
+    }
+
     /* 과정별 칸으로 나눠 다시 쓰기(12/13 정환님 「엑셀에서도 안 섞이게」). 적힌 줄은 글자 그대로 옮긴다. 지금 내용이 expect 와 같을 때만. */
     if (b.action === 'schedule_split') {
       const t = tabById(SCHED_GID);
