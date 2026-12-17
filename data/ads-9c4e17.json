@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 18. AM 12:12:33",
+  "updated": "2026. 12. 18. AM 12:28:31",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -10973,7 +10973,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 18. AM 12:12:26",
+    "updated": "2026. 12. 18. AM 12:28:25",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10983,30 +10983,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 0,
-        "click": 1,
-        "unique": 0,
-        "ctr": 0,
+        "visit": 3,
+        "click": 2,
+        "unique": 2,
+        "ctr": 66.7,
         "dwell": 22
       },
       "7": {
-        "visit": 887,
-        "click": 223,
-        "unique": 598,
-        "ctr": 25.1,
+        "visit": 890,
+        "click": 224,
+        "unique": 600,
+        "ctr": 25.2,
         "dwell": 30
       },
       "28": {
-        "visit": 3779,
-        "click": 974,
-        "unique": 2637,
+        "visit": 3782,
+        "click": 975,
+        "unique": 2639,
         "ctr": 25.8,
         "dwell": 30
       },
       "90": {
-        "visit": 12087,
-        "click": 2957,
-        "unique": 7239,
+        "visit": 12090,
+        "click": 2958,
+        "unique": 7241,
         "ctr": 24.5,
         "dwell": 24
       },
@@ -11018,9 +11018,9 @@
         "dwell": 80
       },
       "all": {
-        "visit": 48868,
-        "click": 17785,
-        "unique": 7804,
+        "visit": 48871,
+        "click": 17786,
+        "unique": 7806,
         "ctr": 36.4,
         "dwell": 26
       }
@@ -14154,27 +14154,27 @@
       },
       {
         "d": "2026-12-18",
-        "visit": 0,
-        "click": 1,
-        "unique": 0
+        "visit": 3,
+        "click": 2,
+        "unique": 2
       }
     ],
     "sources": [
       {
         "name": "인스타 링크 눌러 옴",
         "host": "l.instagram.com",
-        "visit": 14505,
-        "click": 5668,
-        "unique": 1793,
+        "visit": 14506,
+        "click": 5669,
+        "unique": 1794,
         "ctr": 39.1,
         "dwell": 33
       },
       {
         "name": "페이스북",
         "host": "facebook.com",
-        "visit": 9207,
+        "visit": 9209,
         "click": 4,
-        "unique": 4295,
+        "unique": 4296,
         "ctr": 0,
         "dwell": 16
       },
@@ -14472,7 +14472,7 @@
         "gone": false,
         "kind": "store",
         "img": true,
-        "clicks": 294
+        "clicks": 295
       },
       {
         "key": "ZP63A49",
@@ -14766,9 +14766,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 11962,
-        "click": 3584,
-        "unique": 7299,
+        "visit": 11965,
+        "click": 3585,
+        "unique": 7301,
         "dwell": 22,
         "ctr": 30
       },
@@ -14792,9 +14792,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 23019,
-        "click": 3930,
-        "unique": 7063,
+        "visit": 23022,
+        "click": 3931,
+        "unique": 7065,
         "dwell": 30,
         "ctr": 17.1,
         "code": "KR"
@@ -14974,9 +14974,9 @@
     "city": [
       {
         "name": "Seoul",
-        "visit": 7328,
-        "click": 2508,
-        "unique": 4030,
+        "visit": 7331,
+        "click": 2509,
+        "unique": 4032,
         "dwell": 34,
         "ctr": 34.2,
         "code": "KR"
@@ -15157,44 +15157,53 @@
       "1": {
         "sources": [
           {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 0
+          },
+          {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 0,
-            "click": 1,
-            "unique": 0,
-            "ctr": 0,
+            "visit": 1,
+            "click": 2,
+            "unique": 1,
+            "ctr": 200,
             "dwell": 22
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 0,
-            "click": 1,
-            "unique": 0,
+            "visit": 3,
+            "click": 2,
+            "unique": 2,
             "dwell": 22,
-            "ctr": 0
+            "ctr": 66.7
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 0,
-            "click": 1,
-            "unique": 0,
+            "visit": 3,
+            "click": 2,
+            "unique": 2,
             "dwell": 22,
-            "ctr": 0,
+            "ctr": 66.7,
             "code": "KR"
           }
         ],
         "city": [
           {
             "name": "Seoul",
-            "visit": 0,
-            "click": 1,
-            "unique": 0,
+            "visit": 3,
+            "click": 2,
+            "unique": 2,
             "dwell": 22,
-            "ctr": 0,
+            "ctr": 66.7,
             "code": "KR"
           }
         ],
@@ -15205,7 +15214,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 1
+            "clicks": 2
           }
         ]
       },
@@ -15214,19 +15223,19 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 523,
+            "visit": 525,
             "click": 0,
-            "unique": 332,
+            "unique": 333,
             "ctr": 0,
             "dwell": 7
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 172,
-            "click": 129,
-            "unique": 140,
-            "ctr": 75,
+            "visit": 173,
+            "click": 130,
+            "unique": 141,
+            "ctr": 75.1,
             "dwell": 25
           },
           {
@@ -15296,11 +15305,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 796,
-            "click": 172,
-            "unique": 542,
+            "visit": 799,
+            "click": 173,
+            "unique": 544,
             "dwell": 18,
-            "ctr": 21.6
+            "ctr": 21.7
           },
           {
             "name": "데스크탑",
@@ -15322,9 +15331,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 842,
-            "click": 223,
-            "unique": 562,
+            "visit": 845,
+            "click": 224,
+            "unique": 564,
             "dwell": 30,
             "ctr": 26.5,
             "code": "KR"
@@ -15459,9 +15468,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 421,
-            "click": 116,
-            "unique": 273,
+            "visit": 424,
+            "click": 117,
+            "unique": 275,
             "dwell": 42,
             "ctr": 27.6,
             "code": "KR"
@@ -15661,7 +15670,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 34
+            "clicks": 35
           },
           {
             "key": "418MjcE",
@@ -15734,18 +15743,18 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 2296,
+            "visit": 2298,
             "click": 3,
-            "unique": 1543,
+            "unique": 1544,
             "ctr": 0.1,
             "dwell": 28
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 765,
-            "click": 628,
-            "unique": 599,
+            "visit": 766,
+            "click": 629,
+            "unique": 600,
             "ctr": 82.1,
             "dwell": 28
           },
@@ -15852,9 +15861,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3508,
-            "click": 846,
-            "unique": 2439,
+            "visit": 3511,
+            "click": 847,
+            "unique": 2441,
             "dwell": 26,
             "ctr": 24.1
           },
@@ -15878,9 +15887,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3599,
-            "click": 968,
-            "unique": 2493,
+            "visit": 3602,
+            "click": 969,
+            "unique": 2495,
             "dwell": 30,
             "ctr": 26.9,
             "code": "KR"
@@ -16060,9 +16069,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 1743,
-            "click": 471,
-            "unique": 1198,
+            "visit": 1746,
+            "click": 472,
+            "unique": 1200,
             "dwell": 46,
             "ctr": 27,
             "code": "KR"
@@ -16254,7 +16263,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 169
+            "clicks": 170
           },
           {
             "key": "418MjcE",
@@ -16335,18 +16344,18 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 7317,
+            "visit": 7319,
             "click": 4,
-            "unique": 4061,
+            "unique": 4062,
             "ctr": 0.1,
             "dwell": 16
           },
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 2563,
-            "click": 2081,
-            "unique": 1667,
+            "visit": 2564,
+            "click": 2082,
+            "unique": 1668,
             "ctr": 81.2,
             "dwell": 28
           },
@@ -16462,9 +16471,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9519,
-            "click": 2190,
-            "unique": 6791,
+            "visit": 9522,
+            "click": 2191,
+            "unique": 6793,
             "dwell": 22,
             "ctr": 23
           },
@@ -16488,9 +16497,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 9367,
-            "click": 2428,
-            "unique": 6591,
+            "visit": 9370,
+            "click": 2429,
+            "unique": 6593,
             "dwell": 26,
             "ctr": 25.9,
             "code": "KR"
@@ -16670,9 +16679,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 5172,
-            "click": 1213,
-            "unique": 3624,
+            "visit": 5175,
+            "click": 1214,
+            "unique": 3626,
             "dwell": 34,
             "ctr": 23.5,
             "code": "KR"
@@ -16864,7 +16873,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 294
+            "clicks": 295
           },
           {
             "key": "OkhXD1v",
@@ -16985,18 +16994,18 @@
           {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 14505,
-            "click": 5668,
-            "unique": 1793,
+            "visit": 14506,
+            "click": 5669,
+            "unique": 1794,
             "ctr": 39.1,
             "dwell": 33
           },
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 9207,
+            "visit": 9209,
             "click": 4,
-            "unique": 4295,
+            "unique": 4296,
             "ctr": 0,
             "dwell": 16
           },
@@ -17202,9 +17211,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 11962,
-            "click": 3584,
-            "unique": 7299,
+            "visit": 11965,
+            "click": 3585,
+            "unique": 7301,
             "dwell": 22,
             "ctr": 30
           },
@@ -17228,9 +17237,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 23019,
-            "click": 3930,
-            "unique": 7063,
+            "visit": 23022,
+            "click": 3931,
+            "unique": 7065,
             "dwell": 30,
             "ctr": 17.1,
             "code": "KR"
@@ -17410,9 +17419,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 7328,
-            "click": 2508,
-            "unique": 4030,
+            "visit": 7331,
+            "click": 2509,
+            "unique": 4032,
             "dwell": 34,
             "ctr": 34.2,
             "code": "KR"
@@ -17684,7 +17693,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 294
+            "clicks": 295
           },
           {
             "key": "ZP63A49",
@@ -17979,44 +17988,53 @@
       "y": {
         "sources": [
           {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 0
+          },
+          {
             "name": "인스타 링크 눌러 옴",
             "host": "l.instagram.com",
-            "visit": 0,
-            "click": 1,
-            "unique": 0,
-            "ctr": 0,
+            "visit": 1,
+            "click": 2,
+            "unique": 1,
+            "ctr": 200,
             "dwell": 22
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 0,
-            "click": 1,
-            "unique": 0,
+            "visit": 3,
+            "click": 2,
+            "unique": 2,
             "dwell": 22,
-            "ctr": 0
+            "ctr": 66.7
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 0,
-            "click": 1,
-            "unique": 0,
+            "visit": 3,
+            "click": 2,
+            "unique": 2,
             "dwell": 22,
-            "ctr": 0,
+            "ctr": 66.7,
             "code": "KR"
           }
         ],
         "city": [
           {
             "name": "Seoul",
-            "visit": 0,
-            "click": 1,
-            "unique": 0,
+            "visit": 3,
+            "click": 2,
+            "unique": 2,
             "dwell": 22,
-            "ctr": 0,
+            "ctr": 66.7,
             "code": "KR"
           }
         ],
@@ -18027,7 +18045,7 @@
             "gone": false,
             "kind": "store",
             "img": true,
-            "clicks": 1
+            "clicks": 2
           }
         ]
       }
