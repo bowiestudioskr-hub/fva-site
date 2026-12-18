@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 19. AM 12:06:22",
+  "updated": "2026. 12. 19. AM 12:37:52",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -10093,8 +10093,8 @@
         "id": "grp-a001-01-000000077896390",
         "name": "D_공모전·감독",
         "code": "",
-        "live": false,
-        "state": "GROUP_LIMITED_BY_BUDGET",
+        "live": true,
+        "state": "운영",
         "bid": 500,
         "landing": "https://fva.co.kr/offline.html?utm_source=naver&utm_medium=cpc&utm_campaign=powerlink&utm_content=d_master",
         "keywords": [
@@ -10973,40 +10973,40 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 19. AM 12:06:15",
+    "updated": "2026. 12. 19. AM 12:37:47",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
       "처음": "2025-07-15",
-      "마지막": "2026-12-18",
-      "일수": 522
+      "마지막": "2026-12-19",
+      "일수": 523
     },
     "byPeriod": {
       "1": {
-        "visit": 0,
+        "visit": 3,
         "click": 0,
-        "unique": 0,
+        "unique": 2,
         "ctr": 0,
         "dwell": 0
       },
       "7": {
-        "visit": 878,
+        "visit": 881,
         "click": 191,
-        "unique": 604,
-        "ctr": 21.8,
+        "unique": 606,
+        "ctr": 21.7,
         "dwell": 32
       },
       "28": {
-        "visit": 3778,
+        "visit": 3781,
         "click": 969,
-        "unique": 2633,
+        "unique": 2635,
         "ctr": 25.6,
         "dwell": 29
       },
       "90": {
-        "visit": 12044,
+        "visit": 12047,
         "click": 2962,
-        "unique": 7310,
+        "unique": 7312,
         "ctr": 24.6,
         "dwell": 25
       },
@@ -11018,9 +11018,9 @@
         "dwell": 52
       },
       "all": {
-        "visit": 48980,
+        "visit": 48983,
         "click": 17803,
-        "unique": 7883,
+        "unique": 7885,
         "ctr": 36.3,
         "dwell": 26
       }
@@ -14157,6 +14157,12 @@
         "visit": 112,
         "click": 19,
         "unique": 79
+      },
+      {
+        "d": "2026-12-19",
+        "visit": 3,
+        "click": 0,
+        "unique": 2
       }
     ],
     "sources": [
@@ -14172,9 +14178,9 @@
       {
         "name": "페이스북",
         "host": "facebook.com",
-        "visit": 9279,
+        "visit": 9282,
         "click": 4,
-        "unique": 4344,
+        "unique": 4346,
         "ctr": 0,
         "dwell": 16
       },
@@ -14766,9 +14772,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 12063,
+        "visit": 12066,
         "click": 3600,
-        "unique": 7369,
+        "unique": 7371,
         "dwell": 22,
         "ctr": 29.8
       },
@@ -14792,9 +14798,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 23027,
+        "visit": 23030,
         "click": 3948,
-        "unique": 7131,
+        "unique": 7133,
         "dwell": 30,
         "ctr": 17.1,
         "code": "KR"
@@ -14974,9 +14980,9 @@
     "city": [
       {
         "name": "Seoul",
-        "visit": 7375,
+        "visit": 7376,
         "click": 2514,
-        "unique": 4060,
+        "unique": 4061,
         "dwell": 34,
         "ctr": 34.1,
         "code": "KR"
@@ -15001,11 +15007,11 @@
       },
       {
         "name": "Yongin-si",
-        "visit": 342,
+        "visit": 344,
         "click": 160,
-        "unique": 175,
+        "unique": 176,
         "dwell": 14,
-        "ctr": 46.8,
+        "ctr": 46.5,
         "code": "KR"
       },
       {
@@ -15155,10 +15161,58 @@
     ],
     "byPeriodDetail": {
       "1": {
-        "sources": [],
-        "device": [],
-        "country": [],
-        "city": [],
+        "sources": [
+          {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 3,
+            "click": 0,
+            "unique": 2,
+            "ctr": 0,
+            "dwell": 0
+          }
+        ],
+        "device": [
+          {
+            "name": "모바일",
+            "visit": 3,
+            "click": 0,
+            "unique": 2,
+            "dwell": 0,
+            "ctr": 0
+          }
+        ],
+        "country": [
+          {
+            "name": "KR",
+            "visit": 3,
+            "click": 0,
+            "unique": 2,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
+        "city": [
+          {
+            "name": "Yongin-si",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
+            "name": "Seoul",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
         "blocks": []
       },
       "7": {
@@ -15166,9 +15220,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 540,
+            "visit": 543,
             "click": 0,
-            "unique": 342,
+            "unique": 344,
             "ctr": 0,
             "dwell": 7
           },
@@ -15230,9 +15284,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 799,
+            "visit": 802,
             "click": 160,
-            "unique": 544,
+            "unique": 546,
             "dwell": 18,
             "ctr": 20
           },
@@ -15256,11 +15310,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 823,
+            "visit": 826,
             "click": 191,
-            "unique": 560,
+            "unique": 562,
             "dwell": 33,
-            "ctr": 23.2,
+            "ctr": 23.1,
             "code": "KR"
           },
           {
@@ -15411,11 +15465,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 410,
+            "visit": 411,
             "click": 86,
-            "unique": 275,
+            "unique": 276,
             "dwell": 44,
-            "ctr": 21,
+            "ctr": 20.9,
             "code": "KR"
           },
           {
@@ -15455,6 +15509,15 @@
             "code": "KR"
           },
           {
+            "name": "Yongin-si",
+            "visit": 18,
+            "click": 1,
+            "unique": 12,
+            "dwell": 8,
+            "ctr": 5.6,
+            "code": "KR"
+          },
+          {
             "name": "Cheongju-si",
             "visit": 17,
             "click": 1,
@@ -15470,15 +15533,6 @@
             "unique": 11,
             "dwell": 54,
             "ctr": 18.8,
-            "code": "KR"
-          },
-          {
-            "name": "Yongin-si",
-            "visit": 16,
-            "click": 1,
-            "unique": 11,
-            "dwell": 8,
-            "ctr": 6.3,
             "code": "KR"
           },
           {
@@ -15686,9 +15740,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 2294,
+            "visit": 2297,
             "click": 3,
-            "unique": 1541,
+            "unique": 1543,
             "ctr": 0.1,
             "dwell": 28
           },
@@ -15804,9 +15858,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3501,
+            "visit": 3504,
             "click": 841,
-            "unique": 2431,
+            "unique": 2433,
             "dwell": 24,
             "ctr": 24
           },
@@ -15830,9 +15884,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3591,
+            "visit": 3594,
             "click": 963,
-            "unique": 2484,
+            "unique": 2486,
             "dwell": 29,
             "ctr": 26.8,
             "code": "KR"
@@ -16012,9 +16066,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 1740,
+            "visit": 1741,
             "click": 467,
-            "unique": 1192,
+            "unique": 1193,
             "dwell": 44,
             "ctr": 26.8,
             "code": "KR"
@@ -16039,11 +16093,11 @@
           },
           {
             "name": "Yongin-si",
-            "visit": 111,
+            "visit": 113,
             "click": 53,
-            "unique": 70,
+            "unique": 71,
             "dwell": 12,
-            "ctr": 47.7,
+            "ctr": 46.9,
             "code": "KR"
           },
           {
@@ -16287,9 +16341,9 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 7312,
+            "visit": 7315,
             "click": 4,
-            "unique": 4105,
+            "unique": 4107,
             "ctr": 0.1,
             "dwell": 16
           },
@@ -16414,9 +16468,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9611,
+            "visit": 9614,
             "click": 2205,
-            "unique": 6854,
+            "unique": 6856,
             "dwell": 22,
             "ctr": 22.9
           },
@@ -16440,9 +16494,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 9459,
+            "visit": 9462,
             "click": 2445,
-            "unique": 6655,
+            "unique": 6657,
             "dwell": 27,
             "ctr": 25.8,
             "code": "KR"
@@ -16622,9 +16676,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 5219,
+            "visit": 5220,
             "click": 1219,
-            "unique": 3654,
+            "unique": 3655,
             "dwell": 34,
             "ctr": 23.4,
             "code": "KR"
@@ -16658,11 +16712,11 @@
           },
           {
             "name": "Yongin-si",
-            "visit": 275,
+            "visit": 277,
             "click": 125,
-            "unique": 163,
+            "unique": 164,
             "dwell": 12,
-            "ctr": 45.5,
+            "ctr": 45.1,
             "code": "KR"
           },
           {
@@ -16946,9 +17000,9 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 9279,
+            "visit": 9282,
             "click": 4,
-            "unique": 4344,
+            "unique": 4346,
             "ctr": 0,
             "dwell": 16
           },
@@ -17154,9 +17208,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 12063,
+            "visit": 12066,
             "click": 3600,
-            "unique": 7369,
+            "unique": 7371,
             "dwell": 22,
             "ctr": 29.8
           },
@@ -17180,9 +17234,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 23027,
+            "visit": 23030,
             "click": 3948,
-            "unique": 7131,
+            "unique": 7133,
             "dwell": 30,
             "ctr": 17.1,
             "code": "KR"
@@ -17362,9 +17416,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 7375,
+            "visit": 7376,
             "click": 2514,
-            "unique": 4060,
+            "unique": 4061,
             "dwell": 34,
             "ctr": 34.1,
             "code": "KR"
@@ -17389,11 +17443,11 @@
           },
           {
             "name": "Yongin-si",
-            "visit": 342,
+            "visit": 344,
             "click": 160,
-            "unique": 175,
+            "unique": 176,
             "dwell": 14,
-            "ctr": 46.8,
+            "ctr": 46.5,
             "code": "KR"
           },
           {
@@ -17929,10 +17983,58 @@
         ]
       },
       "y": {
-        "sources": [],
-        "device": [],
-        "country": [],
-        "city": [],
+        "sources": [
+          {
+            "name": "페이스북",
+            "host": "m.facebook.com",
+            "visit": 3,
+            "click": 0,
+            "unique": 2,
+            "ctr": 0,
+            "dwell": 0
+          }
+        ],
+        "device": [
+          {
+            "name": "모바일",
+            "visit": 3,
+            "click": 0,
+            "unique": 2,
+            "dwell": 0,
+            "ctr": 0
+          }
+        ],
+        "country": [
+          {
+            "name": "KR",
+            "visit": 3,
+            "click": 0,
+            "unique": 2,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
+        "city": [
+          {
+            "name": "Yongin-si",
+            "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
+            "name": "Seoul",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
         "blocks": []
       }
     }
