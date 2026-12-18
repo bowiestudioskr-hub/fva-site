@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 19. AM 2:59:11",
+  "updated": "2026. 12. 19. AM 3:39:47",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -13,24 +13,24 @@
     "cost": 0,
     "byPeriod": {
       "1": {
-        "imp": 317,
-        "clk": 0,
-        "cost": 0
+        "imp": 398,
+        "clk": 2,
+        "cost": 154
       },
       "7": {
-        "imp": 19384,
-        "clk": 39,
-        "cost": 4483
+        "imp": 19465,
+        "clk": 41,
+        "cost": 4637
       },
       "28": {
-        "imp": 19784,
-        "clk": 57,
-        "cost": 6016
+        "imp": 19865,
+        "clk": 59,
+        "cost": 6170
       },
       "90": {
-        "imp": 22701,
-        "clk": 279,
-        "cost": 25275
+        "imp": 22782,
+        "clk": 281,
+        "cost": 25429
       },
       "y": {
         "imp": 4297,
@@ -119,9 +119,9 @@
       },
       {
         "d": "2026-12-19",
-        "imp": 317,
-        "clk": 0,
-        "cost": 0
+        "imp": 398,
+        "clk": 2,
+        "cost": 154
       }
     ],
     "campaignImp": 0,
@@ -10973,7 +10973,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 19. AM 2:59:06",
+    "updated": "2026. 12. 19. AM 3:39:41",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10983,30 +10983,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 13,
+        "visit": 14,
         "click": 1,
-        "unique": 9,
-        "ctr": 7.7,
+        "unique": 10,
+        "ctr": 7.1,
         "dwell": 17
       },
       "7": {
-        "visit": 891,
+        "visit": 892,
         "click": 192,
-        "unique": 613,
+        "unique": 614,
         "ctr": 21.5,
         "dwell": 32
       },
       "28": {
-        "visit": 3791,
+        "visit": 3792,
         "click": 970,
-        "unique": 2642,
+        "unique": 2643,
         "ctr": 25.6,
         "dwell": 29
       },
       "90": {
-        "visit": 12057,
+        "visit": 12058,
         "click": 2963,
-        "unique": 7319,
+        "unique": 7320,
         "ctr": 24.6,
         "dwell": 25
       },
@@ -11018,9 +11018,9 @@
         "dwell": 52
       },
       "all": {
-        "visit": 48993,
+        "visit": 48994,
         "click": 17804,
-        "unique": 7892,
+        "unique": 7893,
         "ctr": 36.3,
         "dwell": 26
       }
@@ -14160,9 +14160,9 @@
       },
       {
         "d": "2026-12-19",
-        "visit": 13,
+        "visit": 14,
         "click": 1,
-        "unique": 9
+        "unique": 10
       }
     ],
     "sources": [
@@ -14196,10 +14196,10 @@
       {
         "name": "우리 사이트",
         "host": "fva.co.kr",
-        "visit": 868,
+        "visit": 869,
         "click": 639,
-        "unique": 364,
-        "ctr": 73.6,
+        "unique": 365,
+        "ctr": 73.5,
         "dwell": 38
       },
       {
@@ -14780,9 +14780,9 @@
       },
       {
         "name": "데스크탑",
-        "visit": 905,
+        "visit": 906,
         "click": 459,
-        "unique": 470,
+        "unique": 471,
         "dwell": 95,
         "ctr": 50.7
       },
@@ -14798,9 +14798,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 23040,
+        "visit": 23041,
         "click": 3949,
-        "unique": 7140,
+        "unique": 7141,
         "dwell": 30,
         "ctr": 17.1,
         "code": "KR"
@@ -15070,11 +15070,11 @@
       },
       {
         "name": "Gwangju",
-        "visit": 115,
+        "visit": 116,
         "click": 34,
-        "unique": 71,
+        "unique": 72,
         "dwell": 20,
-        "ctr": 29.6,
+        "ctr": 29.3,
         "code": "KR"
       },
       {
@@ -15174,9 +15174,9 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 1,
+            "visit": 2,
             "click": 0,
-            "unique": 1,
+            "unique": 2,
             "ctr": 0,
             "dwell": 9
           },
@@ -15198,16 +15198,24 @@
             "unique": 9,
             "dwell": 17,
             "ctr": 7.7
+          },
+          {
+            "name": "데스크탑",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 13,
+            "visit": 14,
             "click": 1,
-            "unique": 9,
+            "unique": 10,
             "dwell": 17,
-            "ctr": 7.7,
+            "ctr": 7.1,
             "code": "KR"
           }
         ],
@@ -15265,6 +15273,15 @@
             "dwell": 0,
             "ctr": 0,
             "code": "KR"
+          },
+          {
+            "name": "Gwangju",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
           }
         ],
         "blocks": [
@@ -15301,10 +15318,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 84,
+            "visit": 85,
             "click": 31,
-            "unique": 56,
-            "ctr": 36.9,
+            "unique": 57,
+            "ctr": 36.5,
             "dwell": 77
           },
           {
@@ -15355,11 +15372,11 @@
           },
           {
             "name": "데스크탑",
-            "visit": 73,
+            "visit": 74,
             "click": 28,
-            "unique": 57,
+            "unique": 58,
             "dwell": 133,
-            "ctr": 38.4
+            "ctr": 37.8
           },
           {
             "name": "태블릿",
@@ -15373,11 +15390,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 836,
+            "visit": 837,
             "click": 192,
-            "unique": 569,
+            "unique": 570,
             "dwell": 33,
-            "ctr": 23,
+            "ctr": 22.9,
             "code": "KR"
           },
           {
@@ -15627,11 +15644,11 @@
           },
           {
             "name": "Gwangju",
-            "visit": 8,
+            "visit": 9,
             "click": 5,
-            "unique": 7,
+            "unique": 8,
             "dwell": 20,
-            "ctr": 62.5,
+            "ctr": 55.6,
             "code": "KR"
           },
           {
@@ -15821,10 +15838,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 265,
+            "visit": 266,
             "click": 164,
-            "unique": 159,
-            "ctr": 61.9,
+            "unique": 160,
+            "ctr": 61.7,
             "dwell": 45
           },
           {
@@ -15929,11 +15946,11 @@
           },
           {
             "name": "데스크탑",
-            "visit": 248,
+            "visit": 249,
             "click": 117,
-            "unique": 182,
+            "unique": 183,
             "dwell": 77,
-            "ctr": 47.2
+            "ctr": 47
           },
           {
             "name": "태블릿",
@@ -15947,9 +15964,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3604,
+            "visit": 3605,
             "click": 964,
-            "unique": 2493,
+            "unique": 2494,
             "dwell": 29,
             "ctr": 26.7,
             "code": "KR"
@@ -16219,11 +16236,11 @@
           },
           {
             "name": "Gwangju",
-            "visit": 45,
+            "visit": 46,
             "click": 10,
-            "unique": 28,
+            "unique": 29,
             "dwell": 15,
-            "ctr": 22.2,
+            "ctr": 21.7,
             "code": "KR"
           },
           {
@@ -16422,10 +16439,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 601,
+            "visit": 602,
             "click": 414,
-            "unique": 348,
-            "ctr": 68.9,
+            "unique": 349,
+            "ctr": 68.8,
             "dwell": 36
           },
           {
@@ -16539,11 +16556,11 @@
           },
           {
             "name": "데스크탑",
-            "visit": 548,
+            "visit": 549,
             "click": 287,
-            "unique": 415,
+            "unique": 416,
             "dwell": 65,
-            "ctr": 52.4
+            "ctr": 52.3
           },
           {
             "name": "태블릿",
@@ -16557,9 +16574,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 9472,
+            "visit": 9473,
             "click": 2446,
-            "unique": 6664,
+            "unique": 6665,
             "dwell": 27,
             "ctr": 25.8,
             "code": "KR"
@@ -16829,11 +16846,11 @@
           },
           {
             "name": "Gwangju",
-            "visit": 110,
+            "visit": 111,
             "click": 32,
-            "unique": 71,
+            "unique": 72,
             "dwell": 20,
-            "ctr": 29.1,
+            "ctr": 28.8,
             "code": "KR"
           },
           {
@@ -17081,10 +17098,10 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 868,
+            "visit": 869,
             "click": 639,
-            "unique": 364,
-            "ctr": 73.6,
+            "unique": 365,
+            "ctr": 73.5,
             "dwell": 38
           },
           {
@@ -17279,9 +17296,9 @@
           },
           {
             "name": "데스크탑",
-            "visit": 905,
+            "visit": 906,
             "click": 459,
-            "unique": 470,
+            "unique": 471,
             "dwell": 95,
             "ctr": 50.7
           },
@@ -17297,9 +17314,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 23040,
+            "visit": 23041,
             "click": 3949,
-            "unique": 7140,
+            "unique": 7141,
             "dwell": 30,
             "ctr": 17.1,
             "code": "KR"
@@ -17569,11 +17586,11 @@
           },
           {
             "name": "Gwangju",
-            "visit": 115,
+            "visit": 116,
             "click": 34,
-            "unique": 71,
+            "unique": 72,
             "dwell": 20,
-            "ctr": 29.6,
+            "ctr": 29.3,
             "code": "KR"
           },
           {
@@ -18059,9 +18076,9 @@
           {
             "name": "우리 사이트",
             "host": "fva.co.kr",
-            "visit": 1,
+            "visit": 2,
             "click": 0,
-            "unique": 1,
+            "unique": 2,
             "ctr": 0,
             "dwell": 9
           },
@@ -18083,16 +18100,24 @@
             "unique": 9,
             "dwell": 17,
             "ctr": 7.7
+          },
+          {
+            "name": "데스크탑",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 13,
+            "visit": 14,
             "click": 1,
-            "unique": 9,
+            "unique": 10,
             "dwell": 17,
-            "ctr": 7.7,
+            "ctr": 7.1,
             "code": "KR"
           }
         ],
@@ -18145,6 +18170,15 @@
           {
             "name": "Yongin-si",
             "visit": 2,
+            "click": 0,
+            "unique": 1,
+            "dwell": 0,
+            "ctr": 0,
+            "code": "KR"
+          },
+          {
+            "name": "Gwangju",
+            "visit": 1,
             "click": 0,
             "unique": 1,
             "dwell": 0,
