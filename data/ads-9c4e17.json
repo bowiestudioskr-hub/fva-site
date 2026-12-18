@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 19. AM 2:43:28",
+  "updated": "2026. 12. 19. AM 2:59:11",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -10973,7 +10973,7 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 19. AM 2:43:22",
+    "updated": "2026. 12. 19. AM 2:59:06",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
@@ -10983,30 +10983,30 @@
     },
     "byPeriod": {
       "1": {
-        "visit": 12,
-        "click": 0,
-        "unique": 8,
-        "ctr": 0,
-        "dwell": 9
+        "visit": 13,
+        "click": 1,
+        "unique": 9,
+        "ctr": 7.7,
+        "dwell": 17
       },
       "7": {
-        "visit": 890,
-        "click": 191,
-        "unique": 612,
+        "visit": 891,
+        "click": 192,
+        "unique": 613,
         "ctr": 21.5,
         "dwell": 32
       },
       "28": {
-        "visit": 3790,
-        "click": 969,
-        "unique": 2641,
+        "visit": 3791,
+        "click": 970,
+        "unique": 2642,
         "ctr": 25.6,
         "dwell": 29
       },
       "90": {
-        "visit": 12056,
-        "click": 2962,
-        "unique": 7318,
+        "visit": 12057,
+        "click": 2963,
+        "unique": 7319,
         "ctr": 24.6,
         "dwell": 25
       },
@@ -11018,9 +11018,9 @@
         "dwell": 52
       },
       "all": {
-        "visit": 48992,
-        "click": 17803,
-        "unique": 7891,
+        "visit": 48993,
+        "click": 17804,
+        "unique": 7892,
         "ctr": 36.3,
         "dwell": 26
       }
@@ -14160,9 +14160,9 @@
       },
       {
         "d": "2026-12-19",
-        "visit": 12,
-        "click": 0,
-        "unique": 8
+        "visit": 13,
+        "click": 1,
+        "unique": 9
       }
     ],
     "sources": [
@@ -14214,10 +14214,10 @@
       {
         "name": "m.place.naver.com",
         "host": "m.place.naver.com",
-        "visit": 593,
-        "click": 274,
-        "unique": 71,
-        "ctr": 46.2,
+        "visit": 594,
+        "click": 275,
+        "unique": 72,
+        "ctr": 46.3,
         "dwell": 23
       },
       {
@@ -14390,7 +14390,7 @@
         "gone": false,
         "kind": "site",
         "img": true,
-        "clicks": 3758
+        "clicks": 3759
       },
       {
         "key": "bGTonvP",
@@ -14772,9 +14772,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 12075,
-        "click": 3600,
-        "unique": 7377,
+        "visit": 12076,
+        "click": 3601,
+        "unique": 7378,
         "dwell": 22,
         "ctr": 29.8
       },
@@ -14798,9 +14798,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 23039,
-        "click": 3948,
-        "unique": 7139,
+        "visit": 23040,
+        "click": 3949,
+        "unique": 7140,
         "dwell": 30,
         "ctr": 17.1,
         "code": "KR"
@@ -14980,9 +14980,9 @@
     "city": [
       {
         "name": "Seoul",
-        "visit": 7376,
-        "click": 2514,
-        "unique": 4061,
+        "visit": 7377,
+        "click": 2515,
+        "unique": 4062,
         "dwell": 34,
         "ctr": 34.1,
         "code": "KR"
@@ -15179,26 +15179,35 @@
             "unique": 1,
             "ctr": 0,
             "dwell": 9
+          },
+          {
+            "name": "m.place.naver.com",
+            "host": "m.place.naver.com",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 50
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 12,
-            "click": 0,
-            "unique": 8,
-            "dwell": 9,
-            "ctr": 0
+            "visit": 13,
+            "click": 1,
+            "unique": 9,
+            "dwell": 17,
+            "ctr": 7.7
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 12,
-            "click": 0,
-            "unique": 8,
-            "dwell": 9,
-            "ctr": 0,
+            "visit": 13,
+            "click": 1,
+            "unique": 9,
+            "dwell": 17,
+            "ctr": 7.7,
             "code": "KR"
           }
         ],
@@ -15240,6 +15249,15 @@
             "code": "KR"
           },
           {
+            "name": "Seoul",
+            "visit": 2,
+            "click": 1,
+            "unique": 2,
+            "dwell": 50,
+            "ctr": 50,
+            "code": "KR"
+          },
+          {
             "name": "Yongin-si",
             "visit": 2,
             "click": 0,
@@ -15247,18 +15265,18 @@
             "dwell": 0,
             "ctr": 0,
             "code": "KR"
-          },
-          {
-            "name": "Seoul",
-            "visit": 1,
-            "click": 0,
-            "unique": 1,
-            "dwell": 0,
-            "ctr": 0,
-            "code": "KR"
           }
         ],
-        "blocks": []
+        "blocks": [
+          {
+            "key": "Norn5x4",
+            "name": "커리큘럼 페이지",
+            "gone": false,
+            "kind": "site",
+            "img": true,
+            "clicks": 1
+          }
+        ]
       },
       "7": {
         "sources": [
@@ -15301,11 +15319,11 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 8,
-            "click": 12,
-            "unique": 6,
-            "ctr": 150,
-            "dwell": 34
+            "visit": 9,
+            "click": 13,
+            "unique": 7,
+            "ctr": 144.4,
+            "dwell": 36
           },
           {
             "name": "pcmap.place.naver.com",
@@ -15329,11 +15347,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 811,
-            "click": 160,
-            "unique": 552,
+            "visit": 812,
+            "click": 161,
+            "unique": 553,
             "dwell": 18,
-            "ctr": 19.7
+            "ctr": 19.8
           },
           {
             "name": "데스크탑",
@@ -15355,11 +15373,11 @@
         "country": [
           {
             "name": "KR",
-            "visit": 835,
-            "click": 191,
-            "unique": 568,
+            "visit": 836,
+            "click": 192,
+            "unique": 569,
             "dwell": 33,
-            "ctr": 22.9,
+            "ctr": 23,
             "code": "KR"
           },
           {
@@ -15510,11 +15528,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 411,
-            "click": 86,
-            "unique": 276,
+            "visit": 412,
+            "click": 87,
+            "unique": 277,
             "dwell": 44,
-            "ctr": 20.9,
+            "ctr": 21.1,
             "code": "KR"
           },
           {
@@ -15699,18 +15717,18 @@
             "clicks": 34
           },
           {
-            "key": "CBR1sRX",
-            "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
-            "gone": false,
-            "kind": "store",
-            "img": true,
-            "clicks": 32
-          },
-          {
             "key": "Norn5x4",
             "name": "커리큘럼 페이지",
             "gone": false,
             "kind": "site",
+            "img": true,
+            "clicks": 33
+          },
+          {
+            "key": "CBR1sRX",
+            "name": "스마트스토어 · NEW 주말 이틀 촬영조명 장비 캠프",
+            "gone": false,
+            "kind": "store",
             "img": true,
             "clicks": 32
           },
@@ -15821,9 +15839,9 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 45,
-            "click": 45,
-            "unique": 38,
+            "visit": 46,
+            "click": 46,
+            "unique": 39,
             "ctr": 100,
             "dwell": 26
           },
@@ -15903,11 +15921,11 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3513,
-            "click": 841,
-            "unique": 2439,
+            "visit": 3514,
+            "click": 842,
+            "unique": 2440,
             "dwell": 24,
-            "ctr": 23.9
+            "ctr": 24
           },
           {
             "name": "데스크탑",
@@ -15929,9 +15947,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3603,
-            "click": 963,
-            "unique": 2492,
+            "visit": 3604,
+            "click": 964,
+            "unique": 2493,
             "dwell": 29,
             "ctr": 26.7,
             "code": "KR"
@@ -16111,11 +16129,11 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 1741,
-            "click": 467,
-            "unique": 1193,
+            "visit": 1742,
+            "click": 468,
+            "unique": 1194,
             "dwell": 44,
-            "ctr": 26.8,
+            "ctr": 26.9,
             "code": "KR"
           },
           {
@@ -16297,7 +16315,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 177
+            "clicks": 178
           },
           {
             "key": "CBR1sRX",
@@ -16422,10 +16440,10 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 93,
-            "click": 105,
-            "unique": 68,
-            "ctr": 112.9,
+            "visit": 94,
+            "click": 106,
+            "unique": 69,
+            "ctr": 112.8,
             "dwell": 25
           },
           {
@@ -16513,9 +16531,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9623,
-            "click": 2205,
-            "unique": 6862,
+            "visit": 9624,
+            "click": 2206,
+            "unique": 6863,
             "dwell": 22,
             "ctr": 22.9
           },
@@ -16539,9 +16557,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 9471,
-            "click": 2445,
-            "unique": 6663,
+            "visit": 9472,
+            "click": 2446,
+            "unique": 6664,
             "dwell": 27,
             "ctr": 25.8,
             "code": "KR"
@@ -16721,9 +16739,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 5220,
-            "click": 1219,
-            "unique": 3655,
+            "visit": 5221,
+            "click": 1220,
+            "unique": 3656,
             "dwell": 34,
             "ctr": 23.4,
             "code": "KR"
@@ -16907,7 +16925,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 631
+            "clicks": 632
           },
           {
             "key": "CBR1sRX",
@@ -17081,10 +17099,10 @@
           {
             "name": "m.place.naver.com",
             "host": "m.place.naver.com",
-            "visit": 593,
-            "click": 274,
-            "unique": 71,
-            "ctr": 46.2,
+            "visit": 594,
+            "click": 275,
+            "unique": 72,
+            "ctr": 46.3,
             "dwell": 23
           },
           {
@@ -17253,9 +17271,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 12075,
-            "click": 3600,
-            "unique": 7377,
+            "visit": 12076,
+            "click": 3601,
+            "unique": 7378,
             "dwell": 22,
             "ctr": 29.8
           },
@@ -17279,9 +17297,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 23039,
-            "click": 3948,
-            "unique": 7139,
+            "visit": 23040,
+            "click": 3949,
+            "unique": 7140,
             "dwell": 30,
             "ctr": 17.1,
             "code": "KR"
@@ -17461,9 +17479,9 @@
         "city": [
           {
             "name": "Seoul",
-            "visit": 7376,
-            "click": 2514,
-            "unique": 4061,
+            "visit": 7377,
+            "click": 2515,
+            "unique": 4062,
             "dwell": 34,
             "ctr": 34.1,
             "code": "KR"
@@ -17647,7 +17665,7 @@
             "gone": false,
             "kind": "site",
             "img": true,
-            "clicks": 3758
+            "clicks": 3759
           },
           {
             "key": "bGTonvP",
@@ -18046,26 +18064,35 @@
             "unique": 1,
             "ctr": 0,
             "dwell": 9
+          },
+          {
+            "name": "m.place.naver.com",
+            "host": "m.place.naver.com",
+            "visit": 1,
+            "click": 1,
+            "unique": 1,
+            "ctr": 100,
+            "dwell": 50
           }
         ],
         "device": [
           {
             "name": "모바일",
-            "visit": 12,
-            "click": 0,
-            "unique": 8,
-            "dwell": 9,
-            "ctr": 0
+            "visit": 13,
+            "click": 1,
+            "unique": 9,
+            "dwell": 17,
+            "ctr": 7.7
           }
         ],
         "country": [
           {
             "name": "KR",
-            "visit": 12,
-            "click": 0,
-            "unique": 8,
-            "dwell": 9,
-            "ctr": 0,
+            "visit": 13,
+            "click": 1,
+            "unique": 9,
+            "dwell": 17,
+            "ctr": 7.7,
             "code": "KR"
           }
         ],
@@ -18107,6 +18134,15 @@
             "code": "KR"
           },
           {
+            "name": "Seoul",
+            "visit": 2,
+            "click": 1,
+            "unique": 2,
+            "dwell": 50,
+            "ctr": 50,
+            "code": "KR"
+          },
+          {
             "name": "Yongin-si",
             "visit": 2,
             "click": 0,
@@ -18114,18 +18150,18 @@
             "dwell": 0,
             "ctr": 0,
             "code": "KR"
-          },
-          {
-            "name": "Seoul",
-            "visit": 1,
-            "click": 0,
-            "unique": 1,
-            "dwell": 0,
-            "ctr": 0,
-            "code": "KR"
           }
         ],
-        "blocks": []
+        "blocks": [
+          {
+            "key": "Norn5x4",
+            "name": "커리큘럼 페이지",
+            "gone": false,
+            "kind": "site",
+            "img": true,
+            "clicks": 1
+          }
+        ]
       }
     }
   }
