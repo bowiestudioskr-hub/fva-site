@@ -390,11 +390,12 @@ const HANDMADE = new Set([
   // ⚠ 손님 화면은 oh501.surge.sh 다. 이 파일 안에서 '/' 로 걸면 아카데미 첫 화면으로 간다.
   //   원본은 이 파일 하나다 (예전에 501/site/monitor/ 에도 사본이 있었으나 지웠다).
   'singleroom501/index.html',
-  // adminambassador.html — 19기 앰버서더 제작 영상·피드백 화면. 비밀번호 없다.
+  // ambassador-status.html — 앰버서더 관리 화면(12/19 하나로 합침). 비밀번호 없다.
+  // adminambassador.html 은 옛 주소라 그쪽으로 넘겨만 준다.
   // ⚠ 한때 ambassador.html 로 뒀다가 사고가 났다 — 깃허브 페이지가 슬래시 없는
   //   fva.co.kr/ambassador 를 그 파일로 잡아버려, DM 으로 뿌린 「앰버서더 콘텐츠 예시」
   //   링크가 관리 화면으로 갔다. 공개용 ambassador/ 와 이름이 겹치지 않게 둘 것.
-  'adminambassador.html',
+  'adminambassador.html', 'ambassador-status.html',
 ]);
 
 let built = 0, skipped = 0;

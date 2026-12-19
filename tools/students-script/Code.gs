@@ -40,6 +40,20 @@ function schedRows(t) {
 
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function sha(s) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
+/* 반구분 칸의 선택 항목(「1기 」처럼 빈칸이 붙어 있기도 하다)과 글자가 똑같아야 색이 칠해진다(12/19 감독님 지적).
+   빈칸만 다른 항목이 선택 목록이나 위쪽 줄에 있으면 그 글자를 그대로 쓴다. */
+function 반항목(sh) {
+  const n = Math.max(sh.getLastRow() - 1, 1), rg = sh.getRange(2, 3, n, 1), out = [];
+  try { rg.getDataValidations().forEach(function (r) { const v = r[0] && r[0].getCriteriaValues()[0]; if (Array.isArray(v)) v.forEach(function (x) { out.push(String(x)); }); }); } catch (x) {}
+  const 목록 = out.filter(function (x, i) { return out.indexOf(x) === i; });
+  return { 목록: 목록, 칸: rg.getValues().map(function (r) { return String(r[0]); }) };
+}
+function 반맞춤(v, 항목) {
+  const 납작 = function (x) { return String(x).replace(/\s+/g, ''); }, 다 = 항목.목록.concat(항목.칸);
+  if (항목.목록.indexOf(v) >= 0) return v;
+  const 같은 = 다.filter(function (x) { return 납작(x) && 납작(x) === 납작(v); });
+  return 같은.length ? 같은[0] : v;
+}
 function text(v) { return [String(v == null ? '' : v)]; }
 /* 시트에 걸려 있는 필터를 그대로 다시 건다. 새로 넣은 줄도 다른 줄과 똑같이 필터를 따르게 하려는 것(조건은 바꾸지 않는다). */
 function reapplyFilter(sh) {
@@ -82,6 +96,7 @@ function doPost(e) {
       // 연락처 칸(2번째)은 시트가 「숫자」 칸이라 글자를 넣으면 ## 로 보인다 → 기존 줄들처럼 숫자만 넣는다(앞의 0 은 시트에서 안 보인다).
       const vals = rows.map(function (r) { const o = []; for (let i = 0; i < w; i++) o.push(String(r[i] == null ? '' : r[i]));
         const d = o[1].replace(/\D/g, ''); o[1] = d ? Number(d) : ''; return o; });
+      if (w >= 3) { const 항목 = 반항목(sh); vals.forEach(function (o) { o[2] = 반맞춤(o[2], 항목); }); }
       const rg = sh.getRange(last + 1, 1, vals.length, w);
       // 세 시트 모두 「표」라서 칸 종류가 정해져 있다. 서식은 건드리지 않고 값만 넣는다. 수식으로 읽히지 않게 = + - @ 로 시작하는 글자는 앞에 ' 를 붙인다.
       vals.forEach(function (o) { for (let i = 0; i < o.length; i++) if (typeof o[i] === 'string' && /^[=+\-@]/.test(o[i])) o[i] = "'" + o[i]; });
@@ -94,6 +109,14 @@ function doPost(e) {
     }
 
     if (b.action === 'refilter') return json({ ok: true, 필터: reapplyFilter(sh), 숨은줄: (function () { let n = 0; for (let i = 2; i <= sh.getLastRow(); i++) if (sh.isRowHiddenByFilter(i)) n++; return n; })() });
+
+    /* 반구분 글자가 선택 항목과 빈칸만 다른 줄. fix=true 면 그 칸만 항목 글자로 바꾼다. */
+    if (b.action === 'class_check') {
+      const 항목 = 반항목(sh), 다른 = [];
+      항목.칸.forEach(function (v, i) { const 맞 = 반맞춤(v, 항목); if (v && 맞 !== v) { 다른.push([i + 2, v, 맞]); if (b.fix) sh.getRange(i + 2, 3).setValue(맞); } });
+      SpreadsheetApp.flush();
+      return json({ ok: true, 목록: 항목.목록, 다른: 다른, 목록밖: 항목.칸.filter(function (v, i, a) { return v && 항목.목록.indexOf(v) < 0 && a.indexOf(v) === i; }), 지금: b.fix ? 반항목(sh).칸 : undefined });
+    }
 
     if (b.action === 'mark') {
       const row = Number(b.row), col = Number(b.col);
