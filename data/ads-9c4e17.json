@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 20. AM 12:06:24",
+  "updated": "2026. 12. 20. AM 12:21:59",
   "naver": {
     "start": "2026-08-16",
     "live": true,
@@ -10973,40 +10973,40 @@
     "console": "https://ads.google.com/aw/campaigns?authuser=4"
   },
   "littly": {
-    "updated": "2026. 12. 20. AM 12:06:18",
+    "updated": "2026. 12. 20. AM 12:21:53",
     "pageId": "62819",
     "url": "https://litt.ly/bowiestudios",
     "기간": {
       "처음": "2025-07-15",
-      "마지막": "2026-12-19",
-      "일수": 523
+      "마지막": "2026-12-20",
+      "일수": 524
     },
     "byPeriod": {
       "1": {
-        "visit": 0,
+        "visit": 1,
         "click": 0,
-        "unique": 0,
+        "unique": 1,
         "ctr": 0,
-        "dwell": 0
+        "dwell": 11
       },
       "7": {
-        "visit": 826,
+        "visit": 827,
         "click": 169,
-        "unique": 572,
-        "ctr": 20.5,
+        "unique": 573,
+        "ctr": 20.4,
         "dwell": 34
       },
       "28": {
-        "visit": 3748,
+        "visit": 3749,
         "click": 952,
-        "unique": 2610,
+        "unique": 2611,
         "ctr": 25.4,
         "dwell": 29
       },
       "90": {
-        "visit": 12003,
+        "visit": 12004,
         "click": 2944,
-        "unique": 7360,
+        "unique": 7361,
         "ctr": 24.5,
         "dwell": 25
       },
@@ -11018,9 +11018,9 @@
         "dwell": 18
       },
       "all": {
-        "visit": 49054,
+        "visit": 49055,
         "click": 17815,
-        "unique": 7936,
+        "unique": 7937,
         "ctr": 36.3,
         "dwell": 26
       }
@@ -14163,6 +14163,12 @@
         "visit": 74,
         "click": 12,
         "unique": 53
+      },
+      {
+        "d": "2026-12-20",
+        "visit": 1,
+        "click": 0,
+        "unique": 1
       }
     ],
     "sources": [
@@ -14178,9 +14184,9 @@
       {
         "name": "페이스북",
         "host": "facebook.com",
-        "visit": 9328,
+        "visit": 9329,
         "click": 4,
-        "unique": 4377,
+        "unique": 4378,
         "ctr": 0,
         "dwell": 16
       },
@@ -14772,9 +14778,9 @@
     "device": [
       {
         "name": "모바일",
-        "visit": 12128,
+        "visit": 12129,
         "click": 3608,
-        "unique": 7415,
+        "unique": 7416,
         "dwell": 22,
         "ctr": 29.7
       },
@@ -14798,9 +14804,9 @@
     "country": [
       {
         "name": "KR",
-        "visit": 23023,
+        "visit": 23024,
         "click": 3960,
-        "unique": 7179,
+        "unique": 7180,
         "dwell": 30,
         "ctr": 17.2,
         "code": "KR"
@@ -15161,10 +15167,49 @@
     ],
     "byPeriodDetail": {
       "1": {
-        "sources": [],
-        "device": [],
-        "country": [],
-        "city": [],
+        "sources": [
+          {
+            "name": "페이스북",
+            "host": "facebook.com",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 11
+          }
+        ],
+        "device": [
+          {
+            "name": "모바일",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 11,
+            "ctr": 0
+          }
+        ],
+        "country": [
+          {
+            "name": "KR",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 11,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
+        "city": [
+          {
+            "name": "Chilgok-gun",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 11,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
         "blocks": []
       },
       "7": {
@@ -15172,9 +15217,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 517,
+            "visit": 518,
             "click": 0,
-            "unique": 329,
+            "unique": 330,
             "ctr": 0,
             "dwell": 7
           },
@@ -15227,9 +15272,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 755,
+            "visit": 756,
             "click": 139,
-            "unique": 513,
+            "unique": 514,
             "dwell": 19,
             "ctr": 18.4
           },
@@ -15253,9 +15298,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 767,
+            "visit": 768,
             "click": 169,
-            "unique": 525,
+            "unique": 526,
             "dwell": 35,
             "ctr": 22,
             "code": "KR"
@@ -15701,9 +15746,9 @@
           {
             "name": "페이스북",
             "host": "m.facebook.com",
-            "visit": 2280,
+            "visit": 2281,
             "click": 3,
-            "unique": 1532,
+            "unique": 1533,
             "ctr": 0.1,
             "dwell": 28
           },
@@ -15819,9 +15864,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 3467,
+            "visit": 3468,
             "click": 822,
-            "unique": 2405,
+            "unique": 2406,
             "dwell": 24,
             "ctr": 23.7
           },
@@ -15845,9 +15890,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 3555,
+            "visit": 3556,
             "click": 946,
-            "unique": 2457,
+            "unique": 2458,
             "dwell": 29,
             "ctr": 26.6,
             "code": "KR"
@@ -16302,9 +16347,9 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 7305,
+            "visit": 7306,
             "click": 4,
-            "unique": 4136,
+            "unique": 4137,
             "ctr": 0.1,
             "dwell": 16
           },
@@ -16429,9 +16474,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 9673,
+            "visit": 9674,
             "click": 2200,
-            "unique": 6897,
+            "unique": 6898,
             "dwell": 22,
             "ctr": 22.7
           },
@@ -16455,9 +16500,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 9525,
+            "visit": 9526,
             "click": 2444,
-            "unique": 6702,
+            "unique": 6703,
             "dwell": 27,
             "ctr": 25.7,
             "code": "KR"
@@ -16961,9 +17006,9 @@
           {
             "name": "페이스북",
             "host": "facebook.com",
-            "visit": 9328,
+            "visit": 9329,
             "click": 4,
-            "unique": 4377,
+            "unique": 4378,
             "ctr": 0,
             "dwell": 16
           },
@@ -17169,9 +17214,9 @@
         "device": [
           {
             "name": "모바일",
-            "visit": 12128,
+            "visit": 12129,
             "click": 3608,
-            "unique": 7415,
+            "unique": 7416,
             "dwell": 22,
             "ctr": 29.7
           },
@@ -17195,9 +17240,9 @@
         "country": [
           {
             "name": "KR",
-            "visit": 23023,
+            "visit": 23024,
             "click": 3960,
-            "unique": 7179,
+            "unique": 7180,
             "dwell": 30,
             "ctr": 17.2,
             "code": "KR"
@@ -17944,10 +17989,49 @@
         ]
       },
       "y": {
-        "sources": [],
-        "device": [],
-        "country": [],
-        "city": [],
+        "sources": [
+          {
+            "name": "페이스북",
+            "host": "facebook.com",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "ctr": 0,
+            "dwell": 11
+          }
+        ],
+        "device": [
+          {
+            "name": "모바일",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 11,
+            "ctr": 0
+          }
+        ],
+        "country": [
+          {
+            "name": "KR",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 11,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
+        "city": [
+          {
+            "name": "Chilgok-gun",
+            "visit": 1,
+            "click": 0,
+            "unique": 1,
+            "dwell": 11,
+            "ctr": 0,
+            "code": "KR"
+          }
+        ],
         "blocks": []
       }
     }
