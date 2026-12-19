@@ -95,7 +95,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,.top:focus-visible{ou
 <header><h1>앰버서더 현황</h1><span id="date">불러오는 중…</span></header>
 <section class="ask">
   <form id="askf"><textarea id="q" rows="1" maxlength="600" aria-label="바꿀 내용 적기" placeholder="예) 홍길동 2주차 다음 주까지로 연기"></textarea><button class="btn" id="go" disabled>반영</button></form>
-  <p class="eg">말하듯 적으면 바로 반영됩니다. 연기하면 남은 편 마감도 다시 나눕니다.</p>
+  <p class="eg">말하듯 적으면 바로 반영됩니다. 연기하면 남은 편 마감도 다시 나눕니다. 새 기수는 「마스터 21기 1월 9일 개강, 홍길동 등록」처럼 적으세요.</p>
   <div id="talk" aria-live="polite"></div>
 </section>
 <details class="log"><summary>최근 바꾼 내용</summary><div id="log" style="display:block;border:0;padding:0"></div></details>
@@ -269,6 +269,17 @@ function 일모으기(사람들, 일들) { const 판 = {}, 목록 = [], 글 = []
     const r = 일풀기(p, 일); if (r.안됨) { 경고.push(r.안됨); continue; }
     판[일.id] = 얹기(p, r.바꿀); 목록.push({ who: p.id, 바꿀: r.바꿀 }); 글.push(r.글); if (r.주의) 경고.push(`${p.이름} 님: ${r.주의}`); }
   return { 목록, 글, 경고 }; }
+/* 새 사람: 말 안 한 칸은 같은 기수·반에서 가져오고, 없으면 과정 기본값(마스터 15주 6편, 베이직 4주 4편)으로 채운다 */
+function 추가풀기(사람들, 추가들) { const 넣을 = [], 글 = [], 경고 = [];
+  for (const x of 추가들) { const 기 = x.기수 + '기', 이름 = String(x.이름 || '').trim(), 동기 = 사람들.filter(p => p.과정 === x.과정 && p.기수 === 기);
+    if (!x.기수) { 경고.push(`${이름} 님이 몇 기인지 알려 주세요.`); continue; }
+    if (동기.some(p => p.이름 === 이름)) { 경고.push(`${이름} 님은 이미 ${x.과정} ${기} 명단에 있습니다.`); continue; }
+    const 반 = 동기.filter(p => x.반 ? p.반 === x.반 : x.개강 ? p.개강 === x.개강 : true), 본 = new Set(반.map(p => p.개강)).size === 1 && (!x.개강 || 반[0].개강 === x.개강) ? 반[0] : null;
+    const 개강 = x.개강 || (본 || {}).개강; if (!개강) { 경고.push(`${이름} 님: ${동기.length ? '무슨 요일 반인지' : x.과정 + ' ' + 기 + ' 개강일이 언제인지'} 알려 주세요.`); continue; }
+    const 마 = x.과정 === '마스터', 종료 = x.종료 || (본 || {}).종료 || ymd(더하기(날(개강), 마 ? 105 : 28)), 편수 = x.편수 || (본 || {}).편수 || (마 ? 6 : 4);
+    넣을.push({ 이름, 과정: x.과정, 기수: x.기수, 반: x.반 || (본 || {}).반 || '일월화수목금토'[날(개강).getDay()] + '요일반', 개강, 종료, 편수, 수업요일: (본 || {}).수업요일, 인스타: x.인스타 });
+    글.push(`${이름} ${x.과정} ${기} 등록, 개강 ${짧게(날(개강))}, 종료 ${짧게(날(종료))}, ${편수}편`); }
+  return { 넣을, 글, 경고 }; }
 const 표만들기 = 사람들 => 사람들.filter(p => p.이름).map(p => { const s = 상황(p), { 끝, 열림 } = 편들(p);
   return [p.id, p.이름, `${p.과정} ${p.기수}${p.계약종료 ? ' 활동종료' : ''}`, p.종료, s.칸.map((c, i) => [ymd(기한(c)), i < 끝.length ? (끝[i].게시 ? '게시완료' : '최종완료, 게시 전') : i === 끝.length && 열림 ? 열림.상태 : s.칸상태[i] === 'late' ? '마감 지남' : '남음'])]; });
 const 앞말 = [];
@@ -280,7 +291,10 @@ $('askf').addEventListener('submit', async e => { e.preventDefault(); const 글 
   let 됨 = false, 말 = '';
   try { const r = await 보내기({ amb: 'agent', 글, 표: 표만들기(window.__D.사람), 앞말 });
     const { 목록, 글: 줄들, 경고 } = 일모으기(window.__D.사람, r.일 || []);
-    const 번호 = 목록.length ? await 고치기(목록, 줄들.join(' / ')) : '';
+    const 새 = 추가풀기(window.__D.사람, r.추가 || []); let 번호 = 목록.length ? await 고치기(목록, 줄들.join(' / ')) : '';
+    if (새.넣을.length) { 번호 = (await 보내기({ amb: 'add', 사람들: 새.넣을, 글: 새.글.join(' / ') })).번호; render(await (await fetch(`${FEED}?amb=1`)).json()); 기록그리기();
+      const x = 새.넣을[0]; 새.경고.push(`영상이 자동으로 뜨려면 드라이브 앰버서더 폴더에 「${x.과정} ${x.기수}기」 폴더를 두고, 그 안에 이름으로 폴더를 만들어 주세요.`); }
+    줄들.push(...새.글); 경고.push(...새.경고);
     말 = [...줄들, ...경고, r.답].filter(Boolean).join('\n') || '바꿀 내용을 찾지 못했습니다. 이름과 편, 날짜를 적어 주세요.'; 됨 = true;
     답((줄들.length ? `<p><b>반영했습니다</b></p>` : '') + 줄들.map(t => `<p>${esc(t)}</p>`).join('') + 경고.map(t => `<p class="warn">${esc(t)}</p>`).join('') +
       (r.답 || !(줄들.length + 경고.length) ? `<p>${esc(r.답 || 말)}</p>` : '') + (번호 ? `<button type="button" class="mini" data-undo="${esc(번호)}">되돌리기</button>` : ''));
@@ -335,7 +349,7 @@ function 줄(p) {
   const 본 = files.filter(f => f.적힘 || f.편 <= n).reverse(), 나머지 = files.filter(f => !f.적힘 && f.편 > n);
   return `<div class="row${p.계약종료 ? ' ended' : ''}" data-row="${esc(p.id)}">
     <div class="top" role="button" tabindex="0" onclick="this.parentNode.classList.toggle('open')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
-      <div class="nm">${esc(p.이름)}<small>@${esc(p.인스타 || '')}</small>${새 ? `<span class="tag new1">새 영상 ${새}</span>` : ''}</div>
+      <div class="nm">${esc(p.이름)}${p.인스타 ? `<small>@${esc(p.인스타)}</small>` : ''}${새 ? `<span class="tag new1">새 영상 ${새}</span>` : ''}</div>
       <div class="cnt">${s.완료}<small> / ${n}편</small></div>
       <div class="dots">${s.칸상태.map(k => `<i class="${k}"></i>`).join('')}</div>
       <div class="st ${s.급}">${esc(s.글)}</div>
@@ -344,7 +358,7 @@ function 줄(p) {
       ${일정예외[p.id] && !p.마감변경 ? `<p class="note">${esc(일정예외[p.id].메모)}</p>` : ''}
       ${p.계약종료 && p.계약종료.메모 ? `<p class="note">${esc(p.계약종료.메모)}</p>` : ''}
       ${p.관리메모 ? `<p class="note" style="white-space:pre-line">${esc(p.관리메모)}</p>` : ''}
-      <ol class="n${n}">${s.칸.map((c, i) => `<li class="${s.칸상태[i]}"><b>${i + 1}편 ${칸이름(i)}</b><label>마감 <input type="date" value="${ymd(기한(c))}" data-p="${esc(p.id)}" data-n="${i + 1}" onchange="마감저장(this)"></label></li>`).join('')}</ol>
+      <ol class="n${n}">${s.칸.map((c, i) => `<li class="${s.칸상태[i]}"><b>${i + 1}편 ${esc(칸이름(i))}</b><label>마감 <input type="date" value="${ymd(기한(c))}" data-p="${esc(p.id)}" data-n="${i + 1}" onchange="마감저장(this)"></label></li>`).join('')}</ol>
       ${files.length ? `<div class="vids"><h3>올라온 영상</h3>${본.map(f => 영상줄(p, f, n)).join('')}${나머지.length ? `<details class="etc"><summary>그 밖의 파일 ${나머지.length}개</summary>${나머지.map(f => 영상줄(p, f, n)).join('')}</details>` : ''}</div>` : ''}
       ${바로가기(p)}
     </div></div>`;
