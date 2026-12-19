@@ -53,6 +53,7 @@ h2{font-size:13px;font-weight:600;color:var(--sub);margin:26px 0 8px}
 .key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:28px}
 .key i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:5px;vertical-align:middle}
 .err{background:#FFF2F1;color:var(--late);border-radius:12px;padding:14px;font-size:14px}
+.more ol{grid-template-columns:repeat(3,1fr)}.more ol.n4{grid-template-columns:repeat(4,1fr)}
 button,textarea,select,input{font:inherit;color:inherit}
 button:focus-visible,a:focus-visible,summary:focus-visible,.top:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ask{background:var(--tile);border-radius:16px;padding:14px;margin-bottom:10px}
@@ -89,7 +90,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,.top:focus-visible{ou
 .lk .ok{color:#12823A}.lk .wait{color:#A85B00}
 .flash{animation:fl 1.6s}@keyframes fl{0%,60%{background:#E5F1FD}}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
-@media (max-width:520px){.st{white-space:normal;word-break:keep-all}.vid iframe{aspect-ratio:3/4}.ask .btn{padding:0 14px}h1{font-size:24px}.sum b{font-size:24px}.dots i{width:16px}.wrap{padding:28px 16px 60px}}
+@media (max-width:520px){.more ol,.more ol.n4{grid-template-columns:repeat(2,1fr)}.st{white-space:normal;word-break:keep-all}.vid iframe{aspect-ratio:3/4}.ask .btn{padding:0 14px}h1{font-size:24px}.sum b{font-size:24px}.dots i{width:16px}.wrap{padding:28px 16px 60px}}
 </style></head><body><div class="wrap">
 <header><h1>앰버서더 현황</h1><span id="date">불러오는 중…</span></header>
 <section class="ask">
@@ -335,7 +336,7 @@ function 줄(p) {
       ${일정예외[p.id] && !p.마감변경 ? `<p class="note">${esc(일정예외[p.id].메모)}</p>` : ''}
       ${p.계약종료 && p.계약종료.메모 ? `<p class="note">${esc(p.계약종료.메모)}</p>` : ''}
       ${p.관리메모 ? `<p class="note" style="white-space:pre-line">${esc(p.관리메모)}</p>` : ''}
-      <ol>${s.칸.map((c, i) => `<li class="${s.칸상태[i]}"><b>${i + 1}편 ${이름표[s.칸상태[i]]}</b><label>마감 <input type="date" value="${ymd(기한(c))}" data-p="${esc(p.id)}" data-n="${i + 1}" onchange="마감저장(this)"></label></li>`).join('')}</ol>
+      <ol class="n${n}">${s.칸.map((c, i) => `<li class="${s.칸상태[i]}"><b>${i + 1}편 ${이름표[s.칸상태[i]]}</b><label>마감 <input type="date" value="${ymd(기한(c))}" data-p="${esc(p.id)}" data-n="${i + 1}" onchange="마감저장(this)"></label></li>`).join('')}</ol>
       ${files.length ? `<div class="vids"><h3>올라온 영상</h3>${본.map(f => 영상줄(p, f, n)).join('')}${나머지.length ? `<details class="etc"><summary>그 밖의 파일 ${나머지.length}개</summary>${나머지.map(f => 영상줄(p, f, n)).join('')}</details>` : ''}</div>` : ''}
       ${바로가기(p)}
     </div></div>`;
