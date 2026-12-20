@@ -71,6 +71,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible,.top:focus-visible{ou
 .mini:disabled{color:var(--mute);cursor:default}.re .mini{margin-top:8px}
 .log{margin-bottom:24px;font-size:13px;color:var(--sub)}.log summary{cursor:pointer;padding:4px 2px}
 .log div{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:7px 2px;border-bottom:1px solid var(--line);word-break:keep-all}
+.rec{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px;font-size:14px;color:var(--sub)}
+.rec form[hidden]{display:none!important}
+.rec label,.rec form{display:inline-flex;gap:8px;align-items:center;background:var(--tile);border-radius:12px;padding:6px 10px;color:var(--ink);white-space:nowrap}
+.rec input,.rec select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:3px 6px}
+.rec input[type=number]{width:52px}.rec form{flex-wrap:wrap}.rec .said{color:var(--late)}.rec .said.ok{color:#12823A}
 .new{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:22px;font-size:13px;color:var(--sub)}
 .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;background:var(--tile);color:var(--sub);white-space:nowrap}
 .tag.new1{margin-left:6px}.tag.게시완료{background:#E6F7EC;color:#12823A}.tag.최종완료{background:#E5F1FD;color:var(--acc)}.dots i.wait{background:var(--acc)}.more li.wait b{color:var(--acc)}.tag.검수중,.tag.대기,.tag.new1{background:#F1EAFC;color:#6B3DB8}.dots i.now{background:var(--rev)}.dots i.fix{background:var(--fix)}.more li.now b{color:#6B3DB8}.more li.fix b{color:#A85B00}.more li.done{background:#EDF9F1}.more li.done b{color:#12823A}.more li.wait{background:#EAF3FD}.more li.fix{background:#FFF5E6}.more li.now{background:#F5F0FD}.more li.late{background:#FFF0EF}.tag.수정요청{background:#FFF3E0;color:#A85B00}
@@ -100,6 +105,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,.top:focus-visible{ou
 </section>
 <details class="log"><summary>최근 바꾼 내용</summary><div id="log" style="display:block;border:0;padding:0"></div></details>
 <div class="sum" id="sum"></div>
+<div class="rec" id="rec"></div>
 <div class="new" id="new"></div>
 <div class="tabs" id="tabs"></div>
 <div id="list"></div>
@@ -308,6 +314,19 @@ document.addEventListener('click', async e => { const b = e.target.closest('butt
     b.disabled = true; said.textContent = '쓰는 중입니다. 30초쯤 걸립니다';
     try { const r = await 보내기({ amb: 'draft', who: p.id, fid: f, 판정, 메모: '' }); p.초안 = { ...(p.초안 || {}), [f]: r.초안 }; v.querySelector('.draft pre').textContent = r.초안.글; v.querySelector('.draft').hidden = false; said.textContent = ''; }
     catch (x) { said.textContent = x.message; } b.disabled = false; } });
+/* ── 모집 마감일 ── 통합 캘린더와 같은 기록이라 여기서 바꾸면 달력도 바뀐다 (2026-12-20) */
+function 모집그리기(말 = '', ok = false) { const L = window.__D.모집 || [];
+  $('rec').innerHTML = `<b>모집 마감</b>${L.map(x => `<label>${x.기수}기 ${esc(x.종류)} <input type="date" value="${esc(x.날)}" data-g="${x.기수}" data-t="${esc(x.종류)}"></label>`).join('')}
+    <button type="button" class="mini">추가</button><form hidden><input type="number" min="1" max="99" required aria-label="기수">기 <select aria-label="종류"><option>장학생</option><option>앰버서더</option></select><input type="date" required aria-label="마감일"><button class="mini">저장</button></form>
+    <span class="said${ok ? ' ok' : ''}" role="status">${esc(말)}</span>`; }
+async function 모집저장(기수, 종류, 날) {
+  if (!날 && !confirm(`${기수}기 ${종류} 모집 일정을 지울까요?`)) return 모집그리기();
+  $('rec').querySelector('.said').textContent = '저장 중';
+  try { window.__D.모집 = (await 보내기({ amb: 'recruit', 기수, 종류, 날 })).모집; 모집그리기(날 ? '저장했습니다. 통합 캘린더에도 반영됩니다.' : '지웠습니다.', true); }
+  catch (e) { 모집그리기(e.message); } }
+$('rec').addEventListener('change', e => { const i = e.target; if (i.dataset.g) 모집저장(+i.dataset.g, i.dataset.t, i.value); });
+$('rec').addEventListener('click', e => { if (e.target.type === 'button') { const f = $('rec').querySelector('form'); f.hidden = !f.hidden; } });
+$('rec').addEventListener('submit', e => { e.preventDefault(); const [g, t, d] = e.target.elements; 모집저장(+g.value, t.value, d.value); });
 function render(d) {
   window.__D = d; const 열린 = [...document.querySelectorAll('.row.open')].map(x => x.dataset.row);
   const 모두 = (d.사람 || []).map(정리).filter(p => p.이름);
@@ -329,7 +348,7 @@ function render(d) {
   const 진행판 = 보일.filter(g => 탭 !== '전체' || !끝난(g)), 끝판 = 탭 === '전체' ? 보일.filter(끝난) : [];
   $('list').innerHTML = 진행판.map(판).join('') + (끝판.length ? `<details class="done-grp"><summary>활동이 끝난 기수 · ${끝판.map(esc).join(', ')}</summary>${끝판.map(판).join('')}</details>` : '');
   열린.forEach(id => { const r = 줄찾기(id); if (r) r.classList.add('open'); });
-  새것그리기(모두);
+  새것그리기(모두); 모집그리기();
 }
 async function 불러오기(n = 0) {
   try { const r = await fetch(`${FEED}?amb=1`); const d = await r.json(); render(d);
