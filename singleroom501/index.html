@@ -9,7 +9,7 @@
        한때 「배치 높이가 짧게 굳는다」는 가설로 넣었으나 진짜 원인은 상태바 설정이었다. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>오공일501 예약 현황</title>
+<title>501 · FVA 통합 캘린더</title>
 <link rel="icon" href="img/icon-192.png?v=5gong1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,13 +20,13 @@
      「상태바를 뺀 높이로 만들라」다. 둘이 섞여 높이 812·위치 0 이 되어 아래 62px 이 남았다.
      black 이면 웹뷰가 62~874 로 앉아 **어느 쪽 해석이든 바닥에 딱 붙는다**. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="오공일501">
+<meta name="apple-mobile-web-app-title" content="501 FVA">
 <meta name="theme-color" content="#000000">
-<link rel="apple-touch-icon" href="img/icon-180.png?v=5gong1">
+<link rel="apple-touch-icon" href="img/icon-180.png?v=1220">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
   /* ⚠ 이 화면은 **오공일501(공간대여)** 것이다. 피바아카데미와 다른 사업이니
-     아카데미 화면·링크·말투를 섞지 말 것. 아카데미 쪽은 fva.co.kr 에 따로 있다.
+     2026-12-20 부터 501 예약과 피바 일정을 같이 보는 통합 캘린더다(정환님 지시). 손님 화면(oh501.surge.sh)에는 피바를 섞지 말 것.
      ⚠ 검색에 안 뜬다(noindex). robots.txt 에는 적지 말 것 —
      적는 순간 주소를 광고하는 셈이고, 크롤러가 noindex 를 읽지도 못한다.
 
@@ -47,6 +47,10 @@
     --add:#38BDF8;     /* 추가한예약 — 스클 파랑 (감독님 수업·청소가 여기 들어온다) */
     --done:#8E8E93;    /* 이용완료   — 스클 회색 */
     --clean:#FBBF24;   /* 청소만 따로 — 스클엔 없지만 자주 보는 것이라 갈라 뒀다 */
+    /* 피바 것 — 브랜드 초록 계열. 501 색과 섞이지 않게 한 식구로 묶는다 */
+    --fva:#2CFF05;     /* 피바 수업 */
+    --due:#D6F24B;     /* 앰버서더 마감 */
+    --evt:#F5F5F7;     /* 피바 일정(파티·모집 등) */
     --wait:#FFD60A;
     --warn:#FF375F;
   }
@@ -107,7 +111,7 @@
   @media (max-width:560px){
     .hd .row{flex-direction:column;align-items:center;gap:2px}
     .hd .date{position:static;margin-top:2px}
-    .brandlogo{height:30px}
+    .brandlogo{height:34px} .brand .fvalogo{height:15px} h1.brand{gap:14px}
     .cell.now::after{position:static;display:block;text-align:center;margin-top:2px;line-height:1} }
   .cell.sel{border-color:#fff;background:#2E2E33}
   .cell .d{font-size:11.5px;font-weight:700;color:var(--sub);text-align:center;line-height:1.25}
@@ -120,23 +124,47 @@
   /* ⚠ 한 줄로 자르면 정작 보고 싶은 이름이 잘려 나간다(「13~15, 정…」).
      두 줄까지 흐르게 두고, 이름을 앞에 세운다. */
   /* 예약번호를 뺀 만큼 글자를 키운다 — 이름·시간이 읽히는 게 목적이다. */
-  .ev{display:flex;align-items:flex-start;gap:3px;font-size:10.5px;line-height:1.3;
-      color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .ev{font-size:10.5px;line-height:1.3;color:var(--ink)}
   /* ⚠ 시간은 줄 끝에서 「13~1 / 5」로 쪼개지면 안 읽힌다. 제 줄에 통째로 둔다. */
   .ev .tm{display:block;white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums;
           font-size:9.5px}
   /* ⚠ 예약번호는 칸에서 뺐다(2026-08-28). 한 줄을 통째로 먹어 이름·시간이 밀렸다.
        번호가 필요하면 「예약」 탭 목록에 크게 나온다. */
-  .ev b{flex:none;width:12px;height:12px;border-radius:3px;font-size:8.5px;font-weight:800;
-        display:grid;place-items:center;color:#101014;margin-top:.5px}
-  .ev.void{color:#5A5A60;text-decoration:line-through}
-  .ev.rsv b{background:var(--rsv)} .ev.hold b{background:var(--hold)}
-  .ev.paywt b{background:var(--paywt)} .ev.add b{background:var(--add)}
-  .ev.done b{background:var(--done)} .ev.clean b{background:var(--clean)}
-  .ev.void b{background:#3A3A3E;color:#7A7A80}
+  /* 색 네모+한 글자 대신 조각 전체를 옅게 물들인다 — 좁은 칸에서 이름 자리가 그만큼 넓어진다(12/20) */
+  .ev{--c:var(--done);display:block;border-radius:5px;padding:2px 4px 3px;
+      background:var(--card2);background:color-mix(in srgb,var(--c) 17%,transparent)}
+  .ev .nm{display:block;font-weight:700;color:var(--c);color:color-mix(in srgb,var(--c) 72%,#fff);
+          overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ev.rsv{--c:var(--rsv)} .ev.hold{--c:var(--hold)} .ev.paywt{--c:var(--paywt)} .ev.add{--c:var(--add)}
+  .ev.clean{--c:var(--clean)} .ev.fva{--c:var(--fva)} .ev.due{--c:var(--due)} .ev.evt{--c:var(--evt)}
+  .ev.done .nm{color:var(--sub)}
+  .ev.void{background:none;padding-top:0;padding-bottom:0}
+  .ev.void .nm,.ev.void .tm{color:#6A6A70;text-decoration:line-through;font-weight:500}
+  .ev.bad{box-shadow:0 0 0 1px var(--warn) inset}
   .more{font-size:9px;color:var(--dim);text-align:center}
 
   .legend{display:flex;flex-wrap:wrap;gap:5px 12px;padding:11px 5px 2px;font-size:11.5px;color:var(--sub)}
+  .legend b{color:var(--ink);font-weight:800;min-width:26px}
+  .legend+.legend{padding-top:3px}
+  /* 전체 / 501 / 피바 고르기 */
+  .seg{display:flex;gap:3px;background:var(--card3);border-radius:11px;padding:3px;margin:0 2px 10px}
+  @media (min-width:561px){.seg{width:300px}}
+  .seg button{flex:1;min-height:34px;border:0;border-radius:8px;background:none;color:var(--sub);
+              font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .seg button.on{background:#3A3A3E;color:#fff}
+  .seg button:focus-visible,.day button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  /* 확인할 것 — 겹침·안 막힌 수업 시간 */
+  .chk{margin:0 2px 10px;padding:10px 12px;border-radius:11px;background:#2A2210;font-size:12.5px;line-height:1.5;color:#F3E3B0}
+  .chk:empty{display:none}
+  .chk b{display:block;color:var(--wait);font-size:12.5px}
+  .chk p+p{margin-top:3px} .chk .red{color:#FF8DA0;font-weight:700}
+  .day .act{background:rgba(255,255,255,.09);color:var(--ink);border:0;border-radius:8px;padding:6px 10px;
+            font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
+  .day .addf{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
+  .day .addf input{background:var(--card3);color:var(--ink);border:1px solid var(--line);border-radius:8px;
+            padding:7px 9px;font:inherit;font-size:16px;min-height:38px;min-width:0}
+  .day .addf input[name=name]{flex:1 1 150px} .day .addf input[name=time]{flex:0 0 118px;color-scheme:dark}
+  .day .addf .msg{flex-basis:100%;font-size:12px;color:#FF8DA0} .day .addf .msg:empty{display:none}
   .legend i{display:inline-block;width:9px;height:9px;border-radius:2.5px;margin-right:5px;vertical-align:-1px}
 
   /* ── 날짜를 누르면 아래로 펼쳐지는 상세 ────────────────
@@ -216,8 +244,10 @@
   @media (min-width:561px){
     .hd .row{flex-direction:row;align-items:flex-end}
     .hd .date{position:absolute;right:0;bottom:2px} }
-  h1.brand{display:flex;align-items:center;justify-content:center;gap:12px}
-  .brandlogo{height:38px;width:auto;display:block}
+  h1.brand{display:flex;align-items:center;justify-content:center;gap:16px}
+  .brandlogo{height:40px;width:auto;display:block}
+  .brand .fvalogo{height:17px;width:auto;display:block}
+  .brand .x{width:1px;height:26px;background:#3A3A3E}
   .mkbtn{display:inline-block;margin:7px 0 5px;padding:9px 16px;border-radius:10px;
          background:#B82C21;color:#fff;font-weight:800;font-size:13.5px;text-decoration:none}
   .mkbtn:hover{filter:brightness(1.06)}
@@ -272,7 +302,7 @@
   .tag.pkg{background:rgba(251,191,36,.17);color:var(--clean)}
   .tag.hr{background:rgba(255,255,255,.09);color:var(--sub)}
 
-  .calnote{font-size:11.5px;color:var(--dim);padding:0 16px 12px;line-height:1.55;margin-top:-4px}
+  .calnote{font-size:11.5px;color:var(--dim);padding:8px 5px 4px;line-height:1.55}
 
   .memo{font-size:12px;color:var(--dim);padding:0 16px 14px;line-height:1.5}
   .memo b{color:var(--sub)}
@@ -501,9 +531,8 @@
     .cal{padding:11px 7px 9px}
     .grid{gap:3px}
     .cell{min-height:70px;border-radius:8px;padding:3px 2px}
-    .ev{font-size:9.5px;line-height:1.25;gap:2px}
-    .ev b{width:11px;height:11px;font-size:8px}
-    .ev .tm{font-size:9px}
+    .ev{font-size:9.5px;line-height:1.25;padding:2px 3px}
+    .ev .tm{font-size:9px} .ev .te{display:none}   /* 13:30~16:30 은 폰 칸에 안 들어간다 — 시작만 */
     .more{font-size:8.5px}
     .legend{gap:4px 9px;font-size:10.5px}
     .lede{font-size:12.5px}
@@ -536,8 +565,7 @@
 <body>
 <div class="wrap">
   <div class="hd">
-    <div class="row"><h1 class="brand"><img src="img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><span>관리페이지</span></h1><span class="date" id="date">불러오는 중…</span></div>
-    <p class="lede">합정 프라이빗 영화관 · 새 예약이 잡히면 입실 안내가 자동으로 나갑니다</p>
+    <div class="row"><h1 class="brand"><img src="img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1><span class="date" id="date">불러오는 중…</span></div>
   </div>
 
 
@@ -552,19 +580,28 @@
         <button type="button" id="next" aria-label="다음 달">›</button>
       </div>
     </div>
+    <div class="seg" id="seg" role="group" aria-label="달력에 보일 일정">
+      <button type="button" data-f="all">전체</button>
+      <button type="button" data-f="501">501</button>
+      <button type="button" data-f="fva">피바</button>
+    </div>
+    <div class="chk" id="chk"></div>
     <div class="grid" id="grid"></div>
-    <div class="legend">
+    <div class="day" id="day"></div>
+    <div class="legend" data-g="501"><b>501</b>
       <span><i style="background:var(--rsv)"></i>예약확정</span>
       <span><i style="background:var(--hold)"></i>승인대기</span>
       <span><i style="background:var(--paywt)"></i>결제대기</span>
-      <span><i style="background:var(--add)"></i>수업·직접 넣은 일정</span>
-      <span><i style="background:var(--clean)"></i>청소</span>
       <span><i style="background:var(--done)"></i>이용완료</span>
+      <span><i style="background:var(--clean)"></i>청소</span>
+      <span><i style="background:var(--add)"></i>직접 넣은 일정</span>
     </div>
-    <!-- ⚠ 관리 탭 꼬리말에 있던 설명을 여기로 옮겼다(2026-08-28).
-         달력 색을 보는 자리에 있어야 읽힌다. -->
-    <p class="calnote">「수업·직접 넣은 일정」과 「청소」는 호스트센터에서 직접 넣은 일정입니다.</p>
-    <div class="day" id="day"></div>
+    <div class="legend" data-g="fva"><b>피바</b>
+      <span><i style="background:var(--fva)"></i>수업</span>
+      <span><i style="background:var(--due)"></i>앰버서더 마감</span>
+      <span><i style="background:var(--evt)"></i>그 밖의 일정</span>
+    </div>
+    <p class="calnote">수업 날짜는 개강 일정 시트의 개강일에서 매주로 계산합니다. 쉬는 날은 날짜를 눌러 휴강으로 표시하면 남은 수업이 한 주씩 뒤로 밀립니다.</p>
   </div>
   </div>
 
@@ -628,10 +665,10 @@
 
 
 <nav class="bar">
-  <button type="button" data-tab="cal"><i>📅</i><span>달력</span></button>
-  <button type="button" data-tab="book"><i>📖</i><span>예약</span></button>
-  <button type="button" data-tab="chat"><i>💬</i><span>비서</span></button>
-  <button type="button" data-tab="set"><i>⚙️</i><span>관리</span></button>
+  <button type="button" data-tab="cal"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><span>달력</span></button>
+  <button type="button" data-tab="book"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></i><span>예약</span></button>
+  <button type="button" data-tab="chat"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5c0 4.1-3.8 7.5-8.5 7.5-1.2 0-2.4-.2-3.4-.6L4 20l1.300-3.700c-1.100-1.300-1.800-3-1.800-4.800C3.500 7.400 7.300 4 12 4s8.500 3.400 8.500 7.500z"/></svg></i><span>비서</span></button>
+  <button type="button" data-tab="set"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></i><span>관리</span></button>
 </nav>
 <!-- ⚠ 바는 position:fixed 라 화면에서는 맨 아래에 뜬다. 그래도 마크업은
      **스크립트보다 위**에 있어야 한다 — 아래로 내리면 탭 핸들러를 걸 때
@@ -645,7 +682,8 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-10 02:35';</script>
+<script>window.__BUILD = '12-20 22:27';</script>
+<script src="../assets/amb-schedule.js?v=1220"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
    ⚠ 연락처는 서버에서 이미 가려서 온다. 여기서 원본을 다루지 않는다. */
@@ -656,7 +694,7 @@ const $ = id => document.getElementById(id);
 /* ── 비밀번호 ────────────────────────────────────────────
    사이트 저장소가 공개라 파일에 비밀번호를 박을 수 없다. 대신 주소 뒤에 붙여 오거나
    화면에서 한 번 친다.   https://fva.co.kr/singleroom501/#k=비밀번호
-   ⚠ 주소는 피바 도메인이지만 **내용은 오공일501 것**이다. 아카데미 화면·링크·말투를 섞지 말 것.
+   ⚠ 주소는 피바 도메인이지만 2026-12-20 부터 501 + 피바 **통합 캘린더**다(정환님 지시). 손님 화면에는 아카데미를 섞지 말 것.
    ⚠ 손님 화면은 여전히 oh501.surge.sh 다. 여기서 '/' 로 걸면 아카데미 첫 화면으로 간다 —
      반드시 전체 주소로 걸 것.
    ⚠ # 뒤는 서버로 전송되지 않는다. 그래서 GitHub·서버 로그 어디에도 안 남는다.
@@ -696,7 +734,7 @@ const feed = q => `${FEED}?${q}&key=${encodeURIComponent(KEY)}`;
      이제 **서버에 물어 맞을 때만** 저장한다. */
 function askKey(첫문구) {
   document.querySelector('.wrap').innerHTML =
-    `<div class="hd"><h1 class="brand"><img src="img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><span>관리페이지</span></h1>
+    `<div class="hd"><h1 class="brand"><img src="img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1>
        <p class="lede">이 화면은 비밀번호가 있어야 열립니다.</p></div>
      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:11px">
        <input id="kin" type="text" placeholder="비밀번호" autocomplete="off"
@@ -809,7 +847,67 @@ function evOf(x, isSched) {
     ? (isClean(x) ? '청소' : (x.메모 && !/^정주영$/.test(x.메모) ? x.메모 : '수업'))
     : (x.이름 || '손님');
   return { cls, badge, t: `${x.시작}~${x.끝}`, who,
-           id: isSched ? '' : (x.id || ''), sort: Number(x.시작) || 0 };
+           id: isSched ? '' : (x.id || ''), sort: (cls === 'void' ? 100 : 0) + (Number(x.시작) || 0) };
+}
+
+/* ── 피바 것 얹기 (2026-12-20 통합 캘린더) ─────────────────
+   서버(Class.gs)가 날마다 수업·행사를 붙여 준다. 앰버서더 마감은 현황 화면과 같은
+   계산식(assets/amb-schedule.js)으로 여기서 만든다 — 두 화면의 날짜가 어긋나지 않게. */
+let 필터 = 'all';
+try { 필터 = localStorage.getItem('fva501filter') || 'all'; } catch {}
+const 시각 = h => h % 1 ? `${Math.floor(h)}:${String(Math.round(h % 1 * 60)).padStart(2, '0')}` : `${h}`;
+const 수업시간 = x => x.시작 == null ? (x.끝 == null ? '종일' : `~${시각(x.끝)}`) : x.끝 == null ? `${시각(x.시작)}~` : `${시각(x.시작)}~${시각(x.끝)}`;
+const 짧은반 = x => (x.반.match(/\d+기/) || [])[0] || x.과정;
+const 긴반 = x => /[가-힣]/.test(x.반) ? `${x.과정} ${x.반}` : x.과정;
+const 칸이름 = x => matchMedia('(min-width:900px)').matches ? 긴반(x) : 짧은반(x);
+const 반요일 = x => `${짧은반(x)} ${(x.반.match(/[월화수목금토일]요일[^]*|평일반|주말반/) || [''])[0]}`.trim();
+let 마감 = {};
+async function 마감읽기() {
+  try {
+    const d = await (await fetch(FEED + '?amb=1')).json(), m = {};
+    for (const p0 of d.사람 || []) {
+      const p = 앰버서더일정.정리({ ...p0 });
+      if (!p.이름 || !p.개강 || p.계약종료) continue;
+      const { 끝, 열림, 칸 } = 앰버서더일정.편들(p);
+      for (let i = 끝.length; i < 칸.length; i++) {
+        const k = 앰버서더일정.ymd(앰버서더일정.기한(칸[i])).replace(/-/g, '');
+        (m[k] = m[k] || []).push({ 이름: p.이름, 편: i + 1, 반: `${p.과정} ${p.기수}`, 상태: i === 끝.length && 열림 ? 열림.상태 : '' });
+      }
+    }
+    마감 = m; if (cal) renderCal();
+  } catch (e) { 마감 = {}; }
+}
+/* 하루치를 고른 보기(전체·501·피바)에 맞춰 모은다. 501 시간을 막아 둔 칸(피바:true)은 수업과 한 줄로 합친다. */
+function 하루(day, ymd) {
+  const 오공일 = 필터 !== 'fva', 피바 = 필터 !== '501', o = [];
+  if (오공일) {
+    for (const r of day.예약 || []) o.push(evOf(r, false));
+    for (const s of day.일정 || []) if (!s.피바) o.push(evOf(s, true));
+  }
+  for (const x of day.수업 || []) if (피바 || x.오공일)
+    o.push({ cls: x.휴강 ? 'void' : 'fva' + (x.겹침 ? ' bad' : ''), who: 칸이름(x), t: x.휴강 ? '휴강' : 수업시간(x), sort: (x.휴강 ? 100 : 0) + (x.시작 || 0) });
+  if (피바) {
+    for (const e of day.행사 || []) o.push({ cls: 'evt', who: e.이름, t: e.시각 || '', sort: e.시각 ? parseInt(e.시각) : 30 });
+    const m = 마감[ymd]; if (m) o.push({ cls: 'due', who: m.length > 1 ? `마감 ${m.length}명` : m[0].이름, t: m.length > 1 ? '' : `${m[0].편}편 마감`, sort: 40 });
+  }
+  return o.sort((a, b) => a.sort - b.sort);
+}
+/* 오늘부터 앞으로 손볼 것. 이번 달을 보고 있어도 다음 달 것까지 같이 본다. */
+const 달곳간 = {};
+function 확인할것() {
+  const 안막힘 = {}, 겹침 = [], 오류 = (cal && cal.수업오류) || '', 본 = new Set();
+  for (const k of Object.keys(달곳간).sort()) for (const d of 달곳간[k].날들) {
+    if (Number(d.날짜) < TODAY || 본.has(d.날짜)) continue; 본.add(d.날짜);
+    const 날 = `${+d.날짜.slice(4, 6)}/${+d.날짜.slice(6)}`;
+    for (const x of d.수업 || []) if (x.오공일 && !x.휴강) {
+      if (x.겹침) 겹침.push(`${날} ${반요일(x)} 수업이 손님 예약과 겹칩니다`);
+      else if (!x.막힘) (안막힘[반요일(x)] = 안막힘[반요일(x)] || []).push(날);
+    }
+  }
+  const 줄 = Object.entries(안막힘).map(([k, v]) => `${esc(k)} ${v[0]}${v.length > 1 ? '부터' : ''}`);
+  $('chk').innerHTML = (겹침.length ? 겹침.map(x => `<p class="red">${esc(x)}</p>`).join('') : '') +
+    (줄.length ? `<b>501 예약 시간을 아직 안 막은 수업</b><p>${줄.join(', ')}</p>` : '') +
+    (오류 ? `<p class="red">피바 수업 일정을 새로 못 읽었습니다. 마지막으로 읽은 일정을 보여 드립니다.</p>` : '');
 }
 
 /* 공휴일 이름 — 스페이스클라우드는 공휴일 여부(hday)만 주고 이름은 안 준다.
@@ -826,7 +924,7 @@ let cal = null, curY = 0, curM = 0, sel = '';
 /* ⚠ 한 줄의 키는 그 줄에서 가장 많은 칸에 맞춰 늘어난다. 폰에서 세 개를 다 보이면
    그 주만 키가 두 배로 뛰어 달력이 들쭉날쭉해진다. 좁을 땐 두 개까지만 보이고
    나머지는 「+N」으로 접는다(눌러서 그날 전체를 본다). */
-const MAX = matchMedia('(max-width:560px)').matches ? 2 : 3;
+const MAX = 3;
 
 function renderCal() {
   if (!cal) return;
@@ -848,12 +946,10 @@ function renderCal() {
     const dow = new Date(curY, curM - 1, d).getDay();
     /* 자정을 넘긴 예약은 다음 날에도 조각으로 한 번 더 들어온다(8/18 21~24 → 8/19 0~1).
        스페이스클라우드도 그렇게 보여준다. 그대로 둔다. */
-    const evs = [...day.예약.map(r => evOf(r, false)), ...day.일정.map(s => evOf(s, true))]
-      .sort((a, b) => a.sort - b.sort);
+    const evs = 하루(day, ymd);
     const shown = evs.slice(0, MAX).map(e =>
-      `<div class="ev ${e.cls}"><b>${e.badge}</b><span>${esc(e.who)}` +
-      `<span class="tm">${esc(e.t)}</span></span></div>` +
-      '').join('');
+      `<div class="ev ${e.cls}"><span class="nm">${esc(e.who)}</span>` +
+      (e.t ? `<span class="tm">${/:.*~/.test(e.t) ? esc(e.t).replace(/~.*/, '<span class="te">$&</span>') : esc(e.t)}</span>` : '') + `</div>`).join('');
     const rest = evs.length > MAX ? `<div class="more">+${evs.length - MAX}</div>` : '';
     h += `<div class="cell${dow === 0 ? ' sun' : dow === 6 ? ' sat' : ''}${day.공휴일 ? ' hol' : ''}` +
          `${Number(ymd) === TODAY ? ' now' : ''}${ymd === sel ? ' sel' : ''}" data-ymd="${ymd}">` +
@@ -862,6 +958,9 @@ function renderCal() {
          `${shown}${rest}</div>`;
   }
   $('grid').innerHTML = h;
+  document.querySelectorAll('#seg button').forEach(b => { const on = b.dataset.f === 필터; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('.legend').forEach(l => { l.hidden = 필터 !== 'all' && l.dataset.g !== 필터; });
+  확인할것();
   renderDay();
 }
 
@@ -897,7 +996,8 @@ function renderDay() {
        조각이 비어도 자리는 지킨다. (2026-08-28 요청)
      ⚠ 예약번호는 뺐다. 번호는 「예약」 탭에서 크게 본다. */
   const items = [];
-  for (const r of (day?.예약 || [])) items.push({
+  const 오공일 = 필터 !== 'fva', 피바 = 필터 !== '501';
+  for (const r of (오공일 && day?.예약 || [])) items.push({
     t: `${r.시작}~${r.끝}시`,
     이름: r.이름 || '손님',
     c: kindOf(r)[0] === 'void' ? 'var(--done)' : `var(--${kindOf(r)[0]})`,
@@ -910,7 +1010,7 @@ function renderDay() {
     ].filter(Boolean),
     tel: r.연락처 || '',
   });
-  for (const g of (day?.일정 || [])) items.push({
+  for (const g of (오공일 && day?.일정 || [])) if (!g.피바) items.push({
     t: `${g.시작}~${g.끝}시`,
     이름: isClean(g) ? '청소' : (g.이름 || '일정'),
     c: isClean(g) ? 'var(--clean)' : 'var(--add)',
@@ -919,7 +1019,23 @@ function renderDay() {
     조각: [esc(g.메모 && !/청소/.test(g.메모) ? g.메모 : (isClean(g) ? '' : '직접 넣은 일정'))].filter(Boolean),
     tel: null,
   });
-  items.sort((a, b) => parseInt(a.t) - parseInt(b.t));
+  for (const x of (day?.수업 || [])) if (피바 || x.오공일) {
+    const 막은 = (day.일정 || []).find(g => g.피바 && (x.시작 == null || (g.시작 < x.끝 && x.시작 < g.끝)));
+    items.push({
+      t: 수업시간(x) + (/:|종일/.test(수업시간(x)) ? '' : '시'), 이름: 긴반(x), c: x.휴강 ? 'var(--done)' : 'var(--fva)',
+      배지: x.휴강 ? '<span class="pill done">휴강</span>' : `<span class="pill done">${x.회차}/${x.총}${x.총 < 3 ? '일째' : '회'}</span>` +
+        (x.겹침 ? '<span class="pill wait">손님 예약과 겹침</span>' : ''),
+      조각: [esc(x.장소.replace(/^서울\s*/, '')), x.오공일 && !x.휴강 ? (막은 ? `501 예약 ${막은.시작}~${막은.끝}시 막아 둠` : '501 예약 시간 안 막힘') : ''].filter(Boolean),
+      단추: x.총 > 2 ? `<button type="button" class="act" data-off="${esc(x.열쇠)}" data-on="${x.휴강 ? 0 : 1}">${x.휴강 ? '휴강 취소' : '휴강으로 표시'}</button>` : '', tel: null });
+  }
+  if (피바) {
+    for (const e of (day?.행사 || [])) items.push({ t: e.시각 || '종일', 이름: e.이름, c: 'var(--evt)', 배지: '', 조각: [], tel: null,
+      단추: `<button type="button" class="act" data-del="${esc(e.id)}">지우기</button>` });
+    for (const m of (마감[sel] || [])) items.push({ t: '마감', 이름: `${m.이름} ${m.편}편`, c: 'var(--due)', tel: null,
+      배지: m.상태 ? `<span class="pill done">${esc(m.상태)}</span>` : Number(sel) < TODAY ? '<span class="pill wait">마감 지남</span>' : '', 조각: [esc(m.반) + ' 앰버서더'] });
+  }
+  const 순 = i => { const n = parseInt(i.t); return isNaN(n) ? 99 : n; };
+  items.sort((a, b) => 순(a) - 순(b));
 
   const ymd = sel;
   const 휴일 = day && day.공휴일
@@ -929,15 +1045,39 @@ function renderDay() {
       `<span class="dhd"><b style="color:${esc(i.c)}">${esc(i.이름)}</b>${i.배지 || ''}</span>` +
       (i.조각.length ? `<span class="dmeta">${i.조각.map(x => `<span>${x}</span>`).join('')}</span>` : '') +
       (i.tel !== null ? `<span class="telrow">${전화(i.tel)}</span>` : '') +
+      (i.단추 ? `<span>${i.단추}</span>` : '') +
       `</span></li>`;
 
   box.innerHTML = `<div class="daybox">` +
     `<h4>${ymd.slice(4, 6)}월 ${ymd.slice(6, 8)}일${휴일}</h4>` +
     (items.length ? `<ol>${items.map(줄).join('')}</ol>`
                   : `<div class="none">이날은 비어 있습니다.</div>`) +
+    (피바 ? `<form class="addf" id="addf"><input name="name" maxlength="40" placeholder="피바 일정 추가" aria-label="일정 이름" required>` +
+      `<input name="time" type="time" aria-label="시각"><button class="act">추가</button><span class="msg" role="alert"></span></form>` : '') +
     `</div>`;
   box.classList.add('on');
 }
+
+/* 휴강 표시, 피바 일정 넣기·빼기. 저장되면 달력을 다시 읽는다. 스페이스클라우드는 건드리지 않는다. */
+async function 피바저장(q, 단추) {
+  단추.disabled = true;
+  try {
+    const d = await (await fetch(feed(q + '&ymd=' + sel + '&who=' + encodeURIComponent(누구())))).json();
+    if (!d.ok) throw new Error(d.오류 || '저장하지 못했습니다');
+    Object.keys(달곳간).forEach(k => delete 달곳간[k]);
+    const 날 = sel; await loadCal(curY, curM); sel = 날; renderCal();
+  } catch (e) { 단추.disabled = false; const m = document.querySelector('#addf .msg'); if (m) m.textContent = e.message; else alert(e.message); }
+}
+$('day').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.off) { if (confirm(b.dataset.on === '1' ? '이날 수업을 휴강으로 표시할까요? 남은 수업이 한 주씩 뒤로 밀립니다.' : '휴강 표시를 취소할까요?'))
+    피바저장(`off=${encodeURIComponent(b.dataset.off)}&on=${b.dataset.on}`, b); }
+  else if (b.dataset.del && confirm('이 일정을 지울까요?')) 피바저장(`fva=del&id=${encodeURIComponent(b.dataset.del)}`, b);
+});
+$('day').addEventListener('submit', ev => { ev.preventDefault(); const f = ev.target;
+  피바저장(`fva=add&name=${encodeURIComponent(f.elements.name.value.trim())}&time=${f.elements.time.value}`, f.querySelector('button')); });
+$('seg').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return;
+  필터 = b.dataset.f; try { localStorage.setItem('fva501filter', 필터); } catch {} renderCal(); });
 
 $('grid').addEventListener('click', ev => {
   const c = ev.target.closest('.cell');
@@ -960,11 +1100,16 @@ async function loadCal(y, m) {
   if (판) 판.classList.add('loading');
   try {
     const d = await (await fetch(feed(`cal=${y}-${String(m).padStart(2, '0')}`))).json();
+    if (curY !== y || curM !== m) return;   // 그새 다른 달로 넘겼으면 버린다
     cal = d.ok ? d : { 날들: [] };
+    if (d.ok) 달곳간[d.달] = d;
     if (!d.ok) $('calmon').textContent = `${y}년 ${m}월 · 못 불러옴`;
   } catch { cal = { 날들: [] }; }
   if (판) 판.classList.remove('loading');
   renderCal();
+  /* 다음 달도 미리 읽어 「확인할 것」에 넣는다 */
+  const n = new Date(y, m, 1), nk = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}`;
+  if (!달곳간[nk]) fetch(feed('cal=' + nk)).then(r => r.json()).then(d => { if (d.ok) { 달곳간[nk] = d; 확인할것(); } }).catch(() => {});
 }
 const shift = n => { let y = curY, m = curM + n;
   if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } loadCal(y, m); };
@@ -982,9 +1127,10 @@ function 새로읽기() {
   if (Date.now() - 마지막새로 < 60e3) return;
   마지막새로 = Date.now();
   const y = curY, m = curM;
+  마감읽기();
   fetch(feed('fresh=1&t=' + Date.now())).then(r => r.json()).then(v => { if (v && v.ok) render(v); }).catch(() => {});
   if (y) fetch(feed(`cal=${y}-${String(m).padStart(2, '0')}&fresh=1`)).then(r => r.json())
-    .then(d => { if (d && d.ok && curY === y && curM === m) { cal = d; renderCal(); } }).catch(() => {});
+    .then(d => { if (d && d.ok && curY === y && curM === m) { cal = d; 달곳간[d.달] = d; renderCal(); } }).catch(() => {});
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && KEY) 새로읽기(); });
 const stat = (label, color, value, unit) => `<div class="stat">
@@ -1100,7 +1246,7 @@ function render(d) {
     const 급함 = (d.토큰남은날 ?? 99) <= 7;
     $('token').innerHTML = `<div class="tok${급함 ? ' warn' : ''}"><i>🔑</i><span>` +
       `스페이스클라우드 토큰 <b>D-${d.토큰남은날}</b> · ${esc(d.토큰만료일)} 만료` +
-      `<br>${esc(d.갱신시점 || '만료 한 주 전')} 이후 「토큰 갱신」이라고 말해주세요.</span></div>`;
+      `<br>${esc(d.갱신시점 || '만료 한 주 전 이후')} 「토큰 갱신」이라고 말해주세요.</span></div>`;
   }
 
   /* 손봐야 하는 것부터 맨 위에. 화면을 열자마자 눈에 들어와야 하는 건 이것뿐이다. */
@@ -1216,7 +1362,7 @@ const 이름맞나 = v => 쓸사람.find(n => n === String(v).replace(/[\s·.]/g
 
 function askWho(다시) {
   document.querySelector('.wrap').innerHTML =
-    `<div class="hd"><h1 class="brand"><img src="img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><span>관리페이지</span></h1>
+    `<div class="hd"><h1 class="brand"><img src="img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1>
        <p class="lede">${다시 ? '사용자를 바꿉니다.' : '이 기기는 누가 쓰시나요?'}</p></div>
      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:11px">
        <input id="win" type="text" placeholder="이름 (예: 정주영)" autocomplete="off"
