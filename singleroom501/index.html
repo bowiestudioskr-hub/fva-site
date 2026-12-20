@@ -138,6 +138,7 @@
   .ev.rsv{--c:var(--rsv)} .ev.hold{--c:var(--hold)} .ev.paywt{--c:var(--paywt)} .ev.add{--c:var(--add)}
   .ev.clean{--c:var(--clean)} .ev.fva{--c:var(--fva)} .ev.due{--c:var(--due)} .ev.evt{--c:var(--evt)}
   .ev.done .nm{color:var(--sub)}
+  .ev.evt .nm{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}   /* 직접 적은 이름은 길다 */
   .ev.void{background:none;padding-top:0;padding-bottom:0}
   .ev.void .nm,.ev.void .tm{color:#6A6A70;text-decoration:line-through;font-weight:500}
   .ev.bad{box-shadow:0 0 0 1px var(--warn) inset}
@@ -157,7 +158,8 @@
   .chk{margin:0 2px 10px;padding:10px 12px;border-radius:11px;background:#2A2210;font-size:12.5px;line-height:1.5;color:#F3E3B0}
   .chk:empty{display:none}
   .chk b{display:block;color:var(--wait);font-size:12.5px}
-  .chk p+p{margin-top:3px} .chk .red{color:#FF8DA0;font-weight:700}
+  .chk p+p{margin-top:3px} .chk .its{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .chk .its span{background:rgba(255,214,10,.13);border-radius:6px;padding:2px 7px;font-size:11.5px;letter-spacing:-.02em;white-space:nowrap} .chk .red{color:#FF8DA0;font-weight:700}
   .day .act{background:rgba(255,255,255,.09);color:var(--ink);border:0;border-radius:8px;padding:6px 10px;
             font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
   .day .addf{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
@@ -182,17 +184,17 @@
   .day ol{list-style:none;display:flex;flex-direction:column;gap:9px}
   .day li{display:flex;gap:9px;align-items:flex-start}
   /* 시간은 늘 같은 폭을 차지해야 이름이 세로로 가지런히 선다. */
-  .day .dt{flex:none;width:60px;color:var(--sub);font-size:12px;line-height:1.45;
+  .day .dt{flex:none;width:78px;color:var(--sub);font-size:12px;line-height:1.45;
            white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:1px}
   .day .dmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-  .day .dhd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+  .day .dhd{display:flex;align-items:center;gap:2px 6px;flex-wrap:wrap;min-width:0}
   .day .dhd b{font-size:13.5px;font-weight:700}
   /* ⚠ 조각마다 nowrap — 「2」와 「명」, 「19,900」과 「원」이 갈라지면 안 된다.
        구분점은 조각 앞에 붙여 두어, 줄이 넘어가도 점이 홀로 남지 않는다. */
   .day .dmeta{display:flex;flex-wrap:wrap;gap:0 5px;font-size:12px;color:var(--sub);line-height:1.5}
-  .day .dmeta>*{white-space:nowrap}
-  .day .dmeta>*+*::before{content:'· ';color:var(--dim)}
+  .day .dmeta>*:not(:last-child)::after{content:' ·';color:var(--dim)}   /* 점은 앞 조각 끝에 — 줄이 바뀌어도 점이 줄 머리로 안 간다 */
   .day .none{color:var(--dim);font-size:13px}
+  .day a.tel{padding-left:0;background:none}
 
   /* ── 타일·목록 ───────────────────────────────────────── */
   .stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -531,7 +533,7 @@
     .cal{padding:11px 7px 9px}
     .grid{gap:3px}
     .cell{min-height:70px;border-radius:8px;padding:3px 2px}
-    .ev{font-size:9.5px;line-height:1.25;padding:2px 3px}
+    .ev{font-size:9.5px;line-height:1.25;padding:2px 3px} .ev .nm{letter-spacing:-.03em}
     .ev .tm{font-size:9px} .ev .te{display:none}   /* 13:30~16:30 은 폰 칸에 안 들어간다 — 시작만 */
     .more{font-size:8.5px}
     .legend{gap:4px 9px;font-size:10.5px}
@@ -539,6 +541,8 @@
     .card>h3,.sum{padding:13px 14px 10px}
     li.row{padding:10px 14px}
   }
+
+  @media (max-width:374px){.chatcard .chathd .tip{white-space:normal;flex-basis:100%;order:3} .ev{font-size:8.5px;padding:2px} .ev .nm,.ev .tm{letter-spacing:-.06em} .ev .tm{font-size:8px}}
 
   /* ── 데스크탑 ─────────────────────────────────────────
      ⚠ 이 묶음은 **반드시 .bar 기본 규칙보다 아래**에 있어야 한다.
@@ -682,7 +686,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-20 22:27';</script>
+<script>window.__BUILD = '12-20 22:36';</script>
 <script src="../assets/amb-schedule.js?v=1220"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -906,7 +910,7 @@ function 확인할것() {
   }
   const 줄 = Object.entries(안막힘).map(([k, v]) => `${esc(k)} ${v[0]}${v.length > 1 ? '부터' : ''}`);
   $('chk').innerHTML = (겹침.length ? 겹침.map(x => `<p class="red">${esc(x)}</p>`).join('') : '') +
-    (줄.length ? `<b>501 예약 시간을 아직 안 막은 수업</b><p>${줄.join(', ')}</p>` : '') +
+    (줄.length ? `<b>아래 수업 시간은 501 예약이 아직 열려 있습니다</b><div class="its">${줄.map(x => `<span>${x}</span>`).join('')}</div>` : '') +
     (오류 ? `<p class="red">피바 수업 일정을 새로 못 읽었습니다. 마지막으로 읽은 일정을 보여 드립니다.</p>` : '');
 }
 
@@ -1302,9 +1306,9 @@ function render(d) {
     }
     return `<li class="row">
       <div class="nm"><b>${esc(r.이름)}</b> ${디데이} ${pill}
-        <small class="whenrow">${날짜칸} · ${종류(r)} · <span class="rn">예약 <b class="rno">${esc(r.id)}</b></span></small>
+        <small class="whenrow">${날짜칸} ${종류(r)} <span class="rn">예약 <b class="rno">${esc(r.id)}</b></span></small>
         <small class="telrow">${전화(r.연락처)}</small></div>
-      <div class="vn">${num(r.금액)}<em>원</em></div></li>`;
+      <div class="vn">${num(r.금액)}원</div></li>`;
   };
 
   /* ⚠ 날짜만 보면 「오늘 끝난 예약」이 계속 다가오는 칸에 남는다.
