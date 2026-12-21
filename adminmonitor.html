@@ -98,7 +98,6 @@
   }
   .modes button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   /* ⚠ hidden 은 display 를 지정한 요소에는 안 먹는다. 아래 탭바가 계속 떠 있었다. */
-  .tabbar[hidden]{display:none}
 
   /* 리틀리 표 — 칸 이름을 리틀리 화면과 맞춰 두 곳을 번갈아 봐도 안 헷갈리게 */
   .lt-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -311,31 +310,29 @@
 
   /* 하단 탭바 — 모바일에서만. 네 묶음을 한 화면씩 갈아끼운다.
      전부 세로로 쌓으면 스크롤이 끝없이 길어진다. */
-  .tabbar{display:none}
+  .cat{display:none}
+  .cat.on{display:flex}
+  .cat > .ct{display:none}   /* 탭 이름이 곧 묶음 이름이라 제목을 또 쓸 필요가 없다 */
   @media (max-width:560px){
-    body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
     .tabbar{
       display:grid;grid-template-columns:repeat(4,1fr);
       position:fixed;left:0;right:0;bottom:0;z-index:9;
       background:rgba(20,20,22,.86);backdrop-filter:blur(20px);
       -webkit-backdrop-filter:blur(20px);
       border-top:.5px solid rgba(255,255,255,.12);
-      padding:7px 4px calc(7px + env(safe-area-inset-bottom));
+      padding:15px 4px calc(15px + env(safe-area-inset-bottom));
     }
     .tabbar button{
       background:none;border:0;font:inherit;cursor:pointer;
-      display:flex;flex-direction:column;align-items:center;gap:4px;
-      font-size:11px;font-weight:700;color:var(--dim);letter-spacing:-.01em;
+      display:flex;flex-direction:column;align-items:center;gap:7px;
+      font-size:12px;font-weight:700;color:var(--dim);letter-spacing:-.01em;
     }
     .tabbar button i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.35}
     .tabbar button[aria-selected="true"]{color:var(--ink)}
     .tabbar button[aria-selected="true"] i{opacity:1}
-    .cat{display:none}
-    .cat.on{display:flex}
-    .cat > .ct{display:none}   /* 탭 이름이 곧 묶음 이름이라 제목을 또 쓸 필요가 없다 */
   }
   @media (max-width:560px){
-    body{padding:max(16px,env(safe-area-inset-top)) 14px 48px}
+    body{padding:max(16px,env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom))}
     .wrap, #site, #littly{gap:18px}
     h1{font-size:28px}
     .stats{grid-template-columns:1fr 1fr;gap:8px}
@@ -347,6 +344,58 @@
        요약 칸이 넷이면 두 줄, 여섯이면 세 줄이라 그만큼 스크롤이 길어진다. */
     .stat.ad{display:none}
     .bars{height:66px}
+  }
+
+  /* 키워드 목록 — 천 개 가까이 되어 펼쳐 두면 화면이 끝없이 길어진다. 눌러야 열린다. */
+  .kw summary{cursor:pointer;padding:4px 16px 14px;font-size:13px;font-weight:600;color:var(--sub);list-style:none}
+  .kw summary::-webkit-details-marker{display:none}
+  .kw summary::after{content:' ▾'}
+  .kw[open] summary::after{content:' ▴'}
+  .stat .vl{white-space:nowrap}
+
+  /* 넓은 화면 — 네 묶음을 다 쌓지 않고 가운데 메뉴로 갈아 끼운다(2026-12-21) */
+  @media (min-width:561px){
+    .tabbar{display:flex;gap:6px;border-bottom:1px solid var(--line)}
+    .tabbar button{
+      background:none;border:0;font:inherit;font-size:17px;font-weight:700;letter-spacing:-.02em;
+      color:var(--sub);cursor:pointer;padding:10px 16px 13px;margin-bottom:-1px;
+      border-bottom:3px solid transparent;transition:color .15s;
+    }
+    .tabbar button i{display:none}
+    .tabbar button:hover{color:var(--ink)}
+    .tabbar button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--c)}
+    .modes button[aria-selected="false"]:hover{color:var(--ink)}
+    .kw summary:hover{color:var(--ink)}
+    #site, #littly{gap:20px}
+  }
+  @media (min-width:900px){
+    body{padding:0 32px 48px}
+    .wrap{max-width:1280px;gap:12px}
+    .hd{position:sticky;top:0;z-index:8;background:var(--bg);
+        flex-direction:row;align-items:center;gap:18px;padding:20px 0 14px}
+    .hd .row{display:contents}
+    h1{font-size:28px;white-space:nowrap}
+    .modes{order:1;margin:0}
+    .modes button{flex:none;padding:8px 20px;font-size:14px}
+    .date{order:2;margin-left:auto;font-size:15px}
+    .seg{order:3;width:380px}
+    .seg button{font-size:14px;padding:8px 4px}
+    .stats{grid-template-columns:repeat(5,1fr);gap:12px}
+    .stat{padding:16px 18px 17px}
+    .stat .lb{font-size:13px}
+    .bars{height:120px;gap:4px}
+    .cards{gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+    .cat.ads .cards{display:block;columns:2;column-gap:14px}
+    .cat.ads .card{break-inside:avoid;margin-bottom:14px}
+    .cat.who .cards,.cat.qr .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card > h3{font-size:14px;padding:16px 18px 9px}
+    li{padding:11px 18px}
+    .nm{font-size:15px}
+    .sub,.nm small{font-size:12.5px}
+    .sub{white-space:normal;word-break:keep-all;color:var(--sub)}
+    .memo{word-break:keep-all;font-size:12.5px;padding:4px 18px 15px;color:var(--sub)}
+    #littly:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    #littly > .stats,#littly > .card:nth-child(2),#littly > .memo,#littly > .none,#littly > .card:nth-last-child(2){grid-column:1/-1}
   }
 </style>
 </head>
@@ -374,13 +423,13 @@
   <div id="site">
     <div id="stats" class="stats"></div>
     <div id="chart"></div>
+    <nav class="tabbar" id="tabbar" aria-label="분류"></nav>
     <div id="cats" style="display:flex;flex-direction:column;gap:26px"></div>
   </div>
   <div id="littly" hidden></div>
 
   <footer><span id="stamp"></span><span id="foot"></span></footer>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="분류"></nav>
 
 <script>
 /* 서치콘솔 검색어와 GA4 경로는 바깥에서 들어오는 값이다. 그대로 넣으면 안 된다. */
@@ -393,6 +442,8 @@ const dur = s => { s = Math.round(s||0);
 
 const FEED = 'https://script.google.com/macros/s/AKfycbxX5u3DZXo45__8_7a3XHPjIbD_utCHYeyK7l2lmuvA3b4dENQS_y4ncVgnSHb5RYA/exec';
 let DATA = null, ADS = null, DAYS = '1', TAB = 0;
+const KW_OPEN = new Set();   // 펼쳐 둔 키워드 목록 — 자동 갱신 때 도로 닫히지 않게
+addEventListener('toggle', e => { const g = e.target.dataset?.g; if (g) KW_OPEN[e.target.open ? 'add' : 'delete'](g); }, true);
 const cur = () => DATA?.ranges?.[DAYS] || null;
 
 /* 카드 하나. 색은 묶음에서 물려받아 막대에만 쓴다. */
@@ -662,18 +713,18 @@ function render(){
                 : '' }));
     }
     for (const g of n.groups || []) {
-      const perf = g.keywords.filter(k => k.imp || k.clk);
-      A.push(card('<span class="ch nv">네이버</span>' + esc(g.name),
-        perf.map(k => plainRow(esc(k.word), '', `${num(k.imp)}<em>노출 · 클릭 ${num(k.clk)}</em>`)),
-        '아직 노출 실적 없음 · 집계는 15분 단위',
+      const perf = g.keywords.filter(k => k.imp || k.clk).sort((a, b) => b.clk - a.clk || b.imp - a.imp).slice(0, 8);
+      A.push(card('<span class="ch nv">네이버</span>' + esc(g.name.replace(/^[A-Z]_/, '')) + ' <span style="color:var(--dim)">30일</span>',
+        perf.map(k => plainRow(esc(k.word), '', `${num(k.clk)}<em>클릭 · 노출 ${num(k.imp)} · ${won(k.cost)}</em>`)),
+        '최근 30일 노출 없음',
         { right: `${pill(g.live, g.state)}<span>입찰 ${num(g.bid)}원</span>`,
-          chips: `<div class="chips">${g.keywords.map(k => {
+          chips: `<details class="kw" data-g="${esc(g.name)}"${KW_OPEN.has(g.name)?' open':''}><summary>등록한 검색어 ${num(g.keywords.length)}개 · 나가는 중 ${num(g.keywords.filter(k => (k.state || (k.live ? '운영' : '정지')) === '운영').length)}개</summary><div class="chips">${g.keywords.map(k => {
             // 정지와 검토중은 다르다. 검토중은 곧 나갈 것이라 「왜 안 나가지」 하고 헤매지 않게 표시한다.
             const st = k.state || (k.live ? '운영' : '정지');
             const cls = st === '운영' ? '' : st === '검토중' ? ' wait' : ' off';
             const tag = st === '운영' ? '' : `<b>${esc(st)}</b>`;
             return `<span class="chip${cls}">${esc(k.word)}${tag}<span>${num(k.bid)}</span></span>`;
-          }).join('')}</div>` }));
+          }).join('')}</div></details>` }));
     }
   }
 
@@ -692,26 +743,28 @@ function render(){
     return bits.join(' · ') || '아직 행동 없음';
   };
   // 두 채널의 검색어를 나란히 두면 어디 것인지 헷갈린다. 카드 제목과 줄마다 배지를 박는다.
-  const kwRow = (k, ch) => barRow(
+  const kwRow = (k, ch, max) => barRow(
     `<span class="ch ${ch === '네이버' ? 'nv' : 'gg'}">${ch}</span>${esc(k.keyword)}`,
-    100, `${num(k.users)}<em>명</em>`, kwSub(k));
+    Math.max(Math.round(k.users / max * 100), 2), `${num(k.users)}<em>명</em>`, kwSub(k));
+  const kwMax = l => Math.max(1, ...l.map(k => k.users));
   // ⚠ 여기 뜨는 말은 「우리가 산 검색어」가 아니라 「그 사람이 실제로 친 말」이다.
   //   네이버 자동추적이 붙여주는 n_query 를, 구글은 gclid 로 받는다.
   //   확장검색이라 산 적 없는 말로도 광고가 나가므로 둘이 다르다.
   //   「FVA아카데미가 왜 여기 있냐」는 물음이 실제로 나왔다 — 이름으로 구분해 둔다.
   Q.push(card('<span class="ch gg">구글</span>구글 광고 — 사람이 친 말',
-    gk.slice(0,8).map(k => kwRow(k, '구글')),
+    gk.slice(0,8).map(k => kwRow(k, '구글', kwMax(gk))),
     '광고 유입이 아직 없거나 데이터가 도착 전입니다.',
     { memo: '우리가 등록한 검색어가 아니라 <b>방문자가 실제로 검색창에 친 말</b>입니다. '
           + '확장검색이라 등록하지 않은 말로도 광고가 나갑니다.' }));
   Q.push(card('<span class="ch nv">네이버</span>네이버 광고 — 사람이 친 말',
-    nk.slice(0,8).map(k => kwRow(k, '네이버')),
+    nk.slice(0,8).map(k => kwRow(k, '네이버', kwMax(nk))),
     '아직 네이버 광고 유입이 없습니다.',
     { memo: '우리가 등록한 검색어가 아니라 <b>방문자가 실제로 검색창에 친 말</b>입니다.' }));
-  Q.push(card('자연 검색',
+  // 비어 있으면 빈 카드를 세우지 않는다 (서치콘솔 자료가 아직 안 들어온다)
+  if ((r.queries||[]).length) Q.push(card('자연 검색',
     (r.queries||[]).slice(0,7).map(q =>
       plainRow(esc(q.query), '', `${num(q.clicks)}<em>클릭 · 노출 ${num(q.impressions)}</em>`)),
-    '서치콘솔은 등록 직후 며칠간 비어 있습니다.'));
+    ''));
 
   /* 누가 보고 있나 */
   const w = r.who || {};
@@ -727,7 +780,7 @@ function render(){
           + '켠 시점부터 쌓이므로 며칠 지나야 값이 보입니다. 그전까지는 비어 있는 게 정상입니다.' }));
 
   const live = CATS.filter(c => c.items.filter(Boolean).length);
-  C.innerHTML = live.map((c, i) => `<section class="cat${i===TAB?' on':''}" style="color:${c.c}">
+  C.innerHTML = live.map((c, i) => `<section class="cat ${c.k==='ADS'?'ads':c.k==='AUDIENCE'?'who':c.k==='QUERIES'?'qr':''}${i===TAB?' on':''}" style="color:${c.c}">
       <div class="ct"><span class="k">${c.k}</span><span class="t">${c.t}</span></div>
       <div class="cards">${c.items.filter(Boolean).join('')}</div></section>`).join('');
 
@@ -742,7 +795,7 @@ document.getElementById('tabbar').addEventListener('click', e => {
   TAB = +b.dataset.i;
   document.querySelectorAll('.cat').forEach((s, i) => s.classList.toggle('on', i === TAB));
   [...e.currentTarget.children].forEach((x, i) => x.setAttribute('aria-selected', i === TAB));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (innerWidth <= 560) window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 /* 광고 수치는 사이트가 아니라 저장소의 data 브랜치에서 읽는다.
@@ -1056,6 +1109,7 @@ addEventListener('resize', () => {
 
 /* ══ 화면 전환 ══ */
 let MODE = (location.hash === '#littly' ? 'littly' : 'site');
+let SHOWN = null;
 function applyMode() {
   document.getElementById('site').hidden = MODE !== 'site';
   document.getElementById('littly').hidden = MODE === 'site';
@@ -1065,7 +1119,8 @@ function applyMode() {
     b.setAttribute('aria-selected', b.dataset.m === MODE));
   history.replaceState(null, '', MODE === 'littly' ? '#littly' : location.pathname);
   if (MODE === 'littly') renderLittly();
-  window.scrollTo(0, 0);
+  if (SHOWN !== MODE) window.scrollTo(0, 0);   // 3분마다 갱신될 때 보던 자리가 위로 튀지 않게
+  SHOWN = MODE;
 }
 // 뒤로가기로 주소가 바뀌어도 화면이 따라간다
 addEventListener('hashchange', () => {
