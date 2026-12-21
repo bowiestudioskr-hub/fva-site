@@ -347,7 +347,7 @@
   }
 
   /* 키워드 목록 — 천 개 가까이 되어 펼쳐 두면 화면이 끝없이 길어진다. 눌러야 열린다. */
-  .kw summary{cursor:pointer;padding:4px 16px 14px;font-size:13px;font-weight:600;color:var(--sub);list-style:none}
+  .kw summary{cursor:pointer;padding:12px 16px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.07);font-size:13px;font-weight:600;color:var(--sub);list-style:none}
   .kw summary::-webkit-details-marker{display:none}
   .kw summary::after{content:' ▾'}
   .kw[open] summary::after{content:' ▴'}
@@ -447,11 +447,16 @@ addEventListener('toggle', e => { const g = e.target.dataset?.g; if (g) KW_OPEN[
 const cur = () => DATA?.ranges?.[DAYS] || null;
 
 /* 카드 하나. 색은 묶음에서 물려받아 막대에만 쓴다. */
-const card = (title, rows, none, {right='', chips='', memo=''} = {}) => `
+/* 스크롤이 길어지지 않게 목록은 다섯 줄까지만 펴 두고 나머지는 접는다. */
+const fold = (key, label, body) =>
+  `<details class="kw" data-g="${esc(key)}"${KW_OPEN.has(key) ? ' open' : ''}><summary>${label}</summary>${body}</details>`;
+const card = (title, rows, none, {right='', chips='', memo='', after=''} = {}) => `
   <div class="card">
     <h3>${title}${right?`<span class="r">${right}</span>`:''}</h3>
     ${chips}
-    ${rows.length ? `<ul>${rows.join('')}</ul>` : (none?`<div class="none">${none}</div>`:'')}
+    ${rows.length ? `<ul>${rows.slice(0, 5).join('')}</ul>` : (none?`<div class="none">${none}</div>`:'')}
+    ${rows.length > 5 ? fold(title.replace(/<[^>]+>/g, ''), `${rows.length - 5}개 더 보기`, `<ul>${rows.slice(5).join('')}</ul>`) : ''}
+    ${after}
     ${memo?`<div class="memo">${memo}</div>`:''}
   </div>`;
 
@@ -712,20 +717,25 @@ function render(){
                 ? '전환이 0인 건 <b>측정을 8월 16일에 붙였기</b> 때문입니다. 그 전 클릭은 전환으로 안 잡힙니다.'
                 : '' }));
     }
-    for (const g of n.groups || []) {
-      const perf = g.keywords.filter(k => k.imp || k.clk).sort((a, b) => b.clk - a.clk || b.imp - a.imp).slice(0, 8);
-      A.push(card('<span class="ch nv">네이버</span>' + esc(g.name.replace(/^[A-Z]_/, '')) + ' <span style="color:var(--dim)">30일</span>',
-        perf.map(k => plainRow(esc(k.word), '', `${num(k.clk)}<em>클릭 · 노출 ${num(k.imp)} · ${won(k.cost)}</em>`)),
-        '최근 30일 노출 없음',
-        { right: `${pill(g.live, g.state)}<span>입찰 ${num(g.bid)}원</span>`,
-          chips: `<details class="kw" data-g="${esc(g.name)}"${KW_OPEN.has(g.name)?' open':''}><summary>등록한 검색어 ${num(g.keywords.length)}개 · 나가는 중 ${num(g.keywords.filter(k => (k.state || (k.live ? '운영' : '정지')) === '운영').length)}개</summary><div class="chips">${g.keywords.map(k => {
+    /* 네이버 — 묶음마다 카드를 세우면 길어진다. 눌린 검색어를 한 카드에 모으고 등록 목록은 접어 둔다. */
+    const gs = (n.groups || []).map(g => ({ ...g, name: g.name.replace(/^[A-Z]_/, '') }));
+    const on = k => (k.state || (k.live ? '운영' : '정지')) === '운영';
+    const hit = gs.flatMap(g => g.keywords.filter(k => k.clk).map(k => ({ ...k, g: g.name })))
+      .sort((x, y) => y.clk - x.clk || y.imp - x.imp);
+    if (gs.length) A.push(card('<span class="ch nv">네이버</span>네이버 검색어별 집행',
+      hit.map(k => plainRow(esc(k.word), `${esc(k.g)} · 노출 ${num(k.imp)}`,
+        `${won(k.cost)}<em>${num(k.clk)}클릭 · ${won(k.cost / k.clk)}</em>`)),
+      '최근 30일 클릭 없음',
+      { right: '최근 30일',
+        after: gs.map(g => fold('등록 ' + g.name,
+          `${esc(g.name)} ${g.live ? '' : `(${esc(g.state)}) `}· 등록한 검색어 ${num(g.keywords.length)}개 중 ${num(g.keywords.filter(on).length)}개 나가는 중`,
+          `<div class="chips">${g.keywords.map(k => {
             // 정지와 검토중은 다르다. 검토중은 곧 나갈 것이라 「왜 안 나가지」 하고 헤매지 않게 표시한다.
             const st = k.state || (k.live ? '운영' : '정지');
             const cls = st === '운영' ? '' : st === '검토중' ? ' wait' : ' off';
             const tag = st === '운영' ? '' : `<b>${esc(st)}</b>`;
             return `<span class="chip${cls}">${esc(k.word)}${tag}<span>${num(k.bid)}</span></span>`;
-          }).join('')}</div></details>` }));
-    }
+          }).join('')}</div>`)).join('') }));
   }
 
   /* 검색어 */
@@ -892,7 +902,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) load
    ⚠ 리틀리 무료 화면은 「최근 일주일 · 상위 5개」만 준다. 곧 유료로 넘어간다.
      그래서 15분마다 받아 우리 쪽에 날짜별로 쌓는다 — 화면이 잠겨도 기록은 남는다.
    ⚠ 사이트 수치와 절대 합치지 말 것. 리틀리 방문은 우리 사이트 방문이 아니다. */
-let ltBlkAll = false;
 
 const ltDur = s => !s ? '—' : (s >= 60 ? Math.floor(s / 60) + '분 ' + Math.round(s % 60) + '초' : Math.round(s) + '초');
 /* 리틀리는 도시를 영어로 준다. 서울·부산이 Seoul·Busan 으로 뜨면 눈에 안 들어온다.
@@ -980,7 +989,7 @@ function renderLittly() {
   }
 
   if ((d.blocks || []).length) {
-    const b = ltBlkAll ? d.blocks : d.blocks.slice(0, 8);
+    const b = d.blocks;
     const max = Math.max(1, ...d.blocks.map(x => x.clicks));
     A.push(card('무엇을 눌렀나 <span style="color:var(--dim);font-weight:400">버튼별</span>',
       b.map(x => `<li class="lt-row">
@@ -994,22 +1003,19 @@ function renderLittly() {
             memo: '<b class="lt-tag store">스토어</b> 는 스마트스토어(결제)로, '
               + '<b class="lt-tag site">사이트</b> 는 fva.co.kr 로, '
               + '<b class="lt-tag chat">상담</b> 은 카카오로 나간 클릭입니다. '
-              + '스토어로 나간 클릭은 <b>우리 사이트를 거치지 않아</b> 유입 현황에는 안 잡힙니다.'
-              + (d.blocks.length > 8 ? ` <button class="lt-more" id="ltmore">${ltBlkAll ? '접기' : `나머지 ${d.blocks.length - 8}개 더 보기`}</button>` : '') }));
+              + '스토어로 나간 클릭은 <b>우리 사이트를 거치지 않아</b> 유입 현황에는 안 잡힙니다.' }));
   }
   box.innerHTML = A.join('')
-    + `<div class="card"><h3>유입 채널</h3>${ltTable(ltRows(d.sources || []), LT_HEAD('채널'), 520)}
+    + `<div class="card"><h3>유입 채널</h3>${ltTable(ltRows((d.sources || []).slice(0, 5)), LT_HEAD('채널'), 520)}
         <div class="memo"><b>인스타 링크 눌러 옴</b>이 진짜입니다. <b>인스타 (앱 미리보기)</b>는
         앱이 미리 불러본 것이라 1%만 누르고 4초 만에 사라집니다 — 둘을 합치면 안 됩니다.</div></div>`
-    + `<div class="card"><h3>유입 국가</h3>${ltTable(ltRows((d.country || []).slice(0, 10), x => LT_KO[x.code] || x.code), LT_HEAD('국가'), 500)}</div>`
-    + `<div class="card"><h3>유입 도시</h3>${ltTable(ltRows((d.city || []).slice(0, 10), x => LT_CITY[x.name] || x.name), LT_HEAD('도시'), 500)}</div>`
+    + `<div class="card"><h3>유입 국가</h3>${ltTable(ltRows((d.country || []).slice(0, 5), x => LT_KO[x.code] || x.code), LT_HEAD('국가'), 500)}</div>`
+    + `<div class="card"><h3>유입 도시</h3>${ltTable(ltRows((d.city || []).slice(0, 5), x => LT_CITY[x.name] || x.name), LT_HEAD('도시'), 500)}</div>`
     + `<div class="card"><h3>유입 기기</h3>${ltTable(ltRows(d.device || []), LT_HEAD('기기'), 500)}</div>`
     + `<div class="memo" style="margin-top:4px">리틀리 ${esc(L.updated || '')} 기준 ·
         보관 ${esc((L.기간 && L.기간.처음) || '')} ~ ${esc((L.기간 && L.기간.마지막) || '')}
         (${num(L.기간 && L.기간.일수)}일) · 리틀리 무료 화면은 일주일치만 보여주므로 여기에 쌓고 있습니다.</div>`;
 
-  const m = document.getElementById('ltmore');
-  if (m) m.onclick = () => { ltBlkAll = !ltBlkAll; renderLittly(); };
   bindLtChart(dd, cw);
 }
 
