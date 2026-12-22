@@ -29,7 +29,7 @@
     --card2:#2C2C2E;
     --ink:#fff;
     --sub:#98989F;
-    --dim:#636366;
+    --dim:#7D7D84;
 
     --visit:#2CFF05;   /* 브랜드 초록 — 방문 */
     --ads:#FF375F;     /* 광고 */
@@ -103,7 +103,7 @@
   .lt-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .lt-tbl table{width:100%;border-collapse:collapse;font-size:13px;min-width:440px}
   .lt-tbl th{
-    text-align:left;font-weight:600;font-size:11px;color:var(--dim);letter-spacing:.02em;
+    text-align:left;font-weight:600;font-size:11px;color:var(--dim);letter-spacing:0;
     padding:7px 9px 7px 0;border-bottom:1px solid var(--line);
   }
   .lt-tbl th:first-child{padding-left:11px}
@@ -172,7 +172,7 @@
   .stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .stat{background:var(--card);border-radius:16px;padding:14px 16px 15px}
   .stat .lb{
-    font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:3px;
+    font-size:12px;font-weight:700;letter-spacing:0;margin-bottom:3px;
     display:flex;align-items:center;gap:5px;
   }
   .stat .lb i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
@@ -219,13 +219,13 @@
   /* ── 묶음 ── */
   .cat{display:flex;flex-direction:column;gap:11px}
   .cat > .ct{display:flex;flex-direction:column;gap:1px}
-  .cat > .ct .k{font-size:12.5px;font-weight:800;letter-spacing:.05em}
+  .cat > .ct .k{font-size:12.5px;font-weight:800;letter-spacing:0}
   .cat > .ct .t{color:var(--ink);font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
   .cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));align-items:start}
 
   .card{background:var(--card);border-radius:16px;overflow:hidden}
   .card > h3{
-    font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.01em;
+    font-size:13px;font-weight:700;color:var(--sub);letter-spacing:0;
     padding:13px 16px 8px;display:flex;align-items:center;gap:8px;
   }
   .card > h3 .r{margin-left:auto;font-weight:600;color:var(--dim);font-size:12px;
@@ -256,14 +256,14 @@
   .chip{font-size:12.5px;font-weight:600;background:var(--card2);
         border-radius:7px;padding:4px 9px;white-space:nowrap;color:var(--ink)}
   .chip span{color:var(--dim);font-weight:600;margin-left:3px}
-  .chip.off{opacity:.35}
+  .chip.off{opacity:.72}
   .chip.wait{opacity:.7}
   .chip b{font-weight:800;font-size:10.5px;color:var(--ads);margin-left:4px}
   .chip.wait b{color:var(--who)}
 
   /* 채널 배지 — 네이버는 초록, 구글은 파랑. 검색어만 나열하면 어디 것인지 안 보인다. */
   .ch{
-    font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:4px;
+    font-size:10.5px;font-weight:800;letter-spacing:0;border-radius:4px;
     padding:2px 6px;margin-right:7px;flex:none;
   }
   .ch.nv{background:rgba(3,199,90,.16);color:#03C75A}
@@ -344,6 +344,9 @@
        요약 칸이 넷이면 두 줄, 여섯이면 세 줄이라 그만큼 스크롤이 길어진다. */
     .stat.ad{display:none}
     .bars{height:66px}
+    /* 좁은 칸에서 설명과 버튼 이름이 … 으로 잘리지 않게 줄을 넘긴다 */
+    .sub,.nm small,.lt-nm,.nm{white-space:normal;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+    .nm:has(.lt-nm),.lt-row > *{min-width:0;white-space:normal}
   }
 
   /* 키워드 목록 — 천 개 가까이 되어 펼쳐 두면 화면이 끝없이 길어진다. 눌러야 열린다. */
@@ -352,6 +355,7 @@
   .kw summary::after{content:' ▾'}
   .kw[open] summary::after{content:' ▴'}
   .stat .vl{white-space:nowrap}
+  .memo{word-break:keep-all;text-wrap:pretty}
 
   /* 넓은 화면 — 네 묶음을 다 쌓지 않고 가운데 메뉴로 갈아 끼운다(2026-12-21) */
   @media (min-width:561px){
@@ -456,6 +460,8 @@ const dur = s => { s = Math.round(s||0);
   return s < 60 ? s+'초' : Math.floor(s/60)+'분'+(s%60?' '+(s%60)+'초':''); };
 
 const FEED = 'https://script.google.com/macros/s/AKfycbxX5u3DZXo45__8_7a3XHPjIbD_utCHYeyK7l2lmuvA3b4dENQS_y4ncVgnSHb5RYA/exec';
+/* 커리큘럼으로 · 홈으로 · 강의로 */
+const 로 = s => { const c = String(s).slice(-1).charCodeAt(0) - 0xAC00, 받침 = c >= 0 && c < 11172 ? c % 28 : 0; return 받침 && 받침 !== 8 ? '으로' : '로'; };
 let DATA = null, ADS = null, DAYS = '1', TAB = 0;
 const KW_OPEN = new Set();   // 펼쳐 둔 키워드 목록 — 자동 갱신 때 도로 닫히지 않게
 addEventListener('toggle', e => { const g = e.target.dataset?.g; if (g) KW_OPEN[e.target.open ? 'add' : 'delete'](g); }, true);
@@ -608,7 +614,7 @@ function render(){
     if (x.littly) acts.push(`리틀리 ${num(x.littly)}`);
     if (x.online) acts.push(`온라인 ${num(x.online)}`);
     if (acts.length) bits.push(`<span class="go">${acts.join(' · ')}</span>`);
-    if (x.landing) bits.push(esc(x.landing) + '로 도착');
+    if (x.landing) bits.push(esc(x.landing) + 로(x.landing) + ' 도착');
     return bits.join(' · ');
   };
   V.push(card('어디서 들어왔나',
@@ -1100,7 +1106,7 @@ function ltChart(d, W) {
      <text x="${L - 6}" y="${py(v) + 4}" text-anchor="end" font-size="11" fill="var(--dim)">${num(Math.round(v))}</text>`).join('');
   const every = Math.max(1, Math.round(d.length / 4));
   // 양 끝 날짜는 가운데 정렬하면 화면 밖으로 잘린다. 안쪽으로 붙인다.
-  const dates = d.map((x, i) => (i % every === 0 || i === d.length - 1)
+  const dates = d.map((x, i) => ((i % every === 0 && d.length - 1 - i >= every / 2) || i === d.length - 1)   // 마지막 날짜와 겹치는 눈금은 뺀다
     ? `<text x="${px(i)}" y="${H - 8}" font-size="10.5" fill="var(--dim)"
         text-anchor="${i === 0 ? 'start' : i === d.length - 1 ? 'end' : 'middle'}">${x.d.slice(5)}</text>` : '').join('');
   const dots = k => d.map((x, i) =>

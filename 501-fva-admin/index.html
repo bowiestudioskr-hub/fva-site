@@ -1,0 +1,1928 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8">
+<!-- ⚠ 손가락으로 확대한 배율이 남으면 화면이 통째로 어긋난다 — 바가 떴다 안 떴다 했다.
+     줌아웃하면 멀쩡해지던 것이 그 증거다. 앱 화면이라 확대를 막는다. -->
+<!-- ⚠ 손가락으로 확대한 배율이 남으면 화면이 통째로 어긋난다 — 바가 떴다 안 떴다 했다.
+     앱 화면이라 확대를 막는다.
+     ⚠ height=device-height 를 넣지 말 것. 상태바 아래에 앉은 웹뷰(812)보다
+       device-height(874) 가 커서, 넣으면 내용이 화면 밖 62px 로 밀린다.
+       한때 「배치 높이가 짧게 굳는다」는 가설로 넣었으나 진짜 원인은 상태바 설정이었다. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<!-- 주소가 /501-fva-admin/ 으로 바뀌었다(2026-12-22). 브라우저로 옛 주소를 열면 넘기고,
+     홈 화면에 깔린 앱은 그대로 둔다 — 앱에서 다른 폴더로 넘기면 사파리 틀이 씌워진다. -->
+<script>if (location.pathname.indexOf('/singleroom501/') === 0 && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches)
+  location.replace('/501-fva-admin/' + location.search + location.hash);</script>
+<title>501 · FVA 관리</title>
+<link rel="icon" href="/singleroom501/img/icon-192.png?v=5gong1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- ⚠ black 이어야 한다. 이 값은 iOS 가 **설치 시점에 기억**해서, 홈 화면 아이콘을
+     지우고 다시 추가하기 전에는 바뀌지 않는다. 그래서 「바꿨는데 그대로네」로 보이는데
+     그건 무효라는 뜻이 아니라 **아직 적용될 기회가 없었다**는 뜻이다(2026-08-27 오판).
+     black-translucent 는 「맨 위(0)부터 그리라」인데 매니페스트 display:standalone 은
+     「상태바를 뺀 높이로 만들라」다. 둘이 섞여 높이 812·위치 0 이 되어 아래 62px 이 남았다.
+     black 이면 웹뷰가 62~874 로 앉아 **어느 쪽 해석이든 바닥에 딱 붙는다**. -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="501 FVA">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/singleroom501/img/icon-180.png?v=1220c">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  /* ⚠ 이 화면은 **오공일501(공간대여)** 것이다. 피바아카데미와 다른 사업이니
+     2026-12-20 부터 501 예약과 피바 일정을 같이 보는 통합 캘린더다(정환님 지시). 손님 화면(oh501.surge.sh)에는 피바를 섞지 말 것.
+     ⚠ 검색에 안 뜬다(noindex). robots.txt 에는 적지 말 것 —
+     적는 순간 주소를 광고하는 셈이고, 크롤러가 noindex 를 읽지도 못한다.
+
+     디자인 얼개는 손님 화면과 같은 집안이다. 검은 바탕에 큰 숫자,
+     선을 긋지 않고 카드의 면으로 구분한다. 색은 뜻을 하나씩만 지고 간다.
+
+     ⚠ 이 화면은 「안내가 실제로 나갔나」를 눈으로 확인하려고 만든 것이다.
+       손님 연락처는 서버에서 이미 가려서 온다. 원본이 필요하면 호스트센터에서 본다. */
+  :root{
+    --bg:#000; --card:#1C1C1E; --card2:#2C2C2E; --card3:#242427;
+    --ink:#fff; --sub:#98989F; --dim:#7D7D84; --line:#2C2C2E;
+
+    /* ⚠ 색은 스페이스클라우드 캘린더와 같은 뜻으로 맞춰 뒀다.
+       두 화면을 오가며 보는 사람이 색을 다시 배우지 않아도 되게. (검은 바탕용으로 밝기만 올림) */
+    --rsv:#A78BFA;     /* 예약확정   — 스클 보라 */
+    --hold:#34D399;    /* 승인대기   — 스클 초록 */
+    --paywt:#F472B6;   /* 결제대기   — 스클 자주 */
+    --add:#38BDF8;     /* 추가한예약 — 스클 파랑 (감독님 수업·청소가 여기 들어온다) */
+    --done:#8E8E93;    /* 이용완료   — 스클 회색 */
+    --clean:#FBBF24;   /* 청소만 따로 — 스클엔 없지만 자주 보는 것이라 갈라 뒀다 */
+    /* 피바 것 — 브랜드 초록 계열. 501 색과 섞이지 않게 한 식구로 묶는다 */
+    --fva:#2CFF05;     /* 피바 수업 */
+    --due:#D6F24B;     /* 앰버서더 마감 */
+    --evt:#F5F5F7;     /* 피바 일정(파티·모집 등) */
+    --wait:#FFD60A;
+    --warn:#FF375F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  /* ⚠ 한글은 기본이 글자 단위 줄바꿈이라 「2/명」, 「19,900/원」처럼 갈라진다.
+       keep-all 로 **띄어쓰기에서만** 넘긴다. 아주 긴 낱말만 예외로 쪼갠다.
+       (2026-08-28 요청 — 예약마다 줄이 달리 접혀 들쭉날쭉해 보이던 것) */
+  html{-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',Pretendard,system-ui,sans-serif;
+    font-size:15px; line-height:1.5; padding:calc(22px + env(safe-area-inset-top)) 16px calc(82px + env(safe-area-inset-bottom));
+    font-variant-numeric:tabular-nums;
+  }
+  .wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+  .hd .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  h1{font-size:24px;letter-spacing:-.03em;font-weight:800}
+  .date{color:var(--dim);font-size:13px}
+  .lede{color:var(--sub);font-size:13px;margin-top:5px}
+  .lede a{color:inherit}
+
+  /* ── 달력 ───────────────────────────────────────────── */
+  .cal{background:var(--card);border-radius:16px;padding:14px 12px 12px;position:relative}
+  /* 달을 넘길 때 — 격자를 흐리게 하고 가운데 고리를 돌린다 */
+  .cal.loading #grid{opacity:.3;filter:saturate(.6);transition:opacity .2s}
+  .cal.loading::after{content:'';position:absolute;left:50%;top:46%;width:26px;height:26px;
+    margin:-13px 0 0 -13px;border-radius:50%;border:3px solid rgba(255,255,255,.15);
+    border-top-color:#E4574A;animation:calspin .7s linear infinite;z-index:5}
+  @keyframes calspin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){ .cal.loading::after{animation-duration:1.6s} }
+  .calhd{display:flex;align-items:center;gap:10px;padding:0 4px 12px}
+  .calhd b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .calhd .nav{margin-left:auto;display:flex;gap:6px}
+  .calhd button{background:var(--card2);color:var(--ink);border:0;border-radius:9px;
+                width:32px;height:30px;font-size:15px;cursor:pointer;font-family:inherit}
+  .calhd button:active{opacity:.6}
+  .calhd .today{width:auto;padding:0 11px;font-size:12.5px;font-weight:700}
+
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .dow{text-align:center;font-size:11px;font-weight:700;color:var(--dim);padding:2px 0 5px}
+  .dow.s{color:#FF6B7E} .dow.t{color:#6BA8FF}
+  .go a::before{content:'🔗 ';opacity:.75;font-size:.92em}
+  .cell{background:var(--card3);border-radius:9px;min-height:92px;padding:4px 3px 4px;
+        display:flex;flex-direction:column;gap:2px;cursor:pointer;border:1.5px solid transparent;
+        overflow:hidden}
+  .cell.off{background:transparent;cursor:default}
+  /* ⚠ 오늘과 「고른 날」이 둘 다 흰 테두리였다. 구분이 안 갔다.
+     오늘 = 날짜 숫자에 동그란 표시, 고른 날 = 테두리. 서로 다른 자리에 표시한다. */
+  .cell.now .d{background:var(--ink);color:#000;border-radius:99px;
+               width:19px;height:19px;line-height:19px;margin:0 auto;font-weight:800}
+  .cell.now.sun .d,.cell.now.sat .d{color:#000}
+  /* 오늘은 칸 전체도 한눈에 — 호박색 테두리 + 살짝 밝은 바탕 (고른 날의 흰 테두리와 구분) */
+  .cell.now{border-color:#B82C21;background:#221214;position:relative;
+            box-shadow:0 0 0 1px rgba(184,44,33,.3) inset}
+  .cell.now::after{content:'TODAY';position:absolute;top:5px;right:6px;
+            font-size:8px;font-weight:800;color:#E4574A;letter-spacing:0;pointer-events:none}
+  /* ⚠ 폰에서는 칸이 좁아 모서리 라벨이 날짜 동그라미와 겹친다 — 숫자 아래로 내린다 */
+  @media (max-width:560px){
+    .hd .row{flex-direction:column;align-items:center;gap:2px}
+    .hd .date{position:static;margin-top:2px}
+    .brandlogo{height:34px} .brand .fvalogo{height:15px} h1.brand{gap:14px}
+    .cell.now::after{position:static;display:block;text-align:center;margin-top:2px;line-height:1} }
+  .cell.sel{border-color:#fff;background:#2E2E33}
+  .cell .d{font-size:11.5px;font-weight:700;color:var(--sub);text-align:center;line-height:1.25}
+  .cell.sun .d,.cell.hol .d{color:#FF6B7E} .cell.sat .d{color:#6BA8FF}
+  .cell.hol.sat .d{color:#FF6B7E}
+  .hname{font-size:8.5px;font-weight:700;color:#FF6B7E;text-align:center;line-height:1.1;margin-top:1px}
+
+  /* ⚠ 칸 안에 글자를 직접 넣는다. 색 막대만으로는 「누가 몇 시에」가 안 보여서
+     결국 하나하나 눌러봐야 했다. 스페이스클라우드 캘린더가 이렇게 보여준다. */
+  /* ⚠ 한 줄로 자르면 정작 보고 싶은 이름이 잘려 나간다(「13~15, 정…」).
+     두 줄까지 흐르게 두고, 이름을 앞에 세운다. */
+  /* 예약번호를 뺀 만큼 글자를 키운다 — 이름·시간이 읽히는 게 목적이다. */
+  .ev{font-size:10.5px;line-height:1.3;color:var(--ink)}
+  /* ⚠ 시간은 줄 끝에서 「13~1 / 5」로 쪼개지면 안 읽힌다. 제 줄에 통째로 둔다. */
+  .ev .tm{display:block;white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums;
+          font-size:9.5px}
+  /* ⚠ 예약번호는 칸에서 뺐다(2026-08-28). 한 줄을 통째로 먹어 이름·시간이 밀렸다.
+       번호가 필요하면 「예약」 탭 목록에 크게 나온다. */
+  /* 색 네모+한 글자 대신 조각 전체를 옅게 물들인다 — 좁은 칸에서 이름 자리가 그만큼 넓어진다(12/20) */
+  .ev{--c:var(--done);display:block;border-radius:5px;padding:2px 4px 3px;
+      background:var(--card2);background:color-mix(in srgb,var(--c) 17%,transparent)}
+  .ev .nm{display:block;font-weight:700;color:var(--c);color:color-mix(in srgb,var(--c) 72%,#fff);
+          overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ev.rsv{--c:var(--rsv)} .ev.hold{--c:var(--hold)} .ev.paywt{--c:var(--paywt)} .ev.add{--c:var(--add)}
+  .ev.clean{--c:var(--clean)} .ev.fva{--c:var(--fva)} .ev.due{--c:var(--due)} .ev.evt{--c:var(--evt)}
+  .ev.done .nm{color:var(--sub)}
+  .ev.evt .nm{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}   /* 직접 적은 이름은 길다 */
+  .ev.void{background:none;padding-top:0;padding-bottom:0}
+  .ev.void .nm,.ev.void .tm{color:#6A6A70;text-decoration:line-through;font-weight:500}
+  .ev.bad{box-shadow:0 0 0 1px var(--warn) inset}
+  .more{font-size:9px;color:var(--dim);text-align:center}
+
+  .legend{display:flex;flex-wrap:wrap;gap:5px 12px;padding:11px 5px 2px;font-size:11.5px;color:var(--sub)}
+  .legend b{color:var(--ink);font-weight:800;min-width:26px}
+  .legend+.legend{padding-top:3px}
+  /* 전체 / 501 / 피바 고르기 */
+  .seg{display:flex;gap:3px;background:var(--card3);border-radius:11px;padding:3px;margin:0 2px 10px}
+  @media (min-width:561px){.seg{width:300px}}
+  .seg button{flex:1;min-height:34px;border:0;border-radius:8px;background:none;color:var(--sub);
+              font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .seg button.on{background:#3A3A3E;color:#fff}
+  .seg button:focus-visible,.day button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  /* 확인할 것 — 겹침·안 막힌 수업 시간 */
+  .chk{margin:0 2px 10px;padding:10px 12px;border-radius:11px;background:#2A2210;font-size:12.5px;line-height:1.5;color:#F3E3B0}
+  .chk:empty{display:none}
+  .chk b{display:block;color:var(--wait);font-size:12.5px}
+  .chk p+p{margin-top:3px} .chk .its{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .chk .its span{background:rgba(255,214,10,.13);border-radius:6px;padding:2px 7px;font-size:11.5px;letter-spacing:-.02em;white-space:nowrap} .chk .red{color:#FF8DA0;font-weight:700}
+  .day .act{background:rgba(255,255,255,.09);color:var(--ink);border:0;border-radius:8px;padding:6px 10px;
+            font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
+  .day .addf{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:6px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
+  .day .addf input{background:var(--card3);color:var(--ink);border:1px solid var(--line);border-radius:8px;
+            padding:7px 9px;font:inherit;font-size:16px;min-height:38px;min-width:0}
+  /* 아이폰은 빈 시각 칸을 아무 글자 없는 상자로 그린다 — 그 위에 「시각」을 얹고, 고르면 치운다 */
+  .day .addf label{position:relative;display:block;min-width:0} .day .addf input{width:100%;-webkit-appearance:none;appearance:none}
+  .day .addf input[name=time]{color-scheme:dark;text-align:center;height:100%;padding:7px 4px} .day .addf input[name=time]::-webkit-calendar-picker-indicator{display:none}
+  .day .addf label.empty input{color:transparent} .day .addf label.empty input::-webkit-datetime-edit{color:transparent}
+  .day .addf label span{display:none;position:absolute;inset:0;place-items:center;color:#757575;font-size:15px;pointer-events:none} .day .addf label.empty span{display:grid}
+  .day .addf .msg{grid-column:1/-1;font-size:12px;color:#FF8DA0} .day .addf .msg:empty{display:none}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2.5px;margin-right:5px;vertical-align:-1px}
+
+  /* ── 날짜를 누르면 아래로 펼쳐지는 상세 ────────────────
+     ⚠ display:none ↔ block 은 애니메이션이 안 붙는다. 높이를 모르기 때문이다.
+       grid-template-rows 를 0fr → 1fr 로 굴리면 **내용 높이를 몰라도** 부드럽게 열린다.
+       그래서 안쪽에 .daybox 한 겹이 꼭 필요하다(overflow:hidden 이 걸릴 자리). */
+  .day{display:grid;grid-template-rows:0fr;margin-top:0;opacity:0;
+       transition:grid-template-rows .3s cubic-bezier(.22,.61,.36,1),
+                  margin-top .3s cubic-bezier(.22,.61,.36,1), opacity .22s ease}
+  .day.on{grid-template-rows:1fr;margin-top:10px;opacity:1}
+  .daybox{overflow:hidden;min-height:0;background:var(--card2);border-radius:12px;padding:11px 12px}
+  @media (prefers-reduced-motion: reduce){ .day{transition:none} }
+
+  .day h4{font-size:13.5px;font-weight:800;margin-bottom:8px}
+  .day ol{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .day li{display:flex;gap:9px;align-items:flex-start}
+  /* 시간은 늘 같은 폭을 차지해야 이름이 세로로 가지런히 선다. */
+  .day .dt{flex:none;width:78px;color:var(--sub);font-size:12px;line-height:1.45;
+           white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:1px}
+  .day .dmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .day .dhd{display:flex;align-items:center;gap:2px 6px;flex-wrap:wrap;min-width:0}
+  .day .dhd b{font-size:13.5px;font-weight:700}
+  /* ⚠ 조각마다 nowrap — 「2」와 「명」, 「19,900」과 「원」이 갈라지면 안 된다.
+       구분점은 조각 앞에 붙여 두어, 줄이 넘어가도 점이 홀로 남지 않는다. */
+  .day .dmeta{display:flex;flex-wrap:wrap;gap:0 5px;font-size:12px;color:var(--sub);line-height:1.5}
+  .day .dmeta>*:not(:last-child)::after{content:' ·';color:var(--dim)}   /* 점은 앞 조각 끝에 — 줄이 바뀌어도 점이 줄 머리로 안 간다 */
+  .day .none{color:var(--dim);font-size:13px}
+  .day a.tel{padding-left:0;background:none}
+
+  /* ── 타일·목록 ───────────────────────────────────────── */
+  .stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .stat{background:var(--card);border-radius:16px;padding:14px 16px 15px}
+  .stat .lb{font-size:12px;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:5px}
+  .stat .lb i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+  .stat .vl{font-size:29px;font-weight:800;letter-spacing:-.045em;line-height:1.05}
+  .stat .vl span{font-size:14px;font-weight:600;color:var(--sub);margin-left:3px}
+
+  .card{background:var(--card);border-radius:16px;overflow:hidden}
+  .card>h3{font-size:14px;font-weight:700;padding:15px 16px 11px;display:flex;align-items:center;gap:8px}
+  .card>h3 .r{margin-left:auto;font-weight:600;color:var(--dim);font-size:12px}
+  ul{list-style:none}
+  li.row{display:flex;align-items:center;gap:12px;padding:11px 16px}
+  li.row+li.row{box-shadow:inset 0 .5px 0 rgba(255,255,255,.07)}
+  .nm{flex:1;min-width:0}
+  .nm b{font-size:15px;font-weight:700}
+  .nm small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+  /* 예약번호는 손님이 불러주는 값이라 눈에 걸려야 한다. 이름·전화와 같은 무게로. */
+  b.rno{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:0}
+  /* 전화번호는 누르는 것이다. 누를 수 있게 보여야 하고, 손가락이 닿을 만해야 한다. */
+  .telrow{display:block;margin-top:4px}   /* ⚠ inline 이면 앞 글자에 붙어 「30,000원번호 없음」이 된다 */
+  a.tel{display:inline-block;color:var(--ink);font-size:13.5px;font-weight:700;
+        text-decoration:none;background:var(--card2);border-radius:8px;
+        padding:5px 10px;font-variant-numeric:tabular-nums;letter-spacing:0}
+  a.tel::before{content:'📞 ';font-size:11px}
+  a.tel:active{opacity:.6}
+  .notel{color:var(--dim);font-size:12px}
+  .vn{text-align:right;white-space:nowrap;font-size:14px;font-weight:700}
+  .vn em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--sub);margin-top:2px}
+
+  .pill{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
+  .dday{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;
+        background:#2B2B30;color:var(--sub);border:1px solid #3A3A40}
+  .dday.hot{background:#B82C21;color:#fff;border-color:#B82C21}
+  .whenrow{display:block;margin-top:2px}
+  /* ⚠ 「8. 29 (토)」·「17시 ~ 21시」는 통째로 한 덩이다. 가운데서 접히면 못 읽는다. */
+  .whenrow .wdate{color:#fff;font-size:14.5px;font-weight:800;letter-spacing:0;white-space:nowrap}
+  .whenrow .wtime{color:var(--sub);font-size:13px;white-space:nowrap}
+  .whenrow .rn{white-space:nowrap}
+  .pill.ok{background:#0C3B1E;color:var(--rsv)}
+  .pill.wait{background:#3A3210;color:var(--wait)}
+  .pill.done{background:var(--card2);color:var(--done)}
+
+  .hd{text-align:center}
+  .hd .row{justify-content:center;position:relative;flex-direction:column;align-items:center;gap:3px}
+  .hd .date{position:static}
+  /* 넓은 화면에서만 날짜를 오른쪽 구석으로 — 폰에서는 제목 아래 제 줄 */
+  @media (min-width:561px){
+    .hd .row{flex-direction:row;align-items:flex-end}
+    .hd .date{position:absolute;right:0;bottom:2px} }
+  h1.brand{display:flex;align-items:center;justify-content:center;gap:16px}
+  .brandlogo{height:40px;width:auto;display:block}
+  .brand .fvalogo{height:17px;width:auto;display:block}
+  .brand .x{width:1px;height:26px;background:#3A3A3E}
+  .mkbtn{display:inline-block;margin:7px 0 5px;padding:9px 16px;border-radius:10px;
+         background:#B82C21;color:#fff;font-weight:800;font-size:13.5px;text-decoration:none}
+  .mkbtn:hover{filter:brightness(1.06)}
+  .master .mk{display:block;margin-top:1px}
+  /* ⚠ 두 줄짜리 표였으나 관리 탭이 한 화면에 안 들어가서 **한 줄**로 눕혔다(2026-08-28).
+       좁은 기기에서는 알아서 접힌다(flex-wrap). */
+  .master .mk2{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;margin:1px 0 2px}
+  .master .mk2 em{font-style:normal;color:var(--dim);font-size:12px}
+  .master .mk2 em+b{margin-right:5px}
+  .master .mk2 b{color:#E4574A;font-size:15.5px;letter-spacing:0;font-variant-numeric:tabular-nums}
+  .master .warn2{display:block;margin-top:3px}
+  .master{margin:0 16px 10px;padding:13px;border-radius:12px;
+          background:#221214;border:1.5px solid #B82C21;
+          font-size:12.5px;color:var(--sub);line-height:1.6}
+  .master>b:first-child{display:block;font-size:14px;color:#E4574A;margin-bottom:1px}
+  .master>b{color:var(--ink);font-size:13.5px}
+  /* ⚠ 자간을 양수로 벌리지 않는다 — 벌어진 자간은 만든 티가 난다. */
+  .master .mk{display:block;margin-top:3px;font-size:13.5px;color:var(--ink);
+              font-variant-numeric:tabular-nums;letter-spacing:0}
+  .master .mk b{font-weight:800}
+  .master .warn2{display:block;margin-top:2px;font-size:11.5px;color:var(--warn)}
+
+  /* ⚠ 관리 탭만 촘촘하게 — 다른 탭은 지금 여백이 맞다(2026-08-28 요청). */
+  #pane-set{gap:10px}   /* 바가 62px 로 두꺼워진 만큼 카드 사이를 줄여 한 화면에 유지 */
+  #pane-set .card>h3{padding:11px 16px 7px}
+  #pane-set summary{padding:9px 16px}
+  #pane-set footer{padding-top:2px;font-size:11.5px;line-height:1.55}
+  #pane-set .tok{padding:9px 13px;font-size:12.5px;line-height:1.45}
+  #pane-set .warnbox{padding:10px 14px;font-size:12.5px;line-height:1.45}
+  /* 바로가기 — 한 화면에 넣으려고 더 낮춘다 */
+  #pane-set .gocard{padding:4px 0}
+  #pane-set .go{padding:7px 16px;gap:6px}
+  #pane-set .go a{padding:8px;font-size:12.5px;min-width:126px}
+  #pane-set .master{padding:11px}
+  #pane-set .mkbtn{margin:5px 0 3px;padding:7px 14px;font-size:12.5px}
+  #pane-set .master .mk{margin-top:2px;font-size:12.5px}
+  #pane-set .master .warn2{margin-top:1px}
+  #pane-set .master>b:first-child{font-size:13.5px}
+  #pane-set details pre{font-size:12px;line-height:1.6}
+  /* ⚠ 좁은 기기(13 mini 375px)는 글이 더 접혀서 22px 넘쳤다. 거기만 한 단 더 줄인다. */
+  @media (max-width:392px){
+    #pane-set .tok,#pane-set .warnbox{font-size:12px;padding:8px 12px}
+    #pane-set .go a{min-width:118px;padding:7px;font-size:12px}
+    #pane-set .master{padding:10px}
+    #pane-set footer{font-size:11px}
+  }
+
+  /* ⚠ 상품 종류 — 스페이스클라우드 PRD_TP_CD (PKG=패키지 / TIME=시간제).
+       패키지는 시간을 늘려도 값이 그대로일 수 있어 응대가 달라진다. 그래서 눈에 띄게 둔다. */
+  .tag{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:700;
+       letter-spacing:-.02em;vertical-align:1px;white-space:nowrap}
+  .tag.pkg{background:rgba(251,191,36,.17);color:var(--clean)}
+  .tag.hr{background:rgba(255,255,255,.09);color:var(--sub)}
+
+  .calnote{font-size:11.5px;color:var(--dim);padding:8px 5px 4px;line-height:1.55}
+
+  .memo{font-size:12px;color:var(--dim);padding:0 16px 14px;line-height:1.5}
+  .memo b{color:var(--sub)}
+  .none{color:var(--dim);font-size:13.5px;padding:16px}
+
+  /* 손님 화면 관리 */
+  .kv{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+  .kv+.kv{box-shadow:inset 0 .5px 0 rgba(255,255,255,.07)}
+  .kv label{font-size:13px;color:var(--sub);font-weight:700;min-width:104px}
+  .kv input,.kv textarea{flex:1;min-width:150px;background:#0F0F11;color:var(--ink);
+            border:1px solid var(--line);border-radius:9px;padding:9px 11px;
+            font:inherit;font-size:14px;line-height:1.55}
+  .kv textarea{resize:vertical;min-height:66px}
+  /* 여러 줄 칸은 이름을 위로 올린다. 옆에 두면 칸이 좁아진다. */
+  .kv.tall{align-items:flex-start}
+  .kv.tall label{min-width:100%;margin-bottom:-4px}
+  .kv.tall button{align-self:flex-start;margin-top:2px}
+  .kv button{background:var(--card2);color:var(--ink);border:0;border-radius:9px;
+             padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .kv button:active{opacity:.6}
+  .kv .said{font-size:12px;color:var(--rsv)}
+  .go{display:flex;gap:7px;padding:9px 16px 3px;flex-wrap:wrap}
+  .go a{flex:1;min-width:132px;text-align:center;text-decoration:none;
+        background:var(--card2);color:var(--ink);border-radius:11px;padding:10px;
+        font-size:13px;font-weight:700}
+  .go a.hi{background:#fff;color:#000}
+  details{padding:0}
+  summary{font-size:13px;color:var(--sub);cursor:pointer;padding:12px 16px;list-style:none;
+          display:flex;align-items:center;gap:8px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'＋';margin-left:auto;color:var(--dim)}
+  details[open] summary::after{content:'－'}
+  summary.sum{font-size:14px;font-weight:700;color:var(--ink);padding:15px 16px 11px}
+  details>.kv:first-of-type{padding-top:2px}
+  details pre{white-space:pre-wrap;word-break:keep-all;font:inherit;font-size:12.5px;
+              line-height:1.7;color:var(--sub);background:#141416;border-radius:11px;
+              padding:13px;margin-top:10px}
+
+  /* ⚠ 토큰이 죽으면 자동 안내가 통째로 멈춘다. 그래서 남은 날을 늘 맨 위에 띄운다.
+     예전엔 7일 전에야 알려줬는데, 그러면 「그날이 언제였지」를 기억해야 한다. */
+  .tok{display:flex;align-items:center;gap:9px;background:var(--card);border-radius:14px;
+       padding:11px 15px;font-size:13px;color:var(--sub);line-height:1.5}
+  .tok i{font-style:normal;font-size:15px;flex:none}
+  .tok b{color:var(--ink)}
+  .tok.warn{border-left:3px solid var(--warn)}
+  .tok.warn b{color:var(--warn)}
+
+  .warnbox{background:var(--card);border-radius:14px;border-left:3px solid var(--warn);
+           padding:13px 16px;font-size:13px;color:var(--sub);line-height:1.55}
+  .warnbox b{color:var(--ink)}
+  footer{color:var(--dim);font-size:12px;padding-top:6px;line-height:1.7}
+
+  /* ── 하단 바 ─────────────────────────────────────
+     ⚠ body 아래 여백(padding-bottom)을 바 높이만큼 줘야 마지막 줄이 가려지지 않는다. */
+  /* ⚠ 브라우저 아래쪽 UI(주소창·뒤로가기)가 이 바를 덮는다. iOS 는 주소창이 아래에
+     있을 때 「문서가 깔리는 높이」가 「실제로 보이는 높이」보다 커서 bottom:0 이
+     화면 밖으로 내려간다. 그 차이를 맨 아래 스크립트가 재서 --lift 로 넣어준다.
+     ⚠ CSS 로는 알 수 없는 값이다. env(safe-area-inset-bottom) 은 이 경우 0 이다. */
+  /* ⚠ 예전에는 브라우저 UI 높이를 재서 바를 들어올렸다(--lift). 그게 바를 떠 보이게 한
+       장본인이다. 검증된 다른 앱들처럼 그냥 화면 바닥에 붙박는다. */
+  /* ⚠ 바 색이 배경(#0B0B0C)과 거의 같으면 **바가 안 보이고 아이콘만 검은 허공에 떠 보인다.**
+       진단으로 재 보니 위치는 정확한데(아래틈 0) 그렇게 읽히고 있었다.
+       배경보다 한 단 밝게 하고 윗선을 또렷이 그어 「바」로 보이게 한다. */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;
+       background:#17171A;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+       border-top:1px solid rgba(255,255,255,.13);
+       /* ⚠ 안전영역(홈 인디케이터 34px)을 그대로 다 주면 글자가 너무 떠 보인다.
+            아이폰 기본 탭바도 그 자리를 다 비우지는 않는다. 절반쯤만 남긴다. */
+       /* ⚠ 안전영역(홈 인디케이터 자리)을 **남기지 않는다.** 사용자 지시다.
+            env(safe-area-inset-bottom) 을 쓰면 기종마다 34px 씩 떠서 「밑에 많이 남는다」가 된다.
+            바닥까지 내리고, 글자 숨통만 버튼 여백으로 준다. */
+       padding-bottom:0}
+  /* 키보드가 올라오면 감춘다. 안 그러면 입력칸 위에 올라타 앉는다. */
+  body.kb .bar{display:none}
+  /* ⚠ 키보드가 화면 절반을 먹는다. 머리글(로고·날짜·설명)을 접어 그만큼을 대화에 준다 —
+       무엇을 치고 있는지 보이지 않으면 대화가 아니다. */
+  body.appmode.kb .hd{display:none}
+  body.appmode.kb .wrap{gap:0}
+  .bar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;
+         /* ⚠ 아래 여백이 글자를 화면 바닥에서 띄우는 값이다. 6 → 11 → 15px 로 올렸다(2026-08-28).
+              위도 7 → 10px 로 올려 바가 조금 더 두툼해진다(55 → 62px). */
+         padding:10px 3px 15px;border:0;border-bottom:2px solid transparent;background:none;
+         cursor:pointer;color:var(--dim);
+         font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.02em}
+  .bar button.on{color:var(--ink);border-bottom-color:transparent}
+  .bar,.seg,.calhd{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .bar button:focus{outline:none}
+  .bar button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:8px}
+  .bar button.on i{filter:none}
+  .bar i{font-style:normal;font-size:18px;line-height:1;filter:grayscale(1) opacity(.55)}
+  .bar button:active{background:rgba(255,255,255,.06)}
+
+  /* ── 예약 비서(채팅) ──────────────────────────────
+     ⚠ 폰에서 쓰는 화면이다. 입력칸은 아래 바에 가리지 않게 여백을 둔다.
+     ⚠ iOS 는 글꼴이 16px 보다 작으면 입력할 때 화면을 확대한다. 16px 아래로 내리지 말 것. */
+  .chatcard{display:flex;flex-direction:column;padding:0;flex:1;min-height:0}
+  /* 머리 — 늘 같은 자리에 붙어 있다 */
+  .chatcard .chathd{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+    padding:13px 16px 11px;border-bottom:1px solid rgba(255,255,255,.09)}
+  .chatcard .chathd b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .chatcard .chathd .tip{font-size:12.5px;color:#8A8A8A;letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+  .chatcard .chathd .r{font-size:12px;color:#6E6E6E;margin-left:auto}
+  .chatlog{display:flex;flex-direction:column;gap:9px;padding:14px 14px 12px;
+    flex:1;min-height:120px;max-height:none;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .chatlog .cme,.chatlog .cbot{max-width:86%;padding:10px 13px;border-radius:14px;
+    font-size:15px;line-height:1.62;white-space:pre-wrap;word-break:break-word}
+  .chatlog .cme{align-self:flex-end;background:var(--brand,#E7352B);color:#fff;border-bottom-right-radius:5px}
+  .chatlog .cbot{align-self:flex-start;background:rgba(255,255,255,.07);color:var(--tx,#EDEDED);border-bottom-left-radius:5px}
+  .chatlog .cerr{align-self:flex-start;background:rgba(224,27,0,.16);color:#FFC9C2;
+    padding:10px 13px;border-radius:14px;font-size:14px}
+  .chatlog img.cshot{max-width:190px;border-radius:11px;display:block}
+  /* 확인 카드 — 여기서 손이 한 번 멈춘다. 그래서 무슨 일이 일어나는지 다 적는다. */
+  .cask{align-self:stretch;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+    border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:10px}
+  .cask b{font-size:14.5px;line-height:1.55;font-weight:700;color:#fff}
+  .cask .btns{display:flex;gap:8px}
+  .cask button{flex:1;min-height:42px;border:0;border-radius:11px;font-size:15px;font-weight:700;
+    font-family:inherit;cursor:pointer}
+  .cask .yes{background:#2CFF05;color:#06150A}
+  .cask .no{background:rgba(255,255,255,.10);color:var(--tx,#EDEDED)}
+  .cask.done .btns{display:none}
+  /* 날짜 구분선 — 카톡처럼 하루가 바뀌는 자리에만 */
+  .chatlog .cday{align-self:center;font-size:12px;color:#7A7A7A;background:rgba(255,255,255,.06);
+    padding:3px 11px;border-radius:999px;margin:4px 0}
+  /* ⚠ 이름표는 「보낸 쪽」에 붙어야 한다. 내 말풍선은 오른쪽이니 이름표도 오른쪽이다.
+       왼쪽에 두면 비서가 한 말처럼 읽힌다. */
+  .chatlog .cwho{align-self:flex-end;font-size:11.5px;color:#7EB6FF;
+    margin:3px 3px -5px 0;font-weight:700}
+  .chatpics{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}
+  .chatpics span{position:relative}
+  .chatpics img{height:56px;border-radius:9px;display:block}
+  .chatpics b{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;
+    background:#000;color:#fff;font-size:13px;line-height:20px;text-align:center;cursor:pointer}
+  .chatbar{display:flex;gap:8px;align-items:flex-end;padding:11px 12px;
+    border-top:1px solid rgba(255,255,255,.09)}
+  .chatbar textarea{flex:1;min-height:44px;max-height:132px;resize:none;padding:11px 13px;
+    border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+    color:var(--tx,#EDEDED);font-family:inherit;font-size:16px;line-height:1.5}
+  .chatbar textarea:focus{outline:none;border-color:rgba(255,255,255,.32)}
+  .chatbar button{min-height:44px;padding:0 15px;border:0;border-radius:12px;font-family:inherit;
+    font-size:15px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.10);color:var(--tx,#EDEDED)}
+  .chatbar #chatsend{background:#2CFF05;color:#06150A}
+  .chatbar button:disabled{opacity:.45}
+
+  /* ⚠ [hidden] 은 display 를 주는 규칙에 진다. 이 집에서 두 번 당했다. 못 이기게 못 박는다. */
+  /* ⚠ 탭마다 내용 길이가 달라서 바닥 여백이 96~788px 까지 벌어졌다.
+       그러면 폰에서는 어떤 탭은 스크롤이 생기고 어떤 탭은 안 생겨,
+       사파리 하단 UI 가 접혔다 펴졌다 하면서 **하단 바가 탭마다 다른 자리에 앉는다.**
+       모든 탭이 같은 높이를 차지하게 못 박아 그 차이를 없앤다. */
+  .tabpane{display:flex;flex-direction:column;gap:20px}
+  .tabpane[hidden]{display:none !important}
+  /* 앰버서더·유입은 제 화면을 그대로 끼워 쓴다(2026-12-22). 화면 파일은 하나라 고칠 곳도 하나다.
+     두 화면은 틀 안에서 열린 것을 알면(html.in) 머리말을 접고 이 앱 색으로 바뀐다. */
+  body.appmode .tabpane > iframe{flex:1;width:100%;min-height:0;border:0;background:var(--bg);color-scheme:normal}
+  /* 앰버서더는 밝은 화면이다. 흰 판만 뜨면 어색해서 머리말·바탕·메뉴까지 앱 전체가 같이 밝아진다(정환님 2026-12-22) */
+  body,.bar{transition:background-color .3s ease,border-color .3s ease}
+  .fvalogo{transition:background-color .3s ease,box-shadow .3s ease}
+  body.light{--bg:#F5F5F7;--ink:#1D1D1F;--dim:#6E6E73}
+  body.light .bar{background:#fff;border-color:rgba(0,0,0,.09)}
+  body.light .bar button:active{background:rgba(0,0,0,.05)}
+  body.light .brand .x{background:#D2D2D7}
+  body.light .brand .fvalogo{background:#000;box-shadow:0 0 0 8px #000;border-radius:1px}   /* 형광 초록은 밝은 바탕에서 안 읽힌다 — 앱 아이콘처럼 검은 판 위에 */
+  body.appmode .tabpane:not([hidden]){animation:스르륵 .3s ease}
+  @keyframes 스르륵{from{opacity:0}}
+  @media (prefers-reduced-motion:reduce){body,.bar,.fvalogo{transition:none} body.appmode .tabpane:not([hidden]){animation:none}}
+
+  /* ── 화면 하나로 고정한다(모든 탭) ─────────────────────
+     ⚠ 페이지가 통째로 스크롤되면 두 가지가 나빠진다.
+       ① 채팅은 글을 쓰려고 매번 맨 아래까지 내려가야 한다.
+       ② 폰에서는 탭마다 스크롤 여부가 달라 사파리 하단 UI 가 접혔다 펴지고,
+          그때마다 **하단 바가 다른 자리에 앉는다.**
+     그래서 문서는 아예 안 움직이게 잠그고, 가운데 내용만 안에서 움직인다. */
+  /* ⚠ 높이는 100dvh 가 아니라 **실제로 보이는 높이**를 쓴다.
+       100dvh 는 키보드가 올라와도 줄지 않아서, 문서를 잠근 상태에서는
+       입력칸이 키보드 뒤에 깔려 글을 못 쓴다. 맨 아래 스크립트가 재서 --appvh 로 넣는다. */
+  /* ⚠ 아이폰 홈화면 앱은 입력칸에 손을 대면 **웹뷰를 통째로 위로 밀어 올린다.**
+       그리고 키보드를 닫아도 제자리로 안 돌아온다(머리가 잘리고 아래가 빈다).
+       문서 스크롤을 막는 것만으로는 안 되고, 몸을 화면에 **못 박아야(position:fixed)** 밀리지 않는다. */
+  html.appmode{height:100%;overflow:hidden}
+  /* ⚠ 높이를 「재서」 쓰면 앱을 들락날락할 때마다 값이 달라져 바가 떴다 안 떴다 한다.
+       그래서 재지 않는다. 몸을 화면 네 귀에 붙박고, 바도 바닥에 직접 붙박는다.
+       기기가 무슨 높이를 알려주든 상관없어진다. */
+  body.appmode{position:fixed;top:0;left:0;right:0;bottom:0;height:auto;
+    overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;
+    padding-left:0;padding-right:0;padding-bottom:0}
+  /* ⚠ 키보드가 올라올 때만 화면에 못 박는다.
+       아이폰 홈화면 앱이 웹뷰를 통째로 밀어 올리는 것을 이때만 막으면 된다.
+       바닥을 놓고 「보이는 높이」만큼만 차지해 입력칸이 키보드 위에 남는다. */
+  body.appmode.kb{position:fixed;top:0;left:0;right:0;bottom:auto;height:var(--appvh,100dvh)}
+  body.appmode .wrap{flex:1;min-height:0;padding-left:16px;padding-right:16px}
+  /* ⚠ 바를 띄워 두지(fixed) 않는다. 문서가 안 움직이니 그냥 마지막 칸으로 두면
+       **언제나 화면 맨 아래**에 정확히 붙는다. 브라우저 UI 높이를 재서 들어올리던
+       --lift 도 더는 필요 없다(그게 바를 애매하게 띄우던 원인이다). */
+  body.appmode .bar{position:fixed;left:0;right:0;bottom:0;transform:none;flex:none}
+  /* ⚠ 바 높이만큼만 비키면 내용이 바에 딱 붙어 답답하다(채팅 입력칸이 특히).
+       10px 을 더 띄운다. --barh 는 아래 스크립트가 실제로 재서 넣는다. */
+  body.appmode .wrap{padding-bottom:calc(var(--barh, 64px) + 10px)}
+  /* ⚠ 비서 탭에서만 머리말(로고·제목·시간·설명)이 오른쪽으로 3px 밀렸다(2026-08-28 녹화로 실측).
+       원인은 탭 안의 무언가가 상자를 넓히고, 넓어진 만큼 가운데정렬이 오른쪽으로 밀린 것이다.
+       ⚠ 헤드리스 크롬으로는 재현되지 않았다 — iOS 사파리에만 있는 현상이라 눈으로 못 찾았다.
+       그래서 **원인을 몰라도 막히는 방식**으로 잠근다:
+       ① 상자 폭을 100% 로 못 박아 내용이 넓혀도 안 늘어나게
+       ② 흐름이 끊기지 않게 min-width:0 (플렉스 자식은 기본이 min-width:auto 라 안 줄어든다)
+       ③ 탭 안에서 가로로 삐져나오는 것은 잘라낸다 — 세로 스크롤은 그대로 둔다 */
+  body.appmode .wrap{width:100%;max-width:100%;min-width:0}
+  body.appmode .tabpane{min-width:0;overflow-x:hidden}
+  .chatcard,.chatbar,.chatbar textarea{min-width:0}
+  body.appmode .hd{flex:none}
+  body.appmode .tabpane{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding-bottom:0;overscroll-behavior:contain}
+  /* ⚠ 탭은 세로 flex 다. 그대로 두면 자식 카드들이 **눌려서 잘린다** —
+       내용이 넘치는데도 스크롤이 안 생겨 아랫부분이 통째로 사라진다(관리 탭 사고).
+       각 카드는 제 높이를 지키게 못 박고, 넘치는 만큼 탭이 스크롤하게 둔다. */
+  body.appmode .tabpane > *{flex:none}
+  body.appmode .tabpane{min-height:0}
+  /* 채팅만은 안쪽 대화창이 스크롤한다(입력칸은 늘 바닥에 붙어 있어야 한다) */
+  body.appmode #pane-chat{overflow:hidden}
+  body.appmode .chatcard{flex:1;min-height:0}
+
+  /* ── 위·아래에 더 있다는 신호 ────────────────────────
+     ⚠ 색을 덧대면 카드 위에서는 색이 안 맞아 「띠」로 보인다(실제로 그랬다).
+       그래서 덧대지 않고 **내용 자체를 투명하게 흐린다(mask).**
+       배경이 무엇이든 자연스럽고, 그라데이션이 스크롤 칸 안에서만 일어난다. */
+  .scr-t{-webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 44px);
+         mask-image:linear-gradient(to bottom, transparent 0, #000 44px)}
+  .scr-b{-webkit-mask-image:linear-gradient(to top, transparent 0, #000 44px);
+         mask-image:linear-gradient(to top, transparent 0, #000 44px)}
+  .scr-tb{-webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 44px,
+            #000 calc(100% - 44px), transparent 100%);
+          mask-image:linear-gradient(to bottom, transparent 0, #000 44px,
+            #000 calc(100% - 44px), transparent 100%)}
+
+  @media (max-width:560px){
+    body{padding:calc(18px + env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom))}
+    body.appmode .wrap{padding-left:12px;padding-right:12px}
+    h1{font-size:20px}
+    .stat .vl{font-size:25px}
+    .stats{grid-template-columns:1fr 1fr;gap:8px}
+    .cal{padding:11px 7px 9px}
+    .grid{gap:3px}
+    .cell{min-height:70px;border-radius:8px;padding:3px 2px}
+    .ev{font-size:9.5px;line-height:1.25;padding:2px 3px} .ev .nm{letter-spacing:-.03em}
+    .ev.evt .nm{-webkit-line-clamp:3}
+    .ev .tm{font-size:9px} .ev .te{display:none}   /* 13:30~16:30 은 폰 칸에 안 들어간다 — 시작만 */
+    .more{font-size:8.5px}
+    .legend{gap:4px 9px;font-size:10.5px}
+    .lede{font-size:12.5px}
+    .card>h3,.sum{padding:13px 14px 10px}
+    li.row{padding:10px 14px}
+  }
+
+  @media (max-width:374px){.chatcard .chathd .tip{white-space:normal;flex-basis:100%;order:3} .ev{font-size:8.5px;padding:2px} .ev .nm,.ev .tm{letter-spacing:-.06em} .ev .tm{font-size:8px}}
+
+  /* ── 데스크탑 ─────────────────────────────────────────
+     ⚠ 이 묶음은 **반드시 .bar 기본 규칙보다 아래**에 있어야 한다.
+       위에 두면 우선순위가 같아 나중에 나오는 left:0;right:0 에 덮이고,
+       transform:translateX(-50%) 만 살아남아 바가 화면 왼쪽으로 밀려 잘린다.
+       (2026-08-23 실제로 그렇게 났다. right:auto 를 넣어도 소용없었던 이유다.) */
+  @media (min-width:900px){
+    .wrap{max-width:1080px;gap:24px}
+    .cell{min-height:112px}
+    .ev{font-size:11.5px}
+    body{padding:30px 24px 90px}
+    /* 데스크탑에서는 화면 폭을 가로지르는 띠 대신 가운데 뜬 알약으로.
+       ⚠ 위에 `body.appmode .bar{left:0;right:0;transform:none}` 이 있다(폰용).
+         그쪽 세기가 더 세서 `.bar` 로만 쓰면 **진다** — 폭 560 만 먹고 위치는 왼쪽 0,
+         띄움(translateY)도 죽어 알약이 화면 왼쪽 아래에 붙어 있었다(2026-08-30 발견).
+         같은 세기로 다시 써야 이긴다. */
+    body.appmode .tabpane > iframe{margin-bottom:20px}   /* 메뉴가 18px 떠 있는 만큼 */
+    body.appmode .bar,
+    .bar{left:50%;right:auto;width:min(680px,92vw);border-radius:16px;
+         transform:translateX(-50%) translateY(-18px);
+         box-shadow:0 8px 30px rgba(0,0,0,.6)}
+    body.light .bar{box-shadow:0 6px 24px rgba(0,0,0,.12)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div class="row"><h1 class="brand"><img src="/singleroom501/img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1><span class="date" id="date">불러오는 중…</span><span class="date" id="date2" hidden></span></div>
+  </div>
+
+
+
+  <div class="tabpane" id="pane-cal">
+  <div class="cal">
+    <div class="calhd">
+      <b id="calmon">—</b>
+      <div class="nav">
+        <button type="button" id="prev" aria-label="이전 달">‹</button>
+        <button type="button" class="today" id="now">이번 달</button>
+        <button type="button" id="next" aria-label="다음 달">›</button>
+      </div>
+    </div>
+    <div class="seg" id="seg" role="group" aria-label="달력에 보일 일정">
+      <button type="button" data-f="all">전체</button>
+      <button type="button" data-f="501">501</button>
+      <button type="button" data-f="fva">피바</button>
+    </div>
+    <div class="chk" id="chk"></div>
+    <div class="grid" id="grid"></div>
+    <div class="day" id="day"></div>
+    <div class="legend" data-g="501"><b>501</b>
+      <span><i style="background:var(--rsv)"></i>예약확정</span>
+      <span><i style="background:var(--hold)"></i>승인대기</span>
+      <span><i style="background:var(--paywt)"></i>결제대기</span>
+      <span><i style="background:var(--done)"></i>이용완료</span>
+      <span><i style="background:var(--clean)"></i>청소</span>
+      <span><i style="background:var(--add)"></i>직접 넣은 일정</span>
+    </div>
+    <div class="legend" data-g="fva"><b>피바</b>
+      <span><i style="background:var(--fva)"></i>수업</span>
+      <span><i style="background:var(--due)"></i>앰버서더 마감</span>
+      <span><i style="background:var(--evt)"></i>그 밖의 일정</span>
+    </div>
+    <p class="calnote">수업 날짜는 개강 일정 시트의 개강일에서 매주로 계산합니다. 쉬는 날은 날짜를 눌러 휴강으로 표시하면 남은 수업이 한 주씩 뒤로 밀립니다.</p>
+  </div>
+  </div>
+
+  <div class="tabpane" id="pane-set" hidden>
+  <div id="token"></div>
+  <div id="alarm"></div>
+  <div id="guestcard"></div>
+  <div class="card" style="padding:8px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <div><b style="font-size:13.5px">이 기기 사용자</b>
+      <div style="font-size:11.5px;color:var(--dim);margin-top:1px">기록에 이 이름이 함께 남습니다</div></div>
+    <button type="button" id="whobtn"
+      style="background:rgba(255,255,255,.10);color:var(--tx,#EDEDED);border:1px solid var(--line);
+             border-radius:10px;padding:8px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap">
+      <span id="whoname">—</span> · 바꾸기</button>
+  </div>
+  <!-- ⚠ 「바로가기」 제목은 뺐다 — 🔗 붙은 링크 넉 장이라 제목 없이도 읽히고,
+         관리 탭을 한 화면에 넣어야 했다(2026-08-28). -->
+  <div class="card gocard">
+    <div class="go">
+      <a href="https://oh501.surge.sh/" target="_blank" rel="noopener">손님 입실 안내</a>
+      <a href="https://pf.kakao.com/_ediSX" target="_blank" rel="noopener">카카오 채널</a>
+      <a href="https://partner.spacecloud.kr/reservation-calendar?product=97637&amp;space=58874"
+         target="_blank" rel="noopener">호스트센터</a>
+      <a href="https://business.kakao.com/_ediSX/dashboard" target="_blank" rel="noopener">카카오 채널 관리</a>
+    </div>
+  </div>
+  <footer id="foot"></footer>
+  </div>
+
+  <div class="tabpane" id="pane-amb" hidden><iframe data-src="../ambassador-status.html" title="앰버서더 현황"></iframe></div>
+  <div class="tabpane" id="pane-mon" hidden><iframe data-src="../adminmonitor.html" title="유입 현황"></iframe></div>
+
+  <div class="tabpane" id="pane-book" hidden>
+  <div id="stats" class="stats"></div>
+  <div id="list"></div>
+  </div>
+
+  <!-- ⚠ 채팅으로 예약을 바꾼다. 읽기는 바로, 쓰기는 확인 버튼을 눌러야 실행된다.
+         잘못 알아들으면 손님 예약이 날아가므로 사람이 한 번 본다. -->
+  <div class="tabpane" id="pane-chat" hidden>
+    <div class="card chatcard">
+      <!-- ⚠ 설명은 말풍선이 아니다. 말풍선에 두면 대화가 쌓일수록 위로 밀려 사라진다.
+             머리에 붙박아 두고, 대화창은 카톡처럼 지난 말만 담는다. -->
+      <div class="chathd">
+        <b>예약 비서</b>
+        <span class="tip">예약 잡아줘 · 예약 취소해줘 · 캘린더 사진 첨부 가능</span>
+        <span class="r" id="chatcost"></span>
+      </div>
+      <div class="chatlog" id="chatlog"></div>
+      <div class="chatpics" id="chatpics" hidden></div>
+      <div class="chatbar">
+        <button type="button" id="chatpic" title="사진 넣기">🖼</button>
+        <input type="file" id="chatfile" accept="image/*" multiple hidden>
+        <textarea id="chatin" rows="1" placeholder="예약을 말로 시켜보세요" autocomplete="off"></textarea>
+        <button type="button" id="chatsend">보내기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 처음 누를 때 불러온다(data-src). 달력이 느려지지 않게. -->
+<!-- ⚠ 이 바는 「링크 모음」이 아니라 **화면 전환**이다.
+     한 화면에 달력·예약·관리를 다 쌓으니 폰에서 두 화면 넘게 긁어야 했다.
+     셋으로 갈라 한 번에 하나만 보여준다. 바깥 링크는 관리 탭 안으로 넣었다. -->
+
+
+<nav class="bar">
+  <button type="button" data-tab="cal"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><span>달력</span></button>
+  <button type="button" data-tab="book"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></i><span>예약</span></button>
+  <button type="button" data-tab="amb"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.4-3.700 3-6 6.500-6s6.100 2.300 6.500 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.600c2 .8 3.200 2.700 3.500 5.400"/></svg></i><span>앰버서더</span></button>
+  <button type="button" data-tab="mon"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.500h16M6.500 17v-5M12 17V4.500M17.500 17V9"/></svg></i><span>유입</span></button>
+  <button type="button" data-tab="chat"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5c0 4.1-3.8 7.5-8.5 7.5-1.2 0-2.4-.2-3.4-.6L4 20l1.300-3.700c-1.100-1.300-1.800-3-1.800-4.800C3.500 7.400 7.300 4 12 4s8.500 3.400 8.500 7.500z"/></svg></i><span>비서</span></button>
+  <button type="button" data-tab="set"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></i><span>관리</span></button>
+</nav>
+<!-- ⚠ 바는 position:fixed 라 화면에서는 맨 아래에 뜬다. 그래도 마크업은
+     **스크립트보다 위**에 있어야 한다 — 아래로 내리면 탭 핸들러를 걸 때
+     아직 없는 노드라 버튼이 죽는다(2026-08-23 실제로 그랬다). -->
+
+<script>
+/* ⚠ 몸 높이는 화면이 아니라 **실제로 보이는 높이**로 잡는다(아이폰 홈화면 앱에서 100dvh 가 짧다).
+     맨 아래 스크립트가 계속 갱신하지만, 첫 그림이 어긋나지 않게 여기서 먼저 심어 둔다. */
+(function () {
+  var v = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+  document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
+})();
+</script>
+<script>window.__BUILD = '12-22 15:14';</script>
+<script src="../assets/amb-schedule.js?v=1220"></script>
+<script>
+/* Apps Script 웹앱이 예약과 달력을 내준다.
+   ⚠ 연락처는 서버에서 이미 가려서 온다. 여기서 원본을 다루지 않는다. */
+const FEED = 'https://script.google.com/macros/s/AKfycbxWKkz5rS112O8ePWYgFqEl9S5Cb-gZjLcxS3eTpnhzloGA2dtr3rN00rOso-0Mwo0/exec';
+
+const $ = id => document.getElementById(id);
+
+/* ── 비밀번호 ────────────────────────────────────────────
+   사이트 저장소가 공개라 파일에 비밀번호를 박을 수 없다. 대신 주소 뒤에 붙여 오거나
+   화면에서 한 번 친다.   https://fva.co.kr/501-fva-admin/#k=비밀번호
+   ⚠ 주소는 피바 도메인이지만 2026-12-20 부터 501 + 피바 **통합 캘린더**다(정환님 지시). 손님 화면에는 아카데미를 섞지 말 것.
+   ⚠ 손님 화면은 여전히 oh501.surge.sh 다. 여기서 '/' 로 걸면 아카데미 첫 화면으로 간다 —
+     반드시 전체 주소로 걸 것.
+   ⚠ # 뒤는 서버로 전송되지 않는다. 그래서 GitHub·서버 로그 어디에도 안 남는다.
+   한 번 열면 이 기기에 저장해 두고, 다음부터는 안 물어본다.
+   ⚠ 남의 컴퓨터에서 열었다면 브라우저 데이터를 지울 것. 손님 연락처가 그대로 보인다. */
+const KEYNAME = 'oh501key';
+/* ⚠ 아래 화면 그리는 코드가 이 값을 먼저 읽는다. const 는 선언 전에 손대면 그 자리에서 죽으므로
+     (함수는 끌어올려지지만 const 는 아니다) 반드시 여기, 쓰이는 곳보다 위에 둔다.
+     처음엔 파일 끝에 뒀다가 관리 탭 이름이 늘 「이름 없음」으로 나왔다. */
+const WHONAME = 'fva501who';
+function 누구() { try { return localStorage.getItem(WHONAME) || ''; } catch { return ''; } }
+/* ⚠ 이름 검사를 넣기 전에 아무 이름이나 저장해 둔 기기가 있다. 그건 다시 묻는다.
+     (쓸사람 목록은 askWho 근처에 있다 — 함수가 아니라 const 라 아래에서 참조한다) */
+function 이름쓸만한가() { try { return !!이름맞나(누구()); } catch { return false; } }
+/* ⚠ 저장이 조용히 실패하면 이름 화면에서 영영 안 넘어간다(실제로 그랬다).
+     저장 공간이 꽉 찬 것이 원인이므로, 실패하면 대화 저장분을 비우고 한 번 더 해 본다. */
+function 누구저장(v) {
+  const 값 = String(v).trim().slice(0, 12);
+  try { localStorage.setItem(WHONAME, 값); return true; } catch (e) {}
+  try { localStorage.removeItem('fva501chat'); localStorage.setItem(WHONAME, 값); return true; } catch (e) {}
+  return false;
+}
+function getKey() {
+  const m = (location.hash || '').match(/k=([^&\s]+)/);   /* ⚠ ! 같은 글자도 받는다 */
+  if (m) {
+    try { localStorage.setItem(KEYNAME, m[1]); } catch {}
+    history.replaceState(null, '', location.pathname);   // 주소창에서 지운다
+    return m[1];
+  }
+  try { return localStorage.getItem(KEYNAME) || ''; } catch { return ''; }
+}
+let KEY = getKey();
+const feed = q => `${FEED}?${q}&key=${encodeURIComponent(KEY)}`;
+
+/* ⚠ 틀린 비밀번호로도 다음 화면(이름)으로 넘어가던 것을 막는다(2026-08-27).
+     원인은 「저장만 하고 새로고침」이었다 — 틀려도 저장은 되니 KEY 가 생겨 통과했다.
+     이제 **서버에 물어 맞을 때만** 저장한다. */
+function askKey(첫문구) {
+  document.querySelector('.wrap').innerHTML =
+    `<div class="hd"><h1 class="brand"><img src="/singleroom501/img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1>
+       <p class="lede">이 화면은 비밀번호가 있어야 열립니다.</p></div>
+     <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:11px">
+       <input id="kin" type="text" placeholder="비밀번호" autocomplete="off"
+         autocapitalize="off" autocorrect="off" spellcheck="false"
+         style="background:#0F0F11;color:#fff;border:1px solid var(--line);border-radius:11px;
+                padding:13px 14px;font:inherit;font-size:15px">
+       <button id="kgo" style="background:#fff;color:#000;border:0;border-radius:11px;
+         padding:13px;font:inherit;font-size:15px;font-weight:800;cursor:pointer">열기</button>
+       <p id="kerr" style="margin:0;font-size:13.5px;font-weight:700;color:var(--warn);line-height:1.5"></p>
+       <p style="font-size:12.5px;color:var(--dim);line-height:1.6">
+         비밀번호는 주소 뒤에 <b style="color:var(--sub)">#k=…</b> 로 붙여 두면 다음부터 안 물어봅니다.
+         손님용 <a href="https://oh501.surge.sh/" style="color:var(--sub)">입실 안내 화면</a>은 비밀번호 없이 열립니다.</p>
+     </div>`;
+  /* ⚠ 폰처럼 「방금 친 글자만 잠깐 보이고 곧 가려지는」 칸.
+     type=password 는 처음부터 다 가려서 오타를 못 잡고,
+     type=text 는 어깨너머로 다 보인다. 그 사이를 손으로 만든다.
+     진짜 값은 real 에만 두고, 칸에는 가린 글자를 그린다. */
+  const inp = document.getElementById('kin');
+  const MASK = '•';
+  let real = '', timer = 0;
+
+  const draw = (peek) => {
+    const n = real.length;
+    inp.value = n ? MASK.repeat(peek ? n - 1 : n) + (peek ? real[n - 1] : '') : '';
+    clearTimeout(timer);
+    if (peek && n) timer = setTimeout(() => draw(false), 900);
+  };
+
+  inp.addEventListener('input', () => {
+    /* 칸에 남은 •는 옛 글자, 그 밖의 글자는 방금 들어온 것이다.
+       자리별로 맞춰 real 을 다시 만든다(끝에서 치고 지우는 보통의 경우를 본다). */
+    const v = inp.value;
+    let out = '';
+    for (let i = 0; i < v.length; i++) out += (v[i] === MASK) ? (real[i] || '') : v[i];
+    real = out;
+    draw(true);
+  });
+
+  const err = document.getElementById('kerr');
+  const 알림 = m => { if (err) err.textContent = m || ''; };
+  알림(첫문구);
+  const btn = document.getElementById('kgo');
+
+  const go = async () => {
+    const v = real.trim();
+    if (!v) { 알림('비밀번호를 입력해 주세요.'); return; }
+    알림('');
+    btn.disabled = true; btn.textContent = '확인 중…'; btn.style.opacity = '.6';
+    let 맞나 = false, 닿았나 = true;
+    try {
+      /* ⚠ 저장하기 **전에** 서버에 물어본다. 틀린 열쇠면 {열쇠필요:true} 가 온다. */
+      const r = await fetch(`${FEED}?t=${Date.now()}&key=${encodeURIComponent(v)}`);
+      const d = await r.json();
+      맞나 = !d.열쇠필요;
+    } catch (e) { 닿았나 = false; }
+    btn.disabled = false; btn.textContent = '열기'; btn.style.opacity = '';
+    if (!닿았나) { 알림('연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); return; }
+    if (!맞나) {
+      알림('비밀번호가 틀렸습니다.');
+      real = ''; draw(false); inp.focus();
+      return;
+    }
+    /* ⚠ 저장이 조용히 실패하면 비밀번호 화면에서 안 넘어간다. 대화 저장분을 비우고 한 번 더. */
+    let 됐나 = false;
+    try { localStorage.setItem(KEYNAME, v); 됐나 = true; } catch (e) {}
+    if (!됐나) { try { localStorage.removeItem('fva501chat'); localStorage.setItem(KEYNAME, v); 됐나 = true; } catch (e) {} }
+    if (!됐나) { alert('비밀번호를 저장하지 못했습니다. 사파리 설정에서 이 사이트 데이터를 지운 뒤 다시 시도해 주세요.'); return; }
+    location.reload();
+  };
+  btn.onclick = go;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  inp.focus();
+}
+const esc = v => String(v ?? '').replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => (n ?? 0).toLocaleString('ko-KR');
+
+/* 010-1234-5678 꼴로 끊어 보여주고, 누르면 바로 전화가 걸리게 한다.
+   ⚠ 폰이 아니면 tel: 이 아무 일도 안 하지만 해로울 것도 없다. 링크를 그대로 둔다.
+   ⚠ 이용이 끝난 예약은 스클이 연락처를 안 준다. 그때는 「번호 없음」으로 적는다. */
+const 전화 = t => {
+  const d = String(t || '').replace(/\D/g, '');
+  if (d.length < 9) return '<span class="notel">번호 없음</span>';
+  const p = d.length === 11 ? `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`
+                            : `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`;
+  return `<a class="tel" href="tel:${d}">${p}</a>`;
+};
+
+/* 「오늘」은 한국 시각으로 센다. 브라우저가 어디에 있든 같은 날을 가리켜야 한다. */
+const kstNow = () => new Date(Date.now() + (new Date().getTimezoneOffset() * 60000) + 9 * 3600e3);
+const TODAY = (() => { const d = kstNow();
+  return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); })();
+
+/* ── 달력 ───────────────────────────────────────────────
+   ⚠ 「청소」와 「수업」은 둘 다 감독님이 직접 넣은 일정이라 API 로는 구분이 없다.
+     이름·메모에 청소가 들어 있으면 청소로 본다. 그 외는 감독님 일정. */
+const isClean = s => /청소/.test((s.이름 || '') + ' ' + (s.메모 || ''));
+const KIND = { 예약확정:['rsv','예'], 승인대기:['hold','대'], 결제대기:['paywt','결'],
+               이용완료:['done','완'], 취소환불:['void','취'] };
+const kindOf = r => KIND[r.상태] || ['done', '·'];
+
+/* 한 칸에 들어갈 조각. 스클처럼 「12~16, 정주영」 꼴로 적는다. */
+function evOf(x, isSched) {
+  /* ⚠ 예약번호를 칸에 바로 띄운다. 손님이 「예약번호 몇 번인데요」 하고 물어올 때
+     달력을 눌러 들어가지 않고 그 자리에서 읽을 수 있어야 한다. */
+  /* 감독님이 직접 넣은 일정은 스클에선 전부 「추가한예약」 한 덩어리다.
+     실제로는 수업이 대부분이고 가끔 청소·시공이 섞인다. 메모를 보고 갈라 준다. */
+  const [cls, badge] = isSched ? (isClean(x) ? ['clean', '청'] : ['add', '수']) : kindOf(x);
+  const who = isSched
+    ? (isClean(x) ? '청소' : (x.메모 && !/^정주영$/.test(x.메모) ? x.메모 : '수업'))
+    : (x.이름 || '손님');
+  return { cls, badge, t: `${x.시작}~${x.끝}`, who,
+           id: isSched ? '' : (x.id || ''), sort: (cls === 'void' ? 100 : 0) + (Number(x.시작) || 0) };
+}
+
+/* ── 피바 것 얹기 (2026-12-20 통합 캘린더) ─────────────────
+   서버(Class.gs)가 날마다 수업·행사를 붙여 준다. 앰버서더 마감은 현황 화면과 같은
+   계산식(assets/amb-schedule.js)으로 여기서 만든다 — 두 화면의 날짜가 어긋나지 않게. */
+let 필터 = 'all';
+try { 필터 = localStorage.getItem('fva501filter') || 'all'; } catch {}
+const 시각 = h => h % 1 ? `${Math.floor(h)}:${String(Math.round(h % 1 * 60)).padStart(2, '0')}` : `${h}`;
+const 수업시간 = x => x.시작 == null ? (x.끝 == null ? '종일' : `~${시각(x.끝)}`) : x.끝 == null ? `${시각(x.시작)}~` : `${시각(x.시작)}~${시각(x.끝)}`;
+const 짧은반 = x => (x.반.match(/\d+기/) || [])[0] || x.과정;
+const 긴반 = x => /[가-힣]/.test(x.반) ? `${x.과정} ${x.반}` : x.과정;
+const 칸이름 = x => matchMedia('(min-width:900px)').matches ? 긴반(x) : 짧은반(x);
+const 반요일 = x => `${짧은반(x)} ${(x.반.match(/[월화수목금토일]요일[^]*|평일반|주말반/) || [''])[0]}`.trim();
+let 마감 = {};
+async function 마감읽기() {
+  try {
+    const d = await (await fetch(FEED + '?amb=1')).json(), m = {};
+    for (const p0 of d.사람 || []) {
+      const p = 앰버서더일정.정리({ ...p0 });
+      if (!p.이름 || !p.개강 || p.계약종료) continue;
+      const { 끝, 열림, 칸 } = 앰버서더일정.편들(p);
+      for (let i = 끝.length; i < 칸.length; i++) {
+        const k = 앰버서더일정.ymd(앰버서더일정.기한(칸[i])).replace(/-/g, '');
+        (m[k] = m[k] || []).push({ id: p.id, 이름: p.이름, 편: i + 1, 반: `${p.과정} ${p.기수}`, 상태: i === 끝.length && 열림 ? 열림.상태 : '' });
+      }
+    }
+    마감 = m; if (cal) renderCal();
+  } catch (e) { 마감 = {}; }
+}
+/* 하루치를 고른 보기(전체·501·피바)에 맞춰 모은다. 501 시간을 막아 둔 칸(피바:true)은 수업과 한 줄로 합친다. */
+function 하루(day, ymd) {
+  const 오공일 = 필터 !== 'fva', 피바 = 필터 !== '501', o = [];
+  if (오공일) {
+    for (const r of day.예약 || []) o.push(evOf(r, false));
+    for (const s of day.일정 || []) if (!s.피바) o.push(evOf(s, true));
+  }
+  for (const x of day.수업 || []) if (피바 || x.오공일)
+    o.push({ cls: x.휴강 ? 'void' : 'fva' + (x.겹침 ? ' bad' : ''), who: 칸이름(x), t: x.휴강 ? '휴강' : 수업시간(x), sort: (x.휴강 ? 100 : 0) + (x.시작 || 0) });
+  if (피바) {
+    for (const e of day.행사 || []) o.push({ cls: 'evt', who: e.이름, t: e.시각 || '', sort: e.시각 ? parseInt(e.시각) : 30 });
+    const m = 마감[ymd]; if (m) o.push({ cls: 'due', who: m.length > 1 ? `마감 ${m.length}명` : m[0].이름, t: m.length > 1 ? '' : `${m[0].편}편 마감`, sort: 40 });
+  }
+  return o.sort((a, b) => a.sort - b.sort);
+}
+/* 오늘부터 앞으로 손볼 것. 이번 달을 보고 있어도 다음 달 것까지 같이 본다. */
+const 달곳간 = {};
+function 확인할것() {
+  const 안막힘 = {}, 겹침 = [], 오류 = (cal && cal.수업오류) || '', 본 = new Set();
+  for (const k of Object.keys(달곳간).sort()) for (const d of 달곳간[k].날들) {
+    if (Number(d.날짜) < TODAY || 본.has(d.날짜)) continue; 본.add(d.날짜);
+    const 날 = `${+d.날짜.slice(4, 6)}/${+d.날짜.slice(6)}`;
+    for (const x of d.수업 || []) if (x.오공일 && !x.휴강) {
+      if (x.겹침) 겹침.push(`${날} ${반요일(x)} 수업이 손님 예약과 겹칩니다`);
+      else if (!x.막힘) (안막힘[반요일(x)] = 안막힘[반요일(x)] || []).push(날);
+    }
+  }
+  const 줄 = Object.entries(안막힘).map(([k, v]) => `${esc(k)} ${v[0]}${v.length > 1 ? '부터' : ''}`);
+  $('chk').innerHTML = (겹침.length ? 겹침.map(x => `<p class="red">${esc(x)}</p>`).join('') : '') +
+    (줄.length ? `<b>아래 수업 시간은 501 예약이 아직 열려 있습니다</b><div class="its">${줄.map(x => `<span>${x}</span>`).join('')}</div>` : '') +
+    (오류 ? `<p class="red">피바 수업 일정을 새로 못 읽었습니다. 마지막으로 읽은 일정을 보여 드립니다.</p>` : '');
+}
+
+/* 공휴일 이름 — 스페이스클라우드는 공휴일 여부(hday)만 주고 이름은 안 준다.
+   이름표는 참고용이고, ⚠ hday=Y 인 날에만 붙으므로 표가 틀려도 평일에 뜨지 않는다. */
+const 공휴일이름 = {
+  '0101':'신정','0216':'설 연휴','0217':'설날','0218':'설 연휴',
+  '0301':'삼일절','0302':'대체공휴일','0505':'어린이날','0524':'석가탄신일','0525':'대체공휴일',
+  '0606':'현충일','0815':'광복절','0924':'추석 연휴','0925':'추석','0926':'추석 연휴',
+  '1003':'개천절','1009':'한글날','1225':'성탄절' };
+const 휴일명 = ymd => 공휴일이름[String(ymd).slice(4)] || '공휴일';
+
+let cal = null, curY = 0, curM = 0, sel = '';
+
+/* ⚠ 한 줄의 키는 그 줄에서 가장 많은 칸에 맞춰 늘어난다. 폰에서 세 개를 다 보이면
+   그 주만 키가 두 배로 뛰어 달력이 들쭉날쭉해진다. 좁을 땐 두 개까지만 보이고
+   나머지는 「+N」으로 접는다(눌러서 그날 전체를 본다). */
+const MAX = 3;
+
+function renderCal() {
+  if (!cal) return;
+  $('calmon').textContent = `${curY}년 ${curM}월`;
+  const byYmd = {};
+  for (const d of cal.날들) byYmd[d.날짜] = d;
+
+  const first = new Date(curY, curM - 1, 1);
+  const lead = first.getDay();                       // 일요일 시작
+  const last = new Date(curY, curM, 0).getDate();
+
+  let h = ['일','월','화','수','목','금','토']
+    .map((w, i) => `<div class="dow${i === 0 ? ' s' : i === 6 ? ' t' : ''}">${w}</div>`).join('');
+  for (let i = 0; i < lead; i++) h += '<div class="cell off"></div>';
+
+  for (let d = 1; d <= last; d++) {
+    const ymd = String(curY * 10000 + curM * 100 + d);
+    const day = byYmd[ymd] || { 예약: [], 일정: [] };
+    const dow = new Date(curY, curM - 1, d).getDay();
+    /* 자정을 넘긴 예약은 다음 날에도 조각으로 한 번 더 들어온다(8/18 21~24 → 8/19 0~1).
+       스페이스클라우드도 그렇게 보여준다. 그대로 둔다. */
+    const evs = 하루(day, ymd);
+    const shown = evs.slice(0, MAX).map(e =>
+      `<div class="ev ${e.cls}"><span class="nm">${esc(e.who)}</span>` +
+      (e.t ? `<span class="tm">${/:.*~/.test(e.t) ? esc(e.t).replace(/~.*/, '<span class="te">$&</span>') : esc(e.t)}</span>` : '') + `</div>`).join('');
+    const rest = evs.length > MAX ? `<div class="more">+${evs.length - MAX}</div>` : '';
+    h += `<div class="cell${dow === 0 ? ' sun' : dow === 6 ? ' sat' : ''}${day.공휴일 ? ' hol' : ''}` +
+         `${Number(ymd) === TODAY ? ' now' : ''}${ymd === sel ? ' sel' : ''}" data-ymd="${ymd}">` +
+         `<div class="d">${d}</div>` +
+         (day.공휴일 ? `<div class="hname">${esc(휴일명(ymd))}</div>` : '') +
+         `${shown}${rest}</div>`;
+  }
+  $('grid').innerHTML = h;
+  document.querySelectorAll('#seg button').forEach(b => { const on = b.dataset.f === 필터; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('.legend').forEach(l => { l.hidden = 필터 !== 'all' && l.dataset.g !== 필터; });
+  확인할것();
+  renderDay();
+}
+
+/* 발송 결과 배지 — 알림톡·문자 **각각의** 성패를 보여준다(투트랙).
+   ✓=나감, ✗=실패(올려보면 사유), — 표시는 아직 안 켠 단계(알림톡 심사 전).
+   기록이 없는 옛 예약은 그냥 「안내 나감」. */
+function 발송배지(r) {
+  if (!r.안내발송) return '';
+  const b = r.발송;
+  if (!b) return '<span class="pill ok">안내 나감</span>';
+  if (b.어떻게)   // 투트랙 전(옛) 기록
+    return `<span class="pill ok">${b.어떻게 === 'alimtalk' ? '알림톡' : '문자'} 나감 · ${esc(b.시각)}</span>`;
+  const 칸 = [];
+  const 사유 = [];
+  for (const k of ['알림톡', '문자']) {
+    if (b[k] === 'ok') 칸.push(k + ' ✓');
+    else if (b[k]) { 칸.push(k + ' ✗'); 사유.push(k + ': ' + b[k]); }
+    else if (k === '문자') 칸.push('문자 —');   // 알림톡 미시도는 심사 전이라 표시 생략
+  }
+  const 하나라도 = b.알림톡 === 'ok' || b.문자 === 'ok';
+  const tip = 사유.length ? ` title="${esc(사유.join(' / '))}"` : '';
+  if (!하나라도) return `<span class="pill wait"${tip}>자동 발송 실패 · 메일 확인 후 직접 보내주세요</span>`;
+  return `<span class="pill ok"${tip}>${esc(칸.join(' · '))} · ${esc(b.시각)}</span>`;
+}
+
+function renderDay() {
+  const box = $('day');
+  if (!sel || !cal) { box.classList.remove('on'); return; }
+  const day = cal.날들.find(d => d.날짜 === sel);
+
+  /* ⚠ 모든 줄이 **같은 골격**이어야 한다 — 시간 / (이름·배지) / (상태·인원·금액·구분) / 전화.
+       예전엔 있는 것만 이어 붙여서, 예약마다 줄이 둘이었다 셋이었다 들쭉날쭉했다.
+       조각이 비어도 자리는 지킨다. (2026-08-28 요청)
+     ⚠ 예약번호는 뺐다. 번호는 「예약」 탭에서 크게 본다. */
+  const items = [];
+  const 오공일 = 필터 !== 'fva', 피바 = 필터 !== '501';
+  for (const r of (오공일 && day?.예약 || [])) items.push({
+    t: `${r.시작}~${r.끝}시`,
+    이름: r.이름 || '손님',
+    c: kindOf(r)[0] === 'void' ? 'var(--done)' : `var(--${kindOf(r)[0]})`,
+    배지: r.설치전 ? '<span class="pill done">설치 전 · 직접 안내</span>' : 발송배지(r),
+    조각: [
+      esc(r.상태),
+      esc(r.인원 || 0) + '명',
+      num(r.금액) + '원',
+      r.구분 ? `<span class="tag ${r.구분 === '패키지' ? 'pkg' : 'hr'}">${esc(r.구분)}</span>` : '',
+    ].filter(Boolean),
+    tel: r.연락처 || '',
+  });
+  for (const g of (오공일 && day?.일정 || [])) if (!g.피바) items.push({
+    t: `${g.시작}~${g.끝}시`,
+    이름: isClean(g) ? '청소' : (g.이름 || '일정'),
+    c: isClean(g) ? 'var(--clean)' : 'var(--add)',
+    배지: '',
+    /* ⚠ 메모는 호스트센터에서 손으로 적는 값이다. 반드시 막는다. */
+    조각: [esc(g.메모 && !/청소/.test(g.메모) ? g.메모 : (isClean(g) ? '' : '직접 넣은 일정'))].filter(Boolean),
+    tel: null,
+  });
+  for (const x of (day?.수업 || [])) if (피바 || x.오공일) {
+    const 막은 = (day.일정 || []).find(g => g.피바 && (x.시작 == null || (g.시작 < x.끝 && x.시작 < g.끝)));
+    items.push({
+      t: 수업시간(x) + (/:|종일/.test(수업시간(x)) ? '' : '시'), 이름: 긴반(x), c: x.휴강 ? 'var(--done)' : 'var(--fva)',
+      배지: x.휴강 ? '<span class="pill done">휴강</span>' : `<span class="pill done">${x.회차}/${x.총}${x.총 < 3 ? '일째' : '회'}</span>` +
+        (x.겹침 ? '<span class="pill wait">손님 예약과 겹침</span>' : ''),
+      조각: [esc(x.장소.replace(/^서울\s*/, '')), x.오공일 && !x.휴강 ? (막은 ? `501 예약 ${막은.시작}~${막은.끝}시 막아 둠` : '501 예약 시간 안 막힘') : ''].filter(Boolean),
+      단추: x.총 > 2 ? `<button type="button" class="act" data-off="${esc(x.열쇠)}" data-on="${x.휴강 ? 0 : 1}">${x.휴강 ? '휴강 취소' : '휴강으로 표시'}</button>` : '', tel: null });
+  }
+  if (피바) {
+    for (const e of (day?.행사 || [])) items.push({ t: e.시각 || '종일', 이름: e.이름, c: 'var(--evt)', 배지: '', 조각: [], tel: null,
+      단추: `<button type="button" class="act" data-del="${esc(e.id)}">지우기</button>` });
+    for (const m of (마감[sel] || [])) items.push({ t: '마감', 이름: `${m.이름} ${m.편}편`, c: 'var(--due)', tel: null,
+      배지: m.상태 ? `<span class="pill done">${esc(m.상태)}</span>` : Number(sel) < TODAY ? '<span class="pill wait">마감 지남</span>' : '', 조각: [esc(m.반) + ' 앰버서더'],
+      단추: `<button type="button" class="act" data-amb="${esc(m.id)}">앰버서더에서 보기</button>` });
+  }
+  const 순 = i => { const n = parseInt(i.t); return isNaN(n) ? 99 : n; };
+  items.sort((a, b) => 순(a) - 순(b));
+
+  const ymd = sel;
+  const 휴일 = day && day.공휴일
+    ? ` <span style="color:#FF6B7E;font-size:.85em">· ${esc(휴일명(ymd))}</span>` : '';
+  /* ⚠ 조각(esc 를 이미 씌운 것)과 배지(태그)는 여기서 또 씌우지 않는다. */
+  const 줄 = i => `<li><span class="dt">${esc(i.t)}</span><span class="dmain">` +
+      `<span class="dhd"><b style="color:${esc(i.c)}">${esc(i.이름)}</b>${i.배지 || ''}</span>` +
+      (i.조각.length ? `<span class="dmeta">${i.조각.map(x => `<span>${x}</span>`).join('')}</span>` : '') +
+      (i.tel !== null ? `<span class="telrow">${전화(i.tel)}</span>` : '') +
+      (i.단추 ? `<span>${i.단추}</span>` : '') +
+      `</span></li>`;
+
+  box.innerHTML = `<div class="daybox">` +
+    `<h4>${ymd.slice(4, 6)}월 ${ymd.slice(6, 8)}일${휴일}</h4>` +
+    (items.length ? `<ol>${items.map(줄).join('')}</ol>`
+                  : `<div class="none">이날은 비어 있습니다.</div>`) +
+    (피바 ? `<form class="addf" id="addf"><input name="name" maxlength="40" placeholder="피바 일정 추가" aria-label="일정 이름" required>` +
+      `<label class="empty"><input name="time" type="time" aria-label="시각"><span aria-hidden="true">시각</span></label><button class="act">추가</button><span class="msg" role="alert"></span></form>` : '') +
+    `</div>`;
+  box.classList.add('on');
+}
+
+$('day').addEventListener('click', e => { const b = e.target.closest('[data-amb]'); if (b) goTab('amb', b.dataset.amb); });
+/* 휴강 표시, 피바 일정 넣기·빼기. 저장되면 달력을 다시 읽는다. 스페이스클라우드는 건드리지 않는다. */
+async function 피바저장(q, 단추) {
+  단추.disabled = true;
+  try {
+    const d = await (await fetch(feed(q + '&ymd=' + sel + '&who=' + encodeURIComponent(누구())))).json();
+    if (!d.ok) throw new Error(d.오류 || '저장하지 못했습니다');
+    Object.keys(달곳간).forEach(k => delete 달곳간[k]);
+    const 날 = sel; await loadCal(curY, curM); sel = 날; renderCal();
+  } catch (e) { 단추.disabled = false; const m = document.querySelector('#addf .msg'); if (m) m.textContent = e.message; else alert(e.message); }
+}
+$('day').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.off) { if (confirm(b.dataset.on === '1' ? '이날 수업을 휴강으로 표시할까요? 남은 수업이 한 주씩 뒤로 밀립니다.' : '휴강 표시를 취소할까요?'))
+    피바저장(`off=${encodeURIComponent(b.dataset.off)}&on=${b.dataset.on}`, b); }
+  else if (b.dataset.del && confirm('이 일정을 지울까요?')) 피바저장(`fva=del&id=${encodeURIComponent(b.dataset.del)}`, b);
+});
+$('day').addEventListener('input', ev => { if (ev.target.type === 'time') ev.target.parentNode.classList.toggle('empty', !ev.target.value); });
+$('day').addEventListener('click', ev => { if (ev.target.type === 'time' && ev.target.showPicker) try { ev.target.showPicker(); } catch {} });
+$('day').addEventListener('submit', ev => { ev.preventDefault(); const f = ev.target;
+  피바저장(`fva=add&name=${encodeURIComponent(f.elements.name.value.trim())}&time=${f.elements.time.value}`, f.querySelector('button')); });
+$('seg').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return;
+  필터 = b.dataset.f; try { localStorage.setItem('fva501filter', 필터); } catch {} renderCal(); });
+
+$('grid').addEventListener('click', ev => {
+  const c = ev.target.closest('.cell');
+  if (!c || c.classList.contains('off')) return;
+  const 열림 = sel !== c.dataset.ymd;
+  sel = 열림 ? c.dataset.ymd : '';
+  renderCal();
+  /* ⚠ 펼쳐도 화면 밖이면 사람이 못 본다. 펼침이 끝날 즈음 부드럽게 끌어온다.
+       block:'nearest' 라야 이미 보이는 경우에 쓸데없이 안 흔든다. */
+  if (열림) setTimeout(function () {
+    const d = $('day');
+    if (d) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 320);
+});
+
+async function loadCal(y, m) {
+  curY = y; curM = m; sel = '';
+  $('calmon').textContent = `${y}년 ${m}월 · 불러오는 중`;
+  const 판 = document.querySelector('.cal');
+  if (판) 판.classList.add('loading');
+  try {
+    const d = await (await fetch(feed(`cal=${y}-${String(m).padStart(2, '0')}`))).json();
+    if (curY !== y || curM !== m) return;   // 그새 다른 달로 넘겼으면 버린다
+    cal = d.ok ? d : { 날들: [] };
+    if (d.ok) 달곳간[d.달] = d;
+    if (!d.ok) $('calmon').textContent = `${y}년 ${m}월 · 못 불러옴`;
+  } catch { cal = { 날들: [] }; }
+  if (판) 판.classList.remove('loading');
+  renderCal();
+  /* 다음 달도 미리 읽어 「확인할 것」에 넣는다 */
+  const n = new Date(y, m, 1), nk = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}`;
+  if (!달곳간[nk]) fetch(feed('cal=' + nk)).then(r => r.json()).then(d => { if (d.ok) { 달곳간[nk] = d; 확인할것(); } }).catch(() => {});
+}
+const shift = n => { let y = curY, m = curM + n;
+  if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } loadCal(y, m); };
+$('prev').onclick = () => shift(-1);
+$('next').onclick = () => shift(1);
+$('now').onclick = () => loadCal(Math.floor(TODAY / 10000), Math.floor(TODAY / 100) % 100);
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+/* 12/10: 서버 캐시(최대 5분 남짓) 때문에 방금 취소한 예약이 그대로 보였다.
+   캐시본을 먼저 보여 주고, 뒤에서 스페이스클라우드를 직접 다시 읽어 덮는다.
+   앱으로 돌아올 때도 한 번(1분에 한 번까지). */
+let 마지막새로 = 0;
+function 새로읽기() {
+  if (Date.now() - 마지막새로 < 60e3) return;
+  마지막새로 = Date.now();
+  const y = curY, m = curM;
+  마감읽기();
+  fetch(feed('fresh=1&t=' + Date.now())).then(r => r.json()).then(v => { if (v && v.ok) render(v); }).catch(() => {});
+  if (y) fetch(feed(`cal=${y}-${String(m).padStart(2, '0')}&fresh=1`)).then(r => r.json())
+    .then(d => { if (d && d.ok && curY === y && curM === m) { cal = d; 달곳간[d.달] = d; renderCal(); } }).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && KEY) 새로읽기(); });
+const stat = (label, color, value, unit) => `<div class="stat">
+  <div class="lb" style="color:${color}"><i></i>${label}</div>
+  <div class="vl">${value}${unit ? `<span>${unit}</span>` : ''}</div></div>`;
+
+/* ── 화면 전환 ────────────────────────────────────────
+   ⚠ 고른 탭을 이 기기에 적어 둔다. 달력을 보려고 열었는데 매번 첫 탭으로 돌아가면
+     결국 또 한 번씩 누르게 된다. */
+const TABS = ['cal', 'book', 'amb', 'mon', 'chat', 'set'];
+/* 끼운 화면(앰버서더·유입) — 처음 열 때 불러오고, 그 화면의 기준 시각을 앱 머리말에 옮겨 적는다 */
+const 틀 = name => document.querySelector(`#pane-${name} iframe`);
+let 지금탭 = '';
+function 기준시각() {
+  const f = 틀(지금탭), d = f && f.contentDocument && f.contentDocument.getElementById('date');
+  $('date').hidden = !!f; $('date2').hidden = !f;
+  $('date2').textContent = (d && d.textContent) || '불러오는 중…';
+}
+function 틀열기(name, 사람) {
+  const f = 틀(name); if (!f) return;
+  const 주소 = f.dataset.src + (사람 ? '#p=' + encodeURIComponent(사람) : '');
+  if (f.src) { if (사람) f.contentWindow.location.replace(new URL(주소, location.href)); return; }
+  f.onload = () => { const d = f.contentDocument.getElementById('date');
+    if (d) new MutationObserver(기준시각).observe(d, { childList: true, characterData: true, subtree: true });
+    기준시각(); };
+  f.src = 주소;
+}
+function goTab(name, 사람) {
+  if (!TABS.includes(name)) name = 'cal';
+  if (지금탭 === 'amb' && name === 'cal') 마감읽기();   /* 앰버서더에서 바꾼 마감을 달력에 바로 */
+  지금탭 = name; 틀열기(name, 사람); 기준시각();
+  document.body.classList.toggle('light', name === 'amb');
+  document.querySelector('meta[name=theme-color]').content = name === 'amb' ? '#F5F5F7' : '#000000';
+  TABS.forEach(t => $('pane-' + t).hidden = (t !== name));
+  /* 어느 탭이든 화면 하나로 고정한다 — 하단 바가 움직이지 않게 */
+  document.body.classList.add('appmode');
+  document.documentElement.classList.add('appmode');
+  document.querySelectorAll('.bar button').forEach(b =>
+    b.classList.toggle('on', b.dataset.tab === name));
+  try { localStorage.setItem('fva501tab', name); } catch {}
+  scrollTo(0, 0);
+  /* ⚠ 비서 탭은 **늘 맨 아래(가장 최근 말)** 를 보여준다. 카톡과 같다.
+       되살릴 때 한 번 밀지만, 그때 이 탭이 숨어 있으면 높이가 0 이라 먹지 않는다.
+       그래서 탭을 열 때마다 다시 민다. 사진이 늦게 뜨면 높이가 또 자라므로 몇 번 나눠 민다. */
+  if (name === 'chat') 채팅바닥으로();
+}
+function 채팅바닥으로() {
+  const 로그 = $('chatlog');
+  if (!로그) return;
+  const 밀기 = () => { 로그.scrollTop = 로그.scrollHeight; };
+  밀기();
+  requestAnimationFrame(밀기);
+  [70, 250, 600].forEach(ms => setTimeout(밀기, ms));
+}
+document.querySelectorAll('.bar button').forEach(b =>
+  b.onclick = () => goTab(b.dataset.tab));
+try {
+  const wn = document.getElementById('whoname');
+  if (wn) wn.textContent = 누구() || '이름 없음';
+  const wb = document.getElementById('whobtn');
+  if (wb) wb.onclick = () => askWho(true);
+} catch {}
+goTab((() => { try { return localStorage.getItem('fva501tab'); } catch { return 'cal'; } })());
+
+/* ── 손님 화면 관리 ──────────────────────────────────────
+   비밀번호가 바뀌면 여기서 고친다. 스크립트도 페이지도 안 건드린다.
+   ⚠ 고칠 수 있는 건 세 가지뿐이다(서버에서도 막아 뒀다).
+     아무 속성이나 열어두면 갱신 토큰이나 비밀번호까지 화면에서 갈아치울 수 있게 된다. */
+const 손님화면 = 'https://oh501.surge.sh/';
+/* ⚠ _ediSX 는 채널 고유 코드다. 검색용 아이디(oh501)와 다르다.
+   pf.kakao.com/_oh501 은 우리 채널이 아니라 남의 페이지로 간다. */
+const 카카오채널 = 'https://pf.kakao.com/_ediSX';
+
+async function renderGuest() {
+  let d;
+  try { d = await (await fetch(feed('preview=1'))).json(); } catch { return; }
+  if (!d.ok) return;
+  const v = d.값 || {};
+  /* ⚠ 문의 안내는 한 문장이라 한 줄 칸에 넣으면 끝이 안 보인다.
+     긴 것은 여러 줄 칸(textarea)으로, 짧은 것은 그대로 한 줄로 둔다. */
+  const row = (k, label, val, ph, 긴글) => `<div class="kv${긴글 ? ' tall' : ''}">
+    <label for="f_${k}">${label}</label>
+    ${긴글
+      ? `<textarea id="f_${k}" rows="3" placeholder="${ph}">${esc(val)}</textarea>`
+      : `<input id="f_${k}" value="${esc(val)}" placeholder="${ph}" autocomplete="off">`}
+    <button type="button" data-k="${k}">저장</button>
+    <span class="said" id="s_${k}"></span></div>`;
+
+  $('guestcard').innerHTML = `<div class="card">
+    <h3>손님 화면<span class="r">oh501.surge.sh</span></h3>
+
+    <!-- ⚠ 만능키는 실제 예약이 없어도 손님 화면을 여는 번호다. 손님에게 주면 안 된다.
+         그래서 접어두지 않고 여기 적어 두되, 무엇인지 한 줄로 못박아 둔다. -->
+    <div class="master">
+      <b>🗝 만능키</b>
+      <span class="mk">손님 화면을 예약 없이 열어보는 관리자 번호</span>
+      <a class="mkbtn" target="_blank" rel="noopener"
+         href="https://oh501.surge.sh/#k=${esc(v.MASTER_CODE || '')}.${esc(v.MASTER_TAIL || '')}">🗝 손님 화면 열어보기</a>
+      <span class="mk2"><em>예약번호</em><b>${esc(v.MASTER_CODE || '없음')}</b><em>뒤 4자리</em><b>${esc(v.MASTER_TAIL || '없음')}</b></span>
+      <span class="warn2">⚠ 손님에게는 절대 알려주지 마세요</span>
+    </div>
+
+    <details><summary>비밀번호·문의 문구 고치기</summary>
+      ${row('DOOR_CODE', '출입문 비번', v.DOOR_CODE || '', '3530')}
+      ${row('WIFI_PW', '와이파이 비번', v.WIFI_PW || '', '')}
+      ${row('CONTACT_LINE', '문의 안내', v.CONTACT_LINE || '', '손님 안내문 맨 아래에 들어갑니다', true)}
+      ${row('MASTER_CODE', '만능키 번호', v.MASTER_CODE || '', '')}
+      ${row('MASTER_TAIL', '만능키 뒤4', v.MASTER_TAIL || '', '')}</details>
+    <details><summary>손님에게 나가는 안내문 그대로 보기</summary>
+      <pre>${esc(d.안내 || '')}</pre></details>
+  </div>`;
+
+  $('guestcard').querySelectorAll('button[data-k]').forEach(b => {
+    b.onclick = async () => {
+      const k = b.dataset.k, val = $('f_' + k).value.trim();
+      if (!val) return;
+      b.disabled = true; $('s_' + k).textContent = '저장 중';
+      try {
+        const r = await (await fetch(feed(`set=${k}&val=${encodeURIComponent(val)}`))).json();
+        $('s_' + k).textContent = r.ok ? '바꿨습니다' : (r.오류 || '실패');
+      } catch { $('s_' + k).textContent = '실패'; }
+      b.disabled = false;
+      setTimeout(() => { $('s_' + k).textContent = ''; }, 4000);
+      renderGuest();
+    };
+  });
+}
+
+function render(d) {
+  $('date').textContent = d.updated + ' 기준';
+
+  /* 토큰 만료일 — 늘 보이게. 이게 지나면 자동 안내가 멈춘다. */
+  if (d.ok && d.토큰만료일) {
+    const 급함 = (d.토큰남은날 ?? 99) <= 7;
+    $('token').innerHTML = `<div class="tok${급함 ? ' warn' : ''}"><i>🔑</i><span>` +
+      `스페이스클라우드 토큰 <b>D-${d.토큰남은날}</b> · ${esc(d.토큰만료일)} 만료` +
+      `<br>${esc(d.갱신시점 || '만료 한 주 전 이후')} 「토큰 갱신」이라고 말해주세요.</span></div>`;
+  }
+
+  /* 손봐야 하는 것부터 맨 위에. 화면을 열자마자 눈에 들어와야 하는 건 이것뿐이다. */
+  const A = [];
+  if (!d.ok) {
+    A.push(`<div class="warnbox"><b>수치를 못 불러왔습니다.</b><br>${esc(d.오류 || '')}
+      <br>토큰이 만료됐다면 크롬에서 <b>partner.spacecloud.kr</b> 에 로그인한 뒤 갱신 토큰을 다시 심어야 합니다.</div>`);
+  } else {
+    if (/미연결/.test(d.알림톡 || ''))
+      A.push(`<div class="warnbox">지금은 <b>문자(LMS)</b>로 안내가 나갑니다 ·
+        알림톡 <b>심사중</b>(8/24 접수)</div>`);
+  }
+  $('alarm').innerHTML = A.join('');
+
+  const rs = d.예약 || [];
+  const 앞으로 = rs.filter(r => !r.지남 && r.상태 === '예약확정');
+  const 대기 = 앞으로.filter(r => !r.안내발송 && !r.설치전);
+  const 이번달 = rs.filter(r => r.상태 !== '취소환불' &&
+    String(r.날짜).slice(0, 7) === `${curY}.${String(curM).padStart(2, '0')}`);
+
+  $('stats').innerHTML =
+    stat('다가오는 예약', 'var(--rsv)', num(앞으로.length), '건') +
+    stat('안내 안 나간 것', 대기.length ? 'var(--warn)' : 'var(--dim)', num(대기.length), '건') +
+    stat(`${curM}월 매출`, 'var(--sub)', num(이번달.reduce((a, r) => a + r.금액, 0)), '원') +
+    stat('토큰', (d.토큰남은날 ?? 99) <= 7 ? 'var(--warn)' : 'var(--dim)',
+         d.토큰남은날 == null ? '—' : d.토큰남은날, '일 남음');
+
+  /* ⚠ 「설치 전부터 있던 예약」과 「이 시스템이 보낸 예약」은 다르다.
+     둘 다 발송 대상에서 빠지지만, 앞의 것은 사람이 직접 챙겨야 한다. */
+  /* 시간제인지 패키지인지 한눈에. 서버가 PRD_TP_CD 를 읽어 「구분」으로 준다. */
+  const 종류 = r => r.구분
+    ? `<span class="tag ${r.구분 === '패키지' ? 'pkg' : 'hr'}">${esc(r.구분)}</span>` : '';
+
+  const row = r => {
+    const pill = r.상태 === '취소환불' ? '<span class="pill done">취소</span>'
+      : r.지남 ? '<span class="pill done">이용완료</span>'
+      : r.설치전 ? '<span class="pill done">설치 전 · 직접 안내</span>'
+      : r.안내발송 ? (발송배지(r) || '<span class="pill ok">안내 나감</span>')
+      : '<span class="pill wait">안내 대기</span>';
+    /* 날짜를 크게(요일 포함), 다가오는 확정 예약에는 D-day 뱃지 */
+    const m = String(r.날짜).match(/^(\d{4})\.(\d{2})\.(\d{2}) (.+)$/);
+    let 디데이 = '', 날짜칸 = esc(r.날짜);
+    if (m) {
+      const dt = new Date(+m[1], +m[2] - 1, +m[3]);
+      const 영 = new Date(); 영.setHours(0, 0, 0, 0);
+      const 일 = Math.round((dt - 영) / 864e5);
+      const 요일 = '일월화수목금토'[dt.getDay()];
+      const 해 = +m[1] === 영.getFullYear() ? '' : `${m[1]}. `;
+      날짜칸 = `<b class="wdate">${esc(해)}${+m[2]}. ${+m[3]} (${요일})</b> <span class="wtime">${esc(m[4])}</span>`;
+      const 끝남 = r.지남 || r.상태 === '이용완료' || r.상태 === '취소환불';
+      if (!끝남 && r.상태 === '예약확정' && 일 >= 0)
+        디데이 = `<span class="dday${일 <= 3 ? ' hot' : ''}">${일 === 0 ? 'D-DAY' : 'D-' + 일}</span>`;
+    }
+    return `<li class="row">
+      <div class="nm"><b>${esc(r.이름)}</b> ${디데이} ${pill}
+        <small class="whenrow">${날짜칸} ${종류(r)} <span class="rn">예약 <b class="rno">${esc(r.id)}</b></span></small>
+        <small class="telrow">${전화(r.연락처)}</small></div>
+      <div class="vn">${num(r.금액)}원</div></li>`;
+  };
+
+  /* ⚠ 날짜만 보면 「오늘 끝난 예약」이 계속 다가오는 칸에 남는다.
+     이용이 끝났거나 취소된 것은 날짜와 상관없이 지난 쪽으로 보낸다.
+     (안 그러면 위 타일의 3건과 아래 목록의 4건이 어긋나 보인다.) */
+  const 끝난 = r => r.지남 || r.상태 === '이용완료' || r.상태 === '취소환불';
+  const 앞 = rs.filter(r => !끝난(r));
+  const 뒤 = rs.filter(끝난).reverse();
+  $('list').innerHTML =
+    `<div class="card"><h3>다가오는 예약<span class="r">${앞.length}건</span></h3>
+       ${앞.length ? `<ul>${앞.map(row).join('')}</ul>` : '<div class="none">예정된 예약이 없습니다.</div>'}
+       <div class="memo">「안내 나감」은 <b>이 시스템이 보냈다</b>는 뜻입니다.
+         「설치 전」은 자동화를 켜기 전부터 잡혀 있던 예약이라 <b>직접 안내</b>하셔야 합니다.</div></div>
+     <div style="height:12px"></div>
+     <div class="card"><details><summary class="sum">지난 예약
+         <span class="r">${뒤.length}건</span></summary>
+       ${뒤.length ? `<ul>${뒤.slice(0, 20).map(row).join('')}</ul>` : '<div class="none">없습니다.</div>'}
+       ${뒤.length > 20 ? `<div class="memo">최근 20건만 보여줍니다.</div>` : ''}</details></div>`;
+
+  /* ⚠ 꼬리말은 판 번호만 남긴다(2026-08-28 요청). 설명글·진단 버튼은 뺐다.
+       진단은 여전히 필요하다 — **판 번호를 다섯 번 두드리면** 켜지고 꺼진다.
+       화면에는 아무 흔적이 없고, 주소를 못 고치는 홈 화면 앱에서도 쓸 수 있다. */
+  $('foot').innerHTML =
+    '<div style="display:flex;align-items:center">' +
+    '<span id="verstamp" style="opacity:.45;margin-left:auto;cursor:default;' +
+    '-webkit-user-select:none;user-select:none">v' + (window.__BUILD || '?') + '</span></div>';
+  var 도장 = $('verstamp'), 두드림 = 0, 시계 = 0;
+  if (도장) 도장.onclick = function () {
+    clearTimeout(시계);
+    두드림++;
+    시계 = setTimeout(function () { 두드림 = 0; }, 1200);
+    if (두드림 < 5) return;
+    두드림 = 0;
+    try { localStorage.setItem('fva501diag', 진단켜짐() ? '' : '1'); } catch (e) {}
+    location.reload();
+  };
+}
+
+/* ⚠ 홈화면 앱은 주소를 손으로 못 바꾼다. 그래서 진단은 앱 안에서 켜고 끈다. */
+function 진단켜짐() {
+  if (/[?&]diag=1/.test(location.search)) return true;
+  try { return localStorage.getItem('fva501diag') === '1'; } catch (e) { return false; }
+}
+
+/* ── 이 기기는 누구 것인가 ────────────────────────────
+   ⚠ 501 은 네 사람이 같이 관리한다. 비밀번호가 하나뿐이라 서버는 누가 눌렀는지 모른다.
+     그래서 기기마다 이름을 한 번 적어 두고, 기록에 그 이름을 같이 남긴다.
+     「이거 누가 넣었지」는 여럿이 쓰면 반드시 나온다. */
+/* ⚠ 이 화면을 쓰는 사람은 정해져 있다(2026-12-20 한수연 추가, 넷). 아무 이름이나 받으면 기록의 「누가」가 무의미해진다.
+     비밀번호와 같은 규칙 — 아니면 아예 다음으로 안 넘어간다(사용자 요청 2026-08-28).
+     사람이 늘면 여기만 고치면 된다. */
+const 쓸사람 = ['김정환', '이동성', '정주영', '한수연'];
+/* 공백·가운뎃점 따위를 지우고 견준다. 「김 정환」도 통과시킨다. */
+const 이름맞나 = v => 쓸사람.find(n => n === String(v).replace(/[\s·.]/g, ''));
+
+function askWho(다시) {
+  document.querySelector('.wrap').innerHTML =
+    `<div class="hd"><h1 class="brand"><img src="/singleroom501/img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1>
+       <p class="lede">${다시 ? '사용자를 바꿉니다.' : '이 기기는 누가 쓰시나요?'}</p></div>
+     <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:11px">
+       <input id="win" type="text" placeholder="이름 (예: 정주영)" autocomplete="off"
+         autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(다시 ? 누구() : '')}"
+         style="background:#0F0F11;color:#fff;border:1px solid var(--line);border-radius:11px;
+                padding:13px 14px;font:inherit;font-size:16px">
+       <button id="wgo" style="background:#fff;color:#000;border:0;border-radius:11px;
+         padding:13px;font:inherit;font-size:15px;font-weight:800;cursor:pointer">시작하기</button>
+       <p id="werr" style="margin:0;font-size:13.5px;font-weight:700;color:var(--warn);line-height:1.5"></p>
+       <p style="font-size:12.5px;color:var(--dim);line-height:1.6">
+         <b style="color:var(--sub)">${쓸사람.join(' · ')}</b> 님이 함께 쓰는 화면입니다.
+         예약을 넣거나 지운 기록에 이 이름이 함께 남아
+         <b style="color:var(--sub)">누가 무엇을 바꿨는지</b> 서로 알 수 있습니다.<br>
+         한 번만 적으면 다음부터 묻지 않습니다. 관리 탭에서 바꿀 수 있습니다.</p>
+     </div>`;
+  const w = document.getElementById('win');
+  const werr = document.getElementById('werr');
+  const 알림 = m => { if (werr) werr.textContent = m || ''; };
+  const 가자 = () => {
+    const v = w.value.trim();
+    if (!v) { 알림('이름을 입력해 주세요.'); w.focus(); return; }
+    /* ⚠ 비밀번호와 같다 — 맞지 않으면 아예 다음으로 안 넘어간다. */
+    const 진짜 = 이름맞나(v);
+    if (!진짜) {
+      알림('등록된 사용자가 아닙니다. ' + 쓸사람.join(' · ') + ' 중에서 적어주세요.');
+      w.select(); w.focus();
+      return;
+    }
+    알림('');
+    if (!누구저장(진짜)) {
+      알림('이름을 저장하지 못했습니다. 사파리 설정에서 이 사이트 데이터를 지운 뒤 다시 시도해 주세요.');
+      return;
+    }
+    location.reload();
+  };
+  document.getElementById('wgo').onclick = 가자;
+  w.addEventListener('keydown', e => { if (e.key === 'Enter') 가자(); });
+  setTimeout(() => w.focus(), 60);
+}
+
+if (!KEY) askKey();
+/* ⚠ 이름 화면 **전에** 열쇠를 확인한다. #k=… 링크로 틀린 열쇠가 들어올 수 있다.
+     연결이 안 되면 막지 않는다 — 어차피 그다음 화면에서 아무것도 못 한다. */
+else if (!이름쓸만한가()) {
+  fetch(feed('t=' + Date.now())).then(r => r.json())
+    .then(d => {
+      if (d && d.열쇠필요) {
+        try { localStorage.removeItem(KEYNAME); } catch {}
+        return askKey('비밀번호가 틀렸습니다.');
+      }
+      askWho(false);
+    })
+    .catch(() => askWho(false));
+}
+else {
+  loadCal(Math.floor(TODAY / 10000), Math.floor(TODAY / 100) % 100);
+  renderGuest();
+  fetch(feed('t=' + Date.now()))
+  .then(r => r.json())
+  .then(d => { if (d.열쇠필요) { try { localStorage.removeItem(KEYNAME); } catch {} return askKey('비밀번호가 틀렸습니다.'); } render(d); 새로읽기(); })
+  .catch(() => {
+    $('alarm').innerHTML =
+      `<div class="warnbox"><b>연결하지 못했습니다.</b><br>
+       Apps Script 웹앱이 내려갔거나 인터넷이 끊겼을 수 있습니다.</div>`;
+    $('date').textContent = '연결 실패';
+  });
+}
+</script>
+<script>
+/* ── 하단 바를 브라우저 UI 위로 들어올린다 ──────────────────────────────
+   주소창이 화면 아래에 있는 브라우저(iOS 사파리, 카톡·네이버 인앱)에서는
+   「문서가 깔리는 높이(innerHeight)」가 「실제로 보이는 높이(visualViewport.height)」
+   보다 크다. 그 차이만큼 bottom:0 이 화면 밖으로 내려가 바가 가려진다.
+   CSS 로는 알 수 없는 값이라 여기서 재서 --lift 로 넘긴다.
+   ⚠ env(safe-area-inset-bottom) 은 이 경우 0 이라 도움이 안 된다.
+   ⚠ 키보드가 올라와도 같은 차이가 생기는데 그건 200px 을 넘는다.
+      그때는 들어올리는 대신 감춘다 — 입력칸 위에 올라타 앉으면 더 나쁘다. */
+(function () {
+  var vv = window.visualViewport;
+  if (!vv) return;
+  var 재기 = function () {
+    /* ⚠ 키보드 판정에 offsetTop 을 빼면 안 된다. 아이폰이 창을 밀어 올리면
+         그만큼 값이 줄어 「키보드 없음」으로 잘못 읽는다(바가 안 숨던 원인). */
+    var 덮임 = Math.max(0, Math.round(window.innerHeight - vv.height));
+    var 키보드 = 덮임 > 120;
+    document.documentElement.style.setProperty('--appvh', Math.round(vv.height) + 'px');
+    document.body.classList.toggle('kb', 키보드);
+    /* 아이폰이 웹뷰를 밀어 올렸으면 되돌린다. 안 그러면 머리가 잘린 채로 남는다. */
+    if (window.scrollY || window.pageYOffset) window.scrollTo(0, 0);
+    if (vv.offsetTop) window.scrollTo(0, 0);
+  };
+  vv.addEventListener('resize', 재기);
+  vv.addEventListener('scroll', 재기);
+  /* 손을 대거나 뗄 때가 가장 많이 밀린다. 몇 번 나눠 되돌린다(한 번은 놓친다). */
+  ['focusin', 'focusout'].forEach(function (e) {
+    window.addEventListener(e, function () {
+      [0, 60, 200, 400].forEach(function (t) { setTimeout(function () {
+        재기();
+        var 로그 = document.getElementById('chatlog');
+        if (로그 && e === 'focusin') 로그.scrollTop = 로그.scrollHeight;
+      }, t); });
+    });
+  });
+  window.addEventListener('orientationchange', function () { setTimeout(재기, 250); });
+  재기();
+})();
+
+/* ── 예약 비서(채팅) ───────────────────────────────────
+   ⚠ 읽기는 바로 답하지만, 쓰기(추가·변경·삭제·취소)는 서버가 실행하지 않고
+     「대기」로만 돌려준다. 아래 확인 버튼을 눌러야 그때 실행된다.
+     그 길에는 모델이 끼지 않는다 — 계획한 값 그대로만 나간다.
+   ⚠ 사진은 base64 로 보낸다. 폰 사진이 크면 요금과 속도 둘 다 나빠지므로 긴 변 1280 으로 줄인다. */
+(function () {
+  var 로그 = $('chatlog'), 입력 = $('chatin'), 보냄 = $('chatsend');
+  var 사진칸 = $('chatpics'), 파일 = $('chatfile');
+  if (!로그) return;
+  var 대화 = [];          // Claude 에 그대로 보내는 messages
+  var 붙인사진 = [];      // {media_type, data, url}
+  var 보내는중 = false;
+
+  function 붙이기(el) { 로그.appendChild(el); 로그.scrollTop = 로그.scrollHeight; }
+  function 말풍선(cls, html) {
+    var d = document.createElement('div'); d.className = cls; d.innerHTML = html; 붙이기(d); return d;
+  }
+
+  /* 사진 줄이기 — 긴 변 1280, jpeg 0.82. 달력 글씨는 이 정도면 다 읽힌다. */
+  function 줄이기(file) {
+    return new Promise(function (done, fail) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var r = Math.min(1, 1280 / Math.max(img.width, img.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          var url = c.toDataURL('image/jpeg', 0.82);
+          done({ media_type: 'image/jpeg', data: url.split(',')[1], url: url });
+        };
+        img.onerror = fail; img.src = fr.result;
+      };
+      fr.onerror = fail; fr.readAsDataURL(file);
+    });
+  }
+
+  function 사진그리기() {
+    사진칸.hidden = !붙인사진.length;
+    사진칸.innerHTML = 붙인사진.map(function (p, i) {
+      return '<span><img src="' + p.url + '" alt=""><b data-i="' + i + '">×</b></span>';
+    }).join('');
+    사진칸.querySelectorAll('b').forEach(function (b) {
+      b.onclick = function () { 붙인사진.splice(Number(b.dataset.i), 1); 사진그리기(); };
+    });
+  }
+
+  async function 사진넣기(files) {
+    for (var i = 0; i < files.length && 붙인사진.length < 4; i++) {
+      if (!/^image\//.test(files[i].type)) continue;
+      try { 붙인사진.push(await 줄이기(files[i])); } catch (e) {}
+    }
+    사진그리기();
+  }
+
+  $('chatpic').onclick = function () { 파일.click(); };
+  파일.onchange = function () { 사진넣기(파일.files); 파일.value = ''; };
+  입력.addEventListener('paste', function (e) {
+    var it = (e.clipboardData || {}).items || [];
+    var 그림 = [];
+    for (var i = 0; i < it.length; i++) if (it[i].type.indexOf('image') === 0) 그림.push(it[i].getAsFile());
+    if (그림.length) { e.preventDefault(); 사진넣기(그림); }
+  });
+  입력.addEventListener('input', function () {
+    입력.style.height = 'auto'; 입력.style.height = Math.min(132, 입력.scrollHeight) + 'px';
+  });
+  /* 폰에서 엔터는 줄바꿈이어야 한다. 넓은 화면에서만 엔터로 보낸다. */
+  입력.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(min-width:561px)').matches) {
+      e.preventDefault(); 보내기();
+    }
+  });
+
+  /* ⚠ 새로고침하면 대화가 통째로 날아갔다. 이 기기에 적어 둔다.
+       사진은 무거워서 저장하지 않는다(글만 남긴다) — 저장 한도(약 5MB)를 금방 넘긴다. */
+  var 저장이름 = 'fva501chat';
+  function 대화저장() {
+    try {
+      var 가벼운 = 대화.slice(-30).map(function (m) {
+        if (!Array.isArray(m.content)) return m;
+        return { role: m.role, content: m.content.map(function (c) {
+          return c.type === 'image' ? { type: 'text', text: '[사진]' } : c; }) };
+      });
+      /* ⚠ 화면을 그대로 담으면 사진이 base64 로 들어가 몇 MB 가 된다.
+           그러면 저장 공간이 꽉 차서 **이름·비밀번호까지 저장이 안 된다.**
+           사진은 자리표시로 바꾸고 크기도 묶는다. */
+      var 화면 = 로그.innerHTML
+        .replace(/src="data:[^"]*"/g, 'src="" data-사진="1"')
+        .slice(0, 60000);
+      localStorage.setItem(저장이름, JSON.stringify({ 때: Date.now(), 대화: 가벼운, 화면: 화면 }));
+    } catch (e) {
+      /* 꽉 찼으면 이 저장분만 버린다. 다른 것(이름·비밀번호)까지 막으면 안 된다. */
+      try { localStorage.removeItem(저장이름); } catch (e2) {}
+    }
+  }
+  function 대화복원() {
+    try {
+      var v = JSON.parse(localStorage.getItem(저장이름) || 'null');
+      if (!v || !v.대화 || !v.대화.length) { 서버기록되살리기(); return; }
+      /* 30일이 지난 것은 새로 시작한다. 오래된 맥락은 오히려 헷갈린다. */
+      if (Date.now() - (v.때 || 0) > 30 * 864e5) { localStorage.removeItem(저장이름); 서버기록되살리기(); return; }
+      대화 = v.대화;
+      if (v.화면) { 로그.innerHTML = v.화면; 되살리기(); }
+      var 바닥 = function () { 로그.scrollTop = 로그.scrollHeight; };
+      바닥(); setTimeout(바닥, 60); setTimeout(바닥, 300);
+      /* 숨어 있는 동안 밀면 안 먹는다 — 탭이 보이게 되는 순간 한 번 더 민다. */
+      if (typeof 채팅바닥으로 === 'function') setTimeout(채팅바닥으로, 350);
+    } catch (e) { 서버기록되살리기(); }
+  }
+  /* 복원된 확인 카드는 눌러도 아무 일이 없다. 헷갈리지 않게 끈다. */
+  function 되살리기() {
+    로그.querySelectorAll('.cask').forEach(function (c) {
+      if (c.classList.contains('done')) return;
+      c.classList.add('done');
+      c.insertAdjacentHTML('beforeend', '<span style="font-size:13px;color:#8A8A8A">(지난 대화 — 다시 말씀해 주세요)</span>');
+    });
+  }
+
+  /* 지난 대화 되살리기 — 카톡처럼 열면 그동안 한 말이 다 떠 있다.
+     ⚠ 기기에 남은 것(30일)이 있으면 그걸 쓰고, 없으면 서버 기록에서 되살린다.
+        서버 기록은 모두의 것이 함께 들어 있어 누가 한 말인지 이름을 붙인다. */
+  function 날짜딱지(t) {
+    var d = document.createElement('div'); d.className = 'cday'; d.textContent = t; 붙이기(d);
+  }
+  async function 서버기록되살리기() {
+    try {
+      var d = await 서버({ talk: 120 });
+      if (!d || !d.ok || !d.대화 || !d.대화.length) {
+        말풍선('cbot', '아직 나눈 이야기가 없습니다. 무엇이든 말씀해 보세요.');
+        return;
+      }
+      var 지난날 = '';
+      d.대화.forEach(function (r) {
+        var 날 = (r.때 || '').slice(0, 10);
+        if (날 && 날 !== 지난날) { 지난날 = 날; 날짜딱지(날.replace(/^\d{4}-/, '').replace('-', '월 ') + '일'); }
+        if (r.쪽 === 'me' && r.사람 && r.사람 !== '?') {
+          var w = document.createElement('div'); w.className = 'cwho'; w.textContent = r.사람; 붙이기(w);
+        }
+        말풍선(r.쪽 === 'me' ? 'cme' : 'cbot', esc(r.말));
+        대화.push({ role: r.쪽 === 'me' ? 'user' : 'assistant', content: r.말 });
+      });
+      대화 = 대화.slice(-20);
+      /* ⚠ 붙이는 동안 맨 아래로 밀어도, 뒤에 덮개가 붙으며 높이가 또 바뀐다.
+           그래서 한 박자 늦게 한 번 더 내려야 최신 말풍선이 잘리지 않는다. */
+      var 바닥으로 = function () { 로그.scrollTop = 로그.scrollHeight; };
+      바닥으로(); setTimeout(바닥으로, 60); setTimeout(바닥으로, 300);
+    } catch (e) {
+      말풍선('cbot', '지난 대화를 불러오지 못했습니다. 새로 시작하셔도 됩니다.');
+    }
+  }
+
+  async function 서버(payload) {
+    payload.key = KEY;
+    payload.who = (typeof 누구 === 'function' ? 누구() : '');
+    var r = await fetch(FEED, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },   /* 예비요청을 피한다 */
+      body: JSON.stringify(payload),
+    });
+    return r.json();
+  }
+
+  /* 확인 카드 — 여기서만 실제로 예약이 바뀐다. */
+  function 확인카드(계획) {
+    var box = document.createElement('div');
+    box.className = 'cask';
+    box.innerHTML = '<b>' + esc(계획.설명) + '</b>' +
+      '<div class="btns"><button type="button" class="no">아니요</button>' +
+      '<button type="button" class="yes">확인하고 실행</button></div>';
+    붙이기(box);
+    box.querySelector('.no').onclick = function () {
+      box.classList.add('done');
+      box.insertAdjacentHTML('beforeend', '<span style="font-size:13.5px;color:#9A9A9A">취소했습니다</span>');
+    };
+    box.querySelector('.yes').onclick = async function () {
+      box.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+      var d = await 서버({ exec: { 도구: 계획.도구, 값: 계획.값 } }).catch(function () { return null; });
+      box.classList.add('done');
+      if (d && d.ok) {
+        box.insertAdjacentHTML('beforeend',
+          '<span style="font-size:13.5px;color:#2CFF05">✓ 처리했습니다</span>');
+        대화.push({ role: 'user', content: '(방금 실행 완료: ' + 계획.설명 + ')' });
+        대화저장();
+        /* 달력과 목록을 새로 읽는다. 서버는 이미 캐시를 지웠다. */
+        try {
+          loadCal(Math.floor(TODAY / 10000), Math.floor(TODAY / 100) % 100);
+          fetch(feed('fresh=1&t=' + Date.now())).then(function (r) { return r.json(); })
+            .then(function (v) { if (v && v.ok) render(v); });
+        } catch (e) {}
+      } else {
+        box.insertAdjacentHTML('beforeend',
+          '<span style="font-size:13.5px;color:#FFC9C2">실패: ' + esc((d && d.오류) || '알 수 없는 오류') + '</span>');
+      }
+    };
+  }
+
+  async function 보내기() {
+    if (보내는중) return;
+    var 글 = 입력.value.trim();
+    if (!글 && !붙인사진.length) return;
+
+    /* 화면에 내 말 — 누가 보냈는지 이름표를 위에 붙인다(여럿이 같이 쓴다) */
+    var 이름 = (typeof 누구 === 'function' ? 누구() : '');
+    if (이름) { var w = document.createElement('div'); w.className = 'cwho'; w.textContent = 이름; 붙이기(w); }
+    var html = 붙인사진.map(function (p) { return '<img class="cshot" src="' + p.url + '">'; }).join('') +
+               (글 ? esc(글) : '');
+    말풍선('cme', html);
+
+    /* 서버로 보낼 내용 */
+    var 내용 = [];
+    붙인사진.forEach(function (p) {
+      내용.push({ type: 'image', source: { type: 'base64', media_type: p.media_type, data: p.data } });
+    });
+    내용.push({ type: 'text', text: 글 || '이 사진을 보고 무엇을 하면 될지 알려줘.' });
+    대화.push({ role: 'user', content: 내용 });
+
+    입력.value = ''; 입력.style.height = 'auto';
+    붙인사진 = []; 사진그리기();
+    보내는중 = true; 보냄.disabled = true;
+    var 기다림 = 말풍선('cbot', '<span style="opacity:.6">…</span>');
+
+    try {
+      var d = await 서버({ messages: 대화 });
+      기다림.remove();
+      if (!d || !d.ok) { 말풍선('cerr', esc((d && d.오류) || '서버가 답하지 않았습니다')); return; }
+      말풍선('cbot', esc(d.답));
+      대화.push({ role: 'assistant', content: d.답 });
+      (d.대기 || []).forEach(확인카드);
+      대화저장();
+      if (d.쓴토큰) {
+        var 원 = (d.쓴토큰.input_tokens * (d.모델 && d.모델.indexOf('haiku') >= 0 ? 1 : 2) +
+                  d.쓴토큰.output_tokens * (d.모델 && d.모델.indexOf('haiku') >= 0 ? 5 : 10)) / 1e6 * 1450;
+        $('chatcost').textContent = '약 ' + Math.max(1, Math.round(원)) + '원';
+      }
+    } catch (e) {
+      기다림.remove();
+      말풍선('cerr', '연결에 실패했습니다. 잠시 뒤 다시 시도해 주세요.');
+    } finally {
+      보내는중 = false; 보냄.disabled = false;
+    }
+  }
+  보냄.onclick = 보내기;
+  대화복원();
+})();
+
+/* ── 위·아래에 더 있다는 신호 ──────────────────────────────
+   ⚠ 색을 덧대지 않는다. 스크롤 칸 자체에 mask 를 씌워 **내용이 흐려지게** 한다.
+     그래야 카드 위든 배경 위든 색이 어긋나지 않고, 그라데이션이 스크롤 칸 안에 있다.
+   ⚠ 바 높이는 기기마다 다르다(안전영역). 재서 --barh 로 넘겨 내용이 그만큼 비켜 앉게 한다. */
+(function () {
+  function 칸들() {
+    var out = [];
+    document.querySelectorAll('.tabpane').forEach(function (p) {
+      out.push(p.id === 'pane-chat' ? document.getElementById('chatlog') : p);
+    });
+    return out.filter(Boolean);
+  }
+  function 표시(칸) {
+    if (!칸 || !칸.classList) return;
+    var 위 = 칸.scrollTop > 8;
+    var 아래 = 칸.scrollHeight - 칸.clientHeight - 칸.scrollTop > 8;
+    칸.classList.remove('scr-t', 'scr-b', 'scr-tb');
+    if (위 && 아래) 칸.classList.add('scr-tb');
+    else if (위) 칸.classList.add('scr-t');
+    else if (아래) 칸.classList.add('scr-b');
+  }
+  function 바높이() {
+    var bar = document.querySelector('.bar');
+    if (!bar) return;
+    var h = Math.round(bar.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--barh', h + 'px');
+  }
+  function 다시() { 바높이(); 칸들().forEach(표시); }
+  document.addEventListener('scroll', function (e) { 표시(e.target); }, true);
+  window.addEventListener('resize', 다시);
+  /* ⚠ class 를 감시하면 안 된다. 그라데이션을 켜려고 class 를 바꾸는 순간 그게 다시 감시에 걸려
+       **끝없이 돌고 화면이 멎는다.** (자동 점검에서 렌더러가 통째로 얼어붙어 잡았다.)
+       그래서 감시는 hidden(탭 전환)과 내용 추가에만 걸고, 자기 자신이 부른 것은 건너뛴다. */
+  var 도는중 = false;
+  function 다시안전() {
+    if (도는중) return;
+    도는중 = true;
+    다시();
+    setTimeout(function () { 도는중 = false; }, 0);
+  }
+  new MutationObserver(다시안전).observe(document.body,
+    { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
+  [0, 200, 600, 1200].forEach(function (t) { setTimeout(다시, t); });
+})();
+
+/* ── 진단 창 (관리 탭 「화면 진단 켜기」) ────────────────────
+   ⚠ 폰에서만 나는 문제를 여기서 추측하면 끝이 없다. 실제 값을 화면에 띄워 보고 고친다.
+   ⚠ env() 값은 getPropertyValue 로 못 읽는다(글자 그대로 돌려준다).
+     그 값을 높이로 준 자를 하나 만들어 **직접 잰다.** */
+(function () {
+  if (typeof 진단켜짐 !== 'function' || !진단켜짐()) return;
+  var box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:6px;right:6px;top:6px;z-index:99;padding:8px 10px;' +
+    'background:rgba(0,0,0,.9);border:1px solid #2CFF05;border-radius:9px;color:#2CFF05;' +
+    'font:600 11px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;pointer-events:none';
+  document.body.appendChild(box);
+  var 자 = document.createElement('div');
+  자.style.cssText = 'position:fixed;left:-99px;bottom:0;width:1px;height:env(safe-area-inset-bottom)';
+  document.body.appendChild(자);
+  var 자위 = document.createElement('div');
+  자위.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:env(safe-area-inset-top)';
+  document.body.appendChild(자위);
+  /* ⚠ 결정적 표식 — 화면(웹뷰) 맨 아래에 자홍색 선을 긋는다.
+       이 선이 폰 화면 진짜 바닥에 있으면 우리 CSS 문제이고,
+       선 아래로 검은 띠가 더 있으면 **웹뷰 자체가 화면을 다 못 덮는 것**이라 CSS 로는 못 고친다. */
+  var 표식 = document.createElement('div');
+  표식.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:3px;background:#FF00AA;z-index:100;pointer-events:none';
+  document.body.appendChild(표식);
+  var vv = window.visualViewport;
+  function 재기() {
+    var bar = document.querySelector('.bar');
+    var r = bar ? bar.getBoundingClientRect() : { top: 0, bottom: 0, height: 0 };
+    var 라벨 = document.querySelector('.bar button.on span') || document.querySelector('.bar button span');
+    var lr = 라벨 ? 라벨.getBoundingClientRect() : null;
+    var b = document.body;
+    var 위영역 = Math.max(0, (screen.height || 0) - window.innerHeight);
+    box.textContent = [
+      '버전 ' + (window.__BUILD || '?') + '   dpr ' + (window.devicePixelRatio || '?'),
+      'inner ' + window.innerHeight + '  vv ' + (vv ? Math.round(vv.height) : '-') +
+        '  offTop ' + (vv ? Math.round(vv.offsetTop) : '-') + '  scrollY ' + Math.round(window.scrollY),
+      'body ' + Math.round(b.getBoundingClientRect().height) + '  pos ' + getComputedStyle(b).position +
+        '  kb ' + (b.classList.contains('kb') ? 'Y' : 'N') + '  app ' + (b.classList.contains('appmode') ? 'Y' : 'N'),
+      '바 top ' + Math.round(r.top) + '  h ' + Math.round(r.height) +
+        '  아래틈 ' + Math.round(window.innerHeight - r.bottom) +
+        '  글자아래 ' + (lr ? Math.round(window.innerHeight - lr.bottom) : '-'),
+      '안전영역아래 ' + Math.round(자.getBoundingClientRect().height) +
+        '  위 ' + Math.round(자위.getBoundingClientRect().height) +
+        '  바패딩 ' + (bar ? getComputedStyle(bar).paddingBottom : '-'),
+      /* ⚠ 이 줄이 핵심이다. screen 과 inner 가 다르면 **웹뷰가 화면을 다 못 덮는 것**이고
+           그건 CSS 가 아니라 메타/매니페스트 문제다. 모자란 값(모자람)이 0 이어야 정상. */
+      'screen ' + screen.width + 'x' + screen.height +
+        '  inner ' + window.innerWidth + 'x' + window.innerHeight +
+        /* ⚠ 이 차이는 **위(상태바) 자리**다. 아래가 모자란 게 아니다.
+             black 상태바라 웹뷰가 상태바 아래에 앉는다 — 정상이고, 0 이 아니어야 맞다. */
+        '  위상태바 ' + 위영역,
+      '홈앱 ' + (window.navigator.standalone ? 'Y' : 'N') +
+        '  모드 ' + (window.matchMedia('(display-mode: standalone)').matches ? 'standalone'
+                  : window.matchMedia('(display-mode: fullscreen)').matches ? 'fullscreen' : 'browser'),
+    ].join('\n');
+  }
+  if (vv) { vv.addEventListener('resize', 재기); vv.addEventListener('scroll', 재기); }
+  window.addEventListener('resize', 재기);
+  setInterval(재기, 700); 재기();
+})();
+</script>
+<script>
+/* ── 새 판이 바로 뜨게 ────────────────────────────────
+   ⚠ GitHub Pages 가 HTML 에 `cache-control: max-age=600` 을 박는다. 서버 헤더는 못 바꾼다.
+     그래서 배포하고 10분간 폰이 옛 화면을 썼고, 홈 화면 앱을 지웠다 다시 깔아야 했다.
+     sw.js 가 문서를 `cache: 'no-store'` 로 받아 그 지시를 건너뛴다. (2026-08-28)
+   ⚠ 탈출구 — 서비스워커가 말썽이면 주소 뒤에 `?nosw=1` 을 붙여 열면 지워진다. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  if (/[?&]nosw=1/.test(location.search)) {
+    navigator.serviceWorker.getRegistrations().then(function (rs) {
+      rs.forEach(function (r) { r.unregister(); });
+    }).catch(function () {});
+    return;
+  }
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+    var 확인 = function () { try { reg.update(); } catch (e) {} };
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) 확인(); });
+    window.addEventListener('pageshow', 확인);
+  }).catch(function () {});
+
+  /* 앱을 켜 둔 채 새 판이 올라오는 경우 — 작은 파일 하나로 판을 견주고 한 번만 새로 고친다.
+     ⚠ 서비스워커가 화면을 잡기 전에는 하지 않는다. 옛 HTML 이 계속 와서 무한 새로고침이 된다.
+     ⚠ 「이 판으로 이미 새로고침해 봤다」를 적어 둬야 한 번으로 끝난다. */
+  var 판확인 = function () {
+    if (!navigator.serviceWorker.controller) return;
+    fetch('ver.txt?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (t) {
+        var 새판 = String(t || '').trim();
+        if (!새판 || 새판 === (window.__BUILD || '')) return;
+        var 지난 = '';
+        try { 지난 = sessionStorage.getItem('oh501reloadfor') || ''; } catch (e) {}
+        if (새판 === 지난) return;
+        try { sessionStorage.setItem('oh501reloadfor', 새판); } catch (e) {}
+        location.reload();
+      }).catch(function () {});
+  };
+  setTimeout(판확인, 2500);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) setTimeout(판확인, 500);
+  });
+})();
+</script>
+</body></html>

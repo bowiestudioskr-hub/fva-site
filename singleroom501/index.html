@@ -9,6 +9,10 @@
        한때 「배치 높이가 짧게 굳는다」는 가설로 넣었으나 진짜 원인은 상태바 설정이었다. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
+<!-- 주소가 /501-fva-admin/ 으로 바뀌었다(2026-12-22). 브라우저로 옛 주소를 열면 넘기고,
+     홈 화면에 깔린 앱은 그대로 둔다 — 앱에서 다른 폴더로 넘기면 사파리 틀이 씌워진다. -->
+<script>if (location.pathname.indexOf('/singleroom501/') === 0 && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches)
+  location.replace('/501-fva-admin/' + location.search + location.hash);</script>
 <title>501 · FVA 관리</title>
 <link rel="icon" href="img/icon-192.png?v=5gong1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -37,7 +41,7 @@
        손님 연락처는 서버에서 이미 가려서 온다. 원본이 필요하면 호스트센터에서 본다. */
   :root{
     --bg:#000; --card:#1C1C1E; --card2:#2C2C2E; --card3:#242427;
-    --ink:#fff; --sub:#98989F; --dim:#636366; --line:#2C2C2E;
+    --ink:#fff; --sub:#98989F; --dim:#7D7D84; --line:#2C2C2E;
 
     /* ⚠ 색은 스페이스클라우드 캘린더와 같은 뜻으로 맞춰 뒀다.
        두 화면을 오가며 보는 사람이 색을 다시 배우지 않아도 되게. (검은 바탕용으로 밝기만 올림) */
@@ -465,7 +469,17 @@
   /* 앰버서더·유입은 제 화면을 그대로 끼워 쓴다(2026-12-22). 화면 파일은 하나라 고칠 곳도 하나다.
      두 화면은 틀 안에서 열린 것을 알면(html.in) 머리말을 접고 이 앱 색으로 바뀐다. */
   body.appmode .tabpane > iframe{flex:1;width:100%;min-height:0;border:0;background:var(--bg);color-scheme:normal}
-  body.appmode #pane-amb > iframe{background:#fff;border-radius:16px}   /* 앰버서더는 밝은 화면 그대로 */
+  /* 앰버서더는 밝은 화면이다. 흰 판만 뜨면 어색해서 머리말·바탕·메뉴까지 앱 전체가 같이 밝아진다(정환님 2026-12-22) */
+  body,.bar{transition:background-color .3s ease,border-color .3s ease}
+  .fvalogo{transition:background-color .3s ease,box-shadow .3s ease}
+  body.light{--bg:#F5F5F7;--ink:#1D1D1F;--dim:#6E6E73}
+  body.light .bar{background:#fff;border-color:rgba(0,0,0,.09)}
+  body.light .bar button:active{background:rgba(0,0,0,.05)}
+  body.light .brand .x{background:#D2D2D7}
+  body.light .brand .fvalogo{background:#000;box-shadow:0 0 0 8px #000;border-radius:1px}   /* 형광 초록은 밝은 바탕에서 안 읽힌다 — 앱 아이콘처럼 검은 판 위에 */
+  body.appmode .tabpane:not([hidden]){animation:스르륵 .3s ease}
+  @keyframes 스르륵{from{opacity:0}}
+  @media (prefers-reduced-motion:reduce){body,.bar,.fvalogo{transition:none} body.appmode .tabpane:not([hidden]){animation:none}}
 
   /* ── 화면 하나로 고정한다(모든 탭) ─────────────────────
      ⚠ 페이지가 통째로 스크롤되면 두 가지가 나빠진다.
@@ -543,6 +557,7 @@
     .grid{gap:3px}
     .cell{min-height:70px;border-radius:8px;padding:3px 2px}
     .ev{font-size:9.5px;line-height:1.25;padding:2px 3px} .ev .nm{letter-spacing:-.03em}
+    .ev.evt .nm{-webkit-line-clamp:3}
     .ev .tm{font-size:9px} .ev .te{display:none}   /* 13:30~16:30 은 폰 칸에 안 들어간다 — 시작만 */
     .more{font-size:8.5px}
     .legend{gap:4px 9px;font-size:10.5px}
@@ -573,6 +588,7 @@
     .bar{left:50%;right:auto;width:min(680px,92vw);border-radius:16px;
          transform:translateX(-50%) translateY(-18px);
          box-shadow:0 8px 30px rgba(0,0,0,.6)}
+    body.light .bar{box-shadow:0 6px 24px rgba(0,0,0,.12)}
   }
 </style>
 </head>
@@ -702,7 +718,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-22 14:51';</script>
+<script>window.__BUILD = '12-22 15:14';</script>
 <script src="../assets/amb-schedule.js?v=1220"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -713,7 +729,7 @@ const $ = id => document.getElementById(id);
 
 /* ── 비밀번호 ────────────────────────────────────────────
    사이트 저장소가 공개라 파일에 비밀번호를 박을 수 없다. 대신 주소 뒤에 붙여 오거나
-   화면에서 한 번 친다.   https://fva.co.kr/singleroom501/#k=비밀번호
+   화면에서 한 번 친다.   https://fva.co.kr/501-fva-admin/#k=비밀번호
    ⚠ 주소는 피바 도메인이지만 2026-12-20 부터 501 + 피바 **통합 캘린더**다(정환님 지시). 손님 화면에는 아카데미를 섞지 말 것.
    ⚠ 손님 화면은 여전히 oh501.surge.sh 다. 여기서 '/' 로 걸면 아카데미 첫 화면으로 간다 —
      반드시 전체 주소로 걸 것.
@@ -1186,6 +1202,8 @@ function goTab(name, 사람) {
   if (!TABS.includes(name)) name = 'cal';
   if (지금탭 === 'amb' && name === 'cal') 마감읽기();   /* 앰버서더에서 바꾼 마감을 달력에 바로 */
   지금탭 = name; 틀열기(name, 사람); 기준시각();
+  document.body.classList.toggle('light', name === 'amb');
+  document.querySelector('meta[name=theme-color]').content = name === 'amb' ? '#F5F5F7' : '#000000';
   TABS.forEach(t => $('pane-' + t).hidden = (t !== name));
   /* 어느 탭이든 화면 하나로 고정한다 — 하단 바가 움직이지 않게 */
   document.body.classList.add('appmode');
