@@ -713,7 +713,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-22 16:04';</script>
+<script>window.__BUILD = '12-22 17:49';</script>
 <script src="../assets/amb-schedule.js?v=1220"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -928,7 +928,7 @@ function 하루(day, ymd) {
     o.push({ cls: x.휴강 ? 'void' : 'fva' + (x.겹침 ? ' bad' : ''), who: 칸이름(x), t: x.휴강 ? '휴강' : 수업시간(x), sort: (x.휴강 ? 100 : 0) + (x.시작 || 0) });
   if (피바) {
     for (const e of day.행사 || []) o.push({ cls: 'evt', who: e.이름, t: e.시각 || '', sort: e.시각 ? parseInt(e.시각) : 30 });
-    const m = 마감[ymd]; if (m) o.push({ cls: 'due', who: m.length > 1 ? `마감 ${m.length}명` : m[0].이름, t: m.length > 1 ? '' : `${m[0].편}편 마감`, sort: 40 });
+    const m = 마감[ymd]; if (m) o.push({ cls: 'due', who: m.length > 1 ? '앰버서더' : m[0].이름, t: m.length > 1 ? `마감 ${m.length}명` : `${m[0].편}편 마감`, sort: 40 });
   }
   return o.sort((a, b) => a.sort - b.sort);
 }
