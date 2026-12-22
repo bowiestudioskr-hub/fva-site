@@ -250,10 +250,6 @@
   .hd{text-align:center}
   .hd .row{justify-content:center;position:relative;flex-direction:column;align-items:center;gap:3px}
   .hd .date{position:static}
-  /* 넓은 화면에서만 날짜를 오른쪽 구석으로 — 폰에서는 제목 아래 제 줄 */
-  @media (min-width:561px){
-    .hd .row{flex-direction:row;align-items:flex-end}
-    .hd .date{position:absolute;right:0;bottom:2px} }
   h1.brand{display:flex;align-items:center;justify-content:center;gap:16px}
   .brandlogo{height:40px;width:auto;display:block}
   .brand .fvalogo{height:17px;width:auto;display:block}
@@ -471,15 +467,14 @@
   body.appmode .tabpane > iframe{flex:1;width:100%;min-height:0;border:0;background:var(--bg);color-scheme:normal}
   /* 앰버서더는 밝은 화면이다. 흰 판만 뜨면 어색해서 머리말·바탕·메뉴까지 앱 전체가 같이 밝아진다(정환님 2026-12-22) */
   body,.bar{transition:background-color .3s ease,border-color .3s ease}
-  .fvalogo{transition:background-color .3s ease,box-shadow .3s ease}
+  body.appmode .tabpane:not(:has(> iframe)){scrollbar-width:thin;scrollbar-color:#48484A transparent;scrollbar-gutter:stable both-edges}
   body.light{--bg:#F5F5F7;--ink:#1D1D1F;--dim:#6E6E73}
   body.light .bar{background:#fff;border-color:rgba(0,0,0,.09)}
   body.light .bar button:active{background:rgba(0,0,0,.05)}
   body.light .brand .x{background:#D2D2D7}
-  body.light .brand .fvalogo{background:#000;box-shadow:0 0 0 8px #000;border-radius:1px}   /* 형광 초록은 밝은 바탕에서 안 읽힌다 — 앱 아이콘처럼 검은 판 위에 */
   body.appmode .tabpane:not([hidden]){animation:스르륵 .3s ease}
   @keyframes 스르륵{from{opacity:0}}
-  @media (prefers-reduced-motion:reduce){body,.bar,.fvalogo{transition:none} body.appmode .tabpane:not([hidden]){animation:none}}
+  @media (prefers-reduced-motion:reduce){body,.bar{transition:none} body.appmode .tabpane:not([hidden]){animation:none}}
 
   /* ── 화면 하나로 고정한다(모든 탭) ─────────────────────
      ⚠ 페이지가 통째로 스크롤되면 두 가지가 나빠진다.
@@ -718,7 +713,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-22 15:14';</script>
+<script>window.__BUILD = '12-22 15:55';</script>
 <script src="../assets/amb-schedule.js?v=1220"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
