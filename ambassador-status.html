@@ -97,19 +97,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible,.top:focus-visible{ou
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
 @media (max-width:520px){.more ol,.more ol.n4{grid-template-columns:repeat(2,1fr)}.st{white-space:normal;word-break:keep-all}.vid iframe{aspect-ratio:3/4}.ask .btn{padding:0 14px}h1{font-size:24px}.sum b{font-size:24px}.dots i{width:16px}.wrap{padding:28px 16px 60px}}
 
-/* 501 · FVA 관리 앱 안에서 열렸을 때(html.in) — 머리말은 앱 것을 쓰고 색을 앱에 맞춘다 */
-html.in{--bg:#000;--tile:#1C1C1E;--line:#2C2C2E;--ink:#fff;--sub:#A1A1A8;--mute:#8E8E93;--ok:#30D158;--wait:#FFB340;--late:#FF6961;--todo:#48484A;--acc:#64B5FF;--fix:#FF9F0A;--rev:#BF9BF2;color-scheme:dark}
-.in header{display:none}.in .wrap{max-width:960px;padding:0 0 24px}
-.in .ask textarea,.in .more li input,.in .rec input,.in .rec select,.in .body textarea,.in .bar select,.in .re,.in .draft .mini,.in .jr input{background:#2C2C2E;border-color:#3A3A3C}
-.in .tabs button.on,.in .btn,.in .jr button.on{background:#fff;color:#000}
-.in .tag{background:#2C2C2E}.in .tag.게시완료{background:#12331D;color:#6BE394}.in .tag.최종완료{background:#10294A;color:#8AC4FF}.in .tag.검수중,.in .tag.대기,.in .tag.new1{background:#2E2145;color:#CDB2F7}.in .tag.수정요청{background:#3D2806;color:#FFC069}
-.in .more li.done{background:#12281A}.in .more li.done b{color:#6BE394}.in .more li.wait{background:#10243C}.in .more li.fix{background:#33230A}.in .more li.fix b{color:#FFC069}.in .more li.now{background:#251B38}.in .more li.now b{color:#CDB2F7}.in .more li.late{background:#371715}
-.in .rec .said.ok,.in .lk .ok{color:#6BE394}.in .lk .wait{color:#FFC069}.in .err{background:#3A1512}
-.in .flash{animation-name:fld}@keyframes fld{0%,60%{background:#10294A}}
+.ask textarea::placeholder{white-space:nowrap}
+/* 501 · FVA 관리 앱 안에서 열렸을 때(html.in) — 머리말만 앱 것을 쓴다. 색은 밝은 그대로(정환님 2026-12-22) */
+.in header{display:none}.in .wrap{max-width:960px;padding:20px 20px 32px}
+@media (max-width:520px){.in .wrap{padding:14px 14px 28px}}
 </style><script>if (window !== top) document.documentElement.classList.add('in');</script></head><body><div class="wrap">
 <header><h1>앰버서더 현황</h1><span id="date">불러오는 중…</span></header>
 <section class="ask">
-  <form id="askf"><textarea id="q" rows="1" maxlength="600" aria-label="바꿀 내용 적기" placeholder="예) 홍길동 2주차 다음 주까지로 연기"></textarea><button class="btn" id="go" disabled>반영</button></form>
+  <form id="askf"><textarea id="q" rows="1" maxlength="600" aria-label="바꿀 내용 적기" placeholder="예) 홍길동 2주차 다음 주로 연기"></textarea><button class="btn" id="go" disabled>반영</button></form>
   <p class="eg">말하듯 적으면 바로 반영됩니다. 연기하면 남은 편 마감도 다시 나눕니다. 새 기수는 「마스터 21기 1월 9일 개강, 홍길동 등록」처럼 적으세요.</p>
   <div id="talk" aria-live="polite"></div>
 </section>

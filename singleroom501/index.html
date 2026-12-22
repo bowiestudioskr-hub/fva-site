@@ -465,6 +465,7 @@
   /* 앰버서더·유입은 제 화면을 그대로 끼워 쓴다(2026-12-22). 화면 파일은 하나라 고칠 곳도 하나다.
      두 화면은 틀 안에서 열린 것을 알면(html.in) 머리말을 접고 이 앱 색으로 바뀐다. */
   body.appmode .tabpane > iframe{flex:1;width:100%;min-height:0;border:0;background:var(--bg);color-scheme:normal}
+  body.appmode #pane-amb > iframe{background:#fff;border-radius:16px}   /* 앰버서더는 밝은 화면 그대로 */
 
   /* ── 화면 하나로 고정한다(모든 탭) ─────────────────────
      ⚠ 페이지가 통째로 스크롤되면 두 가지가 나빠진다.
@@ -701,7 +702,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-22 14:45';</script>
+<script>window.__BUILD = '12-22 14:51';</script>
 <script src="../assets/amb-schedule.js?v=1220"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
