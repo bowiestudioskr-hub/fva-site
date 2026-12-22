@@ -397,7 +397,22 @@
     #littly:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     #littly > .stats,#littly > .card:nth-child(2),#littly > .memo,#littly > .none,#littly > .card:nth-last-child(2){grid-column:1/-1}
   }
+
+  /* 501 · FVA 관리 앱 안에서 열렸을 때(html.in) — 머리말은 앱 것을 쓰고, 아래 메뉴가 겹치지 않게 분류를 본문으로 올린다 */
+  html.in body{padding:0 0 20px}
+  html.in .wrap{max-width:none}
+  html.in .hd .row{display:none}
+  html.in .modes{margin-bottom:0}
+  @media (min-width:900px){ html.in .hd{padding:0 0 12px} html.in .seg{margin-left:auto} }
+  @media (max-width:560px){
+    html.in .tabbar:not([hidden]){position:sticky;top:0;bottom:auto;padding:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;
+      border-top:0;border-bottom:1px solid var(--line)}
+    html.in .tabbar button{font-size:14px;color:var(--sub);padding:11px 2px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+    html.in .tabbar button i{display:none}
+    html.in .tabbar button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--c)}
+  }
 </style>
+<script>if (window !== top) document.documentElement.classList.add('in');</script>
 </head>
 <body>
 <div class="wrap">
@@ -805,7 +820,10 @@ document.getElementById('tabbar').addEventListener('click', e => {
   TAB = +b.dataset.i;
   document.querySelectorAll('.cat').forEach((s, i) => s.classList.toggle('on', i === TAB));
   [...e.currentTarget.children].forEach((x, i) => x.setAttribute('aria-selected', i === TAB));
-  if (innerWidth <= 560) window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (innerWidth > 560) return;
+  // 앱 안에서는 메뉴가 그래프 아래에 있다 — 맨 위로 보내면 바뀐 내용이 안 보이니 그 내용으로 맞춘다
+  const 앱안 = document.documentElement.classList.contains('in');
+  window.scrollTo({ top: 앱안 ? document.getElementById('cats').getBoundingClientRect().top + scrollY - e.currentTarget.offsetHeight - 14 : 0, behavior: 'smooth' });
 });
 
 /* 광고 수치는 사이트가 아니라 저장소의 data 브랜치에서 읽는다.
@@ -893,7 +911,7 @@ function load(){
 load();
 
 /* 화면을 켜둔 채 두는 일이 많다. 3분마다 스스로 읽고, 탭이 뒤에 있으면 쉰다. */
-setInterval(() => { if (!document.hidden) load(); }, 180000);
+setInterval(() => { if (!document.hidden && innerWidth) load(); }, 180000);   // 앱 안에서 다른 메뉴를 보는 동안은 폭이 0 이라 쉰다
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 /* ══ 리틀리 화면 ══════════════════════════════════════════

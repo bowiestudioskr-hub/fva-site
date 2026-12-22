@@ -96,7 +96,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible,.top:focus-visible{ou
 .flash{animation:fl 1.6s}@keyframes fl{0%,60%{background:#E5F1FD}}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
 @media (max-width:520px){.more ol,.more ol.n4{grid-template-columns:repeat(2,1fr)}.st{white-space:normal;word-break:keep-all}.vid iframe{aspect-ratio:3/4}.ask .btn{padding:0 14px}h1{font-size:24px}.sum b{font-size:24px}.dots i{width:16px}.wrap{padding:28px 16px 60px}}
-</style></head><body><div class="wrap">
+
+/* 501 · FVA 관리 앱 안에서 열렸을 때(html.in) — 머리말은 앱 것을 쓰고 색을 앱에 맞춘다 */
+html.in{--bg:#000;--tile:#1C1C1E;--line:#2C2C2E;--ink:#fff;--sub:#A1A1A8;--mute:#8E8E93;--ok:#30D158;--wait:#FFB340;--late:#FF6961;--todo:#48484A;--acc:#64B5FF;--fix:#FF9F0A;--rev:#BF9BF2;color-scheme:dark}
+.in header{display:none}.in .wrap{max-width:960px;padding:0 0 24px}
+.in .ask textarea,.in .more li input,.in .rec input,.in .rec select,.in .body textarea,.in .bar select,.in .re,.in .draft .mini,.in .jr input{background:#2C2C2E;border-color:#3A3A3C}
+.in .tabs button.on,.in .btn,.in .jr button.on{background:#fff;color:#000}
+.in .tag{background:#2C2C2E}.in .tag.게시완료{background:#12331D;color:#6BE394}.in .tag.최종완료{background:#10294A;color:#8AC4FF}.in .tag.검수중,.in .tag.대기,.in .tag.new1{background:#2E2145;color:#CDB2F7}.in .tag.수정요청{background:#3D2806;color:#FFC069}
+.in .more li.done{background:#12281A}.in .more li.done b{color:#6BE394}.in .more li.wait{background:#10243C}.in .more li.fix{background:#33230A}.in .more li.fix b{color:#FFC069}.in .more li.now{background:#251B38}.in .more li.now b{color:#CDB2F7}.in .more li.late{background:#371715}
+.in .rec .said.ok,.in .lk .ok{color:#6BE394}.in .lk .wait{color:#FFC069}.in .err{background:#3A1512}
+.in .flash{animation-name:fld}@keyframes fld{0%,60%{background:#10294A}}
+</style><script>if (window !== top) document.documentElement.classList.add('in');</script></head><body><div class="wrap">
 <header><h1>앰버서더 현황</h1><span id="date">불러오는 중…</span></header>
 <section class="ask">
   <form id="askf"><textarea id="q" rows="1" maxlength="600" aria-label="바꿀 내용 적기" placeholder="예) 홍길동 2주차 다음 주까지로 연기"></textarea><button class="btn" id="go" disabled>반영</button></form>
@@ -262,9 +272,13 @@ const 새영상 = p => p.계약종료 || 상황(p).급 === 'fin' ? [] : 편들(p
 function 새것그리기(모두) { const L = 모두.flatMap(p => 새영상(p).map(f => [p, f])), 최근 = 모두.flatMap(p => { const s = 서명본(p).서명, 일 = f => { const m = String(f.올린날).match(/^(\d{2})-(\d{2})/); return m ? (오늘 - new Date(오늘.getFullYear(), m[1] - 1, +m[2])) / DAY : 99; };
     return [...(s ? [[p, s, '계약서 서명']] : []), ...(p.기타파일 || []).map(f => [p, f, '새 파일'])].filter(x => 일(x[1]) >= 0 && 일(x[1]) <= 7); });
   $('new').innerHTML = L.length + 최근.length ? '확인할 것 ' + [...L.map(([p, f]) => [p, `${p.이름} ${f.편}편 영상`]), ...최근.map(([p, , t]) => [p, `${p.이름} ${t}`])].map(([p, t]) => `<button type="button" class="mini" data-go="${esc(p.id)}">${esc(t)}</button>`).join('') : ''; }
-document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; let r = 줄찾기(b.dataset.go);
-  if (!r) { try { localStorage.setItem('amb2_tab', '전체'); } catch (x) {} render(window.__D); r = 줄찾기(b.dataset.go); } if (!r) return;
-  const g = r.closest('details'); if (g) g.open = true; r.classList.add('open'); r.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+const 사람열기 = id => { let r = 줄찾기(id);
+  if (!r) { try { localStorage.setItem('amb2_tab', '전체'); } catch (x) {} render(window.__D); r = 줄찾기(id); } if (!r) return;
+  const g = r.closest('details'); if (g) g.open = true; r.classList.add('open'); r.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) 사람열기(b.dataset.go); });
+/* 달력의 마감에서 넘어오면(#p=사람) 그 사람을 펼친다 */
+function 주소사람() { const m = location.hash.match(/^#p=(.+)/); if (!m || !window.__D) return; history.replaceState(null, '', location.pathname); 사람열기(decodeURIComponent(m[1])); }
+addEventListener('hashchange', 주소사람);
 
 /* 영상은 펼칠 때만 불러온다. 원본 직접 재생은 크롬·아이폰에서 막혀 드라이브 미리보기만 쓴다(2026-09-01). */
 function 영상줄(p, f, n) { const fb = (p.피드백 || {})[f.id] || {}, 초 = (p.초안 || {})[f.id];
@@ -352,7 +366,7 @@ function render(d) {
 }
 async function 불러오기(n = 0) {
   try { const r = await fetch(`${FEED}?amb=1`); const d = await r.json(); render(d);
-    $('date').textContent = `${짧게(오늘)} 기준`; 기록그리기(); }
+    $('date').textContent = `${짧게(오늘)} 기준`; 기록그리기(); 주소사람(); }
   catch (e) { if (n < 2) return setTimeout(() => 불러오기(n + 1), 3000);
     $('list').innerHTML = '<p class="err">불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>'; $('date').textContent = ''; }
 }

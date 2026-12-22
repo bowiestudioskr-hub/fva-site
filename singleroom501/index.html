@@ -9,7 +9,7 @@
        한때 「배치 높이가 짧게 굳는다」는 가설로 넣었으나 진짜 원인은 상태바 설정이었다. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>501 · FVA 통합 캘린더</title>
+<title>501 · FVA 관리</title>
 <link rel="icon" href="img/icon-192.png?v=5gong1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -462,6 +462,9 @@
        모든 탭이 같은 높이를 차지하게 못 박아 그 차이를 없앤다. */
   .tabpane{display:flex;flex-direction:column;gap:20px}
   .tabpane[hidden]{display:none !important}
+  /* 앰버서더·유입은 제 화면을 그대로 끼워 쓴다(2026-12-22). 화면 파일은 하나라 고칠 곳도 하나다.
+     두 화면은 틀 안에서 열린 것을 알면(html.in) 머리말을 접고 이 앱 색으로 바뀐다. */
+  body.appmode .tabpane > iframe{flex:1;width:100%;min-height:0;border:0;background:var(--bg);color-scheme:normal}
 
   /* ── 화면 하나로 고정한다(모든 탭) ─────────────────────
      ⚠ 페이지가 통째로 스크롤되면 두 가지가 나빠진다.
@@ -564,8 +567,9 @@
          그쪽 세기가 더 세서 `.bar` 로만 쓰면 **진다** — 폭 560 만 먹고 위치는 왼쪽 0,
          띄움(translateY)도 죽어 알약이 화면 왼쪽 아래에 붙어 있었다(2026-08-30 발견).
          같은 세기로 다시 써야 이긴다. */
+    body.appmode .tabpane > iframe{margin-bottom:20px}   /* 메뉴가 18px 떠 있는 만큼 */
     body.appmode .bar,
-    .bar{left:50%;right:auto;width:min(560px,92vw);border-radius:16px;
+    .bar{left:50%;right:auto;width:min(680px,92vw);border-radius:16px;
          transform:translateX(-50%) translateY(-18px);
          box-shadow:0 8px 30px rgba(0,0,0,.6)}
   }
@@ -574,7 +578,7 @@
 <body>
 <div class="wrap">
   <div class="hd">
-    <div class="row"><h1 class="brand"><img src="img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1><span class="date" id="date">불러오는 중…</span></div>
+    <div class="row"><h1 class="brand"><img src="img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1><span class="date" id="date">불러오는 중…</span><span class="date" id="date2" hidden></span></div>
   </div>
 
 
@@ -640,6 +644,9 @@
   <footer id="foot"></footer>
   </div>
 
+  <div class="tabpane" id="pane-amb" hidden><iframe data-src="../ambassador-status.html" title="앰버서더 현황"></iframe></div>
+  <div class="tabpane" id="pane-mon" hidden><iframe data-src="../adminmonitor.html" title="유입 현황"></iframe></div>
+
   <div class="tabpane" id="pane-book" hidden>
   <div id="stats" class="stats"></div>
   <div id="list"></div>
@@ -668,6 +675,7 @@
   </div>
 </div>
 
+<!-- 처음 누를 때 불러온다(data-src). 달력이 느려지지 않게. -->
 <!-- ⚠ 이 바는 「링크 모음」이 아니라 **화면 전환**이다.
      한 화면에 달력·예약·관리를 다 쌓으니 폰에서 두 화면 넘게 긁어야 했다.
      셋으로 갈라 한 번에 하나만 보여준다. 바깥 링크는 관리 탭 안으로 넣었다. -->
@@ -676,6 +684,8 @@
 <nav class="bar">
   <button type="button" data-tab="cal"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><span>달력</span></button>
   <button type="button" data-tab="book"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></i><span>예약</span></button>
+  <button type="button" data-tab="amb"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.4-3.700 3-6 6.500-6s6.100 2.300 6.500 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.600c2 .8 3.200 2.700 3.500 5.400"/></svg></i><span>앰버서더</span></button>
+  <button type="button" data-tab="mon"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.500h16M6.500 17v-5M12 17V4.500M17.500 17V9"/></svg></i><span>유입</span></button>
   <button type="button" data-tab="chat"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5c0 4.1-3.8 7.5-8.5 7.5-1.2 0-2.4-.2-3.4-.6L4 20l1.300-3.700c-1.100-1.300-1.800-3-1.800-4.800C3.500 7.400 7.300 4 12 4s8.500 3.400 8.500 7.500z"/></svg></i><span>비서</span></button>
   <button type="button" data-tab="set"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></i><span>관리</span></button>
 </nav>
@@ -691,7 +701,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-20 23:18';</script>
+<script>window.__BUILD = '12-22 14:45';</script>
 <script src="../assets/amb-schedule.js?v=1220"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -880,7 +890,7 @@ async function 마감읽기() {
       const { 끝, 열림, 칸 } = 앰버서더일정.편들(p);
       for (let i = 끝.length; i < 칸.length; i++) {
         const k = 앰버서더일정.ymd(앰버서더일정.기한(칸[i])).replace(/-/g, '');
-        (m[k] = m[k] || []).push({ 이름: p.이름, 편: i + 1, 반: `${p.과정} ${p.기수}`, 상태: i === 끝.length && 열림 ? 열림.상태 : '' });
+        (m[k] = m[k] || []).push({ id: p.id, 이름: p.이름, 편: i + 1, 반: `${p.과정} ${p.기수}`, 상태: i === 끝.length && 열림 ? 열림.상태 : '' });
       }
     }
     마감 = m; if (cal) renderCal();
@@ -1041,7 +1051,8 @@ function renderDay() {
     for (const e of (day?.행사 || [])) items.push({ t: e.시각 || '종일', 이름: e.이름, c: 'var(--evt)', 배지: '', 조각: [], tel: null,
       단추: `<button type="button" class="act" data-del="${esc(e.id)}">지우기</button>` });
     for (const m of (마감[sel] || [])) items.push({ t: '마감', 이름: `${m.이름} ${m.편}편`, c: 'var(--due)', tel: null,
-      배지: m.상태 ? `<span class="pill done">${esc(m.상태)}</span>` : Number(sel) < TODAY ? '<span class="pill wait">마감 지남</span>' : '', 조각: [esc(m.반) + ' 앰버서더'] });
+      배지: m.상태 ? `<span class="pill done">${esc(m.상태)}</span>` : Number(sel) < TODAY ? '<span class="pill wait">마감 지남</span>' : '', 조각: [esc(m.반) + ' 앰버서더'],
+      단추: `<button type="button" class="act" data-amb="${esc(m.id)}">앰버서더에서 보기</button>` });
   }
   const 순 = i => { const n = parseInt(i.t); return isNaN(n) ? 99 : n; };
   items.sort((a, b) => 순(a) - 순(b));
@@ -1067,6 +1078,7 @@ function renderDay() {
   box.classList.add('on');
 }
 
+$('day').addEventListener('click', e => { const b = e.target.closest('[data-amb]'); if (b) goTab('amb', b.dataset.amb); });
 /* 휴강 표시, 피바 일정 넣기·빼기. 저장되면 달력을 다시 읽는다. 스페이스클라우드는 건드리지 않는다. */
 async function 피바저장(q, 단추) {
   단추.disabled = true;
@@ -1151,9 +1163,28 @@ const stat = (label, color, value, unit) => `<div class="stat">
 /* ── 화면 전환 ────────────────────────────────────────
    ⚠ 고른 탭을 이 기기에 적어 둔다. 달력을 보려고 열었는데 매번 첫 탭으로 돌아가면
      결국 또 한 번씩 누르게 된다. */
-const TABS = ['cal', 'book', 'chat', 'set'];
-function goTab(name) {
+const TABS = ['cal', 'book', 'amb', 'mon', 'chat', 'set'];
+/* 끼운 화면(앰버서더·유입) — 처음 열 때 불러오고, 그 화면의 기준 시각을 앱 머리말에 옮겨 적는다 */
+const 틀 = name => document.querySelector(`#pane-${name} iframe`);
+let 지금탭 = '';
+function 기준시각() {
+  const f = 틀(지금탭), d = f && f.contentDocument && f.contentDocument.getElementById('date');
+  $('date').hidden = !!f; $('date2').hidden = !f;
+  $('date2').textContent = (d && d.textContent) || '불러오는 중…';
+}
+function 틀열기(name, 사람) {
+  const f = 틀(name); if (!f) return;
+  const 주소 = f.dataset.src + (사람 ? '#p=' + encodeURIComponent(사람) : '');
+  if (f.src) { if (사람) f.contentWindow.location.replace(new URL(주소, location.href)); return; }
+  f.onload = () => { const d = f.contentDocument.getElementById('date');
+    if (d) new MutationObserver(기준시각).observe(d, { childList: true, characterData: true, subtree: true });
+    기준시각(); };
+  f.src = 주소;
+}
+function goTab(name, 사람) {
   if (!TABS.includes(name)) name = 'cal';
+  if (지금탭 === 'amb' && name === 'cal') 마감읽기();   /* 앰버서더에서 바꾼 마감을 달력에 바로 */
+  지금탭 = name; 틀열기(name, 사람); 기준시각();
   TABS.forEach(t => $('pane-' + t).hidden = (t !== name));
   /* 어느 탭이든 화면 하나로 고정한다 — 하단 바가 움직이지 않게 */
   document.body.classList.add('appmode');
