@@ -2,6 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- 통합 관리 페이지로 넘긴다(2026-12-24). 그 안의 틀(iframe)로 열렸거나 홈 화면에 깔린 앱이면 그대로 둔다. -->
+<script>if (window === top && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) {
+  try { localStorage.setItem('fva501tab', 'mon'); } catch (e) {}
+  location.replace('/501-fva-admin/');
+}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#000000">
