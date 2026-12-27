@@ -23,6 +23,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest-monitor.webmanifest">
 <style>
+  /* 글자 크기는 여기서 한 번에 정한다. 폰에서는 모두 1px 크게, 12px 아래로는 안 내려간다(2026-12-28) */
+  :root{--fup:0px;--fmin:11px}
+  @media (max-width:560px){:root{--fup:1px;--fmin:12px}}
   /* 애플 피트니스 화면의 문법을 가져왔다.
        · 검정 바탕 위에 테두리 없는 둥근 카드
        · 지표마다 고유색을 주고, 그 색은 라벨과 막대에만 쓴다
@@ -59,7 +62,7 @@
     background:var(--bg); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Pretendard,
                 "Apple SD Gothic Neo",sans-serif;
-    font-size:15px; line-height:1.4; letter-spacing:-.015em;
+    font-size:max(var(--fmin),calc(15px + var(--fup))); line-height:1.4; letter-spacing:-.015em;
     -webkit-font-smoothing:antialiased;
     padding:max(18px,env(safe-area-inset-top)) 16px calc(56px + env(safe-area-inset-bottom));
   }
@@ -80,12 +83,12 @@
   .hd{display:flex;flex-direction:column;gap:12px}
   .hd .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
   h1{font-size:31px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
-  .date{font-size:14px;color:var(--sub);font-weight:600;white-space:nowrap}
+  .date{font-size:max(var(--fmin),calc(14px + var(--fup)));color:var(--sub);font-weight:600;white-space:nowrap}
 
   /* 기간 — 애플 세그먼티드 컨트롤 */
   .seg{display:flex;background:var(--card);border-radius:9px;padding:2px;gap:2px}
   .seg button{
-    flex:1;font:inherit;font-size:13px;font-weight:600;color:var(--ink);
+    flex:1;font:inherit;font-size:max(var(--fmin),calc(13px + var(--fup)));font-weight:600;color:var(--ink);
     background:none;border:0;border-radius:7px;padding:6px 4px;cursor:pointer;
     transition:background .15s;
   }
@@ -96,7 +99,7 @@
      이건 「무엇을 보는가」이고 아래는 「언제 것을 보는가」다. */
   .modes{display:flex;gap:6px;margin-bottom:9px}
   .modes button{
-    flex:1;font:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+    flex:1;font:inherit;font-size:max(var(--fmin),calc(13.5px + var(--fup)));font-weight:700;letter-spacing:-.01em;
     color:var(--dim);background:transparent;border:1px solid var(--line);
     border-radius:999px;padding:8px 6px;cursor:pointer;
     transition:background .15s,color .15s,border-color .15s;
@@ -106,9 +109,9 @@
 
   /* 리틀리 표 — 칸 이름을 리틀리 화면과 맞춰 두 곳을 번갈아 봐도 안 헷갈리게 */
   .lt-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .lt-tbl table{width:100%;border-collapse:collapse;font-size:13px;min-width:440px}
+  .lt-tbl table{width:100%;border-collapse:collapse;font-size:max(var(--fmin),calc(13px + var(--fup)));min-width:440px}
   .lt-tbl th{
-    text-align:left;font-weight:600;font-size:11px;color:var(--dim);letter-spacing:0;
+    text-align:left;font-weight:600;font-size:max(var(--fmin),calc(11px + var(--fup)));color:var(--dim);letter-spacing:0;
     padding:7px 9px 7px 0;border-bottom:1px solid var(--line);
   }
   .lt-tbl th:first-child{padding-left:11px}
@@ -117,8 +120,8 @@
   .lt-tbl td:first-child{padding-left:11px}
   .lt-tbl tr:last-child td{border-bottom:0}
   .lt-nm{font-weight:600}
-  .lt-sub{display:block;color:var(--dim);font-size:11px;font-weight:400;margin-top:1px}
-  .lt-pct{color:var(--dim);font-size:11px}
+  .lt-sub{display:block;color:var(--dim);font-size:max(var(--fmin),calc(11px + var(--fup)));font-weight:400;margin-top:1px}
+  .lt-pct{color:var(--dim);font-size:max(var(--fmin),calc(11px + var(--fup)))}
   .lt-bar{height:3px;border-radius:2px;background:var(--line);margin-top:5px;overflow:hidden;max-width:240px}
   .lt-bar i{display:block;height:100%;background:var(--query)}
   .lt-ig .lt-nm{color:#E86FB4}
@@ -131,7 +134,7 @@
     .lt-tbl table{min-width:0 !important}
     .lt-tbl th:nth-child(4),.lt-tbl td:nth-child(4),
     .lt-tbl th:nth-child(5),.lt-tbl td:nth-child(5){display:none}
-    .lt-m{display:block;color:var(--dim);font-size:11px;font-weight:400;margin-top:2px}
+    .lt-m{display:block;color:var(--dim);font-size:max(var(--fmin),calc(11px + var(--fup)));font-weight:400;margin-top:2px}
   }
   /* 버튼 썸네일 — 리틀리에 올린 그림 그대로. 글자보다 훨씬 빨리 읽힌다.
      ⚠ 리틀리가 잠겨도 남도록 우리 쪽(assets/img/littly)에 받아 두었다.
@@ -145,7 +148,7 @@
   .ltwrap{position:relative}
   .lttip{
     position:absolute;top:0;left:0;transform:translateX(-50%);
-    background:#000;color:#fff;font-size:11.5px;white-space:nowrap;
+    background:#000;color:#fff;font-size:max(var(--fmin),calc(11.5px + var(--fup)));white-space:nowrap;
     padding:7px 10px;border-radius:9px;opacity:0;transition:opacity .1s;pointer-events:none;
     box-shadow:0 4px 16px rgba(0,0,0,.6);line-height:1.5;
   }
@@ -156,12 +159,12 @@
   /* 종류별 묶음 — 어디로 나가는 클릭인지 한눈에 */
   .lt-sum{display:flex;gap:7px;flex-wrap:wrap;padding:0 11px 11px}
   .lt-sum span{
-    font-size:12px;padding:5px 10px;border-radius:999px;
+    font-size:max(var(--fmin),calc(12px + var(--fup)));padding:5px 10px;border-radius:999px;
     background:var(--card2);color:var(--sub);
   }
   .lt-sum b{color:var(--ink);font-weight:700}
   .lt-tag{
-    display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;
+    display:inline-block;font-size:max(var(--fmin),calc(10.5px + var(--fup)));font-weight:700;padding:1px 6px;border-radius:5px;
     margin-right:5px;vertical-align:1px;
   }
   .lt-tag.store{background:#0C3B1E;color:#3FD183}
@@ -170,14 +173,14 @@
   .lt-tag.etc{background:var(--card2);color:var(--dim)}
   .lt-more{
     margin:10px 0 0;border:1px solid var(--line);background:transparent;color:var(--dim);
-    padding:7px 14px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;
+    padding:7px 14px;border-radius:999px;font:inherit;font-size:max(var(--fmin),calc(12.5px + var(--fup)));cursor:pointer;
   }
 
   /* ── 큰 숫자 ── */
   .stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .stat{background:var(--card);border-radius:16px;padding:14px 16px 15px}
   .stat .lb{
-    font-size:12px;font-weight:700;letter-spacing:0;margin-bottom:3px;
+    font-size:max(var(--fmin),calc(12px + var(--fup)));font-weight:700;letter-spacing:0;margin-bottom:3px;
     display:flex;align-items:center;gap:5px;
   }
   .stat .lb i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
@@ -185,15 +188,15 @@
     font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1.05;
     font-variant-numeric:tabular-nums;
   }
-  .stat .vl span{font-size:15px;font-weight:700;color:var(--sub);margin-left:2px}
+  .stat .vl span{font-size:max(var(--fmin),calc(15px + var(--fup)));font-weight:700;color:var(--sub);margin-left:2px}
 
   /* ── 흐름 그래프 ──
      숫자 하나로는 늘었는지 줄었는지를 알 수 없다. 「오늘」은 시간대별,
      나머지 기간은 날짜별 막대. 눈금선은 긋지 않는다 — 막대 높이만으로 읽는다. */
   .chart{background:var(--card);border-radius:16px;padding:14px 16px 12px}
   .chart .top{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
-  .chart .top b{font-size:13px;font-weight:700;color:var(--sub)}
-  .chart .top .pk{margin-left:auto;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .chart .top b{font-size:max(var(--fmin),calc(13px + var(--fup)));font-weight:700;color:var(--sub)}
+  .chart .top .pk{margin-left:auto;font-size:max(var(--fmin),calc(12px + var(--fup)));color:var(--dim);font-variant-numeric:tabular-nums}
   .chart .top .pk em{font-style:normal;color:var(--visit);font-weight:800}
   .bars{display:flex;align-items:flex-end;gap:2px;height:82px}
   .bars .b{
@@ -203,7 +206,7 @@
   .bars .b.z{background:rgba(255,255,255,.09)}   /* 값이 0 인 칸도 자리를 남긴다 */
   .bars .b.hi{opacity:1}
   .chart .ax{display:flex;justify-content:space-between;margin-top:7px;
-             font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+             font-size:max(var(--fmin),calc(11px + var(--fup)));color:var(--dim);font-variant-numeric:tabular-nums}
 
   /* 막대에 손을 올리면 그 칸이 언제·몇 명인지 띄운다.
      브라우저 기본 title 풍선은 1초쯤 기다려야 뜨고 손가락으로는 아예 안 뜬다. */
@@ -212,11 +215,11 @@
     position:absolute;z-index:3;pointer-events:none;opacity:0;transform:translate(-50%,-100%);
     background:rgba(58,58,60,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
     border-radius:9px;padding:6px 9px;white-space:nowrap;
-    font-size:12px;font-weight:600;line-height:1.35;color:var(--ink);
+    font-size:max(var(--fmin),calc(12px + var(--fup)));font-weight:600;line-height:1.35;color:var(--ink);
     transition:opacity .1s;box-shadow:0 6px 18px rgba(0,0,0,.5);
   }
   .tip.on{opacity:1}
-  .tip b{display:block;font-size:11px;font-weight:700;color:var(--sub);margin-bottom:1px}
+  .tip b{display:block;font-size:max(var(--fmin),calc(11px + var(--fup)));font-weight:700;color:var(--sub);margin-bottom:1px}
   .tip em{font-style:normal;color:var(--visit);font-weight:800}
   .bars .b{cursor:default}
   .bars .b.sel{opacity:1;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
@@ -224,32 +227,32 @@
   /* ── 묶음 ── */
   .cat{display:flex;flex-direction:column;gap:11px}
   .cat > .ct{display:flex;flex-direction:column;gap:1px}
-  .cat > .ct .k{font-size:12.5px;font-weight:800;letter-spacing:0}
+  .cat > .ct .k{font-size:max(var(--fmin),calc(12.5px + var(--fup)));font-weight:800;letter-spacing:0}
   .cat > .ct .t{color:var(--ink);font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
   .cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));align-items:start}
 
   .card{background:var(--card);border-radius:16px;overflow:hidden}
   .card > h3{
-    font-size:13px;font-weight:700;color:var(--sub);letter-spacing:0;
+    font-size:max(var(--fmin),calc(13px + var(--fup)));font-weight:700;color:var(--sub);letter-spacing:0;
     padding:13px 16px 8px;display:flex;align-items:center;gap:8px;
   }
-  .card > h3 .r{margin-left:auto;font-weight:600;color:var(--dim);font-size:12px;
+  .card > h3 .r{margin-left:auto;font-weight:600;color:var(--dim);font-size:max(var(--fmin),calc(12px + var(--fup)));
                 display:flex;align-items:center;gap:6px;white-space:nowrap}
 
   ul{list-style:none}
   li{display:flex;align-items:center;gap:12px;padding:9px 16px}
   li + li{box-shadow:inset 0 .5px 0 rgba(255,255,255,.07)}
-  .nm{flex:1;min-width:0;font-size:14.5px;font-weight:600;color:var(--ink);
+  .nm{flex:1;min-width:0;font-size:max(var(--fmin),calc(14.5px + var(--fup)));font-weight:600;color:var(--ink);
       overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .nm small{display:block;font-size:12px;font-weight:500;color:var(--dim);
+  .nm small{display:block;font-size:max(var(--fmin),calc(12px + var(--fup)));font-weight:500;color:var(--dim);
             overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .vn{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;
+  .vn{font-size:max(var(--fmin),calc(15px + var(--fup)));font-weight:800;font-variant-numeric:tabular-nums;
       white-space:nowrap;text-align:right;color:var(--ink)}
-  .vn em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--sub);margin-left:3px}
+  .vn em{font-style:normal;font-size:max(var(--fmin),calc(12.5px + var(--fup)));font-weight:600;color:var(--sub);margin-left:3px}
 
   /* 막대 — 애플의 링 대신 가로 막대. 색은 묶음 색을 그대로 물려받는다. */
   /* 막대 밑에 「그래서 뭘 했나」를 한 줄로. 사람 수만으로는 채널을 비교할 수 없다. */
-  .sub{font-size:11.5px;color:var(--dim);margin-top:5px;line-height:1.35;
+  .sub{font-size:max(var(--fmin),calc(11.5px + var(--fup)));color:var(--dim);margin-top:5px;line-height:1.35;
        overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sub b{color:var(--sub);font-weight:700}
   .sub .go{color:var(--visit);font-weight:800}
@@ -258,17 +261,17 @@
   .rowbar{flex:1;min-width:0}
 
   .chips{display:flex;flex-wrap:wrap;gap:5px;padding:2px 16px 13px}
-  .chip{font-size:12.5px;font-weight:600;background:var(--card2);
+  .chip{font-size:max(var(--fmin),calc(12.5px + var(--fup)));font-weight:600;background:var(--card2);
         border-radius:7px;padding:4px 9px;white-space:nowrap;color:var(--ink)}
   .chip span{color:var(--dim);font-weight:600;margin-left:3px}
   .chip.off{opacity:.72}
   .chip.wait{opacity:.7}
-  .chip b{font-weight:800;font-size:10.5px;color:var(--ads);margin-left:4px}
+  .chip b{font-weight:800;font-size:max(var(--fmin),calc(10.5px + var(--fup)));color:var(--ads);margin-left:4px}
   .chip.wait b{color:var(--who)}
 
   /* 채널 배지 — 네이버는 초록, 구글은 파랑. 검색어만 나열하면 어디 것인지 안 보인다. */
   .ch{
-    font-size:10.5px;font-weight:800;letter-spacing:0;border-radius:4px;
+    font-size:max(var(--fmin),calc(10.5px + var(--fup)));font-weight:800;letter-spacing:0;border-radius:4px;
     padding:2px 6px;margin-right:7px;flex:none;
   }
   .ch.nv{background:rgba(3,199,90,.16);color:#03C75A}
@@ -277,7 +280,7 @@
   .ch.fm{background:rgba(34,116,68,.20);color:#5FBF88}
   .card > h3 .ch{margin-right:0}
 
-  .pill{font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;
+  .pill{font-size:max(var(--fmin),calc(11px + var(--fup)));font-weight:800;border-radius:99px;padding:2px 8px;
         background:rgba(44,255,5,.16);color:var(--visit)}
   .pill.off{background:rgba(255,255,255,.08);color:var(--dim)}
 
@@ -291,7 +294,7 @@
   .sk.h3{height:210px}
   .loading{
     display:flex;align-items:center;gap:8px;
-    font-size:13px;font-weight:600;color:var(--sub);
+    font-size:max(var(--fmin),calc(13px + var(--fup)));font-weight:600;color:var(--sub);
   }
   .loading i{
     width:13px;height:13px;border-radius:50%;flex:none;
@@ -307,11 +310,11 @@
     animation:spin .7s linear infinite;vertical-align:-1px;
   }
 
-  .none{padding:16px;color:var(--dim);font-size:13px}
-  .memo{padding:0 16px 13px;color:var(--dim);font-size:12px;line-height:1.5}
+  .none{padding:16px;color:var(--dim);font-size:max(var(--fmin),calc(13px + var(--fup)))}
+  .memo{padding:0 16px 13px;color:var(--dim);font-size:max(var(--fmin),calc(12px + var(--fup)));line-height:1.5}
   .memo b{color:var(--sub);font-weight:700}
 
-  footer{color:var(--dim);font-size:12px;display:flex;flex-wrap:wrap;gap:4px 12px}
+  footer{color:var(--dim);font-size:max(var(--fmin),calc(12px + var(--fup)));display:flex;flex-wrap:wrap;gap:4px 12px}
 
   /* 하단 탭바 — 모바일에서만. 네 묶음을 한 화면씩 갈아끼운다.
      전부 세로로 쌓으면 스크롤이 끝없이 길어진다. */
@@ -330,7 +333,7 @@
     .tabbar button{
       background:none;border:0;font:inherit;cursor:pointer;
       display:flex;flex-direction:column;align-items:center;gap:7px;
-      font-size:12px;font-weight:700;color:var(--dim);letter-spacing:-.01em;
+      font-size:max(var(--fmin),calc(12px + var(--fup)));font-weight:700;color:var(--dim);letter-spacing:-.01em;
     }
     .tabbar button i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.35}
     .tabbar button[aria-selected="true"]{color:var(--ink)}
@@ -355,7 +358,7 @@
   }
 
   /* 키워드 목록 — 천 개 가까이 되어 펼쳐 두면 화면이 끝없이 길어진다. 눌러야 열린다. */
-  .kw summary{cursor:pointer;padding:12px 16px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.07);font-size:13px;font-weight:600;color:var(--sub);list-style:none}
+  .kw summary{cursor:pointer;padding:12px 16px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.07);font-size:max(var(--fmin),calc(13px + var(--fup)));font-weight:600;color:var(--sub);list-style:none}
   .kw summary::-webkit-details-marker{display:none}
   .kw summary::after{content:' ▾'}
   .kw[open] summary::after{content:' ▴'}
@@ -385,24 +388,24 @@
     .hd .row{display:contents}
     h1{font-size:28px;white-space:nowrap}
     .modes{order:1;margin:0}
-    .modes button{flex:none;padding:8px 20px;font-size:14px}
-    .date{order:2;margin-left:auto;font-size:15px}
+    .modes button{flex:none;padding:8px 20px;font-size:max(var(--fmin),calc(14px + var(--fup)))}
+    .date{order:2;margin-left:auto;font-size:max(var(--fmin),calc(15px + var(--fup)))}
     .seg{order:3;width:380px}
-    .seg button{font-size:14px;padding:8px 4px}
+    .seg button{font-size:max(var(--fmin),calc(14px + var(--fup)));padding:8px 4px}
     .stats{grid-template-columns:repeat(5,1fr);gap:12px}
     .stat{padding:16px 18px 17px}
-    .stat .lb{font-size:13px}
+    .stat .lb{font-size:max(var(--fmin),calc(13px + var(--fup)))}
     .bars{height:120px;gap:4px}
     .cards{gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
     .cat.ads .cards{display:block;columns:2;column-gap:14px}
     .cat.ads .card{break-inside:avoid;margin-bottom:14px}
     .cat.who .cards,.cat.qr .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .card > h3{font-size:14px;padding:16px 18px 9px}
+    .card > h3{font-size:max(var(--fmin),calc(14px + var(--fup)));padding:16px 18px 9px}
     li{padding:11px 18px}
-    .nm{font-size:15px}
-    .sub,.nm small{font-size:12.5px}
+    .nm{font-size:max(var(--fmin),calc(15px + var(--fup)))}
+    .sub,.nm small{font-size:max(var(--fmin),calc(12.5px + var(--fup)))}
     .sub{white-space:normal;word-break:keep-all;color:var(--sub)}
-    .memo{word-break:keep-all;font-size:12.5px;padding:4px 18px 15px;color:var(--sub)}
+    .memo{word-break:keep-all;font-size:max(var(--fmin),calc(12.5px + var(--fup)));padding:4px 18px 15px;color:var(--sub)}
     #littly:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     #littly > .stats,#littly > .card:nth-child(2),#littly > .memo,#littly > .none,#littly > .card:nth-last-child(2){grid-column:1/-1}
   }
@@ -417,7 +420,7 @@
   @media (max-width:560px){
     html.in .tabbar:not([hidden]){position:sticky;top:0;bottom:auto;padding:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;
       border-top:0;border-bottom:1px solid var(--line)}
-    html.in .tabbar button{font-size:14px;color:var(--sub);padding:11px 2px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+    html.in .tabbar button{font-size:max(var(--fmin),calc(14px + var(--fup)));color:var(--sub);padding:11px 2px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
     html.in .tabbar button i{display:none}
     html.in .tabbar button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--c)}
   }
@@ -733,7 +736,7 @@ function render(){
     if ((G.keywords || []).length) {
       A.push(card('<span class="ch gg">구글</span>구글 검색어별 집행',
         G.keywords.map(k => plainRow(
-          esc(k.keyword) + (k.note ? ` <b style="color:var(--ads);font-size:11px">${esc(k.note)}</b>` : ''),
+          esc(k.keyword) + (k.note ? ` <b style="color:var(--ads);font-size:max(var(--fmin),calc(11px + var(--fup)))">${esc(k.note)}</b>` : ''),
           // 광고 관련성이 「평균 미만」이면 입찰을 올려도 노출이 안 는다.
           // 예산 탓을 하다 하루를 버렸던 자리라, 검색어 옆에 바로 보이게 둔다.
           `노출 ${num(k.imp)} · CTR ${k.ctr}%`

@@ -29,6 +29,9 @@
 <link rel="apple-touch-icon" href="img/icon-180.png?v=1220c">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
+  /* 글자 크기는 여기서 한 번에 정한다. 폰에서는 모두 1px 크게, 12px 아래로는 안 내려간다(2026-12-28) */
+  :root{--fup:0px;--fmin:11px}
+  @media (max-width:560px){:root{--fup:1px;--fmin:12px}}
   /* ⚠ 이 화면은 **오공일501(공간대여)** 것이다. 피바아카데미와 다른 사업이니
      2026-12-20 부터 501 예약과 피바 일정을 같이 보는 통합 캘린더다(정환님 지시). 손님 화면(oh501.surge.sh)에는 피바를 섞지 말 것.
      ⚠ 검색에 안 뜬다(noindex). robots.txt 에는 적지 말 것 —
@@ -66,14 +69,14 @@
   body{
     background:var(--bg); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',Pretendard,system-ui,sans-serif;
-    font-size:15px; line-height:1.5; padding:calc(22px + env(safe-area-inset-top)) 16px calc(82px + env(safe-area-inset-bottom));
+    font-size:max(var(--fmin),calc(15px + var(--fup))); line-height:1.5; padding:calc(22px + env(safe-area-inset-top)) 16px calc(82px + env(safe-area-inset-bottom));
     font-variant-numeric:tabular-nums;
   }
   .wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
   .hd .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
   h1{font-size:24px;letter-spacing:-.03em;font-weight:800}
-  .date{color:var(--dim);font-size:13px}
-  .lede{color:var(--sub);font-size:13px;margin-top:5px}
+  .date{color:var(--dim);font-size:max(var(--fmin),calc(13px + var(--fup)))}
+  .lede{color:var(--sub);font-size:max(var(--fmin),calc(13px + var(--fup)));margin-top:5px}
   .lede a{color:inherit}
 
   /* ── 달력 ───────────────────────────────────────────── */
@@ -89,12 +92,12 @@
   .calhd b{font-size:16px;font-weight:800;letter-spacing:-.02em}
   .calhd .nav{margin-left:auto;display:flex;gap:6px}
   .calhd button{background:var(--card2);color:var(--ink);border:0;border-radius:9px;
-                width:32px;height:30px;font-size:15px;cursor:pointer;font-family:inherit}
+                width:32px;height:30px;font-size:max(var(--fmin),calc(15px + var(--fup)));cursor:pointer;font-family:inherit}
   .calhd button:active{opacity:.6}
-  .calhd .today{width:auto;padding:0 11px;font-size:12.5px;font-weight:700}
+  .calhd .today{width:auto;padding:0 11px;font-size:max(var(--fmin),calc(12.5px + var(--fup)));font-weight:700}
 
   .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-  .dow{text-align:center;font-size:11px;font-weight:700;color:var(--dim);padding:2px 0 5px}
+  .dow{text-align:center;font-size:max(var(--fmin),calc(11px + var(--fup)));font-weight:700;color:var(--dim);padding:2px 0 5px}
   .dow.s{color:#FF6B7E} .dow.t{color:#6BA8FF}
   .go a::before{content:'🔗 ';opacity:.75;font-size:.92em}
   .cell{background:var(--card3);border-radius:9px;min-height:92px;padding:4px 3px 4px;
@@ -110,7 +113,7 @@
   .cell.now{border-color:#B82C21;background:#221214;position:relative;
             box-shadow:0 0 0 1px rgba(184,44,33,.3) inset}
   .cell.now::after{content:'TODAY';position:absolute;top:5px;right:6px;
-            font-size:8px;font-weight:800;color:#E4574A;letter-spacing:0;pointer-events:none}
+            font-size:max(var(--fmin),calc(8px + var(--fup)));font-weight:800;color:#E4574A;letter-spacing:0;pointer-events:none}
   /* ⚠ 폰에서는 칸이 좁아 모서리 라벨이 날짜 동그라미와 겹친다 — 숫자 아래로 내린다 */
   @media (max-width:560px){
     .hd .row{flex-direction:column;align-items:center;gap:2px}
@@ -118,20 +121,20 @@
     .brandlogo{height:34px} .brand .fvalogo{height:15px} h1.brand{gap:14px}
     .cell.now::after{position:static;display:block;text-align:center;margin-top:2px;line-height:1} }
   .cell.sel{border-color:#fff;background:#2E2E33}
-  .cell .d{font-size:11.5px;font-weight:700;color:var(--sub);text-align:center;line-height:1.25}
+  .cell .d{font-size:max(var(--fmin),calc(11.5px + var(--fup)));font-weight:700;color:var(--sub);text-align:center;line-height:1.25}
   .cell.sun .d,.cell.hol .d{color:#FF6B7E} .cell.sat .d{color:#6BA8FF}
   .cell.hol.sat .d{color:#FF6B7E}
-  .hname{font-size:8.5px;font-weight:700;color:#FF6B7E;text-align:center;line-height:1.1;margin-top:1px}
+  .hname{font-size:max(var(--fmin),calc(8.5px + var(--fup)));font-weight:700;color:#FF6B7E;text-align:center;line-height:1.1;margin-top:1px}
 
   /* ⚠ 칸 안에 글자를 직접 넣는다. 색 막대만으로는 「누가 몇 시에」가 안 보여서
      결국 하나하나 눌러봐야 했다. 스페이스클라우드 캘린더가 이렇게 보여준다. */
   /* ⚠ 한 줄로 자르면 정작 보고 싶은 이름이 잘려 나간다(「13~15, 정…」).
      두 줄까지 흐르게 두고, 이름을 앞에 세운다. */
   /* 예약번호를 뺀 만큼 글자를 키운다 — 이름·시간이 읽히는 게 목적이다. */
-  .ev{font-size:10.5px;line-height:1.3;color:var(--ink)}
+  .ev{font-size:max(var(--fmin),calc(10.5px + var(--fup)));line-height:1.3;color:var(--ink)}
   /* ⚠ 시간은 줄 끝에서 「13~1 / 5」로 쪼개지면 안 읽힌다. 제 줄에 통째로 둔다. */
   .ev .tm{display:block;white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums;
-          font-size:9.5px}
+          font-size:max(var(--fmin),calc(9.5px + var(--fup)))}
   /* ⚠ 예약번호는 칸에서 뺐다(2026-08-28). 한 줄을 통째로 먹어 이름·시간이 밀렸다.
        번호가 필요하면 「예약」 탭 목록에 크게 나온다. */
   /* 색 네모+한 글자 대신 조각 전체를 옅게 물들인다 — 좁은 칸에서 이름 자리가 그만큼 넓어진다(12/20) */
@@ -146,26 +149,26 @@
   .ev.void{background:none;padding-top:0;padding-bottom:0}
   .ev.void .nm,.ev.void .tm{color:#6A6A70;text-decoration:line-through;font-weight:500}
   .ev.bad{box-shadow:0 0 0 1px var(--warn) inset}
-  .more{font-size:9px;color:var(--dim);text-align:center}
+  .more{font-size:max(var(--fmin),calc(9px + var(--fup)));color:var(--dim);text-align:center}
 
-  .legend{display:flex;flex-wrap:wrap;gap:5px 12px;padding:11px 5px 2px;font-size:11.5px;color:var(--sub)}
+  .legend{display:flex;flex-wrap:wrap;gap:5px 12px;padding:11px 5px 2px;font-size:max(var(--fmin),calc(11.5px + var(--fup)));color:var(--sub)}
   .legend b{color:var(--ink);font-weight:800;min-width:26px}
   .legend+.legend{padding-top:3px}
   /* 전체 / 501 / 피바 고르기 */
   .seg{display:flex;gap:3px;background:var(--card3);border-radius:11px;padding:3px;margin:0 2px 10px}
   @media (min-width:561px){.seg{width:300px}}
   .seg button{flex:1;min-height:34px;border:0;border-radius:8px;background:none;color:var(--sub);
-              font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+              font:inherit;font-size:max(var(--fmin),calc(13px + var(--fup)));font-weight:700;cursor:pointer}
   .seg button.on{background:#3A3A3E;color:#fff}
   .seg button:focus-visible,.day button:focus-visible{outline:2px solid #fff;outline-offset:1px}
   /* 확인할 것 — 겹침·안 막힌 수업 시간 */
-  .chk{margin:0 2px 10px;padding:10px 12px;border-radius:11px;background:#2A2210;font-size:12.5px;line-height:1.5;color:#F3E3B0}
+  .chk{margin:0 2px 10px;padding:10px 12px;border-radius:11px;background:#2A2210;font-size:max(var(--fmin),calc(12.5px + var(--fup)));line-height:1.5;color:#F3E3B0}
   .chk:empty{display:none}
-  .chk b{display:block;color:var(--wait);font-size:12.5px}
+  .chk b{display:block;color:var(--wait);font-size:max(var(--fmin),calc(12.5px + var(--fup)))}
   .chk p+p{margin-top:3px} .chk .its{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-  .chk .its span{background:rgba(255,214,10,.13);border-radius:6px;padding:2px 7px;font-size:11.5px;letter-spacing:-.02em;white-space:nowrap} .chk .red{color:#FF8DA0;font-weight:700}
+  .chk .its span{background:rgba(255,214,10,.13);border-radius:6px;padding:2px 7px;font-size:max(var(--fmin),calc(11.5px + var(--fup)));letter-spacing:-.02em;white-space:nowrap} .chk .red{color:#FF8DA0;font-weight:700}
   .day .act{background:rgba(255,255,255,.09);color:var(--ink);border:0;border-radius:8px;padding:6px 10px;
-            font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
+            font:inherit;font-size:max(var(--fmin),calc(12px + var(--fup)));font-weight:700;cursor:pointer;min-height:32px}
   .day .addf{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:6px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
   .day .addf input{background:var(--card3);color:var(--ink);border:1px solid var(--line);border-radius:8px;
             padding:7px 9px;font:inherit;font-size:16px;min-height:38px;min-width:0}
@@ -173,8 +176,8 @@
   .day .addf label{position:relative;display:block;min-width:0} .day .addf input{width:100%;-webkit-appearance:none;appearance:none}
   .day .addf input[name=time]{color-scheme:dark;text-align:center;height:100%;padding:7px 4px} .day .addf input[name=time]::-webkit-calendar-picker-indicator{display:none}
   .day .addf label.empty input{color:transparent} .day .addf label.empty input::-webkit-datetime-edit{color:transparent}
-  .day .addf label span{display:none;position:absolute;inset:0;place-items:center;color:#757575;font-size:15px;pointer-events:none} .day .addf label.empty span{display:grid}
-  .day .addf .msg{grid-column:1/-1;font-size:12px;color:#FF8DA0} .day .addf .msg:empty{display:none}
+  .day .addf label span{display:none;position:absolute;inset:0;place-items:center;color:#757575;font-size:max(var(--fmin),calc(15px + var(--fup)));pointer-events:none} .day .addf label.empty span{display:grid}
+  .day .addf .msg{grid-column:1/-1;font-size:max(var(--fmin),calc(12px + var(--fup)));color:#FF8DA0} .day .addf .msg:empty{display:none}
   .legend i{display:inline-block;width:9px;height:9px;border-radius:2.5px;margin-right:5px;vertical-align:-1px}
 
   /* ── 날짜를 누르면 아래로 펼쳐지는 상세 ────────────────
@@ -188,60 +191,60 @@
   .daybox{overflow:hidden;min-height:0;background:var(--card2);border-radius:12px;padding:11px 12px}
   @media (prefers-reduced-motion: reduce){ .day{transition:none} }
 
-  .day h4{font-size:13.5px;font-weight:800;margin-bottom:8px}
+  .day h4{font-size:max(var(--fmin),calc(13.5px + var(--fup)));font-weight:800;margin-bottom:8px}
   .day ol{list-style:none;display:flex;flex-direction:column;gap:9px}
   .day li{display:flex;gap:9px;align-items:flex-start}
   /* 시간은 늘 같은 폭을 차지해야 이름이 세로로 가지런히 선다. */
-  .day .dt{flex:none;width:78px;color:var(--sub);font-size:12px;line-height:1.45;
+  .day .dt{flex:none;width:78px;color:var(--sub);font-size:max(var(--fmin),calc(12px + var(--fup)));line-height:1.45;
            white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:1px}
   .day .dmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
   .day .dhd{display:flex;align-items:center;gap:2px 6px;flex-wrap:wrap;min-width:0}
-  .day .dhd b{font-size:13.5px;font-weight:700}
+  .day .dhd b{font-size:max(var(--fmin),calc(13.5px + var(--fup)));font-weight:700}
   /* ⚠ 조각마다 nowrap — 「2」와 「명」, 「19,900」과 「원」이 갈라지면 안 된다.
        구분점은 조각 앞에 붙여 두어, 줄이 넘어가도 점이 홀로 남지 않는다. */
-  .day .dmeta{display:flex;flex-wrap:wrap;gap:0 5px;font-size:12px;color:var(--sub);line-height:1.5}
+  .day .dmeta{display:flex;flex-wrap:wrap;gap:0 5px;font-size:max(var(--fmin),calc(12px + var(--fup)));color:var(--sub);line-height:1.5}
   .day .dmeta>*:not(:last-child)::after{content:' ·';color:var(--dim)}   /* 점은 앞 조각 끝에 — 줄이 바뀌어도 점이 줄 머리로 안 간다 */
-  .day .none{color:var(--dim);font-size:13px}
+  .day .none{color:var(--dim);font-size:max(var(--fmin),calc(13px + var(--fup)))}
   .day a.tel{padding-left:0;background:none}
 
   /* ── 타일·목록 ───────────────────────────────────────── */
   .stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .stat{background:var(--card);border-radius:16px;padding:14px 16px 15px}
-  .stat .lb{font-size:12px;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:5px}
+  .stat .lb{font-size:max(var(--fmin),calc(12px + var(--fup)));font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:5px}
   .stat .lb i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
   .stat .vl{font-size:29px;font-weight:800;letter-spacing:-.045em;line-height:1.05}
-  .stat .vl span{font-size:14px;font-weight:600;color:var(--sub);margin-left:3px}
+  .stat .vl span{font-size:max(var(--fmin),calc(14px + var(--fup)));font-weight:600;color:var(--sub);margin-left:3px}
 
   .card{background:var(--card);border-radius:16px;overflow:hidden}
-  .card>h3{font-size:14px;font-weight:700;padding:15px 16px 11px;display:flex;align-items:center;gap:8px}
-  .card>h3 .r{margin-left:auto;font-weight:600;color:var(--dim);font-size:12px}
+  .card>h3{font-size:max(var(--fmin),calc(14px + var(--fup)));font-weight:700;padding:15px 16px 11px;display:flex;align-items:center;gap:8px}
+  .card>h3 .r{margin-left:auto;font-weight:600;color:var(--dim);font-size:max(var(--fmin),calc(12px + var(--fup)))}
   ul{list-style:none}
   li.row{display:flex;align-items:center;gap:12px;padding:11px 16px}
   li.row+li.row{box-shadow:inset 0 .5px 0 rgba(255,255,255,.07)}
   .nm{flex:1;min-width:0}
-  .nm b{font-size:15px;font-weight:700}
-  .nm small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+  .nm b{font-size:max(var(--fmin),calc(15px + var(--fup)));font-weight:700}
+  .nm small{display:block;font-size:max(var(--fmin),calc(12px + var(--fup)));color:var(--dim);margin-top:2px}
   /* 예약번호는 손님이 불러주는 값이라 눈에 걸려야 한다. 이름·전화와 같은 무게로. */
   b.rno{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:0}
   /* 전화번호는 누르는 것이다. 누를 수 있게 보여야 하고, 손가락이 닿을 만해야 한다. */
   .telrow{display:block;margin-top:4px}   /* ⚠ inline 이면 앞 글자에 붙어 「30,000원번호 없음」이 된다 */
-  a.tel{display:inline-block;color:var(--ink);font-size:13.5px;font-weight:700;
+  a.tel{display:inline-block;color:var(--ink);font-size:max(var(--fmin),calc(13.5px + var(--fup)));font-weight:700;
         text-decoration:none;background:var(--card2);border-radius:8px;
         padding:5px 10px;font-variant-numeric:tabular-nums;letter-spacing:0}
-  a.tel::before{content:'📞 ';font-size:11px}
+  a.tel::before{content:'📞 ';font-size:max(var(--fmin),calc(11px + var(--fup)))}
   a.tel:active{opacity:.6}
-  .notel{color:var(--dim);font-size:12px}
-  .vn{text-align:right;white-space:nowrap;font-size:14px;font-weight:700}
-  .vn em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--sub);margin-top:2px}
+  .notel{color:var(--dim);font-size:max(var(--fmin),calc(12px + var(--fup)))}
+  .vn{text-align:right;white-space:nowrap;font-size:max(var(--fmin),calc(14px + var(--fup)));font-weight:700}
+  .vn em{display:block;font-style:normal;font-size:max(var(--fmin),calc(11.5px + var(--fup)));font-weight:600;color:var(--sub);margin-top:2px}
 
-  .pill{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
-  .dday{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;
+  .pill{font-size:max(var(--fmin),calc(11px + var(--fup)));font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
+  .dday{font-size:max(var(--fmin),calc(11px + var(--fup)));font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;
         background:#2B2B30;color:var(--sub);border:1px solid #3A3A40}
   .dday.hot{background:#B82C21;color:#fff;border-color:#B82C21}
   .whenrow{display:block;margin-top:2px}
   /* ⚠ 「8. 29 (토)」·「17시 ~ 21시」는 통째로 한 덩이다. 가운데서 접히면 못 읽는다. */
-  .whenrow .wdate{color:#fff;font-size:14.5px;font-weight:800;letter-spacing:0;white-space:nowrap}
-  .whenrow .wtime{color:var(--sub);font-size:13px;white-space:nowrap}
+  .whenrow .wdate{color:#fff;font-size:max(var(--fmin),calc(14.5px + var(--fup)));font-weight:800;letter-spacing:0;white-space:nowrap}
+  .whenrow .wtime{color:var(--sub);font-size:max(var(--fmin),calc(13px + var(--fup)));white-space:nowrap}
   .whenrow .rn{white-space:nowrap}
   .pill.ok{background:#0C3B1E;color:var(--rsv)}
   .pill.wait{background:#3A3210;color:var(--wait)}
@@ -255,111 +258,111 @@
   .brand .fvalogo{height:17px;width:auto;display:block}
   .brand .x{width:1px;height:26px;background:#3A3A3E}
   .mkbtn{display:inline-block;margin:7px 0 5px;padding:9px 16px;border-radius:10px;
-         background:#B82C21;color:#fff;font-weight:800;font-size:13.5px;text-decoration:none}
+         background:#B82C21;color:#fff;font-weight:800;font-size:max(var(--fmin),calc(13.5px + var(--fup)));text-decoration:none}
   .mkbtn:hover{filter:brightness(1.06)}
   .master .mk{display:block;margin-top:1px}
   /* ⚠ 두 줄짜리 표였으나 관리 탭이 한 화면에 안 들어가서 **한 줄**로 눕혔다(2026-08-28).
        좁은 기기에서는 알아서 접힌다(flex-wrap). */
   .master .mk2{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;margin:1px 0 2px}
-  .master .mk2 em{font-style:normal;color:var(--dim);font-size:12px}
+  .master .mk2 em{font-style:normal;color:var(--dim);font-size:max(var(--fmin),calc(12px + var(--fup)))}
   .master .mk2 em+b{margin-right:5px}
-  .master .mk2 b{color:#E4574A;font-size:15.5px;letter-spacing:0;font-variant-numeric:tabular-nums}
+  .master .mk2 b{color:#E4574A;font-size:max(var(--fmin),calc(15.5px + var(--fup)));letter-spacing:0;font-variant-numeric:tabular-nums}
   .master .warn2{display:block;margin-top:3px}
   .master{margin:0 16px 10px;padding:13px;border-radius:12px;
           background:#221214;border:1.5px solid #B82C21;
-          font-size:12.5px;color:var(--sub);line-height:1.6}
-  .master>b:first-child{display:block;font-size:14px;color:#E4574A;margin-bottom:1px}
-  .master>b{color:var(--ink);font-size:13.5px}
+          font-size:max(var(--fmin),calc(12.5px + var(--fup)));color:var(--sub);line-height:1.6}
+  .master>b:first-child{display:block;font-size:max(var(--fmin),calc(14px + var(--fup)));color:#E4574A;margin-bottom:1px}
+  .master>b{color:var(--ink);font-size:max(var(--fmin),calc(13.5px + var(--fup)))}
   /* ⚠ 자간을 양수로 벌리지 않는다 — 벌어진 자간은 만든 티가 난다. */
-  .master .mk{display:block;margin-top:3px;font-size:13.5px;color:var(--ink);
+  .master .mk{display:block;margin-top:3px;font-size:max(var(--fmin),calc(13.5px + var(--fup)));color:var(--ink);
               font-variant-numeric:tabular-nums;letter-spacing:0}
   .master .mk b{font-weight:800}
-  .master .warn2{display:block;margin-top:2px;font-size:11.5px;color:var(--warn)}
+  .master .warn2{display:block;margin-top:2px;font-size:max(var(--fmin),calc(11.5px + var(--fup)));color:var(--warn)}
 
   /* ⚠ 관리 탭만 촘촘하게 — 다른 탭은 지금 여백이 맞다(2026-08-28 요청). */
   #pane-set{gap:10px}   /* 바가 62px 로 두꺼워진 만큼 카드 사이를 줄여 한 화면에 유지 */
   #pane-set .card>h3{padding:11px 16px 7px}
   #pane-set summary{padding:9px 16px}
-  #pane-set footer{padding-top:2px;font-size:11.5px;line-height:1.55}
-  #pane-set .tok{padding:9px 13px;font-size:12.5px;line-height:1.45}
-  #pane-set .warnbox{padding:10px 14px;font-size:12.5px;line-height:1.45}
+  #pane-set footer{padding-top:2px;font-size:max(var(--fmin),calc(11.5px + var(--fup)));line-height:1.55}
+  #pane-set .tok{padding:9px 13px;font-size:max(var(--fmin),calc(12.5px + var(--fup)));line-height:1.45}
+  #pane-set .warnbox{padding:10px 14px;font-size:max(var(--fmin),calc(12.5px + var(--fup)));line-height:1.45}
   /* 바로가기 — 한 화면에 넣으려고 더 낮춘다 */
   #pane-set .gocard{padding:4px 0}
   #pane-set .go{padding:7px 16px;gap:6px}
-  #pane-set .go a{padding:8px;font-size:12.5px;min-width:126px}
+  #pane-set .go a{padding:8px;font-size:max(var(--fmin),calc(12.5px + var(--fup)));min-width:126px}
   #pane-set .master{padding:11px}
-  #pane-set .mkbtn{margin:5px 0 3px;padding:7px 14px;font-size:12.5px}
-  #pane-set .master .mk{margin-top:2px;font-size:12.5px}
+  #pane-set .mkbtn{margin:5px 0 3px;padding:7px 14px;font-size:max(var(--fmin),calc(12.5px + var(--fup)))}
+  #pane-set .master .mk{margin-top:2px;font-size:max(var(--fmin),calc(12.5px + var(--fup)))}
   #pane-set .master .warn2{margin-top:1px}
-  #pane-set .master>b:first-child{font-size:13.5px}
-  #pane-set details pre{font-size:12px;line-height:1.6}
+  #pane-set .master>b:first-child{font-size:max(var(--fmin),calc(13.5px + var(--fup)))}
+  #pane-set details pre{font-size:max(var(--fmin),calc(12px + var(--fup)));line-height:1.6}
   /* ⚠ 좁은 기기(13 mini 375px)는 글이 더 접혀서 22px 넘쳤다. 거기만 한 단 더 줄인다. */
   @media (max-width:392px){
-    #pane-set .tok,#pane-set .warnbox{font-size:12px;padding:8px 12px}
-    #pane-set .go a{min-width:118px;padding:7px;font-size:12px}
+    #pane-set .tok,#pane-set .warnbox{font-size:max(var(--fmin),calc(12px + var(--fup)));padding:8px 12px}
+    #pane-set .go a{min-width:118px;padding:7px;font-size:max(var(--fmin),calc(12px + var(--fup)))}
     #pane-set .master{padding:10px}
-    #pane-set footer{font-size:11px}
+    #pane-set footer{font-size:max(var(--fmin),calc(11px + var(--fup)))}
   }
 
   /* ⚠ 상품 종류 — 스페이스클라우드 PRD_TP_CD (PKG=패키지 / TIME=시간제).
        패키지는 시간을 늘려도 값이 그대로일 수 있어 응대가 달라진다. 그래서 눈에 띄게 둔다. */
-  .tag{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:700;
+  .tag{display:inline-block;padding:1px 6px;border-radius:6px;font-size:max(var(--fmin),calc(11px + var(--fup)));font-weight:700;
        letter-spacing:-.02em;vertical-align:1px;white-space:nowrap}
   .tag.pkg{background:rgba(251,191,36,.17);color:var(--clean)}
   .tag.hr{background:rgba(255,255,255,.09);color:var(--sub)}
 
-  .calnote{font-size:11.5px;color:var(--dim);padding:8px 5px 4px;line-height:1.55}
+  .calnote{font-size:max(var(--fmin),calc(11.5px + var(--fup)));color:var(--dim);padding:8px 5px 4px;line-height:1.55}
 
-  .memo{font-size:12px;color:var(--dim);padding:0 16px 14px;line-height:1.5}
+  .memo{font-size:max(var(--fmin),calc(12px + var(--fup)));color:var(--dim);padding:0 16px 14px;line-height:1.5}
   .memo b{color:var(--sub)}
-  .none{color:var(--dim);font-size:13.5px;padding:16px}
+  .none{color:var(--dim);font-size:max(var(--fmin),calc(13.5px + var(--fup)));padding:16px}
 
   /* 손님 화면 관리 */
   .kv{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
   .kv+.kv{box-shadow:inset 0 .5px 0 rgba(255,255,255,.07)}
-  .kv label{font-size:13px;color:var(--sub);font-weight:700;min-width:104px}
+  .kv label{font-size:max(var(--fmin),calc(13px + var(--fup)));color:var(--sub);font-weight:700;min-width:104px}
   .kv input,.kv textarea{flex:1;min-width:150px;background:#0F0F11;color:var(--ink);
             border:1px solid var(--line);border-radius:9px;padding:9px 11px;
-            font:inherit;font-size:14px;line-height:1.55}
+            font:inherit;font-size:max(var(--fmin),calc(14px + var(--fup)));line-height:1.55}
   .kv textarea{resize:vertical;min-height:66px}
   /* 여러 줄 칸은 이름을 위로 올린다. 옆에 두면 칸이 좁아진다. */
   .kv.tall{align-items:flex-start}
   .kv.tall label{min-width:100%;margin-bottom:-4px}
   .kv.tall button{align-self:flex-start;margin-top:2px}
   .kv button{background:var(--card2);color:var(--ink);border:0;border-radius:9px;
-             padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+             padding:9px 14px;font:inherit;font-size:max(var(--fmin),calc(13px + var(--fup)));font-weight:700;cursor:pointer}
   .kv button:active{opacity:.6}
-  .kv .said{font-size:12px;color:var(--rsv)}
+  .kv .said{font-size:max(var(--fmin),calc(12px + var(--fup)));color:var(--rsv)}
   .go{display:flex;gap:7px;padding:9px 16px 3px;flex-wrap:wrap}
   .go a{flex:1;min-width:132px;text-align:center;text-decoration:none;
         background:var(--card2);color:var(--ink);border-radius:11px;padding:10px;
-        font-size:13px;font-weight:700}
+        font-size:max(var(--fmin),calc(13px + var(--fup)));font-weight:700}
   .go a.hi{background:#fff;color:#000}
   details{padding:0}
-  summary{font-size:13px;color:var(--sub);cursor:pointer;padding:12px 16px;list-style:none;
+  summary{font-size:max(var(--fmin),calc(13px + var(--fup)));color:var(--sub);cursor:pointer;padding:12px 16px;list-style:none;
           display:flex;align-items:center;gap:8px}
   summary::-webkit-details-marker{display:none}
   summary::after{content:'＋';margin-left:auto;color:var(--dim)}
   details[open] summary::after{content:'－'}
-  summary.sum{font-size:14px;font-weight:700;color:var(--ink);padding:15px 16px 11px}
+  summary.sum{font-size:max(var(--fmin),calc(14px + var(--fup)));font-weight:700;color:var(--ink);padding:15px 16px 11px}
   details>.kv:first-of-type{padding-top:2px}
-  details pre{white-space:pre-wrap;word-break:keep-all;font:inherit;font-size:12.5px;
+  details pre{white-space:pre-wrap;word-break:keep-all;font:inherit;font-size:max(var(--fmin),calc(12.5px + var(--fup)));
               line-height:1.7;color:var(--sub);background:#141416;border-radius:11px;
               padding:13px;margin-top:10px}
 
   /* ⚠ 토큰이 죽으면 자동 안내가 통째로 멈춘다. 그래서 남은 날을 늘 맨 위에 띄운다.
      예전엔 7일 전에야 알려줬는데, 그러면 「그날이 언제였지」를 기억해야 한다. */
   .tok{display:flex;align-items:center;gap:9px;background:var(--card);border-radius:14px;
-       padding:11px 15px;font-size:13px;color:var(--sub);line-height:1.5}
-  .tok i{font-style:normal;font-size:15px;flex:none}
+       padding:11px 15px;font-size:max(var(--fmin),calc(13px + var(--fup)));color:var(--sub);line-height:1.5}
+  .tok i{font-style:normal;font-size:max(var(--fmin),calc(15px + var(--fup)));flex:none}
   .tok b{color:var(--ink)}
   .tok.warn{border-left:3px solid var(--warn)}
   .tok.warn b{color:var(--warn)}
 
   .warnbox{background:var(--card);border-radius:14px;border-left:3px solid var(--warn);
-           padding:13px 16px;font-size:13px;color:var(--sub);line-height:1.55}
+           padding:13px 16px;font-size:max(var(--fmin),calc(13px + var(--fup)));color:var(--sub);line-height:1.55}
   .warnbox b{color:var(--ink)}
-  footer{color:var(--dim);font-size:12px;padding-top:6px;line-height:1.7}
+  footer{color:var(--dim);font-size:max(var(--fmin),calc(12px + var(--fup)));padding-top:6px;line-height:1.7}
 
   /* ── 하단 바 ─────────────────────────────────────
      ⚠ body 아래 여백(padding-bottom)을 바 높이만큼 줘야 마지막 줄이 가려지지 않는다. */
@@ -392,7 +395,7 @@
               위도 7 → 10px 로 올려 바가 조금 더 두툼해진다(55 → 62px). */
          padding:10px 3px 15px;border:0;border-bottom:2px solid transparent;background:none;
          cursor:pointer;color:var(--dim);
-         font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.02em}
+         font-family:inherit;font-size:max(var(--fmin),calc(10.5px + var(--fup)));font-weight:700;letter-spacing:-.02em}
   .bar button.on{color:var(--ink);border-bottom-color:transparent}
   .bar,.seg,.calhd{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .bar button:focus{outline:none}
@@ -408,42 +411,44 @@
   /* 머리 — 늘 같은 자리에 붙어 있다 */
   .chatcard .chathd{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
     padding:13px 16px 11px;border-bottom:1px solid rgba(255,255,255,.09)}
-  .chatcard .chathd b{font-size:15px;font-weight:800;letter-spacing:-.02em}
-  .chatcard .chathd .tip{font-size:12.5px;color:#8A8A8A;letter-spacing:-.02em;
+  .chatcard .chathd b{font-size:max(var(--fmin),calc(15px + var(--fup)));font-weight:800;letter-spacing:-.02em}
+  .chatcard .chathd .tip{font-size:max(var(--fmin),calc(12.5px + var(--fup)));color:#8A8A8A;letter-spacing:-.02em;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
-  .chatcard .chathd .r{font-size:12px;color:#6E6E6E;margin-left:auto}
+  .chatcard .chathd .r{font-size:max(var(--fmin),calc(12px + var(--fup)));color:#6E6E6E;margin-left:auto}
   .chatlog{display:flex;flex-direction:column;gap:9px;padding:14px 14px 12px;
     flex:1;min-height:120px;max-height:none;
     overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   .chatlog .cme,.chatlog .cbot{max-width:86%;padding:10px 13px;border-radius:14px;
-    font-size:15px;line-height:1.62;white-space:pre-wrap;word-break:break-word}
+    font-size:max(var(--fmin),calc(15px + var(--fup)));line-height:1.62;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
   .chatlog .cme{align-self:flex-end;background:var(--brand,#E7352B);color:#fff;border-bottom-right-radius:5px}
   .chatlog .cbot{align-self:flex-start;background:rgba(255,255,255,.07);color:var(--tx,#EDEDED);border-bottom-left-radius:5px}
   .chatlog .cerr{align-self:flex-start;background:rgba(224,27,0,.16);color:#FFC9C2;
-    padding:10px 13px;border-radius:14px;font-size:14px}
+    padding:10px 13px;border-radius:14px;font-size:max(var(--fmin),calc(14px + var(--fup)))}
   .chatlog img.cshot{max-width:190px;border-radius:11px;display:block}
   /* 확인 카드 — 여기서 손이 한 번 멈춘다. 그래서 무슨 일이 일어나는지 다 적는다. */
   .cask{align-self:stretch;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
     border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:10px}
-  .cask b{font-size:14.5px;line-height:1.55;font-weight:700;color:#fff}
+  .cask b{font-size:max(var(--fmin),calc(14.5px + var(--fup)));line-height:1.55;font-weight:700;color:#fff}
+  .cask .wait{font-size:14px;line-height:1.45;font-weight:600;color:#FFD60A;word-break:keep-all}
+  .cask.done .wait{display:none}
   .cask .btns{display:flex;gap:8px}
-  .cask button{flex:1;min-height:42px;border:0;border-radius:11px;font-size:15px;font-weight:700;
+  .cask button{flex:1;min-height:42px;border:0;border-radius:11px;font-size:max(var(--fmin),calc(15px + var(--fup)));font-weight:700;
     font-family:inherit;cursor:pointer}
   .cask .yes{background:#2CFF05;color:#06150A}
   .cask .no{background:rgba(255,255,255,.10);color:var(--tx,#EDEDED)}
   .cask.done .btns{display:none}
   /* 날짜 구분선 — 카톡처럼 하루가 바뀌는 자리에만 */
-  .chatlog .cday{align-self:center;font-size:12px;color:#7A7A7A;background:rgba(255,255,255,.06);
+  .chatlog .cday{align-self:center;font-size:max(var(--fmin),calc(12px + var(--fup)));color:#7A7A7A;background:rgba(255,255,255,.06);
     padding:3px 11px;border-radius:999px;margin:4px 0}
   /* ⚠ 이름표는 「보낸 쪽」에 붙어야 한다. 내 말풍선은 오른쪽이니 이름표도 오른쪽이다.
        왼쪽에 두면 비서가 한 말처럼 읽힌다. */
-  .chatlog .cwho{align-self:flex-end;font-size:11.5px;color:#7EB6FF;
+  .chatlog .cwho{align-self:flex-end;font-size:max(var(--fmin),calc(11.5px + var(--fup)));color:#7EB6FF;
     margin:3px 3px -5px 0;font-weight:700}
   .chatpics{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}
   .chatpics span{position:relative}
   .chatpics img{height:56px;border-radius:9px;display:block}
   .chatpics b{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;
-    background:#000;color:#fff;font-size:13px;line-height:20px;text-align:center;cursor:pointer}
+    background:#000;color:#fff;font-size:max(var(--fmin),calc(13px + var(--fup)));line-height:20px;text-align:center;cursor:pointer}
   .chatbar{display:flex;gap:8px;align-items:flex-end;padding:11px 12px;
     border-top:1px solid rgba(255,255,255,.09)}
   .chatbar textarea{flex:1;min-height:44px;max-height:132px;resize:none;padding:11px 13px;
@@ -451,7 +456,7 @@
     color:var(--tx,#EDEDED);font-family:inherit;font-size:16px;line-height:1.5}
   .chatbar textarea:focus{outline:none;border-color:rgba(255,255,255,.32)}
   .chatbar button{min-height:44px;padding:0 15px;border:0;border-radius:12px;font-family:inherit;
-    font-size:15px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.10);color:var(--tx,#EDEDED)}
+    font-size:max(var(--fmin),calc(15px + var(--fup)));font-weight:700;cursor:pointer;background:rgba(255,255,255,.10);color:var(--tx,#EDEDED)}
   .chatbar #chatsend{background:#2CFF05;color:#06150A}
   .chatbar button:disabled{opacity:.45}
 
@@ -551,17 +556,18 @@
     .cal{padding:11px 7px 9px}
     .grid{gap:3px}
     .cell{min-height:70px;border-radius:8px;padding:3px 2px}
-    .ev{font-size:9.5px;line-height:1.25;padding:2px 3px} .ev .nm{letter-spacing:-.03em}
+    .ev{font-size:12px;line-height:1.25;padding:2px 2px 3px 3px} .ev .nm{letter-spacing:-.03em}
     .ev.evt .nm{-webkit-line-clamp:3}
-    .ev .tm{font-size:9px} .ev .te{display:none}   /* 13:30~16:30 은 폰 칸에 안 들어간다 — 시작만 */
-    .more{font-size:8.5px}
-    .legend{gap:4px 9px;font-size:10.5px}
-    .lede{font-size:12.5px}
+    .ev .tm{font-size:11px;letter-spacing:-.04em} .ev .te{display:none}   /* 13:30~16:30 은 폰 칸에 안 들어간다 — 시작만 */
+    .more{font-size:11px}
+    .hname{font-size:10px;letter-spacing:-.05em} .cell.now::after{font-size:10px;letter-spacing:-.04em} .cell{padding:3px 1px}
+    .legend{gap:4px 9px;font-size:max(var(--fmin),calc(10.5px + var(--fup)))}
+    .lede{font-size:max(var(--fmin),calc(12.5px + var(--fup)))}
     .card>h3,.sum{padding:13px 14px 10px}
     li.row{padding:10px 14px}
   }
 
-  @media (max-width:374px){.chatcard .chathd .tip{white-space:normal;flex-basis:100%;order:3} .ev{font-size:8.5px;padding:2px} .ev .nm,.ev .tm{letter-spacing:-.06em} .ev .tm{font-size:8px}}
+  @media (max-width:374px){.chatcard .chathd .tip{white-space:normal;flex-basis:100%;order:3} .ev{font-size:11px;padding:2px} .ev .nm,.ev .tm{letter-spacing:-.06em} .ev .tm{font-size:10.5px} .ev .mk{display:none} .stat{padding:14px 10px 15px 12px} .stat .lb{font-size:12px;letter-spacing:-.04em;white-space:nowrap}}
 
   /* ── 데스크탑 ─────────────────────────────────────────
      ⚠ 이 묶음은 **반드시 .bar 기본 규칙보다 아래**에 있어야 한다.
@@ -571,7 +577,7 @@
   @media (min-width:900px){
     .wrap{max-width:1080px;gap:24px}
     .cell{min-height:112px}
-    .ev{font-size:11.5px}
+    .ev{font-size:max(var(--fmin),calc(11.5px + var(--fup)))}
     body{padding:30px 24px 90px}
     /* 데스크탑에서는 화면 폭을 가로지르는 띠 대신 가운데 뜬 알약으로.
        ⚠ 위에 `body.appmode .bar{left:0;right:0;transform:none}` 이 있다(폰용).
@@ -635,11 +641,11 @@
   <div id="alarm"></div>
   <div id="guestcard"></div>
   <div class="card" style="padding:8px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px">
-    <div><b style="font-size:13.5px">이 기기 사용자</b>
-      <div style="font-size:11.5px;color:var(--dim);margin-top:1px">기록에 이 이름이 함께 남습니다</div></div>
+    <div><b style="font-size:max(var(--fmin),calc(13.5px + var(--fup)))">이 기기 사용자</b>
+      <div style="font-size:max(var(--fmin),calc(11.5px + var(--fup)));color:var(--dim);margin-top:1px">기록에 이 이름이 함께 남습니다</div></div>
     <button type="button" id="whobtn"
       style="background:rgba(255,255,255,.10);color:var(--tx,#EDEDED);border:1px solid var(--line);
-             border-radius:10px;padding:8px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap">
+             border-radius:10px;padding:8px 12px;font:inherit;font-size:max(var(--fmin),calc(13.5px + var(--fup)));font-weight:700;cursor:pointer;white-space:nowrap">
       <span id="whoname">—</span> · 바꾸기</button>
   </div>
   <!-- ⚠ 「바로가기」 제목은 뺐다 — 🔗 붙은 링크 넉 장이라 제목 없이도 읽히고,
@@ -672,7 +678,7 @@
              머리에 붙박아 두고, 대화창은 카톡처럼 지난 말만 담는다. -->
       <div class="chathd">
         <b>예약 비서</b>
-        <span class="tip">예약 잡아줘 · 예약 취소해줘 · 캘린더 사진 첨부 가능</span>
+        <span class="tip">예약, 취소, 캘린더 사진</span>
         <span class="r" id="chatcost"></span>
       </div>
       <div class="chatlog" id="chatlog"></div>
@@ -680,7 +686,7 @@
       <div class="chatbar">
         <button type="button" id="chatpic" title="사진 넣기">🖼</button>
         <input type="file" id="chatfile" accept="image/*" multiple hidden>
-        <textarea id="chatin" rows="1" placeholder="예약을 말로 시켜보세요" autocomplete="off"></textarea>
+        <textarea id="chatin" rows="1" placeholder="말로 시켜보세요" autocomplete="off"></textarea>
         <button type="button" id="chatsend">보내기</button>
       </div>
     </div>
@@ -713,7 +719,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-22 17:49';</script>
+<script>window.__BUILD = '12-28 02:44';</script>
 <script src="../assets/amb-schedule.js?v=1220"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -779,11 +785,11 @@ function askKey(첫문구) {
        <input id="kin" type="text" placeholder="비밀번호" autocomplete="off"
          autocapitalize="off" autocorrect="off" spellcheck="false"
          style="background:#0F0F11;color:#fff;border:1px solid var(--line);border-radius:11px;
-                padding:13px 14px;font:inherit;font-size:15px">
+                padding:13px 14px;font:inherit;font-size:max(var(--fmin),calc(15px + var(--fup)))">
        <button id="kgo" style="background:#fff;color:#000;border:0;border-radius:11px;
-         padding:13px;font:inherit;font-size:15px;font-weight:800;cursor:pointer">열기</button>
-       <p id="kerr" style="margin:0;font-size:13.5px;font-weight:700;color:var(--warn);line-height:1.5"></p>
-       <p style="font-size:12.5px;color:var(--dim);line-height:1.6">
+         padding:13px;font:inherit;font-size:max(var(--fmin),calc(15px + var(--fup)));font-weight:800;cursor:pointer">열기</button>
+       <p id="kerr" style="margin:0;font-size:max(var(--fmin),calc(13.5px + var(--fup)));font-weight:700;color:var(--warn);line-height:1.5"></p>
+       <p style="font-size:max(var(--fmin),calc(12.5px + var(--fup)));color:var(--dim);line-height:1.6">
          비밀번호는 주소 뒤에 <b style="color:var(--sub)">#k=…</b> 로 붙여 두면 다음부터 안 물어봅니다.
          손님용 <a href="https://oh501.surge.sh/" style="color:var(--sub)">입실 안내 화면</a>은 비밀번호 없이 열립니다.</p>
      </div>`;
@@ -988,8 +994,8 @@ function renderCal() {
        스페이스클라우드도 그렇게 보여준다. 그대로 둔다. */
     const evs = 하루(day, ymd);
     const shown = evs.slice(0, MAX).map(e =>
-      `<div class="ev ${e.cls}"><span class="nm">${esc(e.who)}</span>` +
-      (e.t ? `<span class="tm">${/:.*~/.test(e.t) ? esc(e.t).replace(/~.*/, '<span class="te">$&</span>') : esc(e.t)}</span>` : '') + `</div>`).join('');
+      `<div class="ev ${e.cls}"><span class="nm">${esc(e.who === '수업일정' ? '수업' : e.who)}</span>` +
+      (e.t ? `<span class="tm">${/:.*~/.test(e.t) ? esc(e.t).replace(/~.*/, '<span class="te">$&</span>') : esc(e.t).replace(/ 마감$|^마감 /, '<span class="mk">$&</span>')}</span>` : '') + `</div>`).join('');
     const rest = evs.length > MAX ? `<div class="more">+${evs.length - MAX}</div>` : '';
     h += `<div class="cell${dow === 0 ? ' sun' : dow === 6 ? ' sat' : ''}${day.공휴일 ? ' hol' : ''}` +
          `${Number(ymd) === TODAY ? ' now' : ''}${ymd === sel ? ' sel' : ''}" data-ymd="${ymd}">` +
@@ -1435,9 +1441,9 @@ function askWho(다시) {
          style="background:#0F0F11;color:#fff;border:1px solid var(--line);border-radius:11px;
                 padding:13px 14px;font:inherit;font-size:16px">
        <button id="wgo" style="background:#fff;color:#000;border:0;border-radius:11px;
-         padding:13px;font:inherit;font-size:15px;font-weight:800;cursor:pointer">시작하기</button>
-       <p id="werr" style="margin:0;font-size:13.5px;font-weight:700;color:var(--warn);line-height:1.5"></p>
-       <p style="font-size:12.5px;color:var(--dim);line-height:1.6">
+         padding:13px;font:inherit;font-size:max(var(--fmin),calc(15px + var(--fup)));font-weight:800;cursor:pointer">시작하기</button>
+       <p id="werr" style="margin:0;font-size:max(var(--fmin),calc(13.5px + var(--fup)));font-weight:700;color:var(--warn);line-height:1.5"></p>
+       <p style="font-size:max(var(--fmin),calc(12.5px + var(--fup)));color:var(--dim);line-height:1.6">
          <b style="color:var(--sub)">${쓸사람.join(' · ')}</b> 님이 함께 쓰는 화면입니다.
          예약을 넣거나 지운 기록에 이 이름이 함께 남아
          <b style="color:var(--sub)">누가 무엇을 바꿨는지</b> 서로 알 수 있습니다.<br>
@@ -1622,9 +1628,10 @@ else {
       /* ⚠ 화면을 그대로 담으면 사진이 base64 로 들어가 몇 MB 가 된다.
            그러면 저장 공간이 꽉 차서 **이름·비밀번호까지 저장이 안 된다.**
            사진은 자리표시로 바꾸고 크기도 묶는다. */
-      var 화면 = 로그.innerHTML
-        .replace(/src="data:[^"]*"/g, 'src="" data-사진="1"')
-        .slice(0, 60000);
+      var 줄들 = Array.from(로그.children).map(function (x) {
+        return x.outerHTML.replace(/src="data:[^"]*"/g, 'src="" data-사진="1"'); });
+      while (줄들.length > 1 && 줄들.join('').length > 60000) 줄들.shift();   /* 오래된 것부터 뺀다 */
+      var 화면 = 줄들.join('');
       localStorage.setItem(저장이름, JSON.stringify({ 때: Date.now(), 대화: 가벼운, 화면: 화면 }));
     } catch (e) {
       /* 꽉 찼으면 이 저장분만 버린다. 다른 것(이름·비밀번호)까지 막으면 안 된다. */
@@ -1649,8 +1656,12 @@ else {
   function 되살리기() {
     로그.querySelectorAll('.cask').forEach(function (c) {
       if (c.classList.contains('done')) return;
+      if (c.dataset.plan && !c.dataset.busy && Date.now() - c.dataset.at < 864e5) {
+        c.querySelectorAll('button').forEach(function (b) { b.disabled = false; });
+        카드잇기(c, JSON.parse(c.dataset.plan)); return;
+      }
       c.classList.add('done');
-      c.insertAdjacentHTML('beforeend', '<span style="font-size:13px;color:#8A8A8A">(지난 대화 — 다시 말씀해 주세요)</span>');
+      c.insertAdjacentHTML('beforeend', '<span style="font-size:max(var(--fmin),calc(13px + var(--fup)));color:#8A8A8A">' + (c.dataset.busy ? '등록됐는지 달력에서 확인해 주세요' : '시간이 지나 닫혔습니다. 다시 말씀해 주세요') + '</span>');
     });
   }
 
@@ -1698,25 +1709,31 @@ else {
     return r.json();
   }
 
-  /* 확인 카드 — 여기서만 실제로 예약이 바뀐다. */
+  /* 확인 카드 — 여기서만 실제로 예약이 바뀐다.
+     계획을 카드에 적어 두어, 앱이 새로 열려도 하루 안에는 그대로 누를 수 있다(2026-12-28). */
   function 확인카드(계획) {
     var box = document.createElement('div');
     box.className = 'cask';
-    box.innerHTML = '<b>' + esc(계획.설명) + '</b>' +
+    box.dataset.plan = JSON.stringify(계획); box.dataset.at = Date.now();
+    box.innerHTML = '<span class="wait">아직 실행 전입니다. 아래 버튼을 눌러야 처리됩니다.</span><b>' + esc(계획.설명) + '</b>' +
       '<div class="btns"><button type="button" class="no">아니요</button>' +
       '<button type="button" class="yes">확인하고 실행</button></div>';
-    붙이기(box);
+    붙이기(box); 카드잇기(box, 계획);
+  }
+  function 카드잇기(box, 계획) {
     box.querySelector('.no').onclick = function () {
       box.classList.add('done');
-      box.insertAdjacentHTML('beforeend', '<span style="font-size:13.5px;color:#9A9A9A">취소했습니다</span>');
+      box.insertAdjacentHTML('beforeend', '<span style="font-size:max(var(--fmin),calc(13.5px + var(--fup)));color:#9A9A9A">취소했습니다</span>');
+      대화저장();
     };
     box.querySelector('.yes').onclick = async function () {
       box.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+      box.dataset.busy = 1; 대화저장();      /* 두 번 등록되지 않게, 보내기 전에 적어 둔다 */
       var d = await 서버({ exec: { 도구: 계획.도구, 값: 계획.값 } }).catch(function () { return null; });
       box.classList.add('done');
       if (d && d.ok) {
         box.insertAdjacentHTML('beforeend',
-          '<span style="font-size:13.5px;color:#2CFF05">✓ 처리했습니다</span>');
+          '<span style="font-size:max(var(--fmin),calc(13.5px + var(--fup)));color:#2CFF05">✓ 처리했습니다</span>');
         대화.push({ role: 'user', content: '(방금 실행 완료: ' + 계획.설명 + ')' });
         대화저장();
         /* 달력과 목록을 새로 읽는다. 서버는 이미 캐시를 지웠다. */
@@ -1727,7 +1744,8 @@ else {
         } catch (e) {}
       } else {
         box.insertAdjacentHTML('beforeend',
-          '<span style="font-size:13.5px;color:#FFC9C2">실패: ' + esc((d && d.오류) || '알 수 없는 오류') + '</span>');
+          '<span style="font-size:max(var(--fmin),calc(13.5px + var(--fup)));color:#FFC9C2">실패: ' + esc((d && d.오류) || '답을 받지 못했습니다. 달력에서 확인해 주세요') + '</span>');
+        대화저장();
       }
     };
   }
@@ -1736,6 +1754,14 @@ else {
     if (보내는중) return;
     var 글 = 입력.value.trim();
     if (!글 && !붙인사진.length) return;
+    /* 「응」「확인」이라고 답해도 등록되게 — 일정 추가 카드가 딱 하나 떠 있을 때만. 삭제·취소는 버튼으로만. */
+    var 뜬카드 = 로그.querySelectorAll('.cask:not(.done):not([data-busy])');
+    if (!붙인사진.length && 뜬카드.length === 1 && 뜬카드[0] === 로그.lastElementChild &&
+        JSON.parse(뜬카드[0].dataset.plan).도구 === 'add_schedule' &&
+        /^(응|어|네|넵|예|ㅇㅇ|ㅇㅋ|확인|등록|좋아|맞아|그래)(요|해줘|해주세요|등록해줘)?[.!~]*$/.test(글.replace(/\s/g, ''))) {
+      입력.value = ''; 입력.style.height = 'auto';
+      뜬카드[0].querySelector('.yes').click(); return;
+    }
 
     /* 화면에 내 말 — 누가 보냈는지 이름표를 위에 붙인다(여럿이 같이 쓴다) */
     var 이름 = (typeof 누구 === 'function' ? 누구() : '');
