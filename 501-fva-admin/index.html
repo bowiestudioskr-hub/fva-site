@@ -429,6 +429,8 @@
   .cask{align-self:stretch;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
     border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:10px}
   .cask b{font-size:max(var(--fmin),calc(14.5px + var(--fup)));line-height:1.55;font-weight:700;color:#fff}
+  .cask b{word-break:keep-all;overflow-wrap:anywhere}
+  @media (orientation:landscape) and (max-height:480px){.chatlog{min-height:40px} .chatcard .chathd{display:none}}   /* 폰을 눕혀도 입력칸이 보이게 */
   .cask .wait{font-size:14px;line-height:1.45;font-weight:600;color:#FFD60A;word-break:keep-all}
   .cask.done .wait{display:none}
   .cask .btns{display:flex;gap:8px}
@@ -560,14 +562,14 @@
     .ev.evt .nm{-webkit-line-clamp:3}
     .ev .tm{font-size:11px;letter-spacing:-.04em} .ev .te{display:none}   /* 13:30~16:30 은 폰 칸에 안 들어간다 — 시작만 */
     .more{font-size:11px}
-    .hname{font-size:10px;letter-spacing:-.05em} .cell.now::after{font-size:10px;letter-spacing:-.04em} .cell{padding:3px 1px}
+    .hname{font-size:10px;letter-spacing:-.05em;margin-bottom:3px} .ev.due .nm{font-size:11px;letter-spacing:-.09em} .day .dt{width:88px;letter-spacing:-.03em} .cell.now::after{font-size:10px;letter-spacing:-.04em} .cell{padding:3px 1px}
     .legend{gap:4px 9px;font-size:max(var(--fmin),calc(10.5px + var(--fup)))}
     .lede{font-size:max(var(--fmin),calc(12.5px + var(--fup)))}
     .card>h3,.sum{padding:13px 14px 10px}
     li.row{padding:10px 14px}
   }
 
-  @media (max-width:374px){.chatcard .chathd .tip{white-space:normal;flex-basis:100%;order:3} .ev{font-size:11px;padding:2px} .ev .nm,.ev .tm{letter-spacing:-.06em} .ev .tm{font-size:10.5px} .ev .mk{display:none} .stat{padding:14px 10px 15px 12px} .stat .lb{font-size:12px;letter-spacing:-.04em;white-space:nowrap}}
+  @media (max-width:374px){.chatcard .chathd .tip{white-space:normal;flex-basis:100%;order:3} .ev{font-size:11px;padding:2px} .ev .nm,.ev .tm{letter-spacing:-.06em} .ev .tm{font-size:10.5px} .ev .mk{display:none} .ev.due .nm{white-space:normal;word-break:keep-all} .kv input{min-width:100px} .kv label{min-width:84px} .stat{padding:14px 10px 15px 12px} .stat .lb{font-size:12px;letter-spacing:-.04em;white-space:nowrap}}
 
   /* ── 데스크탑 ─────────────────────────────────────────
      ⚠ 이 묶음은 **반드시 .bar 기본 규칙보다 아래**에 있어야 한다.
@@ -719,7 +721,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-28 02:44';</script>
+<script>window.__BUILD = '12-28 03:40';</script>
 <script src="../assets/amb-schedule.js?v=1220"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -994,7 +996,7 @@ function renderCal() {
        스페이스클라우드도 그렇게 보여준다. 그대로 둔다. */
     const evs = 하루(day, ymd);
     const shown = evs.slice(0, MAX).map(e =>
-      `<div class="ev ${e.cls}"><span class="nm">${esc(e.who === '수업일정' ? '수업' : e.who)}</span>` +
+      `<div class="ev ${e.cls}"><span class="nm">${esc(e.who === '수업일정' ? '수업' : e.who).replace('앰버서더', '앰버<wbr>서더').replace('촬조워크샵', '촬조<span style="display:inline-block">워크샵</span>')}</span>` +
       (e.t ? `<span class="tm">${/:.*~/.test(e.t) ? esc(e.t).replace(/~.*/, '<span class="te">$&</span>') : esc(e.t).replace(/ 마감$|^마감 /, '<span class="mk">$&</span>')}</span>` : '') + `</div>`).join('');
     const rest = evs.length > MAX ? `<div class="more">+${evs.length - MAX}</div>` : '';
     h += `<div class="cell${dow === 0 ? ' sun' : dow === 6 ? ' sat' : ''}${day.공휴일 ? ' hol' : ''}` +
@@ -1555,6 +1557,9 @@ else {
   var 보내는중 = false;
 
   function 붙이기(el) { 로그.appendChild(el); 로그.scrollTop = 로그.scrollHeight; }
+  /* 날짜와 금액이 줄 끝에서 갈라지지 않게 */
+  function 안갈라(t) { return t.replace(/\d+년 \d+월 \d+일|\d+(?:,\d{3})+원?|\(\d+시간\)|[^\s<>]{1,14} · [^\s<>]{1,10}/g, '<span style="white-space:nowrap">$&</span>'); }
+  function 굵게(t) { return 안갈라(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); }   /* **글자** 별표가 그대로 보이지 않게 */
   function 말풍선(cls, html) {
     var d = document.createElement('div'); d.className = cls; d.innerHTML = html; 붙이기(d); return d;
   }
@@ -1685,7 +1690,7 @@ else {
         if (r.쪽 === 'me' && r.사람 && r.사람 !== '?') {
           var w = document.createElement('div'); w.className = 'cwho'; w.textContent = r.사람; 붙이기(w);
         }
-        말풍선(r.쪽 === 'me' ? 'cme' : 'cbot', esc(r.말));
+        말풍선(r.쪽 === 'me' ? 'cme' : 'cbot', r.쪽 === 'me' ? esc(r.말) : 굵게(esc(r.말)));
         대화.push({ role: r.쪽 === 'me' ? 'user' : 'assistant', content: r.말 });
       });
       대화 = 대화.slice(-20);
@@ -1715,7 +1720,7 @@ else {
     var box = document.createElement('div');
     box.className = 'cask';
     box.dataset.plan = JSON.stringify(계획); box.dataset.at = Date.now();
-    box.innerHTML = '<span class="wait">아직 실행 전입니다. 아래 버튼을 눌러야 처리됩니다.</span><b>' + esc(계획.설명) + '</b>' +
+    box.innerHTML = '<span class="wait">아직 실행 전입니다. 아래 버튼을 눌러야 처리됩니다.</span><b>' + 안갈라(esc(계획.설명)) + '</b>' +
       '<div class="btns"><button type="button" class="no">아니요</button>' +
       '<button type="button" class="yes">확인하고 실행</button></div>';
     붙이기(box); 카드잇기(box, 계획);
@@ -1787,7 +1792,7 @@ else {
       var d = await 서버({ messages: 대화 });
       기다림.remove();
       if (!d || !d.ok) { 말풍선('cerr', esc((d && d.오류) || '서버가 답하지 않았습니다')); return; }
-      말풍선('cbot', esc(d.답));
+      말풍선('cbot', 굵게(esc(d.답)));
       대화.push({ role: 'assistant', content: d.답 });
       (d.대기 || []).forEach(확인카드);
       대화저장();
