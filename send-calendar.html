@@ -1,0 +1,212 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8">
+<!-- 카톡 발송 캘린더(2026-12-28). 통합 관리 페이지의 「발송」 탭 안에서 열린다. 저장은 501/Class.gs 의 발송_통로.
+     계획만 적는 곳이고 카톡을 실제로 보내지 않는다. -->
+<script>if (window === top) { try { localStorage.setItem('fva501tab', 'send'); } catch (e) {} location.replace('/501-fva-admin/'); }</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>카톡 발송 캘린더</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#F5F5F7;--tile:#fff;--line:#E3E3E8;--ink:#1D1D1F;--sub:#6E6E73;--mute:#76767C;--late:#D70015;--acc:#0071E3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-width:thin;scrollbar-color:#C7C7CC transparent;scrollbar-gutter:stable both-edges;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+#date{display:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 0 28px}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+.top button{height:44px;min-width:44px;border-radius:12px;background:var(--tile);font-weight:600;padding:0 12px;white-space:nowrap}
+.top .add{background:var(--ink);color:#fff}
+#ask{display:flex;gap:8px;margin-bottom:8px}#ask input{flex:1;min-width:0;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--tile);padding:0 13px;font-size:16px;-webkit-appearance:none;appearance:none}#ask input::placeholder{color:var(--mute)}#ask .btn{height:46px;padding:0 16px}
+#say{min-height:20px;font-size:13px;color:var(--sub);margin-bottom:6px}#say.bad{color:var(--late);font-weight:600}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.kinds button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--tile);font-size:13px;font-weight:600}
+.kinds i{width:10px;height:10px;border-radius:50%}
+.kinds .new{color:var(--sub)}
+.wd,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{font-size:13px;font-weight:600;color:var(--sub);margin-bottom:6px}.wd span{padding-left:10px}
+.cell{background:var(--tile);border-radius:10px;min-height:96px;padding:8px;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:6px}
+.cell>b{align-self:flex-start;white-space:nowrap;letter-spacing:-.02em;font-size:15px;font-weight:700;line-height:1.2;padding:0 2px}
+.cell.out{background:rgba(255,255,255,.5)}.cell.out>b{color:var(--mute);font-weight:600}
+.cell.past>b{color:var(--mute)}.cell.past .ev{opacity:.5}
+.cell.now{box-shadow:inset 0 0 0 2px var(--ink)}
+.cell.over{box-shadow:inset 0 0 0 2px var(--acc)}
+.ev{display:block;width:100%;text-align:left;border-radius:6px;padding:2px;font-size:13px;font-weight:600;line-height:1.35}
+.ev em{display:table;font-style:normal;font-size:12px;font-weight:700;line-height:1.3;border-radius:5px;padding:2px 7px;margin-bottom:3px;white-space:nowrap}
+@media (hover:hover){.ev:hover{background:#F0F0F3}.cell:hover{background:#FCFCFD}.top button:hover,.kinds button:hover{filter:brightness(.96)}}
+#list{display:none}
+.memo{background:var(--tile);border-radius:14px;padding:14px;margin-top:16px}
+.memo h2{font-size:15px;font-weight:700;margin-bottom:8px}
+textarea{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:11px 13px;font-size:16px;line-height:1.55;min-height:132px;resize:vertical}
+.memo .btn{margin-top:10px}.btn{height:44px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;padding:0 20px;white-space:nowrap}
+.btn:disabled{opacity:.35;cursor:default}.btn.del{background:none;color:var(--late);padding:0 12px;margin-right:auto}.btn.no{background:var(--bg);color:var(--ink)}
+dialog{margin:auto;border:0;border-radius:18px;padding:18px;width:min(420px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto;color:var(--ink);background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.3)}
+dialog h2{font-size:18px;font-weight:700;margin-bottom:14px}
+dialog label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:12px}
+dialog input:not([type=radio]){display:block;width:100%;min-width:0;height:46px;margin-top:5px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font-size:16px;font-weight:500;color:var(--ink);-webkit-appearance:none;appearance:none}
+dialog input[type=color]{padding:5px}
+dialog input[type=date]{line-height:44px}dialog input[type=date]::-webkit-date-and-time-value{text-align:left;line-height:44px;margin:0}
+fieldset{border:0;min-width:0;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}legend{font-size:13px;font-weight:600;color:var(--sub);margin-bottom:5px}
+fieldset label{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:38px;margin:0;padding:0 12px;border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+fieldset label:has(:checked){background:var(--ink);color:#fff}fieldset label:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+fieldset input{position:absolute;opacity:0;width:1px;height:1px}fieldset i{width:10px;height:10px;border-radius:50%}
+.err{color:var(--late);font-size:13px;font-weight:600;min-height:20px}.act{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+@media (max-width:640px){
+  .wd,.grid{gap:3px}.wd span{padding:0;text-align:center}
+  .cell{min-height:64px;padding:5px 2px;align-items:center;gap:3px;border-radius:8px}.cell>b{align-self:center;font-size:14px}
+  .ev{padding:0;text-align:center}.ev span{display:none}.ev em{display:block;padding:2px 0;margin:0;letter-spacing:-.04em;overflow:hidden}
+  #list{display:block;margin-top:16px}
+  #list button{display:grid;grid-template-columns:82px 1fr;gap:10px;width:100%;min-height:48px;align-items:center;text-align:left;padding:10px 12px;background:var(--tile);border-radius:12px;margin-bottom:6px;font-weight:600}
+  #list small{font-size:14px;color:var(--sub);font-weight:500}#list em{font-style:normal;font-size:12px;font-weight:700;border-radius:5px;padding:2px 7px;margin-right:7px;white-space:nowrap}
+  #list .past{opacity:.55}#list p{font-size:14px;color:var(--sub);padding:6px 2px}
+}
+@media (max-width:374px){h1{font-size:19px}.top{gap:5px}.top button{padding:0 9px;min-width:40px}.kinds button{padding:0 9px}}
+</style></head><body>
+<span id="date">불러오는 중…</span>
+<div class="wrap">
+  <div class="top"><h1 id="ttl">카톡 발송</h1><button id="prev" aria-label="이전 달">‹</button><button id="today">오늘</button><button id="next" aria-label="다음 달">›</button><button id="add" class="add">추가</button></div>
+  <form id="ask"><input name="글" maxlength="500" autocomplete="off" enterkeyhint="send" aria-label="비서에게 말로 넣기" placeholder="말로 넣기 예) 마스터 21기 D-3 발송"><button class="btn">넣기</button></form>
+  <p id="say" role="status">불러오는 중…</p>
+  <div class="kinds" id="kinds"></div>
+  <div class="wd"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+  <div class="grid" id="grid"></div>
+  <div id="list"></div>
+  <section class="memo"><h2 id="mt">운영 메모</h2><textarea id="memo" aria-labelledby="mt" maxlength="1500" placeholder="발송할 때 지킬 것을 적어 두세요"></textarea><button class="btn" id="msave" disabled>메모 저장</button></section>
+</div>
+<dialog id="dlg" aria-labelledby="dt"><form id="f"><h2 id="dt"></h2>
+  <label>내용<input name="이름" maxlength="60" autocomplete="off" placeholder="예) 마스터 21기 D-7"></label>
+  <label>날짜<input name="날짜" type="date" min="2020-01-01" max="2099-12-31"></label>
+  <fieldset id="pick"><legend>종류</legend></fieldset>
+  <p class="err" role="alert"></p><div class="act"><button type="button" class="btn del">삭제</button><button type="button" class="btn no">닫기</button><button class="btn">저장</button></div></form></dialog>
+<dialog id="kdlg" aria-labelledby="kt"><form id="kf"><h2 id="kt"></h2>
+  <label>종류 이름<input name="이름" maxlength="24" autocomplete="off"></label><label>달력에 보일 짧은 이름 (6자까지)<input name="짧게" maxlength="6" autocomplete="off"></label><label>색<input name="색" type="color"></label>
+  <p class="err" role="alert"></p><div class="act"><button type="button" class="btn del">삭제</button><button type="button" class="btn no">닫기</button><button class="btn">저장</button></div></form></dialog>
+<script>
+const FEED = 'https://script.google.com/macros/s/AKfycbxWKkz5rS112O8ePWYgFqEl9S5Cb-gZjLcxS3eTpnhzloGA2dtr3rN00rOso-0Mwo0/exec';
+const $ = id => document.getElementById(id), 둘 = n => String(n).padStart(2, '0');
+const 곳 = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const ymd = d => d.getFullYear() + 둘(d.getMonth() + 1) + 둘(d.getDate()), 줄표 = s => s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6);
+const 오늘 = () => ymd(new Date());
+let 달 = 오늘().slice(0, 6), D = { 일정: [], 종류: [], 메모: '' }, 줄 = Promise.resolve(), 남음 = 0, 읽음 = false;
+const 종류 = id => D.종류.find(k => k.id === id) || { 이름: '종류 없음', 짧게: '기타', 색: '#666666' };
+const 글색 = c => { const v = parseInt(c.slice(1), 16); return .299 * (v >> 16) + .587 * (v >> 8 & 255) + .114 * (v & 255) > 175 ? '#1D1D1F' : '#fff'; };
+const 표 = k => `<em style="background:${k.색};color:${글색(k.색)}">${esc(k.짧게)}</em>`;
+function 말(t, 나쁨) { $('say').textContent = t; $('say').classList.toggle('bad', !!나쁨); }
+
+/* 서버와는 한 번에 하나씩만 이야기한다. 답에는 늘 그 달 전체가 온다. */
+function 보내기(q) {
+  const ym = q.ym || 달; 남음++;
+  if (q.send !== 'list') 말('저장하는 중…');
+  const 일 = 줄.then(async () => {
+    let d;
+    try {
+      const r = await fetch(FEED, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...q, ym, key: 곳('oh501key'), who: 곳('fva501who') }) });
+      d = await r.json();
+    } catch { d = { ok: false, 오류: '연결이 끊겼습니다. 잠시 뒤 다시 해 주세요' }; }
+    남음--;
+    if (d.ok && ym === 달 && !남음) 받음(d);
+    if (d.ok) 말(q.send === 'list' ? '날짜를 누르면 추가, 일정을 누르면 고칠 수 있습니다' : '저장했습니다'); else 말(d.오류, true);
+    return d;
+  });
+  줄 = 일.then(() => {}, () => {});
+  return 일;
+}
+function 받음(d) {
+  const 고치던중 = $('memo').value !== D.메모 && 읽음;
+  D = d; 읽음 = true; if (!고치던중) $('memo').value = d.메모;
+  const t = new Date(); $('date').textContent = `${둘(t.getHours())}:${둘(t.getMinutes())} 기준`;
+  그리기();
+}
+const 읽기 = () => 보내기({ send: 'list' });
+
+function 그리기() {
+  const y = +달.slice(0, 4), m = +달.slice(4) - 1, 첫 = new Date(y, m, 1), 지금 = 오늘();
+  $('ttl').textContent = `${y}년 ${m + 1}월`;
+  $('kinds').innerHTML = 읽음 ? D.종류.map(k => `<button data-k="${esc(k.id)}" aria-label="${esc(k.이름)} 고치기"><i style="background:${k.색}"></i>${esc(k.이름)}</button>`).join('') + '<button class="new" data-k="">종류 추가</button>' : '';
+  let h = '', 목록 = '';
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(y, m, 1 - 첫.getDay() + i), s = ymd(d), 밖 = d.getMonth() !== m, L = D.일정.filter(e => e.날짜 === s);
+    const 이름표 = d.getDate() === 1 ? `${d.getMonth() + 1}/1` : d.getDate(), 지남 = s < 지금 ? ' past' : '';
+    h += `<div class="cell${밖 ? ' out' : ''}${지남}${s === 지금 ? ' now' : ''}" data-d="${s}"><b role="button" tabindex="0" aria-label="${d.getMonth() + 1}월 ${d.getDate()}일에 추가">${이름표}</b>` +
+      L.map(e => `<button class="ev" draggable="true" data-e="${esc(e.id)}" title="${esc(e.이름)}" aria-label="${esc(종류(e.종류).짧게 + ' ' + e.이름)}">${표(종류(e.종류))}<span>${esc(e.이름)}</span></button>`).join('') + '</div>';
+    목록 += L.map(e => `<button data-e="${esc(e.id)}" class="${지남}"><small>${d.getMonth() + 1}/${d.getDate()} ${'일월화수목금토'[d.getDay()]}</small><span>${표(종류(e.종류))}${esc(e.이름)}</span></button>`).join('');
+  }
+  $('grid').innerHTML = h; $('list').innerHTML = 목록 || (읽음 ? '<p>이 달에는 적힌 발송이 없습니다.</p>' : '');
+  메모단추();
+}
+function 메모단추() { $('msave').disabled = !읽음 || $('memo').value === D.메모; }
+
+/* 일정 창 */
+let 지금것 = null;
+function 열기(e, 날) {
+  if (!읽음) return;
+  지금것 = e; const f = $('f');
+  $('dt').textContent = e ? '발송 고치기' : '발송 추가'; f.querySelector('.del').hidden = !e; f.querySelector('.err').textContent = '';
+  const 고른 = e ? e.종류 : D.종류[0].id;
+  $('pick').innerHTML = '<legend>종류</legend>' + D.종류.map(k => `<label><input type="radio" name="종류" value="${esc(k.id)}"${k.id === 고른 ? ' checked' : ''}><i style="background:${k.색}"></i>${esc(k.이름)}</label>`).join('');
+  f.elements.이름.value = e ? e.이름 : ''; f.elements.날짜.value = 줄표(e ? e.날짜 : 날);
+  $('dlg').showModal(); if (!e) f.elements.이름.focus();
+}
+async function 창저장(창, q) {
+  const 단추 = [...창.querySelectorAll('.act .btn')], err = 창.querySelector('.err'); 단추.forEach(b => b.disabled = true); err.textContent = '';
+  const d = await 보내기(q); 단추.forEach(b => b.disabled = false);
+  if (d.ok) 창.close(); else { err.textContent = d.오류; if (d.다시) 읽기(); }
+}
+$('f').onsubmit = ev => { ev.preventDefault(); const v = $('f').elements, 날짜 = v.날짜.value.replace(/-/g, ''), 이름 = v.이름.value.trim();
+  if (!이름 || !날짜) { $('f').querySelector('.err').textContent = '내용과 날짜를 적어 주세요'; return; }
+  창저장($('dlg'), { send: 'put', 날짜, 이름, 종류: v.종류.value, ...(지금것 ? { id: 지금것.id, 옛날짜: 지금것.날짜 } : {}) }); };
+$('f').querySelector('.del').onclick = () => { if (confirm(`「${지금것.이름}」을 지울까요?`)) 창저장($('dlg'), { send: 'del', id: 지금것.id, 날짜: 지금것.날짜 }); };
+
+/* 종류 창 */
+let 지금종류 = null;
+$('kinds').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; 지금종류 = D.종류.find(k => k.id === b.dataset.k) || null; const f = $('kf'), k = 지금종류 || { 이름: '', 짧게: '', 색: '#8E5BD9' };
+  $('kt').textContent = 지금종류 ? '종류 고치기' : '종류 추가'; f.querySelector('.del').hidden = !지금종류; f.querySelector('.err').textContent = '';
+  for (const n of ['이름', '짧게', '색']) f.elements[n].value = k[n]; $('kdlg').showModal(); };
+$('kf').onsubmit = ev => { ev.preventDefault(); const v = $('kf').elements;
+  if (!v.이름.value.trim() || !v.짧게.value.trim()) { $('kf').querySelector('.err').textContent = '이름과 짧은 이름을 적어 주세요'; return; }
+  창저장($('kdlg'), { send: 'kind', id: 지금종류 ? 지금종류.id : '', 이름: v.이름.value, 짧게: v.짧게.value, 색: v.색.value }); };
+$('kf').querySelector('.del').onclick = () => { if (confirm(`「${지금종류.이름}」 종류를 지울까요?`)) 창저장($('kdlg'), { send: 'kinddel', id: 지금종류.id }); };
+document.querySelectorAll('dialog').forEach(d => { d.querySelector('.no').onclick = () => d.close(); });
+
+/* 누르기와 끌어 옮기기 */
+const 찾기 = id => D.일정.find(e => e.id === id);
+$('grid').onclick = ev => { const e = ev.target.closest('[data-e]'), c = ev.target.closest('.cell'); if (e) 열기(찾기(e.dataset.e)); else if (c) 열기(null, c.dataset.d); };
+$('grid').onkeydown = ev => { if (ev.target.matches('.cell>b') && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); 열기(null, ev.target.parentNode.dataset.d); } };
+$('list').onclick = ev => { const e = ev.target.closest('[data-e]'); if (e) 열기(찾기(e.dataset.e)); };
+let 끄는것 = null; const 칸빛 = c => { document.querySelectorAll('.cell.over').forEach(x => x !== c && x.classList.remove('over')); c && c.classList.add('over'); };
+$('grid').ondragstart = ev => { const e = ev.target.closest('[data-e]'); if (!e) return; 끄는것 = e.dataset.e; ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', 끄는것); };
+$('grid').ondragover = ev => { const c = ev.target.closest('.cell'); if (끄는것 && c) { ev.preventDefault(); 칸빛(c); } };
+$('grid').ondragend = () => { 끄는것 = null; 칸빛(null); };
+$('grid').ondrop = async ev => { const c = ev.target.closest('.cell'), e = 끄는것 && 찾기(끄는것); ev.preventDefault(); 끄는것 = null; 칸빛(null);
+  if (!c || !e || c.dataset.d === e.날짜) return;
+  const 옛날짜 = e.날짜; e.날짜 = c.dataset.d; 그리기();
+  const d = await 보내기({ send: 'put', id: e.id, 옛날짜, 날짜: e.날짜, 종류: e.종류, 이름: e.이름 });
+  if (!d.ok) { const 왜 = d.오류, x = 찾기(e.id); if (x) { x.날짜 = 옛날짜; 그리기(); } await 읽기(); 말(왜, true); } };
+
+/* 말로 넣기: 비서 탭으로 넘겨서 확인 카드를 띄운다 */
+$('ask').onsubmit = ev => { ev.preventDefault(); const 칸 = $('ask').elements.글, 글 = 칸.value.trim(); if (!글) { 칸.focus(); return; }
+  칸.value = ''; 칸.blur(); parent.비서에게('카톡 발송 캘린더: ' + 글); };
+
+/* 달 옮기기, 메모 */
+function 달로(ym) { if (읽음 && $('memo').value !== D.메모 && !confirm('저장하지 않은 메모가 있습니다. 그냥 넘어갈까요?')) return;
+  달 = ym; D = { ...D, 메모: '', 일정: D.일정 }; $('memo').value = ''; 읽음 = false; 그리기(); 말('불러오는 중…'); 읽기(); }
+const 옮김 = n => { const d = new Date(+달.slice(0, 4), +달.slice(4) - 1 + n, 1); 달로(ymd(d).slice(0, 6)); };
+$('prev').onclick = () => 옮김(-1); $('next').onclick = () => 옮김(1); $('today').onclick = () => { if (달 !== 오늘().slice(0, 6)) 달로(오늘().slice(0, 6)); };
+$('add').onclick = () => 열기(null, 오늘().startsWith(달) ? 오늘() : 달 + '01');
+$('memo').oninput = 메모단추;
+$('msave').onclick = async () => { const 글 = $('memo').value; $('msave').disabled = true;
+  const d = await 보내기({ send: 'memo', 메모: 글, 옛메모: D.메모 });
+  if (d.다시) { await 읽기(); 말('다른 분이 메모를 먼저 고쳤습니다. 다시 저장하면 지금 적은 내용으로 바뀝니다', true); }
+  메모단추(); };
+
+그리기();
+/* 탭을 열 때마다 새로 읽는다(다른 분이 고친 것이 보이게). 창이 열려 있으면 건드리지 않는다. */
+const 열릴때 = () => { if (!document.hidden && document.body.offsetWidth && !document.querySelector('dialog[open]')) 읽기(); };
+new IntersectionObserver(v => { if (v[v.length - 1].isIntersecting) 열릴때(); }).observe($('ttl').parentNode);
+document.addEventListener('visibilitychange', 열릴때);
+</script></body></html>
