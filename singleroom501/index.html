@@ -577,7 +577,6 @@
   .cell.sm .ev{display:flex;gap:5px;padding-top:1px;padding-bottom:1px} .cell.sm .ev .nm{min-width:0;display:block;white-space:nowrap}
   .cell.sm .ev .tm{flex:none}
   @media (max-width:899px){.cell.sm .ev .tm{display:none} #grid .cell.now::after{display:none}}
-  @media (max-width:374px){.cell.sm .hname{display:none}}   /* 가장 작은 폰은 빨간 날짜로 공휴일 표시 */
   @media (min-width:900px){#grid{margin-bottom:22px}}   /* 색 안내 글자가 화면 끝에 반쯤 걸리지 않게 */
   body.appmode #pane-cal.scr-b{-webkit-mask-image:none;mask-image:none}
 
@@ -603,6 +602,7 @@
          box-shadow:0 8px 30px rgba(0,0,0,.6)}
     body.light .bar{box-shadow:0 6px 24px rgba(0,0,0,.12)}
   }
+.low .cell{padding-top:2px;padding-bottom:1px;gap:0}.low .cell .more{line-height:1.05;margin:0;padding:0}
 </style>
 </head>
 <body>
@@ -733,7 +733,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-28 19:10';</script>
+<script>window.__BUILD = '12-28 20:05';</script>
 <script src="../assets/amb-schedule.js?v=1228"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -990,9 +990,11 @@ function 달력맞춤() {
   const 주 = Math.ceil(칸.length / 7), 틈 = parseFloat(getComputedStyle(g).rowGap) || 0, R = 판.getBoundingClientRect();
   const 위 = g.getBoundingClientRect().top + 판.scrollTop + g.firstElementChild.offsetHeight, 바 = document.querySelector('.bar').getBoundingClientRect();
   const 아래 = Math.min(R.bottom, 바.height ? 바.top : R.bottom) - 6;
-  const 높이 = Math.max(innerWidth < 900 ? 46 : 72, Math.floor((아래 - 위) / 주 - 틈));
+  const 높이 = Math.max(innerHeight < 480 ? 58 : innerWidth < 900 ? 35 : 54, Math.floor((아래 - 위) / 주 - 틈));
   g.style.gridTemplateRows = `auto repeat(${주}, ${높이}px)`;
+  g.classList.toggle('low', 높이 < 40);
   for (const c of 칸) {
+    const 이름 = c.querySelector('.hname'); if (이름) 이름.hidden = 높이 < 60;   // 아주 낮은 칸은 빨간 날짜만으로 공휴일 표시
     const E = [...c.querySelectorAll('.ev')], 더 = c.querySelector('.more'); if (!E.length) continue;
     const 넘침 = () => c.scrollHeight > c.clientHeight + 1;
     c.classList.remove('sm'); E.forEach(e => { e.hidden = false; }); 더.hidden = true;
