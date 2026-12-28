@@ -572,6 +572,15 @@
 
   @media (max-width:374px){.chatcard .chathd .tip{white-space:normal;flex-basis:100%;order:3} .ev{font-size:11px;padding:2px} .ev .nm,.ev .tm{letter-spacing:-.06em} .ev .tm{font-size:10.5px} .ev .mk{display:none} .ev.due .nm{white-space:normal;word-break:keep-all} .kv input{min-width:100px} .kv label{min-width:84px} .stat{padding:14px 10px 15px 12px} .stat .lb{font-size:12px;letter-spacing:-.04em;white-space:nowrap}}
 
+  /* 한 달 한 화면(달력맞춤) */
+  #grid .cell{min-height:0} .cell>*{flex:none} .cell [hidden]{display:none!important}
+  .cell.sm .ev{display:flex;gap:5px;padding-top:1px;padding-bottom:1px} .cell.sm .ev .nm{min-width:0;display:block;white-space:nowrap}
+  .cell.sm .ev .tm{flex:none}
+  @media (max-width:899px){.cell.sm .ev .tm{display:none} #grid .cell.now::after{display:none}}
+  @media (max-width:374px){.cell.sm .hname{display:none}}   /* 가장 작은 폰은 빨간 날짜로 공휴일 표시 */
+  @media (min-width:900px){#grid{margin-bottom:22px}}   /* 색 안내 글자가 화면 끝에 반쯤 걸리지 않게 */
+  body.appmode #pane-cal.scr-b{-webkit-mask-image:none;mask-image:none}
+
   /* ── 데스크탑 ─────────────────────────────────────────
      ⚠ 이 묶음은 **반드시 .bar 기본 규칙보다 아래**에 있어야 한다.
        위에 두면 우선순위가 같아 나중에 나오는 left:0;right:0 에 덮이고,
@@ -724,7 +733,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-28 18:40';</script>
+<script>window.__BUILD = '12-28 19:10';</script>
 <script src="../assets/amb-schedule.js?v=1228"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -959,6 +968,7 @@ function 확인할것() {
   $('chk').innerHTML = (겹침.length ? 겹침.map(x => `<p class="red">${esc(x)}</p>`).join('') : '') +
     (줄.length ? `<b>아래 수업 시간은 501 예약이 아직 열려 있습니다</b><div class="its">${줄.map(x => `<span>${x}</span>`).join('')}</div>` : '') +
     (오류 ? `<p class="red">피바 수업 일정을 새로 못 읽었습니다. 마지막으로 읽은 일정을 보여 드립니다.</p>` : '');
+  달력맞춤();
 }
 
 /* 공휴일 이름 — 스페이스클라우드는 공휴일 여부(hday)만 주고 이름은 안 준다.
@@ -972,10 +982,26 @@ const 휴일명 = ymd => 공휴일이름[String(ymd).slice(4)] || '공휴일';
 
 let cal = null, curY = 0, curM = 0, sel = '';
 
-/* ⚠ 한 줄의 키는 그 줄에서 가장 많은 칸에 맞춰 늘어난다. 폰에서 세 개를 다 보이면
-   그 주만 키가 두 배로 뛰어 달력이 들쭉날쭉해진다. 좁을 땐 두 개까지만 보이고
-   나머지는 「+N」으로 접는다(눌러서 그날 전체를 본다). */
-const MAX = 3;
+/* 한 달이 스크롤 없이 한 화면에 들어오게 칸 높이를 화면에 맞춘다(2026-12-28).
+   넘치는 칸은 ① 시간 줄을 접고 ② 그래도 넘치면 「+N」으로 줄인다. 자세한 것은 날짜를 눌러서 본다. */
+function 달력맞춤() {
+  const g = $('grid'), 판 = $('pane-cal'), 칸 = [...g.querySelectorAll('.cell')];
+  if (!칸.length || !판.clientHeight) return;
+  const 주 = Math.ceil(칸.length / 7), 틈 = parseFloat(getComputedStyle(g).rowGap) || 0, R = 판.getBoundingClientRect();
+  const 위 = g.getBoundingClientRect().top + 판.scrollTop + g.firstElementChild.offsetHeight, 바 = document.querySelector('.bar').getBoundingClientRect();
+  const 아래 = Math.min(R.bottom, 바.height ? 바.top : R.bottom) - 6;
+  const 높이 = Math.max(innerWidth < 900 ? 46 : 72, Math.floor((아래 - 위) / 주 - 틈));
+  g.style.gridTemplateRows = `auto repeat(${주}, ${높이}px)`;
+  for (const c of 칸) {
+    const E = [...c.querySelectorAll('.ev')], 더 = c.querySelector('.more'); if (!E.length) continue;
+    const 넘침 = () => c.scrollHeight > c.clientHeight + 1;
+    c.classList.remove('sm'); E.forEach(e => { e.hidden = false; }); 더.hidden = true;
+    if (!넘침()) continue;
+    c.classList.add('sm');
+    for (let n = E.length - 1; 넘침() && n >= 0; n--) { E[n].hidden = true; 더.hidden = false; 더.textContent = '+' + (E.length - n); }
+  }
+}
+new ResizeObserver(달력맞춤).observe($('pane-cal')); document.fonts?.ready.then(달력맞춤);
 
 function renderCal() {
   if (!cal) return;
@@ -998,10 +1024,10 @@ function renderCal() {
     /* 자정을 넘긴 예약은 다음 날에도 조각으로 한 번 더 들어온다(8/18 21~24 → 8/19 0~1).
        스페이스클라우드도 그렇게 보여준다. 그대로 둔다. */
     const evs = 하루(day, ymd);
-    const shown = evs.slice(0, MAX).map(e =>
+    const shown = evs.map(e =>
       `<div class="ev ${e.cls}"><span class="nm">${esc(e.who === '수업일정' ? '수업' : e.who).replace('앰버서더', '앰버<wbr>서더').replace('촬조워크샵', '촬조<span style="display:inline-block">워크샵</span>')}</span>` +
       (e.t ? `<span class="tm">${/:.*~/.test(e.t) ? esc(e.t).replace(/~.*/, '<span class="te">$&</span>') : esc(e.t).replace(/ 마감$|^마감 /, '<span class="mk">$&</span>')}</span>` : '') + `</div>`).join('');
-    const rest = evs.length > MAX ? `<div class="more">+${evs.length - MAX}</div>` : '';
+    const rest = evs.length ? '<div class="more" hidden></div>' : '';
     h += `<div class="cell${dow === 0 ? ' sun' : dow === 6 ? ' sat' : ''}${day.공휴일 ? ' hol' : ''}` +
          `${Number(ymd) === TODAY ? ' now' : ''}${ymd === sel ? ' sel' : ''}" data-ymd="${ymd}">` +
          `<div class="d">${d}</div>` +
@@ -1729,6 +1755,7 @@ else {
       '<div class="btns"><button type="button" class="no">아니요</button>' +
       '<button type="button" class="yes">확인하고 실행</button></div>';
     붙이기(box); 카드잇기(box, 계획);
+    return box;
   }
   function 카드잇기(box, 계획) {
     box.querySelector('.no').onclick = function () {
@@ -1770,8 +1797,11 @@ else {
     }
     return 줄;
   }
+  function 추가카드(c) { return /^(add_schedule|send_add|fva_add)$/.test(JSON.parse(c.dataset.plan).도구); }
+  function 묶음단추치우기() { 로그.querySelectorAll('.callall').forEach(function (b) { b.remove(); }); }
   async function 모두실행(카드들) {
-    로그.querySelectorAll('.callall').forEach(function (b) { b.remove(); });
+    묶음단추치우기();
+    카드들 = 카드들.filter(function (c) { return !c.classList.contains('done') && !c.dataset.busy; });   /* 「아니요」 누른 것은 뺀다 */
     카드들.forEach(function (c) { c.querySelectorAll('button').forEach(function (b) { b.disabled = true; }); });
     for (var i = 0; i < 카드들.length; i++) await 카드들[i].실행();
   }
@@ -1783,12 +1813,13 @@ else {
     /* 「응」「확인」이라고 답해도 등록되게. 방금 나온 카드가 전부 추가일 때만. 변경·삭제·취소는 버튼으로만. */
     var 뜬카드 = 이번카드();
     if (!붙인사진.length && 뜬카드.length &&
-        뜬카드.every(function (c) { return /^(add_schedule|send_add|fva_add)$/.test(JSON.parse(c.dataset.plan).도구); }) &&
+        뜬카드.every(추가카드) &&
         /^(응|어|네|넵|예|ㅇㅇ|ㅇㅋ|확인|등록|좋아|맞아|그래)(요|해줘|해주세요|등록해줘)?[.!~]*$/.test(글.replace(/\s/g, ''))) {
       입력.value = ''; 입력.style.height = 'auto';
       모두실행(뜬카드); return;
     }
 
+    묶음단추치우기();   /* 새 말을 하면 앞 답의 묶음 단추는 없앤다 */
     /* 화면에 내 말 — 누가 보냈는지 이름표를 위에 붙인다(여럿이 같이 쓴다) */
     var 이름 = (typeof 누구 === 'function' ? 누구() : '');
     if (이름) { var w = document.createElement('div'); w.className = 'cwho'; w.textContent = 이름; 붙이기(w); }
@@ -1815,11 +1846,12 @@ else {
       if (!d || !d.ok) { 말풍선('cerr', esc((d && d.오류) || '서버가 답하지 않았습니다')); return; }
       말풍선('cbot', 굵게(esc(d.답)));
       대화.push({ role: 'assistant', content: d.답 });
-      (d.대기 || []).forEach(확인카드);
-      if ((d.대기 || []).length > 1) {
+      var 카드들 = (d.대기 || []).map(확인카드);
+      /* 한꺼번에 실행은 이 답에서 나온 「추가」끼리만. 변경·삭제·예약 취소가 섞이면 하나씩 확인한다. */
+      if (카드들.length > 1 && 카드들.every(추가카드)) {
         var 모두 = document.createElement('button'); 모두.type = 'button'; 모두.className = 'callall';
-        모두.textContent = d.대기.length + '건 모두 실행'; 붙이기(모두);
-        모두.onclick = function () { 모두실행(이번카드()); };
+        모두.textContent = 카드들.length + '건 모두 추가'; 붙이기(모두);
+        모두.onclick = function () { 모두실행(카드들); };
       }
       대화저장();
       if (d.쓴토큰) {
