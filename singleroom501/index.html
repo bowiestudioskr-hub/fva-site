@@ -602,6 +602,18 @@
          box-shadow:0 8px 30px rgba(0,0,0,.6)}
     body.light .bar{box-shadow:0 6px 24px rgba(0,0,0,.12)}
   }
+  /* 폰에서도 컴퓨터처럼 떠 있는 둥근 바(2026-12-28 정환님 요청). 홈 막대와 겹치지 않을 만큼만 띄우고,
+     띄운 만큼(--gap) 내용도 위로 비켜 앉는다. */
+  @media (max-width:899px){
+    :root{--gap:max(10px,calc(env(safe-area-inset-bottom) - 12px))}
+    body.appmode .bar,
+    .bar{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:var(--gap);
+         border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+    .bar button{padding:9px 2px 8px}
+    body.appmode .tabpane{border-radius:0 0 16px 16px}   /* 바 위에서 카드가 각지게 잘려 보이지 않게 */
+    body.light .bar{box-shadow:0 6px 24px rgba(0,0,0,.12)}
+    body.appmode:not(.kb) .wrap{padding-bottom:calc(var(--barh, 58px) + var(--gap) + 8px)}
+  }
 .low .cell{padding-top:2px;padding-bottom:1px;gap:0}.low .cell .more{line-height:1.05;margin:0;padding:0}
 </style>
 </head>
@@ -733,7 +745,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-28 21:00';</script>
+<script>window.__BUILD = '12-28 21:30';</script>
 <script src="../assets/amb-schedule.js?v=1228"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
