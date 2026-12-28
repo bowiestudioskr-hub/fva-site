@@ -745,7 +745,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-29 02:40';</script>
+<script>window.__BUILD = '12-29 03:10';</script>
 <script src="../assets/amb-schedule.js?v=1228"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -997,6 +997,7 @@ let cal = null, curY = 0, curM = 0, sel = '';
 /* 한 달이 스크롤 없이 한 화면에 들어오게 칸 높이를 화면에 맞춘다(2026-12-28).
    넘치는 칸은 ① 시간 줄을 접고 ② 그래도 넘치면 「+N」으로 줄인다. 자세한 것은 날짜를 눌러서 본다. */
 function 달력맞춤() {
+  if (!$('grid')) return;   /* 비밀번호·이름 화면에는 달력이 없다 */
   const g = $('grid'), 판 = $('pane-cal'), 칸 = [...g.querySelectorAll('.cell')];
   if (!칸.length || !판.clientHeight) return;
   const 주 = Math.ceil(칸.length / 7), 틈 = parseFloat(getComputedStyle(g).rowGap) || 0, R = 판.getBoundingClientRect();
