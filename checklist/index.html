@@ -33,6 +33,8 @@ function 그리기(){const 새=JSON.stringify([D.제목,D.묶음]);if(새!==본)
 $('f').innerHTML=['전체','정환','동성','수연','논의'].map(x=>`<button data-w="${x}">${x}</button>`).join('')+'<button id="h">완료 숨기기</button><span id="cnt"></span>';
 $('l').onchange=ev=>{const id=ev.target.closest('label').dataset.id,on=ev.target.checked;D.체크[id]=on?1:0;그리기();보내기({check:'set',id,on})};
 $('f').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='h')숨김=!숨김;else 누구=b.dataset.w;그리기()};
+/* 만지고 3분은 5초마다, 그 뒤에는 20초마다. 서버는 캐시로 답한다 */
+let 만짐=Date.now(),쉼=0;for(const n of ['pointerdown','keydown','scroll','visibilitychange'])document.addEventListener(n,()=>만짐=Date.now(),{passive:true});
 const 읽기=()=>{if(!document.hidden&&!남)보내기({check:'list'})};
-if(k){읽기();setInterval(읽기,5000);document.addEventListener('visibilitychange',읽기)}else 말('받은 링크 전체로 열어 주세요',true);
+if(k){읽기();setInterval(()=>{if(Date.now()-만짐<18e4||++쉼%4===0)읽기()},5000);document.addEventListener('visibilitychange',읽기)}else 말('받은 링크 전체로 열어 주세요',true);
 </script></body></html>
