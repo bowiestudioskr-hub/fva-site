@@ -745,7 +745,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-29 03:10';</script>
+<script>window.__BUILD = '12-29 03:20';</script>
 <script src="../assets/amb-schedule.js?v=1228"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -1812,7 +1812,8 @@ else {
     }
     return 줄;
   }
-  function 추가카드(c) { return /^(add_schedule|send_add|fva_add)$/.test(JSON.parse(c.dataset.plan).도구); }
+  /* 겹침·새벽 경고가 붙은 것은 「응」이나 한꺼번에로는 안 된다. 카드의 버튼을 직접 눌러야 한다. */
+  function 추가카드(c) { const p = JSON.parse(c.dataset.plan); return /^(add_schedule|send_add|fva_add)$/.test(p.도구) && !/⚠/.test(p.설명); }
   function 묶음단추치우기() { 로그.querySelectorAll('.callall').forEach(function (b) { b.remove(); }); }
   async function 모두실행(카드들) {
     묶음단추치우기();
