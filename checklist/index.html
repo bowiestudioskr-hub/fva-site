@@ -16,10 +16,10 @@ label:has(:checked) .t{color:#8a8a92;text-decoration:line-through}label:has(:che
 <div class="top"><div class="row" id="f" hidden></div><div class="bar" hidden><i></i></div><p id="say" role="alert">불러오는 중</p></div><div id="l"></div></main>
 <script>
 /* 내용은 서버(501/Class.gs 체크_통로)에만 있다. 이 파일은 공개 저장소에 올라가므로 실명, 내용, 열쇠를 적지 말 것.
-   주소: /checklist/#k=열쇠 (달을 바꾸려면 &m=202702) */
+   주소: /checklist/#열쇠 (달을 바꾸려면 #k=열쇠&m=202702) */
 const FEED='https://script.google.com/macros/s/AKfycbxWKkz5rS112O8ePWYgFqEl9S5Cb-gZjLcxS3eTpnhzloGA2dtr3rN00rOso-0Mwo0/exec';
 const $=i=>document.getElementById(i),H=new URLSearchParams(location.hash.slice(1)),ym=H.get('m')||'202701';
-let k=H.get('k')||'';try{if(k)localStorage.setItem('fvacheck',k);else k=localStorage.getItem('fvacheck')||''}catch{}
+let k=H.get('k')||(/^#[\w-]+$/.test(location.hash)?location.hash.slice(1):'');try{if(k)localStorage.setItem('fvacheck',k);else k=localStorage.getItem('fvacheck')||''}catch{}
 const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 let D=null,본='',누구='전체',숨김=false,줄=Promise.resolve(),남=0;const 됨=x=>D.체크[x.id]!==undefined?!!D.체크[x.id]:x.끝;
 function 말(t,나쁨){$('say').textContent=t;$('say').className=나쁨?'bad':''}
