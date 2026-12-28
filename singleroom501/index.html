@@ -203,7 +203,7 @@
   /* ⚠ 조각마다 nowrap — 「2」와 「명」, 「19,900」과 「원」이 갈라지면 안 된다.
        구분점은 조각 앞에 붙여 두어, 줄이 넘어가도 점이 홀로 남지 않는다. */
   .day .dmeta{display:flex;flex-wrap:wrap;gap:0 5px;font-size:max(var(--fmin),calc(12px + var(--fup)));color:var(--sub);line-height:1.5}
-  .day .dmeta>*:not(:last-child)::after{content:' ·';color:var(--dim)}   /* 점은 앞 조각 끝에 — 줄이 바뀌어도 점이 줄 머리로 안 간다 */
+  .day .dmeta>*:not(:last-child):not(:has(+ * > .tag))::after{content:' ·';color:var(--dim)}   /* 점은 앞 조각 끝에 — 줄이 바뀌어도 점이 줄 머리로 안 간다 */
   .day .none{color:var(--dim);font-size:max(var(--fmin),calc(13px + var(--fup)))}
   .day a.tel{padding-left:0;background:none}
 
@@ -212,7 +212,7 @@
   .stat{background:var(--card);border-radius:16px;padding:14px 16px 15px}
   .stat .lb{font-size:max(var(--fmin),calc(12px + var(--fup)));font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:5px}
   .stat .lb i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
-  .stat .vl{font-size:29px;font-weight:800;letter-spacing:-.045em;line-height:1.05}
+  .stat .vl{white-space:nowrap;font-size:29px;font-weight:800;letter-spacing:-.045em;line-height:1.05}
   .stat .vl span{font-size:max(var(--fmin),calc(14px + var(--fup)));font-weight:600;color:var(--sub);margin-left:3px}
 
   .card{background:var(--card);border-radius:16px;overflow:hidden}
@@ -265,7 +265,7 @@
        좁은 기기에서는 알아서 접힌다(flex-wrap). */
   .master .mk2{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;margin:1px 0 2px}
   .master .mk2 em{font-style:normal;color:var(--dim);font-size:max(var(--fmin),calc(12px + var(--fup)))}
-  .master .mk2 em+b{margin-right:5px}
+  .master .mk2>span{white-space:nowrap} .master .mk2 em+b{margin:0 5px 0 7px}
   .master .mk2 b{color:#E4574A;font-size:max(var(--fmin),calc(15.5px + var(--fup)));letter-spacing:0;font-variant-numeric:tabular-nums}
   .master .warn2{display:block;margin-top:3px}
   .master{margin:0 16px 10px;padding:13px;border-radius:12px;
@@ -570,7 +570,7 @@
     li.row{padding:10px 14px}
   }
 
-  @media (max-width:374px){.chatcard .chathd .tip{white-space:normal;flex-basis:100%;order:3} .ev{font-size:11px;padding:2px} .ev .nm,.ev .tm{letter-spacing:-.06em} .ev .tm{font-size:10.5px} .ev .mk{display:none} .ev.due .nm{white-space:normal;word-break:keep-all} .kv input{min-width:100px} .kv label{min-width:84px} .stat{padding:14px 10px 15px 12px} .stat .lb{font-size:12px;letter-spacing:-.04em;white-space:nowrap}}
+  @media (max-width:374px){.chatcard .chathd .tip{white-space:normal;flex-basis:100%;order:3} .ev{font-size:11px;padding:2px} .ev .nm,.ev .tm{letter-spacing:-.06em} .ev .tm{font-size:10.5px} .ev .mk{display:none} .ev.due .nm{white-space:normal;word-break:keep-all} .kv input{min-width:100px} .kv label{min-width:84px} .stat{padding:14px 10px 15px 12px} .stat .vl{font-size:22px} .stat .lb{font-size:12px;letter-spacing:-.04em;white-space:nowrap}}
 
   /* 한 달 한 화면(달력맞춤) */
   #grid .cell{min-height:0} .cell>*{flex:none} .cell [hidden]{display:none!important}
@@ -733,7 +733,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-28 20:05';</script>
+<script>window.__BUILD = '12-28 20:45';</script>
 <script src="../assets/amb-schedule.js?v=1228"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -1313,7 +1313,7 @@ async function renderGuest() {
       <span class="mk">손님 화면을 예약 없이 열어보는 관리자 번호</span>
       <a class="mkbtn" target="_blank" rel="noopener"
          href="https://oh501.surge.sh/#k=${esc(v.MASTER_CODE || '')}.${esc(v.MASTER_TAIL || '')}">🗝 손님 화면 열어보기</a>
-      <span class="mk2"><em>예약번호</em><b>${esc(v.MASTER_CODE || '없음')}</b><em>뒤 4자리</em><b>${esc(v.MASTER_TAIL || '없음')}</b></span>
+      <span class="mk2"><span><em>예약번호</em><b>${esc(v.MASTER_CODE || '없음')}</b></span><span><em>뒤 4자리</em><b>${esc(v.MASTER_TAIL || '없음')}</b></span></span>
       <span class="warn2">⚠ 손님에게는 절대 알려주지 마세요</span>
     </div>
 

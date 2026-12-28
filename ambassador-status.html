@@ -37,7 +37,7 @@ h2{font-size:max(var(--fmin),calc(13px + var(--fup)));font-weight:600;color:var(
 .row{border-bottom:1px solid var(--line)}
 .top{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;padding:14px 2px;cursor:pointer}
 .nm{font-size:16px;font-weight:700}
-.nm small{font-weight:500;color:var(--mute);font-size:max(var(--fmin),calc(13px + var(--fup)));margin-left:6px}
+.nm small{font-weight:500;color:var(--mute);font-size:max(var(--fmin),calc(13px + var(--fup)));display:inline-block;margin-right:6px}
 .cnt{font-size:22px;font-weight:700;text-align:right;line-height:1}
 .cnt small{font-size:max(var(--fmin),calc(13px + var(--fup)));color:var(--mute);font-weight:500}
 .dots{display:flex;gap:4px;grid-column:1}
@@ -116,8 +116,8 @@ html.in{--bg:#F5F5F7;--tile:#fff;--line:#E3E3E8;--mute:#76767C;scrollbar-width:t
 </style><script>if (window !== top) document.documentElement.classList.add('in');</script></head><body><div class="wrap">
 <header><h1>앰버서더 현황</h1><span id="date">불러오는 중…</span></header>
 <section class="ask">
-  <form id="askf"><textarea id="q" rows="1" maxlength="600" aria-label="바꿀 내용 적기" placeholder="예) 홍길동 2주차 다음 주로 연기"></textarea><button class="btn" id="go" disabled>반영</button></form>
-  <p class="eg">말하듯 적으면 바로 반영됩니다. 연기하면 남은 편 마감도 다시 나눕니다. 새 기수는 「마스터 21기 1월 9일 개강, 홍길동 등록」처럼 적으세요.</p>
+  <form id="askf"><textarea id="q" rows="1" maxlength="600" aria-label="바꿀 내용 적기" placeholder="예) 홍길동 2주차 연기"></textarea><button class="btn" id="go" disabled>반영</button></form>
+  <p class="eg">말하듯 적으면 바로 반영됩니다. 연기하면 남은 편 마감도 다시 나눕니다. 새 기수는 「마스터 21기 1월 9일 개강, 홍길동 등록」&#8288;처럼 적으세요.</p>
   <div id="talk" aria-live="polite"></div>
 </section>
 <details class="log"><summary>최근 바꾼 내용</summary><div id="log" style="display:block;border:0;padding:0"></div></details>
@@ -304,7 +304,7 @@ function 줄(p) {
   const 본 = files.filter(f => f.적힘 || f.편 <= n).reverse(), 나머지 = files.filter(f => !f.적힘 && f.편 > n);
   return `<div class="row${p.계약종료 ? ' ended' : ''}" data-row="${esc(p.id)}">
     <div class="top" role="button" tabindex="0" onclick="this.parentNode.classList.toggle('open')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
-      <div class="nm">${esc(p.이름)}${p.인스타 ? `<small>@${esc(p.인스타)}</small>` : ''}${새 ? `<span class="tag new1">새 영상 ${새}</span>` : ''}</div>
+      <div class="nm">${esc(p.이름)}${p.인스타 ? ` <small>@${esc(p.인스타)}</small>` : ''}${새 ? `<span class="tag new1">새 영상 ${새}</span>` : ''}</div>
       <div class="cnt">${s.완료}<small> / ${n}편</small></div>
       <div class="dots">${s.칸상태.map(k => `<i class="${k}"></i>`).join('')}</div>
       <div class="st ${s.급}">${esc(s.글)}</div>

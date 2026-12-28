@@ -53,6 +53,7 @@ textarea{display:block;width:100%;border:1px solid var(--line);border-radius:10p
 .memo .act{margin-top:10px}.btn{height:44px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;padding:0 20px;white-space:nowrap}
 .btn:disabled{opacity:.35;cursor:default}.btn.del{background:none;color:var(--late);padding:0 12px;margin-right:auto}.btn.no{background:var(--bg);color:var(--ink)}
 dialog{margin:auto;border:0;border-radius:18px;padding:18px;width:min(420px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto;color:var(--ink);background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog:focus,dialog:focus-visible{outline:0}
 dialog::backdrop{background:rgba(0,0,0,.3)}
 dialog h2{font-size:18px;font-weight:700;margin-bottom:14px}
 dialog label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:12px}
@@ -62,6 +63,7 @@ dialog input[type=date]{line-height:44px}dialog input[type=date]::-webkit-date-a
 fieldset{border:0;min-width:0;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}legend{font-size:13px;font-weight:600;color:var(--sub);margin-bottom:5px}
 fieldset label{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:38px;margin:0;padding:0 12px;border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
 fieldset label:has(:checked){background:var(--ink);color:#fff}fieldset label:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+fieldset .plus{min-height:38px;padding:0 12px;border-radius:999px;border:1px dashed #B9B9C0;background:none;color:var(--sub);font-size:13px;font-weight:600}
 fieldset input{position:absolute;opacity:0;width:1px;height:1px}fieldset i{width:10px;height:10px;border-radius:50%}
 .err{color:var(--late);font-size:13px;font-weight:600;min-height:20px}.act{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 @media (max-width:640px){
@@ -138,7 +140,7 @@ const 읽기 = () => 보내기({ send: 'list' });
 function 그리기() {
   const y = +달.slice(0, 4), m = +달.slice(4) - 1, 첫 = new Date(y, m, 1), 지금 = 오늘();
   $('ttl').textContent = `${y}년 ${m + 1}월`;
-  $('kinds').innerHTML = 읽음 ? D.종류.map(k => `<button data-k="${esc(k.id)}" aria-label="${esc(k.이름)} 고치기"><i style="background:${k.색}"></i>${esc(k.이름)}</button>`).join('') + '<button class="new" data-k="">종류 추가</button>' : '';
+  $('kinds').innerHTML = 읽음 ? D.종류.map(k => `<button data-k="${esc(k.id)}" aria-label="${esc(k.이름)} 고치기"><i style="background:${k.색}"></i>${esc(k.이름)}</button>`).join('') + '<button class="new" data-k="">+ 종류 추가</button>' : '';
   let h = '', 목록 = '';
   const 칸수 = Math.ceil((첫.getDay() + new Date(y, m + 1, 0).getDate()) / 7) * 7;
   for (let i = 0; i < 칸수; i++) {
@@ -171,12 +173,16 @@ $('mcancel').onclick = () => { $('memo').value = D.메모; 메모열기(false); 
 
 /* 일정 창 */
 let 지금것 = null;
+function 종류고르기(고른) {
+  $('pick').innerHTML = '<legend>종류</legend>' + D.종류.map(k => `<label><input type="radio" name="종류" value="${esc(k.id)}"${k.id === 고른 ? ' checked' : ''}><i style="background:${k.색}"></i>${esc(k.이름)}</label>`).join('') + '<button type="button" class="plus">+ 종류 추가</button>';
+}
+$('pick').onclick = ev => { if (ev.target.closest('.plus')) 종류열기(null); };
 function 열기(e, 날) {
   if (!읽음) return;
   지금것 = e; const f = $('f');
   $('dt').textContent = e ? '발송 고치기' : '발송 추가'; f.querySelector('.del').hidden = !e; f.querySelector('.err').textContent = '';
   const 고른 = e ? e.종류 : D.종류[0].id;
-  $('pick').innerHTML = '<legend>종류</legend>' + D.종류.map(k => `<label><input type="radio" name="종류" value="${esc(k.id)}"${k.id === 고른 ? ' checked' : ''}><i style="background:${k.색}"></i>${esc(k.이름)}</label>`).join('');
+  종류고르기(고른);
   f.elements.이름.value = e ? e.이름 : ''; f.elements.날짜.value = 줄표(e ? e.날짜 : 날);
   $('dlg').showModal(); if (!e) f.elements.이름.focus();
 }
@@ -192,9 +198,12 @@ $('f').querySelector('.del').onclick = () => { if (confirm(`「${지금것.이�
 
 /* 종류 창 */
 let 지금종류 = null;
-$('kinds').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; 지금종류 = D.종류.find(k => k.id === b.dataset.k) || null; const f = $('kf'), k = 지금종류 || { 이름: '', 짧게: '', 색: '#8E5BD9' };
+$('kinds').onclick = ev => { const b = ev.target.closest('button'); if (b) 종류열기(D.종류.find(k => k.id === b.dataset.k) || null); };
+function 종류열기(k0) { 지금종류 = k0; const f = $('kf'), k = 지금종류 || { 이름: '', 짧게: '', 색: '#8E5BD9' };
   $('kt').textContent = 지금종류 ? '종류 고치기' : '종류 추가'; f.querySelector('.del').hidden = !지금종류; f.querySelector('.err').textContent = '';
-  for (const n of ['이름', '짧게', '색']) f.elements[n].value = k[n]; $('kdlg').showModal(); };
+  for (const n of ['이름', '짧게', '색']) f.elements[n].value = k[n]; $('kdlg').showModal(); if (!k0) f.elements.이름.focus(); }
+/* 일정 창에서 종류를 새로 만들면 적던 내용은 두고 새 종류를 골라 둔다 */
+$('kdlg').addEventListener('close', () => { if (!$('dlg').open) return; const 있던 = [...$('pick').querySelectorAll('input')].map(x => x.value), 새 = D.종류.find(k => !있던.includes(k.id)); 종류고르기(새 ? 새.id : $('f').elements.종류.value); });
 $('kf').onsubmit = ev => { ev.preventDefault(); const v = $('kf').elements;
   if (!v.이름.value.trim() || !v.짧게.value.trim()) { $('kf').querySelector('.err').textContent = '이름과 짧은 이름을 적어 주세요'; return; }
   창저장($('kdlg'), { send: 'kind', id: 지금종류 ? 지금종류.id : '', 이름: v.이름.value, 짧게: v.짧게.value, 색: v.색.value }); };

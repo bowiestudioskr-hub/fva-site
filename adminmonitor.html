@@ -468,6 +468,7 @@ const won = n => num(Math.round(n ?? 0)) + '원';
 const dur = s => { s = Math.round(s||0);
   return s < 60 ? s+'초' : Math.floor(s/60)+'분'+(s%60?' '+(s%60)+'초':''); };
 
+const 페이지이름 = { '/basic.html': '베이직 클래스', '/professional.html': '프로페셔널 클래스', '/privacy.html': '개인정보처리방침' };
 const FEED = 'https://script.google.com/macros/s/AKfycbxX5u3DZXo45__8_7a3XHPjIbD_utCHYeyK7l2lmuvA3b4dENQS_y4ncVgnSHb5RYA/exec';
 /* 커리큘럼으로 · 홈으로 · 강의로 */
 const 로 = s => { const c = String(s).slice(-1).charCodeAt(0) - 0xAC00, 받침 = c >= 0 && c < 11172 ? c % 28 : 0; return 받침 && 받침 !== 8 ? '으로' : '로'; };
@@ -583,7 +584,7 @@ function render(){
   S.innerHTML =
     stat('방문자','var(--visit)', num(r.users), '명') +
     stat('조회','var(--visit)', num(r.views), '회') +
-    stat('머문 시간','var(--visit)', dur(r.avgEngagement)) +
+    stat('머문 시간','var(--visit)', dur(r.avgEngagement).replace(/(분|초)/g, '<span>$1</span>')) +
     stat('상담 클릭','var(--query)', num(r.kakaoClicks), '회') +
     // 사이트를 떠나 「사는 쪽」으로 간 클릭. 오프라인 페이지의 두 버튼이 여기로 잡힌다.
     stat('수강권 클릭','var(--query)', num(r.storeClicks), '회') +
@@ -636,7 +637,7 @@ function render(){
   // 숫자만 있으면 그게 사람 수인지 조회 수인지 알 수 없다. 단위를 붙인다.
   V.push(card('어떤 페이지',
     (r.pages||[]).slice(0,7).map(p =>
-      plainRow(esc(p.name), esc(p.path),
+      plainRow(esc(페이지이름[p.name] || p.name), esc(p.path),
                `${num(p.views)}<em>번 봄 · ${dur(p.avgEngagement)} 머무름</em>`)),
     '아직 조회가 없습니다.',
     { right: '조회 수 · 평균 체류' }));
@@ -685,9 +686,9 @@ function render(){
         line3('<span class="ch nv">네이버</span>네이버', nCpc, nP.cost, nP.clk, esc(r.label)),
       ], '', { memo:
           '<b>네이버</b>는 「피바아카데미」처럼 이름으로 찾는 사람을 잡는 광고가 중심이라 클릭이 쌉니다. '
-        + '12월 14일부터 <b>새 손님용 광고 3개</b>(공모전·감독, 촬영·장비, 왕초보·취미)를 작게 시험하고 있습니다. '
+        + '12월 14일부터 <b>새 손님용 광고 3개</b>(공모전·감독, 촬영·장비, 왕초보·취미)&#8288;를 작게 시험하고 있습니다. '
         + '기간이 다릅니다 — 네이버는 선택한 기간, 구글은 최근 30일 고정, '
-        + `필커는 ${esc(FILMMAKERS.기간)} 한 번 집행분(손으로 적어 둔 값)입니다.` }));
+        + `필커는 <span style="white-space:nowrap">${esc(FILMMAKERS.기간)}</span> 한 번 집행분(손으로 적어 둔 값)입니다.` }));
     }
 
     /* 하루씩 얼마 나갔는지. 합계만 보면 예산을 올린 날 소진 속도가 어떻게 달라졌는지 안 보인다. */
@@ -816,7 +817,7 @@ function render(){
   // 피드가 사유를 같이 보내주므로 그걸 그대로 적는다.
   const off = !(w.gender||[]).length && !(w.age||[]).length && (w.genderNote || w.ageNote);
   if (off) W.push(card('성별 · 연령', [], '',
-    { memo: '<b>2026년 8월 17일</b>에 GA4 「Google 신호 데이터」를 켰습니다. '
+    { memo: '<b>2026년 8월 17일</b>에 GA4 「Google 신호 데이터」&#8288;를 켰습니다. '
           + '켠 시점부터 쌓이므로 며칠 지나야 값이 보입니다. 그전까지는 비어 있는 게 정상입니다.' }));
 
   const live = CATS.filter(c => c.items.filter(Boolean).length);
@@ -859,6 +860,7 @@ const ADS_RAW = 'https://raw.githubusercontent.com/bowiestudioskr-hub/fva-site/d
 
 /* 「2026. 8. 17. PM 11:50:12」 형식이라 Date 가 그냥은 못 읽는다. 손으로 뜯는다.
    못 읽으면 null 을 주고, 그때는 낡았다고 단정하지 않는다. */
+const 한국시각 = t => { const m = String(t).match(/\d+\.\s*(\d+)\.\s*(\d+)\.\s*(AM|PM)\s*(\d+):(\d+)/); return m ? `${m[1]}월 ${m[2]}일 ${String(m[4] % 12 + (m[3] === 'PM' ? 12 : 0)).padStart(2, '0')}:${m[5]}` : t; };
 const adsAgeMin = (txt) => {
   const m = String(txt || '').match(/(\d+)\.\s*(\d+)\.\s*(\d+)\.\s*(AM|PM)\s*(\d+):(\d+)/);
   if (!m) return null;
@@ -897,7 +899,7 @@ function load(){
     const foot = document.getElementById('foot');
     const stale = adsAgeMin(ADS?.updated);
     foot.textContent =
-      (ADS?.updated ? '광고 ' + ADS.updated + ' 기준 · ' : '') + '수치는 15분마다 새로 집계';
+      (ADS?.updated ? '광고 ' + 한국시각(ADS.updated) + ' 기준 · ' : '') + '수치는 15분마다 새로 집계';
     if (stale != null && stale > 60) {
       foot.textContent += ` · ⚠ 광고 수치가 ${Math.round(stale / 60)}시간째 멈춰 있음`;
       foot.style.color = 'var(--ads)';
@@ -1004,7 +1006,7 @@ function renderLittly() {
     ${stat('클릭 수','var(--query)', num(p.click), '회')}
     ${stat('클릭율','var(--query)', p.ctr == null ? '—' : p.ctr + '%', '')}
     ${stat('재방문','var(--who)', num(p.unique), '명')}
-    ${stat('체류','var(--who)', ltDur(p.dwell), '')}
+    ${stat('체류','var(--who)', ltDur(p.dwell).replace(/(분|초)/g, '<span>$1</span>'), '')}
   </div>`);
 
   // 날마다 — 사이트 쪽 그래프와 같은 그림틀을 쓴다
@@ -1027,7 +1029,7 @@ function renderLittly() {
     A.push(card('무엇을 눌렀나 <span style="color:var(--dim);font-weight:400">버튼별</span>',
       b.map(x => `<li class="lt-row">
         ${x.img ? `<img class="lt-th" src="/assets/img/littly/${esc(x.key)}.webp" alt="" loading="lazy"
-             width="52" height="52" onerror="this.remove()">` : '<span class="lt-th none"></span>'}
+             width="52" height="52" onerror="this.className='lt-th none';this.removeAttribute('src')">` : '<span class="lt-th none"></span>'}
         <div class="nm"><span class="lt-tag ${x.kind || 'etc'}">${LT_KIND[x.kind] || '그 밖'}</span><span class="lt-nm${x.gone ? ' lt-gone' : ''}">${esc(x.name)}</span>
           ${x.gone ? '<small>지금 페이지에 없는 버튼 — 예전에 쓰던 것</small>' : ''}
           <div class="lt-bar"><i style="width:${Math.round(x.clicks / max * 100)}%"></i></div></div>
