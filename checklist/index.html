@@ -1,0 +1,38 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>FVA 업무 체크리스트</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;background:#fff;color:#1c1c1e;word-break:keep-all;letter-spacing:-.01em;-webkit-text-size-adjust:100%}
+main{max-width:860px;margin:auto;padding:40px 20px 80px}h1{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.top{position:sticky;top:0;background:#fff;padding:14px 0 12px;z-index:1}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:#f2f2f5;font:inherit;font-size:14px;font-weight:600;color:#1c1c1e;cursor:pointer}.row button[aria-pressed=true]{background:#1c1c1e;color:#fff}
+.bar{height:6px;border-radius:9px;background:#ececf0;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:#0a6fe0;transition:width .25s ease-out}#cnt{font-size:14px;font-weight:600;color:#6b6b73;margin-left:auto;font-variant-numeric:tabular-nums}
+section{background:#f5f5f8;border-radius:12px;padding:16px 16px 8px;margin-top:12px}h2{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between}h2 span{font-size:13px;font-weight:600;color:#6b6b73}
+label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;cursor:pointer;font-size:15px;line-height:1.45}input{flex:none;width:20px;height:20px;margin:0;accent-color:#0a6fe0;cursor:pointer}
+.n{flex:none;width:22px;text-align:right;font-size:13px;font-weight:600;color:#74747c;font-variant-numeric:tabular-nums}.t{flex:1;min-width:0}.w{flex:none;display:flex;gap:4px;align-items:center}.d{font-size:13px;font-weight:700;margin-right:3px}
+.w b{font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:4px 7px;white-space:nowrap}.정환{background:#0a5fd6}.동성{background:#c9430c}.수연{background:#12793f}.w .논의{background:#fff;color:#8a2bb0;box-shadow:inset 0 0 0 1.5px #8a2bb0}
+label:has(:checked) .t{color:#8a8a92;text-decoration:line-through}label:has(:checked) .w{opacity:.4}label:has(:focus-visible){outline:2px solid #0a6fe0;border-radius:8px}#say{font-size:14px;font-weight:600;color:#6b6b73;padding:10px 0}#say.bad{color:#c62828}#say:empty{display:none}[hidden]{display:none!important}
+@media(max-width:560px){main{padding:24px 12px 60px}h1{font-size:23px}label{align-items:flex-start;padding:9px 0}section{padding:14px 12px 6px}.n{line-height:22px}.w{flex-wrap:wrap;justify-content:flex-end;max-width:84px}.row button{padding:0 12px}#cnt{width:100%;margin:4px 0 0}}
+@media print{.top{position:static}.row button{display:none}section{break-inside:avoid}}
+</style></head><body><main><h1 id="t">FVA 업무 체크리스트</h1>
+<div class="top"><div class="row" id="f" hidden></div><div class="bar" hidden><i></i></div><p id="say" role="alert">불러오는 중</p></div><div id="l"></div></main>
+<script>
+/* 내용은 서버(501/Class.gs 체크_통로)에만 있다. 이 파일은 공개 저장소에 올라가므로 실명, 내용, 열쇠를 적지 말 것.
+   주소: /checklist/#k=열쇠 (달을 바꾸려면 &m=202702) */
+const FEED='https://script.google.com/macros/s/AKfycbxWKkz5rS112O8ePWYgFqEl9S5Cb-gZjLcxS3eTpnhzloGA2dtr3rN00rOso-0Mwo0/exec';
+const $=i=>document.getElementById(i),H=new URLSearchParams(location.hash.slice(1)),ym=H.get('m')||'202701';
+let k=H.get('k')||'';try{if(k)localStorage.setItem('fvacheck',k);else k=localStorage.getItem('fvacheck')||''}catch{}
+const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let D=null,본='',누구='전체',숨김=false,줄=Promise.resolve(),남=0;const 됨=x=>D.체크[x.id]!==undefined?!!D.체크[x.id]:x.끝;
+function 말(t,나쁨){$('say').textContent=t;$('say').className=나쁨?'bad':''}
+function 보내기(q){남++;return 줄=줄.then(async()=>{let d;try{d=await(await fetch(FEED,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...q,ym,k})})).json()}catch{d={ok:false,오류:'연결이 끊겼습니다. 잠시 뒤 다시 해 주세요'}}
+ 남--;if(d.ok){if(!남){D=d;그리기()}말('')}else{if(q.check==='set'&&D){D.체크[q.id]=q.on?0:1;그리기()}말(d.오류,true)}})}
+function 그리기(){const 새=JSON.stringify([D.제목,D.묶음]);if(새!==본){본=새;let n=0;$('t').textContent=document.title=D.제목;$('f').hidden=document.querySelector('.bar').hidden=false;
+ $('l').innerHTML=D.묶음.map(m=>`<section><h2>${e(m.이름)}<span></span></h2>${m.줄.map(x=>`<label data-id="${e(x.id)}"><input type="checkbox"><span class="n">${++n}</span><span class="t">${e(x.글)}</span><span class="w">${x.날?`<span class="d">${e(x.날)}</span>`:''}${x.담당.map(w=>`<b class="${e(w)}">${e(w)}</b>`).join('')}</span></label>`).join('')}</section>`).join('')}
+ const 표=Object.fromEntries(D.묶음.flatMap(m=>m.줄).map(x=>[x.id,x]));let a=0,b=0;
+ for(const s of $('l').children){let sa=0,sb=0,보=0;for(const r of s.querySelectorAll('label')){const x=표[r.dataset.id],맞=누구==='전체'||x.담당.includes(누구),c=됨(x);r.firstChild.checked=c;if(맞){sa++;if(c)sb++}r.hidden=!맞||(숨김&&c);if(!r.hidden)보++}s.hidden=!보;s.querySelector('h2 span').textContent=sb+'/'+sa;a+=sa;b+=sb}
+ $('cnt').textContent=`${a}개 중 ${b}개 완료`;document.querySelector('.bar i').style.width=(a?b/a*100:0)+'%';$('f').querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===누구));$('h').setAttribute('aria-pressed',숨김)}
+$('f').innerHTML=['전체','정환','동성','수연','논의'].map(x=>`<button data-w="${x}">${x}</button>`).join('')+'<button id="h">완료 숨기기</button><span id="cnt"></span>';
+$('l').onchange=ev=>{const id=ev.target.closest('label').dataset.id,on=ev.target.checked;D.체크[id]=on?1:0;그리기();보내기({check:'set',id,on})};
+$('f').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='h')숨김=!숨김;else 누구=b.dataset.w;그리기()};
+const 읽기=()=>{if(!document.hidden&&!남)보내기({check:'list'})};
+if(k){읽기();setInterval(읽기,5000);document.addEventListener('visibilitychange',읽기)}else 말('받은 링크 전체로 열어 주세요',true);
+</script></body></html>

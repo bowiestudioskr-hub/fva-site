@@ -733,7 +733,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-28 20:45';</script>
+<script>window.__BUILD = '12-28 21:00';</script>
 <script src="../assets/amb-schedule.js?v=1228"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -990,7 +990,7 @@ function 달력맞춤() {
   const 주 = Math.ceil(칸.length / 7), 틈 = parseFloat(getComputedStyle(g).rowGap) || 0, R = 판.getBoundingClientRect();
   const 위 = g.getBoundingClientRect().top + 판.scrollTop + g.firstElementChild.offsetHeight, 바 = document.querySelector('.bar').getBoundingClientRect();
   const 아래 = Math.min(R.bottom, 바.height ? 바.top : R.bottom) - 6;
-  const 높이 = Math.max(innerHeight < 480 ? 58 : innerWidth < 900 ? 35 : 54, Math.floor((아래 - 위) / 주 - 틈));
+  const 높이 = Math.max(innerHeight < 480 ? 58 : innerWidth < 900 ? 35 : 54, Math.min(innerWidth < 700 ? 124 : 170, Math.floor((아래 - 위) / 주 - 틈)));   // 세로로 긴 창에서 빈 칸이 늘어지지 않게
   g.style.gridTemplateRows = `auto repeat(${주}, ${높이}px)`;
   g.classList.toggle('low', 높이 < 40);
   for (const c of 칸) {
