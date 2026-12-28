@@ -128,7 +128,7 @@ html.in{--bg:#F5F5F7;--tile:#fff;--line:#E3E3E8;--mute:#76767C;scrollbar-width:t
 <div id="list"></div>
 <div class="key"><span><i style="background:var(--ok)"></i>게시 완료</span><span><i style="background:var(--acc)"></i>최종 완료, 게시 대기</span><span><i style="background:var(--fix)"></i>수정 필요</span><span><i style="background:var(--rev)"></i>검수 중</span><span><i style="background:var(--late)"></i>영상 없이 마감 지남</span><span><i style="background:var(--todo)"></i>예정</span></div>
 </div>
-<script src="assets/amb-schedule.js?v=1220"></script>
+<script src="assets/amb-schedule.js?v=1228"></script>
 <script>
 const FEED = 'https://script.google.com/macros/s/AKfycbxWKkz5rS112O8ePWYgFqEl9S5Cb-gZjLcxS3eTpnhzloGA2dtr3rN00rOso-0Mwo0/exec';
 const $ = id => document.getElementById(id);
@@ -199,6 +199,7 @@ function 일풀기(p, 일) {
     return { 바꿀: { 피드백: { [열림.파일]: { 상태: '최종완료', 메모: 메모(열림.파일) } } }, 글: `${이름} ${n}편 최종 완료, 게시 대기` }; }
   if (일.종류 === '게시완료') {
     if (게시됨(n)) return 안됨(`${n}편은 이미 게시 완료되어 있습니다.`);
+    if (n < 다음 && 끝[n - 1].외부) return { 바꿀: { 외부: { [끝[n - 1].외부]: { ...p.외부[끝[n - 1].외부], 상태: '게시완료' } } }, 글: `${이름} ${n}편 게시완료` };
     if (n < 다음) return { 바꿀: { 피드백: { [끝[n - 1].파일]: { 상태: '게시완료', 메모: 메모(끝[n - 1].파일) } } }, 글: `${이름} ${n}편 게시완료` };
     if (n > 다음) return 안됨(`${다음}편이 아직 완료되지 않았습니다. ${다음}편부터 알려 주세요.`);
     if (열림) return { 바꿀: { 피드백: { [열림.파일]: { 상태: '게시완료', 메모: ((p.피드백 || {})[열림.파일] || {}).메모 || '' } } }, 글: `${이름} ${n}편 게시완료` };

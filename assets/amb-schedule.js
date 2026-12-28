@@ -66,7 +66,7 @@ function 편들(p) {
   }
   const 칸 = 칸만들기(p);
   for (const [k, x] of Object.entries(p.외부 || {}))
-    if (x.상태 === '게시완료') { const c = 칸[+k - 1]; 끝.push({ 날: c ? c.마감 : 개강, 외부: k, 게시: true }); }
+    if (x && (x.상태 === '게시완료' || x.상태 === '최종완료')) { const c = 칸[+k - 1]; 끝.push({ 날: c ? c.마감 : 개강, 외부: k, 게시: x.상태 === '게시완료' }); }   /* 블로그도 최종완료면 게시 대기 */
   끝.sort((a, b) => a.날 - b.날);
   /* 파일마다 몇 편인지 — 완료된 파일은 제 순서, 나머지는 그 다음 완료 편(없으면 다음 차례) */
   files.forEach((f, i) => { const 뒤 = files.slice(i).find(x => x.상태 === '게시완료' || x.상태 === '최종완료');
