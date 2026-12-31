@@ -91,7 +91,6 @@
 .bs-pick a:not([aria-current="page"]) .bs-where{ color:#8FD97E }
 
 /* ── 히어로 ───────────────────────────────────────
-   사진 라이카시네마 x-8 y44 w877 h877 → 프레임보다 넓다. 그대로 넘치게 두고 자른다. */
 .bs .bs-hero{ position:relative; overflow:hidden }
 .bs .bs-hero .bs-ph{ position:relative }
 /* ⚠ 이 사진은 피그마에서 877 폭이지만 프레임(860)에 이미 잘려서 860x877 로 받아진다.
@@ -411,8 +410,6 @@
 .bs .bs-capsule-cap{ margin-top:calc(var(--u) * 16/860); color:#fff; font-weight:600;
   font-size:calc(var(--u) * 26/860); letter-spacing:-.02em }
 
-.bs .bs-b-theater{ width:calc(var(--u) * 615.48/860) }
-.bs .bs-b-ticket{ width:calc(var(--u) * 615.87/860); margin-top:calc(var(--u) * 10/860) }
 .bs .bs-b-ws1{ width:calc(var(--u) * 150.31/860) }
 .bs .bs-b-ws2{ width:calc(var(--u) * 70.76/860) }
 .bs .bs-b-ws3{ width:calc(var(--u) * 403.73/860) }
@@ -737,7 +734,7 @@ html.js-rv .bs .bs-recs li.bs-rv{ transition-delay:var(--d, 0s) }
 /* ══ 상페3 (3684:17645) — tools/basic_s3.py 가 만든다. 손대지 말 것 ══ */
 /* 판 공통 규칙(.bs-board)은 손조판 구역에 있다. 여기서는 높이만 정한다. */
 .bs .bs-s3a{ height:calc(var(--u) * 8140.0/860) }
-.bs .bs-s3b{ height:calc(var(--u) * 1207.0/860) }
+.bs .bs-s3b{ height:calc(var(--u) * 800/860) }
 
 /* ── 여는 사진 3장 (3684:262 · 3689:28881 · 3697:32995) ── */
 .bs .bs-s3 .bs-p1{ top:calc(var(--u) * 0.0/860); left:calc(var(--u) * 0.0/860); width:calc(var(--u) * 860.0/860) }
@@ -764,9 +761,9 @@ html.js-rv .bs .bs-recs li.bs-rv{ transition-delay:var(--d, 0s) }
 /* 3684:17715 — Medium 33/45 -0.66 #A0A0A0. trim 없는 줄상자 */
 .bs .bs-s3 .bs-sub21{ top:calc(var(--u) * 2610.0/860); left:calc(var(--u) * 35.0/860); width:calc(var(--u) * 789.0/860); text-align:center; color:#A0A0A0; font-weight:500; font-size:calc(var(--u) * 33.0/860); line-height:calc(var(--u) * 45.0/860); letter-spacing:-.02em }
 /* 3684:17716 / 17783 / 17648 / 17784 / 17906 / 3687:28878 — 44/54 #ECECEC */
-.bs .bs-s3 .bs-lead21,.bs .bs-s3 .bs-ip,.bs .bs-s3 .bs-story,.bs .bs-s3 .bs-placeh,.bs .bs-s3 .bs-finlead,.bs .bs-s3 .bs-finh{ text-align:center; color:#ECECEC; font-weight:800; font-size:calc(var(--u) * 44.0/860); line-height:calc(var(--u) * 54.0/860); letter-spacing:-.02em }
-.bs .bs-s3 .bs-lead21 b,.bs .bs-s3 .bs-story b,.bs .bs-s3 .bs-finlead b{ font-weight:inherit }
-.bs .bs-s3 .bs-story b,.bs .bs-s3 .bs-finlead b{ color:var(--green) }
+.bs .bs-s3 .bs-lead21,.bs .bs-s3 .bs-ip,.bs .bs-s3 .bs-story,.bs .bs-s3 .bs-placeh,.bs .bs-s3 .bs-finh{ text-align:center; color:#ECECEC; font-weight:800; font-size:calc(var(--u) * 44.0/860); line-height:calc(var(--u) * 54.0/860); letter-spacing:-.02em }
+.bs .bs-s3 .bs-lead21 b,.bs .bs-s3 .bs-story b{ font-weight:inherit }
+.bs .bs-s3 .bs-story b{ color:var(--green) }
 .bs .bs-s3 .bs-lead21{ top:calc(var(--u) * 2761.0/860); left:calc(var(--u) * 13.0/860); width:calc(var(--u) * 834.0/860); letter-spacing:-.0245em }
 .bs .bs-s3 .bs-lead21 b{ color:#fff; font-weight:700 }
 /* 포스터 3장 3684:17665 외 — x31..829 */
@@ -843,11 +840,10 @@ html.js-rv .bs .bs-recs li.bs-rv{ transition-delay:var(--d, 0s) }
 .bs .bs-s3 .bs-pl3{ top:calc(var(--u) * 7844.0/860); left:calc(var(--u) * 435.0/860); width:calc(var(--u) * 425.0/860) }
 
 /* ── 마무리 (원점 9810) ── */
-.bs .bs-s3 .bs-finlead{ top:calc(var(--u) * 37.0/860); left:calc(var(--u) * 13.0/860); width:calc(var(--u) * 834.0/860); letter-spacing:-.03em }
-.bs .bs-s3 .bs-finpic{ top:calc(var(--u) * 198.0/860); left:calc(var(--u) * -31.0/860); width:calc(var(--u) * 903.0/860) }
-.bs .bs-s3 .bs-finh{ top:calc(var(--u) * 943.0/860); left:calc(var(--u) * 13.0/860); width:calc(var(--u) * 834.0/860); letter-spacing:-.03em }
+.bs .bs-s3 .bs-finpic{ top:calc(var(--u) * 40/860); left:0; width:calc(var(--u) * 860/860); -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 72%,transparent); mask-image:linear-gradient(transparent,#000 18%,#000 72%,transparent) }
+.bs .bs-s3 .bs-finh{ top:calc(var(--u) * 548/860); left:calc(var(--u) * 13.0/860); width:calc(var(--u) * 834.0/860); letter-spacing:-.03em }
 /* 3697:33230 — SemiBold 24 -1.2 흰색. trim 없는 줄상자 */
-.bs .bs-s3 .bs-insta{ top:calc(var(--u) * 1046.0/860); left:calc(var(--u) * 180.0/860); width:calc(var(--u) * 499.0/860); text-align:center; color:#fff; font-weight:600; font-size:calc(var(--u) * 24.0/860); line-height:calc(var(--u) * 34.0/860); letter-spacing:-.05em }
+.bs .bs-s3 .bs-insta{ top:calc(var(--u) * 676/860); left:calc(var(--u) * 180.0/860); width:calc(var(--u) * 499.0/860); text-align:center; color:#fff; font-weight:600; font-size:calc(var(--u) * 24.0/860); line-height:calc(var(--u) * 34.0/860); letter-spacing:-.05em }
 .bs .bs-s3 .bs-insta a{ color:var(--green) }
 /* ══ 상페3 끝 ══ */
 
@@ -1000,7 +996,7 @@ html.js-rv .bs .bs-recs li.bs-rv{ transition-delay:var(--d, 0s) }
 /* ══ 상페1 끝 ══ */
 
 /* ══ 상페2 (3684:261) — tools/basic_s2.py 가 만든다. 손대지 말 것 ══ */
-.bs .bs-s2{ height:calc(var(--u) * 10449.0/860) }
+.bs .bs-s2{ height:calc(var(--u) * 9327/860) }
 .bs .bs-s2 .s2-lock{ top:calc(var(--u) * 70.0/860); left:calc(var(--u) * 252.0/860); width:calc(var(--u) * 356.476/860) }
 /* 3684:348 — TLAB 136 -4.08 흰색 (잉크 x76 y165) */
 .bs .bs-s2 .s2-hfeat{ top:calc(var(--u) * 165.0/860); left:calc(var(--u) * 76.0/860); width:calc(var(--u) * 712.1/860); color:#fff }
@@ -1107,73 +1103,60 @@ html.js-rv .bs .bs-recs li.bs-rv{ transition-delay:var(--d, 0s) }
 .bs .bs-s2 .s2-cend{ top:calc(var(--u) * 4315.86/860); left:calc(var(--u) * 38.0/860); width:calc(var(--u) * 774.04/860); height:calc(var(--u) * 1.0/860); border:0; background:#3A3A3A }
 
 /* ── 추천 대상 ── */
-/* 3687:28870 — Bold 50/60 -0.8px, 「라이카 시네마」만 #FF742F */
-.bs .bs-s2 .s2-laika{ top:calc(var(--u) * 4419.0/860); left:calc(var(--u) * -3.0/860); width:calc(var(--u) * 799.0/860); text-align:center; color:#fff; font-weight:700; font-size:calc(var(--u) * 50.0/860); line-height:calc(var(--u) * 60.0/860); letter-spacing:-.016em }
-.bs .bs-s2 .s2-laika b{ font-weight:inherit; color:#FF742F }
-.bs .bs-s2 .s2-lmark{ top:calc(var(--u) * 4419.0/860); left:calc(var(--u) * 742.0/860); width:calc(var(--u) * 63.0/860); height:calc(var(--u) * 63.0/860) }
 /* 3697:32975 — SemiBold 27 -1.35 흰색 */
-.bs .bs-s2 .s2-screen{ top:calc(var(--u) * 4492.0/860); left:calc(var(--u) * 194.0/860); width:calc(var(--u) * 472.0/860); text-align:center; color:#fff; font-weight:600; font-size:calc(var(--u) * 27.0/860); line-height:1.3; letter-spacing:-.05em }
 /* 3684:469 — 레이어가 Inter:Bold 50 이라 한글이 피그마 폴백폰트로 4.5% 크게 렌더된다.
    Pretendard 잉크를 내보낸 그림에 맞춘 실측값: 52.3px / -.018em */
-.bs .bs-s2 .s2-cfeat{ top:calc(var(--u) * 4789.0/860); left:calc(var(--u) * 282.445/860); width:calc(var(--u) * 307.0/860); text-align:center; color:#fff; font-weight:700; font-size:calc(var(--u) * 52.3/860); line-height:calc(var(--u) * 60.0/860); letter-spacing:-.018em; white-space:nowrap }
+.bs .bs-s2 .s2-cfeat{ top:calc(var(--u) * 4578.0/860); left:calc(var(--u) * 282.445/860); width:calc(var(--u) * 307.0/860); text-align:center; color:#fff; font-weight:700; font-size:calc(var(--u) * 52.3/860); line-height:calc(var(--u) * 60.0/860); letter-spacing:-.018em; white-space:nowrap }
 /* 3684:474 — TLAB 110 #2CFF05 (잉크 x64 y4867) */
-.bs .bs-s2 .s2-whoh{ top:calc(var(--u) * 4867.0/860); left:calc(var(--u) * 64.0/860); width:calc(var(--u) * 743.6/860); color:var(--green) }
+.bs .bs-s2 .s2-whoh{ top:calc(var(--u) * 4656.0/860); left:calc(var(--u) * 64.0/860); width:calc(var(--u) * 743.6/860); color:var(--green) }
 .bs .bs-s2 .s2-who{ list-style:none; inset:0 }
 .bs .bs-s2 .s2-who li{ position:static }
 .bs .bs-s2 .s2-wc,.bs .bs-s2 .s2-wt,.bs .bs-s2 .s2-wd{ position:absolute }
 /* 3684:452 외 — Bold 44 -1.32 흰색 / 3684:460 외 — Bold 22/32 흰색 */
 .bs .bs-s2 .s2-wt{ color:#fff; font-weight:700; font-size:calc(var(--u) * 44.0/860); line-height:1.2; letter-spacing:-.03em }
 .bs .bs-s2 .s2-wd{ color:#fff; font-weight:700; font-size:calc(var(--u) * 22.0/860); line-height:calc(var(--u) * 32.0/860) }
-.bs .bs-s2 .s2-wi1 .s2-wc{ top:calc(var(--u) * 5025.0/860); left:calc(var(--u) * 39.0/860); width:calc(var(--u) * 214.0/860) }
-.bs .bs-s2 .s2-wi1 .s2-wt{ top:calc(var(--u) * 5108.0/860); left:calc(var(--u) * 264.0/860); width:calc(var(--u) * 410.0/860); text-align:left }
-.bs .bs-s2 .s2-wi1 .s2-wd{ top:calc(var(--u) * 5227.0/860); left:calc(var(--u) * 277.0/860); width:calc(var(--u) * 547.0/860); text-align:left }
-.bs .bs-s2 .s2-wi2 .s2-wc{ top:calc(var(--u) * 5322.0/860); left:calc(var(--u) * 579.0/860); width:calc(var(--u) * 266.0/860) }
-.bs .bs-s2 .s2-wi2 .s2-wt{ top:calc(var(--u) * 5399.0/860); left:calc(var(--u) * 42.0/860); width:calc(var(--u) * 552.0/860); text-align:right }
-.bs .bs-s2 .s2-wi2 .s2-wd{ top:calc(var(--u) * 5514.0/860); left:calc(var(--u) * 36.0/860); width:calc(var(--u) * 547.0/860); text-align:right }
-.bs .bs-s2 .s2-wi3 .s2-wc{ top:calc(var(--u) * 5673.0/860); left:calc(var(--u) * 30.0/860); width:calc(var(--u) * 230.0/860) }
-.bs .bs-s2 .s2-wi3 .s2-wt{ top:calc(var(--u) * 5723.0/860); left:calc(var(--u) * 262.0/860); width:calc(var(--u) * 412.0/860); text-align:left }
-.bs .bs-s2 .s2-wi3 .s2-wd{ top:calc(var(--u) * 5842.0/860); left:calc(var(--u) * 257.0/860); width:calc(var(--u) * 481.0/860); text-align:left }
-.bs .bs-s2 .s2-wi4 .s2-wc{ top:calc(var(--u) * 5919.0/860); left:calc(var(--u) * 513.0/860); width:calc(var(--u) * 345.0/860) }
-.bs .bs-s2 .s2-wi4 .s2-wt{ top:calc(var(--u) * 6059.0/860); left:calc(var(--u) * 40.0/860); width:calc(var(--u) * 540.0/860); text-align:right }
-.bs .bs-s2 .s2-wi4 .s2-wd{ top:calc(var(--u) * 6178.0/860); left:calc(var(--u) * 62.0/860); width:calc(var(--u) * 547.0/860); text-align:right }
-.bs .bs-s2 .s2-wi5 .s2-wc{ top:calc(var(--u) * 6264.0/860); left:calc(var(--u) * 15.0/860); width:calc(var(--u) * 253.0/860) }
-.bs .bs-s2 .s2-wi5 .s2-wt{ top:calc(var(--u) * 6329.0/860); left:calc(var(--u) * 255.0/860); width:calc(var(--u) * 438.0/860); text-align:left }
-.bs .bs-s2 .s2-wi5 .s2-wd{ top:calc(var(--u) * 6453.0/860); left:calc(var(--u) * 275.0/860); width:calc(var(--u) * 547.0/860); text-align:left }
-.bs .bs-s2 .s2-wi6 .s2-wc{ top:calc(var(--u) * 6585.0/860); left:calc(var(--u) * 558.0/860); width:calc(var(--u) * 285.0/860) }
-.bs .bs-s2 .s2-wi6 .s2-wt{ top:calc(var(--u) * 6680.173/860); left:calc(var(--u) * 61.0/860); width:calc(var(--u) * 507.0/860); text-align:right }
-.bs .bs-s2 .s2-wi6 .s2-wd{ top:calc(var(--u) * 6799.0/860); left:calc(var(--u) * 17.0/860); width:calc(var(--u) * 586.0/860); text-align:right }
+.bs .bs-s2 .s2-wi1 .s2-wc{ top:calc(var(--u) * 4814.0/860); left:calc(var(--u) * 39.0/860); width:calc(var(--u) * 214.0/860) }
+.bs .bs-s2 .s2-wi1 .s2-wt{ top:calc(var(--u) * 4897.0/860); left:calc(var(--u) * 264.0/860); width:calc(var(--u) * 410.0/860); text-align:left }
+.bs .bs-s2 .s2-wi1 .s2-wd{ top:calc(var(--u) * 5016.0/860); left:calc(var(--u) * 277.0/860); width:calc(var(--u) * 547.0/860); text-align:left }
+.bs .bs-s2 .s2-wi2 .s2-wc{ top:calc(var(--u) * 5111.0/860); left:calc(var(--u) * 579.0/860); width:calc(var(--u) * 266.0/860) }
+.bs .bs-s2 .s2-wi2 .s2-wt{ top:calc(var(--u) * 5188.0/860); left:calc(var(--u) * 42.0/860); width:calc(var(--u) * 552.0/860); text-align:right }
+.bs .bs-s2 .s2-wi2 .s2-wd{ top:calc(var(--u) * 5303.0/860); left:calc(var(--u) * 36.0/860); width:calc(var(--u) * 547.0/860); text-align:right }
+.bs .bs-s2 .s2-wi3 .s2-wc{ top:calc(var(--u) * 5462.0/860); left:calc(var(--u) * 30.0/860); width:calc(var(--u) * 230.0/860) }
+.bs .bs-s2 .s2-wi3 .s2-wt{ top:calc(var(--u) * 5512.0/860); left:calc(var(--u) * 262.0/860); width:calc(var(--u) * 412.0/860); text-align:left }
+.bs .bs-s2 .s2-wi3 .s2-wd{ top:calc(var(--u) * 5631.0/860); left:calc(var(--u) * 257.0/860); width:calc(var(--u) * 481.0/860); text-align:left }
+.bs .bs-s2 .s2-wi4 .s2-wc{ top:calc(var(--u) * 5708.0/860); left:calc(var(--u) * 513.0/860); width:calc(var(--u) * 345.0/860) }
+.bs .bs-s2 .s2-wi4 .s2-wt{ top:calc(var(--u) * 5848.0/860); left:calc(var(--u) * 40.0/860); width:calc(var(--u) * 540.0/860); text-align:right }
+.bs .bs-s2 .s2-wi4 .s2-wd{ top:calc(var(--u) * 5967.0/860); left:calc(var(--u) * 62.0/860); width:calc(var(--u) * 547.0/860); text-align:right }
+.bs .bs-s2 .s2-wi5 .s2-wc{ top:calc(var(--u) * 6053.0/860); left:calc(var(--u) * 15.0/860); width:calc(var(--u) * 253.0/860) }
+.bs .bs-s2 .s2-wi5 .s2-wt{ top:calc(var(--u) * 6118.0/860); left:calc(var(--u) * 255.0/860); width:calc(var(--u) * 438.0/860); text-align:left }
+.bs .bs-s2 .s2-wi5 .s2-wd{ top:calc(var(--u) * 6242.0/860); left:calc(var(--u) * 275.0/860); width:calc(var(--u) * 547.0/860); text-align:left }
+.bs .bs-s2 .s2-wi6 .s2-wc{ top:calc(var(--u) * 6374.0/860); left:calc(var(--u) * 558.0/860); width:calc(var(--u) * 285.0/860) }
+.bs .bs-s2 .s2-wi6 .s2-wt{ top:calc(var(--u) * 6469.173/860); left:calc(var(--u) * 61.0/860); width:calc(var(--u) * 507.0/860); text-align:right }
+.bs .bs-s2 .s2-wi6 .s2-wd{ top:calc(var(--u) * 6588.0/860); left:calc(var(--u) * 17.0/860); width:calc(var(--u) * 586.0/860); text-align:right }
 
 /* 3726:34210 단체사진 — 글이 사진 위에 얹힌다 */
-.bs .bs-s2 .s2-crowd{ top:calc(var(--u) * 7008.544/860); left:calc(var(--u) * 42.0/860); width:calc(var(--u) * 775.0/860); border-radius:calc(var(--u) * 16.0/860) }
+.bs .bs-s2 .s2-crowd{ top:calc(var(--u) * 6797.544/860); left:calc(var(--u) * 42.0/860); width:calc(var(--u) * 775.0/860); border-radius:calc(var(--u) * 16.0/860) }
 /* 3687:28880 — 3684:28723 과 같은 층위 */
-.bs .bs-s2 .s2-crowd1{ top:calc(var(--u) * 7137.0/860); left:calc(var(--u) * 61.0/860); width:calc(var(--u) * 738.0/860); text-align:center; color:#CFCFCF; font-weight:800; font-size:calc(var(--u) * 40.0/860); line-height:calc(var(--u) * 54.0/860); letter-spacing:-.02em }
+.bs .bs-s2 .s2-crowd1{ top:calc(var(--u) * 6926.0/860); left:calc(var(--u) * 61.0/860); width:calc(var(--u) * 738.0/860); text-align:center; color:#CFCFCF; font-weight:800; font-size:calc(var(--u) * 40.0/860); line-height:calc(var(--u) * 54.0/860); letter-spacing:-.02em }
 /* 3687:28879 — ExtraBold 50/60 -1.5px 흰색, 앞 구절만 #2CFF05 */
-.bs .bs-s2 .s2-crowd2{ top:calc(var(--u) * 7181.0/860); left:calc(var(--u) * 8.0/860); width:calc(var(--u) * 844.0/860); text-align:center; color:#fff; font-weight:800; font-size:calc(var(--u) * 50.0/860); line-height:calc(var(--u) * 60.0/860); letter-spacing:-.03em }
+.bs .bs-s2 .s2-crowd2{ top:calc(var(--u) * 6970.0/860); left:calc(var(--u) * 8.0/860); width:calc(var(--u) * 844.0/860); text-align:center; color:#fff; font-weight:800; font-size:calc(var(--u) * 50.0/860); line-height:calc(var(--u) * 60.0/860); letter-spacing:-.03em }
 .bs .bs-s2 .s2-crowd2 b{ font-weight:inherit; color:var(--green) }
 /* 3697:33007 — 레이어가 Inter:Bold 50. 3684:469 와 같은 함정, 같은 실측값 */
-.bs .bs-s2 .s2-perk1{ top:calc(var(--u) * 7689.0/860); left:calc(var(--u) * 193.0/860); width:calc(var(--u) * 473.0/860); text-align:center; color:#fff; font-weight:700; font-size:calc(var(--u) * 52.3/860); line-height:calc(var(--u) * 60.0/860); letter-spacing:-.018em; white-space:nowrap }
+.bs .bs-s2 .s2-perk1{ top:calc(var(--u) * 7478.0/860); left:calc(var(--u) * 193.0/860); width:calc(var(--u) * 473.0/860); text-align:center; color:#fff; font-weight:700; font-size:calc(var(--u) * 52.3/860); line-height:calc(var(--u) * 60.0/860); letter-spacing:-.018em; white-space:nowrap }
 /* 3697:33008 — TLAB 110 #2CFF05 (잉크 x125 y7765) */
-.bs .bs-s2 .s2-perkh{ top:calc(var(--u) * 7765.0/860); left:calc(var(--u) * 125.0/860); width:calc(var(--u) * 612.15/860); color:var(--green) }
+.bs .bs-s2 .s2-perkh{ top:calc(var(--u) * 7554.0/860); left:calc(var(--u) * 125.0/860); width:calc(var(--u) * 612.15/860); color:var(--green) }
 
 /* ── 혜택 캡슐 ── */
 /* 3697:33233 주황 · 3697:33342 초록 — 760 폭 r100 테두리 4px */
 .bs .bs-s2 .s2-cap{ border-radius:calc(var(--u) * 100.0/860); border:calc(var(--u) * 4.0/860) solid }
-.bs .bs-s2 .s2-capO{ top:calc(var(--u) * 7937.0/860); left:calc(var(--u) * 50.0/860); width:calc(var(--u) * 760.0/860); height:calc(var(--u) * 849.0/860); border-color:#FF742F; background:linear-gradient(149.76deg, #431600 6.66%, #000 41.33%, #431600 94.95%) }
-.bs .bs-s2 .s2-capG{ top:calc(var(--u) * 8848.0/860); left:calc(var(--u) * 53.0/860); width:calc(var(--u) * 760.0/860); height:calc(var(--u) * 1376.0/860); border-color:var(--green); background:linear-gradient(136.63deg, #063908 6.66%, #000 41.33%, #063908 94.95%) }
-/* 3697:33237 라이카 워드마크 */
-.bs .bs-s2 .s2-capOlock{ top:calc(var(--u) * 8050.0/860); left:calc(var(--u) * 220.0/860); width:calc(var(--u) * 421.302/860) }
-.bs .bs-s2 .s2-capOlogo{ top:calc(var(--u) * 8195.0/860); left:calc(var(--u) * 257.0/860); width:calc(var(--u) * 333.0/860) }
-/* 3697:33236 — SemiBold 30/44 -0.3 #CDFF0C */
-.bs .bs-s2 .s2-capOsub{ top:calc(var(--u) * 8356.0/860); left:calc(var(--u) * 92.0/860); width:calc(var(--u) * 677.0/860); text-align:center; color:#CDFF0C; font-weight:600; font-size:calc(var(--u) * 30.0/860); line-height:calc(var(--u) * 44.0/860); letter-spacing:-.01em }
-.bs .bs-s2 .s2-capOa{ top:calc(var(--u) * 8437.0/860); left:calc(var(--u) * 124.0/860); width:calc(var(--u) * 615.48/860); color:#FF742F }
-.bs .bs-s2 .s2-capOb{ top:calc(var(--u) * 8578.0/860); left:calc(var(--u) * 124.0/860); width:calc(var(--u) * 615.87/860); color:#FF742F }
+.bs .bs-s2 .s2-capG{ top:calc(var(--u) * 7726.0/860); left:calc(var(--u) * 53.0/860); width:calc(var(--u) * 760.0/860); height:calc(var(--u) * 1376.0/860); border-color:var(--green); background:linear-gradient(136.63deg, #063908 6.66%, #000 41.33%, #063908 94.95%) }
 /* 3697:33344 — 33236 과 같은 층위, 흰색 */
-.bs .bs-s2 .s2-capGsub{ top:calc(var(--u) * 8950.0/860); left:calc(var(--u) * 95.0/860); width:calc(var(--u) * 677.0/860); text-align:center; color:#CDFF0C; font-weight:600; font-size:calc(var(--u) * 30.0/860); line-height:calc(var(--u) * 44.0/860); letter-spacing:-.01em }
-.bs .bs-s2 .s2-capGlock{ top:calc(var(--u) * 9029.297/860); left:calc(var(--u) * 128.0/860); width:calc(var(--u) * 369.274/860) }
+.bs .bs-s2 .s2-capGsub{ top:calc(var(--u) * 7828.0/860); left:calc(var(--u) * 95.0/860); width:calc(var(--u) * 677.0/860); text-align:center; color:#CDFF0C; font-weight:600; font-size:calc(var(--u) * 30.0/860); line-height:calc(var(--u) * 44.0/860); letter-spacing:-.01em }
+.bs .bs-s2 .s2-capGlock{ top:calc(var(--u) * 7907.297/860); left:calc(var(--u) * 128.0/860); width:calc(var(--u) * 369.274/860) }
 /* 3697:33420 — ExtraBold 43.825/38.566 -0.4383 흰색 */
-.bs .bs-s2 .s2-capGmaster{ top:calc(var(--u) * 9028.178/860); left:calc(var(--u) * 511.568/860); width:calc(var(--u) * 236.432/860); text-align:center; color:#fff; font-weight:800; font-size:calc(var(--u) * 43.825/860); line-height:calc(var(--u) * 38.566/860); letter-spacing:-.01em }
+.bs .bs-s2 .s2-capGmaster{ top:calc(var(--u) * 7906.178/860); left:calc(var(--u) * 511.568/860); width:calc(var(--u) * 236.432/860); text-align:center; color:#fff; font-weight:800; font-size:calc(var(--u) * 43.825/860); line-height:calc(var(--u) * 38.566/860); letter-spacing:-.01em }
 /* 단어 시작점을 잉크 실측(120·275·346)에 둔다. SVG 비율은 피그마와 같다 */
-.bs .bs-s2 .s2-capGa{ top:calc(var(--u) * 9088.0/860); left:calc(var(--u) * 120.2/860); width:calc(var(--u) * 627.0/860); display:flex; align-items:flex-end; justify-content:flex-start; color:var(--green) }
+.bs .bs-s2 .s2-capGa{ top:calc(var(--u) * 7966.0/860); left:calc(var(--u) * 120.2/860); width:calc(var(--u) * 627.0/860); display:flex; align-items:flex-end; justify-content:flex-start; color:var(--green) }
 .bs .bs-s2 .s2-capGa .bs-tl{ margin-inline:0 }
 .bs .bs-s2 .s2-ws2{ margin-left:calc(var(--u) * 4.4/860) }
 .bs .bs-s2 .s2-ws3{ margin-left:calc(var(--u) * 4.2/860) }
@@ -1181,15 +1164,15 @@ html.js-rv .bs .bs-recs li.bs-rv{ transition-delay:var(--d, 0s) }
 .bs .bs-s2 .s2-ws2 .bs-tl{ width:calc(var(--u) * 70.76/860) }
 .bs .bs-s2 .s2-ws3 .bs-tl{ width:calc(var(--u) * 403.73/860) }
 /* 잉크 실측: x=125 에서 피그마와 일치. 폭도 그대로 일치 */
-.bs .bs-s2 .s2-capGb{ top:calc(var(--u) * 9242.3/860); left:calc(var(--u) * 125.0/860); width:calc(var(--u) * 618.15/860); color:var(--green) }
-.bs .bs-s2 .s2-capGpic1{ top:calc(var(--u) * 9382.0/860); left:calc(var(--u) * 116.691/860); width:calc(var(--u) * 632.616/860); border-radius:calc(var(--u) * 20.0/860) }
-.bs .bs-s2 .s2-capGpic2{ top:calc(var(--u) * 9757.266/860); left:calc(var(--u) * 116.691/860); width:calc(var(--u) * 632.616/860); border-radius:calc(var(--u) * 20.0/860) }
+.bs .bs-s2 .s2-capGb{ top:calc(var(--u) * 8120.3/860); left:calc(var(--u) * 125.0/860); width:calc(var(--u) * 618.15/860); color:var(--green) }
+.bs .bs-s2 .s2-capGpic1{ top:calc(var(--u) * 8260.0/860); left:calc(var(--u) * 116.691/860); width:calc(var(--u) * 632.616/860); border-radius:calc(var(--u) * 20.0/860) }
+.bs .bs-s2 .s2-capGpic2{ top:calc(var(--u) * 8635.266/860); left:calc(var(--u) * 116.691/860); width:calc(var(--u) * 632.616/860); border-radius:calc(var(--u) * 20.0/860) }
 /* 3736:27536 · 3697:33432 — Bold 24 -0.72 흰색 */
 .bs .bs-s2 .s2-capGcap1,.bs .bs-s2 .s2-capGcap2{ text-align:center; color:#fff; font-weight:700; font-size:calc(var(--u) * 24.0/860); line-height:1.2; letter-spacing:-.03em }
 /* 3736:27536 — 글 + SLR 렌트 로고(3736:27512). 로고는 따로 앉힌다 */
-.bs .bs-s2 .s2-capGcap1{ top:calc(var(--u) * 9687.0/860); left:calc(var(--u) * 262.0/860); width:calc(var(--u) * 206.0/860); text-align:left; white-space:nowrap }
-.bs .bs-s2 .s2-slrlogo{ top:calc(var(--u) * 9677.08/860); left:calc(var(--u) * 474.93/860); width:calc(var(--u) * 129.483/860); height:calc(var(--u) * 33.844/860) }
-.bs .bs-s2 .s2-capGcap2{ top:calc(var(--u) * 10065.0/860); left:calc(var(--u) * 334.0/860); width:calc(var(--u) * 191.0/860) }
+.bs .bs-s2 .s2-capGcap1{ top:calc(var(--u) * 8565.0/860); left:calc(var(--u) * 262.0/860); width:calc(var(--u) * 206.0/860); text-align:left; white-space:nowrap }
+.bs .bs-s2 .s2-slrlogo{ top:calc(var(--u) * 8555.08/860); left:calc(var(--u) * 474.93/860); width:calc(var(--u) * 129.483/860); height:calc(var(--u) * 33.844/860) }
+.bs .bs-s2 .s2-capGcap2{ top:calc(var(--u) * 8943.0/860); left:calc(var(--u) * 334.0/860); width:calc(var(--u) * 191.0/860) }
 /* ══ 상페2 끝 ══ */
 
 /* ══ 상단 모집 블록 — offline.css(마스터)와 같은 크기·구조 이식 (2026-08-25) ══ */
