@@ -29,12 +29,14 @@ const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+
 const 부름=async q=>{let d;try{d=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q)})).json()}catch{throw Error('연결이 끊겼습니다')}if(!d.ok)throw Object.assign(Error(d.오류),{거절:true});return d};
 const 말=(t,b)=>{$('msg').textContent=t;$('msg').className=b?'bad':'';$('msg').hidden=!t};
 const 저장소={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+/* 주소창에는 소개서 번호를 남기지 않는다. 그 주소를 그대로 보내면 여러 강사가 같은 소개서를 고치게 된다. 기억할 수 없는 브라우저에서만 남긴다 */
+const 주소=k=>{if(!저장소.get('myform'))저장소.set('myform',k);history.replaceState(null,'',저장소.get('myform')===k?location.pathname:'#'+k)};
 const h=location.hash.slice(1);addEventListener('hashchange',()=>location.reload());
 if(h.startsWith('m=')||h.length===6){저장소.set('fva501tab','intake');location.replace('../501-fva-admin/')}else 작성(h||저장소.get('myform')||'',!!h);
 
 async function 작성(k,받은){
  let D={글:{},사진:[],파일:[]},초안='form_'+(k||'new');
- if(k){말('불러오는 중');try{D={...D,...await 부름({일:'보기',k})}}catch(x){if(!x.거절||받은)return 말(x.message,true);저장소.set('myform',null);return 작성('')}말('');if(!받은)history.replaceState(null,'','#'+k)}
+ if(k){말('불러오는 중');try{D={...D,...await 부름({일:'보기',k})}}catch(x){if(!x.거절||받은)return 말(x.message,true);저장소.set('myform',null);return 작성('')}말('');주소(k)}
  let 남은=JSON.parse(저장소.get(초안)||'{"글":{},"설명":{}}'),중=null,때=0,정리때=0,올림=0,고침=false,냄=!!D.낸날,만듦=null;Object.assign(D.글,남은.글);for(const p of D.사진)if(p.id in 남은.설명)p.설명=남은.설명[p.id];
  const 있나=()=>Object.keys(남은.글).length+Object.keys(남은.설명).length,상태=(t,b)=>{$('st').textContent=t;$('st').className=b?'bad':''},파일들=new Map;
  const 칸=(n,줄,예,_,c='')=>`<label class="r${c}"><span>${e(n)}</span><textarea rows="1" maxlength="4000" data-n="${e(n)}" placeholder="${e(예||'')}"${줄>1?` style="min-height:calc(${(예||'').split('\n').length*1.36}em + var(--y))"`:' data-one enterkeyhint="next"'}>${e(D.글[n]||'')}</textarea></label>`;
@@ -54,7 +56,7 @@ async function 작성(k,받은){
  /* 꼭 채울 칸: 선택 항목을 뺀 모든 칸, 커리큘럼 1회, 사진 한 장 */
  const 빈칸=()=>{const a=[...L.querySelectorAll('textarea[data-n]')].filter(x=>필수.includes(x.dataset.n)&&(x.closest('.r').classList.toggle('no',!x.value.trim()),!x.value.trim())),s=L.querySelector('.add'),x=!L.querySelector('.pic');s.classList.toggle('no',x);if(x)a.push(s);for(const x of ['ap','ae'].map($))if(x){const 안=!x.checkValidity();x.closest('.r').classList.toggle('no',안);if(안)a.unshift(x)}$('pg').style.width=100*(1-a.length/(필수.length+3))+'%';return a};
  const 기본=()=>{const n=빈칸().length,남=n?`, 빈칸 ${n}개`:'';상태(올림?`파일 ${올림}개 올리는 중. 계속 적으셔도 됩니다`:있나()||중?'저장하는 중':냄?'보냈습니다. 고치시면 바로 반영됩니다':k?'저장됨'+남:'적는 대로 저장됩니다');$('fresh').hidden=!k};
- const 열쇠=()=>k?Promise.resolve(k):만듦||=부름({일:'시작'}).then(r=>{k=r.k;저장소.set(초안,null);초안='form_'+k;저장소.set('myform',k);history.replaceState(null,'','#'+k);return k}).finally(()=>만듦=null);
+ const 열쇠=()=>k?Promise.resolve(k):만듦||=부름({일:'시작'}).then(r=>{k=r.k;저장소.set(초안,null);초안='form_'+k;저장소.set('myform',k);주소(k);return k}).finally(()=>만듦=null);
  const 정리예약=()=>{고침=true;clearTimeout(정리때);정리때=setTimeout(()=>{고침=false;부름({일:'정리',k}).catch(()=>{})},15000)};
  async function 저장(보냄){if(중){await 중;if(보냄||있나())return 저장(보냄);return}if(!있나()&&!보냄)return;const 몫=남은;남은={글:{},설명:{}};
   중=(async()=>{try{const r=await 부름({일:'저장',k:await 열쇠(),...몫,냄:보냄||undefined});if(r.낸날)냄=true;저장소.set(초안,있나()?JSON.stringify(남은):null);if(보냄){clearTimeout(정리때);고침=false}else 정리예약();return true}
