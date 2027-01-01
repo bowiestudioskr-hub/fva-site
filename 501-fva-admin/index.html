@@ -749,7 +749,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '01-01 19:00';</script>
+<script>window.__BUILD = '01-01 20:10';</script>
 <script src="../assets/amb-schedule.js?v=1228"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -1252,13 +1252,22 @@ function 기준시각() {
 }
 function 틀열기(name, 사람) {
   const f = 틀(name); if (!f) return;
-  const 주소 = f.dataset.src + (사람 ? '#p=' + encodeURIComponent(사람) : '');
-  if (f.src) { if (사람) f.contentWindow.location.replace(new URL(주소, location.href)); return; }
+  if (f.src) { if (사람) f.contentWindow.location.replace(f.contentWindow.location.href.split('#')[0] + '#p=' + encodeURIComponent(사람)); else 틀새판(f); return; }
+  f.사람 = 사람; if (f.여는중) return; f.여는중 = true;
   f.onload = () => { const d = f.contentDocument.getElementById('date');
     if (d) new MutationObserver(기준시각).observe(d, { childList: true, characterData: true, subtree: true });
     기준시각(); };
-  f.src = 주소;
+  틀판(f).then(v => { f.판 = v; f.src = f.dataset.src + (v ? '?v=' + v : '') + (f.사람 ? '#p=' + encodeURIComponent(f.사람) : ''); });
 }
+/* 끼운 화면도 새 판이 바로 뜨게 — 저장된 옛 화면(10분)을 피하려고 올린 시각을 주소에 붙인다.
+   탭을 누를 때와 앱으로 돌아올 때 견줘서 다르면 다시 연다. 무언가 적는 중이면 다음 기회로 미룬다. */
+async function 틀판(f) { try { const r = await fetch(f.dataset.src, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(4000) }); return r.ok && Date.parse(r.headers.get('last-modified')) || 0; } catch { return 0; } }
+async function 틀새판(f) {
+  const v = await 틀판(f); if (!v || v === f.판) return;
+  const d = f.contentDocument; if (!d || d.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(d.activeElement?.tagName) || [...d.querySelectorAll('textarea,input:not([type=checkbox]):not([type=radio])')].some(x => x.offsetParent && x.value !== x.defaultValue)) return;
+  f.판 = v; f.contentWindow.location.replace(new URL(f.dataset.src + '?v=' + v + d.location.hash, location.href));
+}
+document.addEventListener('visibilitychange', () => { const f = 틀(지금탭); if (!document.hidden && f && f.src) 틀새판(f); });
 function goTab(name, 사람) {
   if (!TABS.includes(name)) name = 'cal';
   if (지금탭 === 'amb' && name === 'cal') 마감읽기();   /* 앰버서더에서 바꾼 마감을 달력에 바로 */
