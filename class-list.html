@@ -49,7 +49,7 @@ const 새로 = c => c.낸날 && 본것[c.k] !== c.낸날;
 function 그리기() {
   $('list').innerHTML = 수업.length ? 수업.map(c => { const 빈 = c.빈칸 == null ? '' : c.빈칸 + (c.사진수 ? 0 : 1) ? `, 빈칸 ${c.빈칸 + (c.사진수 ? 0 : 1)}개` : ', 모두 채움', 열 = 열린 === c.k;
     return `<div class="card" data-k="${e(c.k)}"><button class="head" aria-expanded="${열}"><b>${e(c.이름)}</b><span class="st ${새로(c) ? 'new' : c.낸날 ? 'in' : ''}">${새로(c) ? '새로 받음' : c.낸날 ? '받음' : '작성 중'}</span><small>${c.낸날 ? 날(c.낸날) + '에 보냄' : '아직 보내지 않음'}${빈}${c.낸날 && c.고친날 > c.낸날 ? `, ${날(c.고친날)}에 고침` : ''}</small></button>
-<div class="do"><button class="btn see">${열 ? '접기' : '내용 보기'}</button><a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/document/d/${e(c.문서)}/edit">구글 문서</a><a class="btn" target="_blank" rel="noopener" href="${드(c.폴더)}">드라이브</a></div>${열 ? `<div class="body">${내용[c.k] || '불러오는 중'}</div>` : ''}</div>`; }).join('') : '<p class="none">아직 받은 소개서가 없습니다.<br>위의 단추로 연 페이지 주소를 강사님께 보내 주세요.</p>';
+<div class="do"><button class="btn see">${열 ? '접기' : '내용 보기'}</button>${c.문서 ? `<a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/document/d/${e(c.문서)}/edit">구글 문서</a>` : ''}${c.폴더 ? `<a class="btn" target="_blank" rel="noopener" href="${드(c.폴더)}">드라이브</a>` : ''}</div>${열 ? `<div class="body">${내용[c.k] || '불러오는 중'}</div>` : ''}</div>`; }).join('') : '<p class="none">아직 받은 소개서가 없습니다.<br>위의 단추로 연 페이지 주소를 강사님께 보내 주세요.</p>';
   try { parent.소개서알림(수업.filter(새로).length); } catch {}
 }
 function 본문(c, d) { const 글 = n => (d.글[n] || '').trim(), 줄 = (n, v) => `<dt>${e(n)}</dt><dd${v ? '' : ' class="no"'}>${v ? e(v) : '비어 있음'}</dd>`;
