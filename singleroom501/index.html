@@ -14,7 +14,7 @@
 <script>if (location.pathname.indexOf('/singleroom501/') === 0 && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches)
   location.replace('/501-fva-admin/' + location.search + location.hash);</script>
 <title>501 · FVA 관리</title>
-<link rel="icon" href="img/icon-192.png?v=5gong1">
+<link rel="icon" href="/singleroom501/img/icon-192.png?v=5gong1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- ⚠ black 이어야 한다. 이 값은 iOS 가 **설치 시점에 기억**해서, 홈 화면 아이콘을
@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="501 FVA">
 <meta name="theme-color" content="#000000">
-<link rel="apple-touch-icon" href="img/icon-180.png?v=1220c">
+<link rel="apple-touch-icon" href="/singleroom501/img/icon-180.png?v=1220c">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
   /* 글자 크기는 여기서 한 번에 정한다. 폰에서는 모두 1px 크게, 12px 아래로는 안 내려간다(2026-12-28) */
@@ -398,6 +398,8 @@
          font-family:inherit;font-size:max(var(--fmin),calc(10.5px + var(--fup)));font-weight:700;letter-spacing:-.02em}
   .bar button.on{color:var(--ink);border-bottom-color:transparent}
   .bar,.seg,.calhd{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  @media(max-width:374px){.bar button{flex:1 1 auto;padding-left:0;padding-right:0}}   /* 메뉴가 여덟 개라 작은 폰은 글자 길이대로 나눈다 */
+  .bar button{position:relative}.bar button[data-n]::after{content:attr(data-n);position:absolute;top:4px;left:calc(50% + 5px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#FF3B30;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center}
   .bar button:focus{outline:none}
   .bar button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:8px}
   .bar button.on i{filter:none}
@@ -620,7 +622,7 @@
 <body>
 <div class="wrap">
   <div class="hd">
-    <div class="row"><h1 class="brand"><img src="img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1><span class="date" id="date">불러오는 중…</span><span class="date" id="date2" hidden></span></div>
+    <div class="row"><h1 class="brand"><img src="/singleroom501/img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1><span class="date" id="date">불러오는 중…</span><span class="date" id="date2" hidden></span></div>
   </div>
 
 
@@ -689,6 +691,7 @@
   <div class="tabpane" id="pane-amb" hidden><iframe data-src="../ambassador-status.html" title="앰버서더 현황"></iframe></div>
   <div class="tabpane" id="pane-mon" hidden><iframe data-src="../adminmonitor.html" title="유입 현황"></iframe></div>
   <div class="tabpane" id="pane-send" hidden><iframe data-src="../send-calendar.html" title="카톡 발송 캘린더"></iframe></div>
+  <div class="tabpane" id="pane-intake" hidden><iframe data-src="../class-list.html" title="수업 소개서"></iframe></div>
 
   <div class="tabpane" id="pane-book" hidden>
   <div id="stats" class="stats"></div>
@@ -730,6 +733,7 @@
   <button type="button" data-tab="amb"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.4-3.700 3-6 6.500-6s6.100 2.300 6.500 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.600c2 .8 3.200 2.700 3.500 5.400"/></svg></i><span>앰버서더</span></button>
   <button type="button" data-tab="mon"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.500h16M6.500 17v-5M12 17V4.500M17.500 17V9"/></svg></i><span>유입</span></button>
   <button type="button" data-tab="send"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.500L10.500 13.500M20.500 3.500l-6 17-4-7-7-4z"/></svg></i><span>발송</span></button>
+  <button type="button" data-tab="intake"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.500H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.500zM14 3.500v5h5M8.500 13h7M8.500 16.500h5"/></svg></i><span>소개서</span></button>
   <button type="button" data-tab="chat"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5c0 4.1-3.8 7.5-8.5 7.5-1.2 0-2.4-.2-3.4-.6L4 20l1.300-3.700c-1.100-1.300-1.800-3-1.800-4.800C3.500 7.400 7.300 4 12 4s8.500 3.400 8.500 7.500z"/></svg></i><span>비서</span></button>
   <button type="button" data-tab="set"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></i><span>관리</span></button>
 </nav>
@@ -745,7 +749,7 @@
   document.documentElement.style.setProperty('--appvh', Math.round(v) + 'px');
 })();
 </script>
-<script>window.__BUILD = '12-29 03:20';</script>
+<script>window.__BUILD = '01-01 20:10';</script>
 <script src="../assets/amb-schedule.js?v=1228"></script>
 <script>
 /* Apps Script 웹앱이 예약과 달력을 내준다.
@@ -805,7 +809,7 @@ const feed = q => `${FEED}?${q}&key=${encodeURIComponent(KEY)}`;
      이제 **서버에 물어 맞을 때만** 저장한다. */
 function askKey(첫문구) {
   document.querySelector('.wrap').innerHTML =
-    `<div class="hd"><h1 class="brand"><img src="img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1>
+    `<div class="hd"><h1 class="brand"><img src="/singleroom501/img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1>
        <p class="lede">이 화면은 비밀번호가 있어야 열립니다.</p></div>
      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:11px">
        <input id="kin" type="text" placeholder="비밀번호" autocomplete="off"
@@ -1236,8 +1240,8 @@ const stat = (label, color, value, unit) => `<div class="stat">
 /* ── 화면 전환 ────────────────────────────────────────
    ⚠ 고른 탭을 이 기기에 적어 둔다. 달력을 보려고 열었는데 매번 첫 탭으로 돌아가면
      결국 또 한 번씩 누르게 된다. */
-const TABS = ['cal', 'book', 'amb', 'mon', 'send', 'chat', 'set'];
-const 밝은탭 = ['amb', 'send'];
+const TABS = ['cal', 'book', 'amb', 'mon', 'send', 'intake', 'chat', 'set'];
+const 밝은탭 = ['amb', 'send', 'intake'];
 /* 끼운 화면(앰버서더·유입) — 처음 열 때 불러오고, 그 화면의 기준 시각을 앱 머리말에 옮겨 적는다 */
 const 틀 = name => document.querySelector(`#pane-${name} iframe`);
 let 지금탭 = '';
@@ -1248,13 +1252,22 @@ function 기준시각() {
 }
 function 틀열기(name, 사람) {
   const f = 틀(name); if (!f) return;
-  const 주소 = f.dataset.src + (사람 ? '#p=' + encodeURIComponent(사람) : '');
-  if (f.src) { if (사람) f.contentWindow.location.replace(new URL(주소, location.href)); return; }
+  if (f.src) { if (사람) f.contentWindow.location.replace(f.contentWindow.location.href.split('#')[0] + '#p=' + encodeURIComponent(사람)); else 틀새판(f); return; }
+  f.사람 = 사람; if (f.여는중) return; f.여는중 = true;
   f.onload = () => { const d = f.contentDocument.getElementById('date');
     if (d) new MutationObserver(기준시각).observe(d, { childList: true, characterData: true, subtree: true });
     기준시각(); };
-  f.src = 주소;
+  틀판(f).then(v => { f.판 = v; f.src = f.dataset.src + (v ? '?v=' + v : '') + (f.사람 ? '#p=' + encodeURIComponent(f.사람) : ''); });
 }
+/* 끼운 화면도 새 판이 바로 뜨게 — 저장된 옛 화면(10분)을 피하려고 올린 시각을 주소에 붙인다.
+   탭을 누를 때와 앱으로 돌아올 때 견줘서 다르면 다시 연다. 무언가 적는 중이면 다음 기회로 미룬다. */
+async function 틀판(f) { try { const r = await fetch(f.dataset.src, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(4000) }); return r.ok && Date.parse(r.headers.get('last-modified')) || 0; } catch { return 0; } }
+async function 틀새판(f) {
+  const v = await 틀판(f); if (!v || v === f.판) return;
+  const d = f.contentDocument; if (!d || d.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(d.activeElement?.tagName) || [...d.querySelectorAll('textarea,input:not([type=checkbox]):not([type=radio])')].some(x => x.offsetParent && x.value !== x.defaultValue)) return;
+  f.판 = v; f.contentWindow.location.replace(new URL(f.dataset.src + '?v=' + v + d.location.hash, location.href));
+}
+document.addEventListener('visibilitychange', () => { const f = 틀(지금탭); if (!document.hidden && f && f.src) 틀새판(f); });
 function goTab(name, 사람) {
   if (!TABS.includes(name)) name = 'cal';
   if (지금탭 === 'amb' && name === 'cal') 마감읽기();   /* 앰버서더에서 바꾼 마감을 달력에 바로 */
@@ -1290,6 +1303,9 @@ try {
   const wb = document.getElementById('whobtn');
   if (wb) wb.onclick = () => askWho(true);
 } catch {}
+/* 강사님이 새 소개서를 보내면 탭에 숫자가 뜬다(class-list.html 이 부른다) */
+function 소개서알림(n) { const b = document.querySelector('.bar [data-tab=intake]'); if (n) b.dataset.n = n; else delete b.dataset.n; }
+setTimeout(() => { const f = 틀('intake'); if (f && !f.src) 틀열기('intake'); }, 4000);
 goTab((() => { try { return localStorage.getItem('fva501tab'); } catch { return 'cal'; } })());
 
 /* ── 손님 화면 관리 ──────────────────────────────────────
@@ -1480,7 +1496,7 @@ const 이름맞나 = v => 쓸사람.find(n => n === String(v).replace(/[\s·.]/g
 
 function askWho(다시) {
   document.querySelector('.wrap').innerHTML =
-    `<div class="hd"><h1 class="brand"><img src="img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1>
+    `<div class="hd"><h1 class="brand"><img src="/singleroom501/img/logo.svg?v=5gong1" alt="오공일501" class="brandlogo"><i class="x"></i><img src="../assets/icons/logo-wordmark.svg" alt="FVA ACADEMY" class="fvalogo"></h1>
        <p class="lede">${다시 ? '사용자를 바꿉니다.' : '이 기기는 누가 쓰시나요?'}</p></div>
      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:11px">
        <input id="win" type="text" placeholder="이름 (예: 정주영)" autocomplete="off"

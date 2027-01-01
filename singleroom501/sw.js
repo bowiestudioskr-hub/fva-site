@@ -49,7 +49,9 @@ self.addEventListener('fetch', (e) => {
            redirected 표시가 붙은 응답이 오는데, 사양이 그걸 화면 이동에 쓰는 걸
            금지해서 ERR_FAILED 로 죽는다. 끝에 / 가 없는 폴더 주소가 전부 안 열렸다.
            (2026-09-03) */
-      const res = await fetch(req.url, {
+      /* 예전 주소로 깔린 홈 화면 앱(2027-01-01 메뉴가 12/29 판에 멈춰 있던 일) — 화면과 판 번호는 늘 새 주소의 것을 준다 */
+      const 받을곳 = req.url.replace(/\/singleroom501\/(index\.html|ver\.txt)?(?=$|[?#])/, (m, f) => '/501-fva-admin/' + (f === 'ver.txt' ? f : ''));
+      const res = await fetch(받을곳, {
         cache: 'no-store', credentials: 'same-origin',
         redirect: 항해 ? 'manual' : 'follow',
       });
