@@ -10,7 +10,7 @@ const 얼굴 = (() => {
     const d = g.getImageData(0, 0, 640, 640).data, n = 409600, t = new Float32Array(n * 3); for (let i = 0; i < n; i++) { t[i] = d[i * 4 + 2]; t[n + i] = d[i * 4 + 1]; t[2 * n + i] = d[i * 4]; }
     const o = await s.run({ [s.inputNames[0]]: new ort.Tensor('float32', t, [1, 3, 640, 640]) }), 찾음 = [];
     for (const k of [8, 16, 32]) { const a = o['cls_' + k].data, j = o['obj_' + k].data, q = o['bbox_' + k].data, 줄 = 640 / k;
-      for (let i = 0; i < a.length; i++) { const 점수 = Math.sqrt(Math.max(0, a[i] * j[i])); if (점수 < .55) continue;
+      for (let i = 0; i < a.length; i++) { const 점수 = Math.sqrt(Math.max(0, a[i] * j[i])); if (점수 < .65) continue;      // 1/1 수업 사진 14장으로 잼: 또렷한 얼굴 .81 이상, 어두운 옆얼굴 .64~.70, 로고·뒤통수는 대부분 .65 아래
         찾음.push({ 점수, x: (i % 줄 + q[i * 4]) * k / r + X, y: (Math.floor(i / 줄) + q[i * 4 + 1]) * k / r + Y, w: Math.exp(q[i * 4 + 2]) * k / r, h: Math.exp(q[i * 4 + 3]) * k / r }); } }
     return 찾음; }
   async function 찾기(b) { const s = await 켜기(), W = b.width, H = b.height; let 다 = await 한번(s, b, 0, 0, W, H);
