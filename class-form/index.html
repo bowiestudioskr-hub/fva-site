@@ -64,25 +64,25 @@ async function 작성(k,받은){
  const 가린것=async(b,F)=>({내용:await 글자로(await new Promise(o=>얼굴.그리기(b,F,4096).toBlob(o,'image/jpeg',.92))),작게:작게(b,F)});
  const 칸찾기=p=>L.querySelector(`[data-id="${p.id}"]`),타일=(p,말,막음)=>{const t=칸찾기(p);if(!t)return;if(p.작게)t.querySelector('.im').style.backgroundImage=`url(${p.작게})`;const w=t.querySelector('.who');w.textContent=말||얼굴말(p);w.disabled=t.querySelector('.im').disabled=!!막음};
  /* 누른 얼굴을 켜고 끈다. 빈 곳을 누르면 그 자리를 가린다 */
- async function 고르기창(b,F,더){const c=$('cv'),g=c.getContext('2d'),W=b.width,H=b.height;
+ async function 고르기창(b,F,더,못찾음){const c=$('cv'),g=c.getContext('2d'),W=b.width,H=b.height;
   const 칠=()=>{const d=얼굴.그리기(b,F,1400);c.width=d.width;c.height=d.height;g.drawImage(d,0,0);g.lineWidth=Math.max(2,c.width/350);for(const f of F){g.beginPath();g.ellipse(f.x*c.width,f.y*c.height,f.w*c.width*.72,f.h*c.height*.68,0,0,7);g.strokeStyle=f.끔?'#0a84ff':'#ffffffc0';g.stroke()}$('all').textContent=F.some(f=>!f.끔)?'모두 보이기':'모두 가리기';$('all').style.visibility=F.length>1?'':'hidden';머리()};
   /* 찾은 얼굴을 또렷하게 늘어놓는다. 누르면 가림과 보임이 바뀐다 */
   const 머리=()=>{const s=$('fs');if(s.childElementCount!==F.length||F.some((f,i)=>s.children[i].얼!==f))s.replaceChildren(...F.map(f=>{const t=document.createElement('button'),a=document.createElement('canvas'),R=Math.max(f.w*W,f.h*H)*.75;t.type='button';t.얼=f;a.width=a.height=168;a.getContext('2d').drawImage(b,f.x*W-R,f.y*H-R,2*R,2*R,0,0,168,168);t.append(a,document.createElement('span'));t.onclick=()=>{f.끔=!f.끔;칠()};return t}));F.forEach((f,i)=>{const t=s.children[i];t.setAttribute('aria-pressed',!!f.끔);t.lastChild.textContent=f.끔?'보임':'가림'})};
   c.onclick=ev=>{const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height,넓=f=>Math.max(1,26/(f.w*r.width)),멀=f=>Math.hypot((x-f.x)/(f.w*.9*넓(f)),(y-f.y)/(f.h*.85*넓(f))),가=F.slice().sort((a,b)=>멀(a)-멀(b))[0];
    if(가&&멀(가)<1){if(가.손)F.splice(F.indexOf(가),1);else 가.끔=!가.끔}else if(F.length<90){const 줄=F.map(f=>f.h*H).sort((a,b)=>a-b),h=Math.max(줄[줄.length>>1]||0,Math.max(W,H)*.06);F.push({x,y,w:h*.8/W,h:h/H,손:true})}칠()};
-  $('all').onclick=()=>{const 끔=F.some(f=>!f.끔);F.forEach(f=>f.끔=끔);칠()};$('dt').textContent=F.length?'본인 얼굴을 골라 주세요':'사람 얼굴이 있나요?';$('ds').innerHTML=F.length?'고른 얼굴만 보이고 나머지는 가려집니다.<br>빠진 얼굴은 사진을 눌러 가려 주세요.':'있으면 얼굴을 눌러 가려 주세요.<br>없으면 바로 완료를 누르세요.';$('ok').textContent=더?'다음 사진':'완료';$('fs').replaceChildren();칠();$('dlg').showModal();$('ok').focus();
-  await new Promise(o=>{$('ok').onclick=()=>$('dlg').close();$('dlg').onclose=o})}
+  $('all').onclick=()=>{const 끔=F.some(f=>!f.끔);F.forEach(f=>f.끔=끔);칠()};$('dt').textContent=F.length?'본인 얼굴을 골라 주세요':못찾음?'얼굴을 자동으로 찾지 못했습니다':'사람 얼굴이 있나요?';$('ds').innerHTML=F.length?'고른 얼굴만 보이고 나머지는 가려집니다.<br>빠진 얼굴은 사진을 눌러 가려 주세요.':'있으면 얼굴을 눌러 가려 주세요.<br>없으면 바로 완료를 누르세요.';$('ok').textContent=더?'다음 사진':'완료';$('fs').replaceChildren();칠();$('dlg').showModal();$('ok').focus();
+  return new Promise(o=>{$('dlg').returnValue='';$('ok').onclick=()=>$('dlg').close('ok');$('dlg').onclose=()=>o($('dlg').returnValue==='ok')})}      // 완료를 눌렀을 때만 참
  async function 다시고르기(p){타일(p,'여는 중',true);try{let f=파일들.get(p.id);if(!f){const r=await 부름({일:'원본',k,id:p.id});f=await(await fetch('data:'+r.형+';base64,'+r.내용)).blob();파일들.set(p.id,f)}
-   let b;try{b=await 그림(f)}catch{throw Error('이 기기에서 열 수 없는 사진입니다. JPG로 올려 주세요')}const F=(p.얼굴||[]).map(x=>({...x})),전=JSON.stringify(F);await 고르기창(b,F);
-   if(JSON.stringify(F)!==전){const q=await 가린것(b,F);타일(p,'저장하는 중',true);올리기(async()=>({일:'가림',k,id:p.id,...q,얼굴:F}),()=>{Object.assign(p,{작게:q.작게,얼굴:F});타일(p)},z=>{타일(p);알림('바꾸지 못했습니다','사진은 바꾸기 전 모습 그대로입니다. 다시 눌러 주세요. '+z.message)})}else 타일(p);b.close()}catch(z){타일(p);상태(z.message,true)}}
+   let b;try{b=await 그림(f)}catch{throw Error('이 기기에서 열 수 없는 사진입니다. JPG로 올려 주세요')}const F=(p.얼굴||[]).map(x=>({...x})),전=JSON.stringify(F);const 됨=await 고르기창(b,F);
+   if(됨&&JSON.stringify(F)!==전){const q=await 가린것(b,F);타일(p,'저장하는 중',true);올리기(async()=>({일:'가림',k,id:p.id,...q,얼굴:F}),()=>{Object.assign(p,{작게:q.작게,얼굴:F});타일(p)},z=>{타일(p);알림('바꾸지 못했습니다','사진은 바꾸기 전 모습 그대로입니다. 다시 눌러 주세요. '+z.message)})}else 타일(p);b.close()}catch(z){타일(p);상태(z.message,true)}}
  let 줄=Promise.resolve(),번=0;
  const 올리기=(만들기,끝,실패)=>{올림++;기본();줄=줄.then(async()=>{for(let n=1;;n++)try{끝(await 부름(await 만들기()));정리예약();break}catch(z){if(z.거절||n>=3){실패(z);break}await 쉬기(n*3000)}올림--;기본()})};
  const 사진올리기=p=>{타일(p,'올리는 중',true);올리기(async()=>{const q={일:'사진',k:await 열쇠(),형:p.f.type||(/\.hei[cf]$/i.test(p.f.name)?'image/heic':'')};if(p.얼굴.length){const b=await 그림(p.f);Object.assign(q,await 가린것(b,p.얼굴),{얼굴:p.얼굴,원본:await 글자로(p.f)});b.close()}else{q.내용=await 글자로(p.f);q.작게=p.작게}return q},
    r=>{const t=칸찾기(p);파일들.set(r.사진.id,p.f);p.id=r.사진.id;p.새=false;if(t)t.dataset.id=p.id;if(p.설명){남은.설명[p.id]=p.설명;저장소.set(초안,JSON.stringify(남은));저장()}타일(p)},z=>{p.실패=true;타일(p,'다시 올리기');상태(z.message,true)})};
  async function 사진받기(fs){const 못=[];for(const [i,f] of fs.entries()){if(f.size>25e6){못.push(f.name+': 한 장은 25MB까지 올릴 수 있습니다');continue}상태('얼굴 찾는 중');const p={id:'새'+(++번),새:true,f,얼굴:[],이름:f.name,설명:''};let b;
    try{b=await 그림(f)}catch{못.push(f.name+': 이 기기에서 열 수 없는 사진입니다. JPG로 올려 주세요');continue}
-   try{p.얼굴=await 얼굴.찾기(b)}catch(z){console.warn(z)}      // 못 찾았어도 강사님이 직접 보고 확인한 뒤에만 올린다
-   await 고르기창(b,p.얼굴,i<fs.length-1);p.작게=작게(b,p.얼굴);b.close();D.사진.push(p);L.querySelector('.add').insertAdjacentHTML('beforebegin',사진(p));사진올리기(p)}기본();if(못.length)상태(못.join(' / '),true)}
+   let 못찾음=false;try{p.얼굴=await 얼굴.찾기(b)}catch(z){console.warn(z);못찾음=true}      // 못 찾았어도 강사님이 직접 보고 확인한 뒤에만 올린다
+   if(!await 고르기창(b,p.얼굴,i<fs.length-1,못찾음)){b.close();continue}p.작게=작게(b,p.얼굴);b.close();D.사진.push(p);L.querySelector('.add').insertAdjacentHTML('beforebegin',사진(p));사진올리기(p)}기본();if(못.length)상태(못.join(' / '),true)}
  L.addEventListener('change',async ev=>{const x=ev.target,fs=[...x.files||[]];if(!fs.length)return;x.value='';if(x.id==='pin'){x.disabled=true;await 사진받기(fs);x.disabled=false;return}
   for(const f of fs){if(f.size>25e6){상태(f.name+': 파일 하나는 25MB까지 올릴 수 있습니다',true);continue}올리기(async()=>({일:'파일',k:await 열쇠(),이름:f.name,내용:await 글자로(f)}),r=>{$('files').insertAdjacentHTML('beforeend',자료(r.파일))},z=>{상태(f.name+': '+z.message,true);알림('올리지 못했습니다',f.name+': '+z.message)})}});
  new IntersectionObserver((a,o)=>{if(a[0].isIntersecting){o.disconnect();얼굴.켜기().catch(()=>{})}},{rootMargin:'600px'}).observe(L.querySelector('.pics'));      // 사진 칸이 가까워지면 얼굴 찾기를 미리 받아 둔다
