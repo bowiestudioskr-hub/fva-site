@@ -1,16 +1,16 @@
 /* 사진 속 얼굴을 찾아 자연스럽게 흐린다. 모두 강사님 기기 안에서 돈다(사진이 다른 회사로 나가지 않는다).
-   face.onnx = YuNet(OpenCV Zoo, MIT). 얼굴 = {x,y,w,h,끔} 가운데와 크기(사진 대비 0~1), 끔 = 보이게 둔 얼굴. */
+   face.onnx = YuNet(OpenCV Zoo, MIT), ort/ = onnxruntime-web 1.20.1(MIT). 얼굴 = {x,y,w,h,끔} 가운데와 크기(사진 대비 0~1), 끔 = 보이게 둔 얼굴. */
 const 얼굴 = (() => {
-  const V = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/', 판 = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) });
+  const V = new URL('ort/', location.href).href, 판 = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) });
   let 준비;
-  const 켜기 = () => 준비 ||= new Promise((o, x) => { const s = document.createElement('script'); s.src = V + 'ort.wasm.min.js'; s.integrity = 'sha384-6hgW9I+eQKl5CrHLstudPd4L3E2eTYHm+qNKvf4pI+RZnfBJILOHAiaalHV+trgG'; s.crossOrigin = 'anonymous'; s.onload = o; s.onerror = () => x(Error('얼굴 찾기를 불러오지 못했습니다')); document.head.append(s); })
+  const 켜기 = () => 준비 ||= new Promise((o, x) => { const s = document.createElement('script'); s.src = V + 'ort.wasm.min.js'; s.onload = o; s.onerror = () => x(Error('얼굴 찾기를 불러오지 못했습니다')); document.head.append(s); })
     .then(() => { ort.env.wasm.wasmPaths = V; ort.env.wasm.numThreads = 1; return ort.InferenceSession.create('face.onnx'); }).catch(e => { 준비 = null; throw e; });
   async function 한번(s, b, X, Y, W, H) {      // 사진의 한 조각을 640 으로 줄여 찾는다
     const c = 판(640, 640), g = c.getContext('2d', { willReadFrequently: true }), r = 640 / Math.max(W, H); g.drawImage(b, X, Y, W, H, 0, 0, W * r, H * r);
     const d = g.getImageData(0, 0, 640, 640).data, n = 409600, t = new Float32Array(n * 3); for (let i = 0; i < n; i++) { t[i] = d[i * 4 + 2]; t[n + i] = d[i * 4 + 1]; t[2 * n + i] = d[i * 4]; }
     const o = await s.run({ [s.inputNames[0]]: new ort.Tensor('float32', t, [1, 3, 640, 640]) }), 찾음 = [];
     for (const k of [8, 16, 32]) { const a = o['cls_' + k].data, j = o['obj_' + k].data, q = o['bbox_' + k].data, 줄 = 640 / k;
-      for (let i = 0; i < a.length; i++) { const 점수 = Math.sqrt(Math.max(0, a[i] * j[i])); if (점수 < .65) continue;      // 1/1 수업 사진 14장으로 잼: 또렷한 얼굴 .81 이상, 어두운 옆얼굴 .64~.70, 로고·뒤통수는 대부분 .65 아래
+      for (let i = 0; i < a.length; i++) { const 점수 = Math.sqrt(Math.max(0, a[i] * j[i])); if (점수 < .55) continue;      // 낮게 둔다: 로고가 가려지는 건 눌러서 풀면 되지만, 놓친 얼굴은 그대로 나간다
         찾음.push({ 점수, x: (i % 줄 + q[i * 4]) * k / r + X, y: (Math.floor(i / 줄) + q[i * 4 + 1]) * k / r + Y, w: Math.exp(q[i * 4 + 2]) * k / r, h: Math.exp(q[i * 4 + 3]) * k / r }); } }
     return 찾음; }
   async function 찾기(b) { const s = await 켜기(), W = b.width, H = b.height; let 다 = await 한번(s, b, 0, 0, W, H);
