@@ -16,7 +16,7 @@ import { fileURLToPath } from 'url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SITE = join(HERE, '..');
-const 폴더 = join(process.env.HOME, 'Library', 'Application Support', 'fva');
+const 폴더 = process.env.FVA_HOME || join(process.env.HOME, 'Library', 'Application Support', 'fva');      // 2027-01-01 부터 피바 서버(fva-site.timer)에서 돈다 — 맥이 꺼져도 됨
 const 기록 = join(폴더, '개강일_감시.log');
 const 적용 = process.argv.includes('--적용') || process.argv.includes('--미리');
 const 이제 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
@@ -33,12 +33,12 @@ row = lambda x: {'반': x[1], '때': x[2].replace(' - ', ' – '), '날': x[0].s
 t, label, g = p['프로'][0]
 kor = lambda t, l: (lambda d: f"{t.year}년 {t.month}월 {t.day}일({'월화수목금토일'[t.weekday()]}) {l.split(' ~ ')[0].split('일 ', 1)[1]} ~ {d.month}월 {d.day}일({'월화수목금토일'[d.weekday()]}) {l.rsplit(' ', 1)[1]}.")(t + datetime.timedelta(days=1))
 print(json.dumps({'베이직': [row(x) for x in p['베이직']], '마스터': {'기수': p['마스터'][0][4][:-1], '반목록': [row(x) for x in p['마스터']]},
-  '프로': {'기': g[:-1], '시작': t.strftime('%Y-%m-%dT%H:%M:00+09:00'), '끝': (t + datetime.timedelta(days=1)).strftime('%Y-%m-%dT') + f"{int(re.search(r'(\\d+)시$', label).group(1)):02d}:00:00+09:00", '기간': kor(t, label), '반목록': [{'반': '주말 캠프', '때': f"{t:%H:%M} – {int(re.search(r'(\\d+)시$', label).group(1)):02d}:00", '날': t.strftime('%Y-%m-%d')}]}}, ensure_ascii=False))`;
+  '프로': {'기': g[:-1], '시작': t.strftime('%Y-%m-%dT%H:%M:00+09:00'), '끝': (t + datetime.timedelta(days=1)).strftime('%Y-%m-%dT') + f"{int(re.search('([0-9]+)시$', label).group(1)):02d}:00:00+09:00", '기간': kor(t, label), '반목록': [{'반': '주말 캠프', '때': f"{t:%H:%M} – {int(re.search('([0-9]+)시$', label).group(1)):02d}:00", '날': t.strftime('%Y-%m-%d')}]}}, ensure_ascii=False))`;
 const 상태파일 = join(폴더, '개강일_감시상태.json');
 const 상태 = existsSync(상태파일) ? JSON.parse(readFileSync(상태파일, 'utf8')) : {};
 const 상태쓰기 = (o) => writeFileSync(상태파일, JSON.stringify(Object.assign(상태, o)));
 let 원문;
-try { 원문 = execFileSync('/opt/miniconda3/bin/python3', ['-B', '-c', 파이썬], { encoding: 'utf8', timeout: 120000, stdio: 'pipe' }).trim(); }
+try { 원문 = execFileSync(process.env.FVA_PY || '/opt/miniconda3/bin/python3', ['-B', '-c', 파이썬], { encoding: 'utf8', timeout: 120000, stdio: 'pipe' }).trim(); }
 catch (e) {
   const 왜 = String(e.stderr || e.message).trim().split('\n').pop().slice(0, 160);
   if (상태.오류 !== 왜) 남기기('건너뜀: 개강 일정을 못 읽었다 — ' + 왜);      // 같은 이유는 한 번만 적는다
@@ -104,7 +104,7 @@ const 제목 = '반·시간·기수 갱신 — 개강 일정 시트에서 자동
 const git = (...a) => execFileSync('git', a, { cwd: SITE, encoding: 'utf8', stdio: 'pipe' }).trim();
 function 올리기() {
   try {
-    const 토큰 = execFileSync('/opt/homebrew/bin/gh', ['auth', 'token', '--user', 'bowiestudioskr-hub'], { encoding: 'utf8' }).trim();
+    const 토큰 = readFileSync(join(폴더, 'gh_fva_token'), 'utf8').trim();
     git('push', '-q', `https://x-access-token:${토큰}@github.com/bowiestudioskr-hub/fva-site.git`, 'HEAD:main');
     git('fetch', '-q', 'origin'); 남기기('  사이트 밀어넣음');
   } catch (e) { 멈춤('홈페이지에 올리기 실패 — ' + String(e.message).replace(/x-access-token:[^@]+@/g, '***@').slice(0, 120)); }
