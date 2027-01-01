@@ -21,14 +21,14 @@ textarea:focus,input[type=text]:focus{outline:2px solid #0a6fe0;outline-offset:-
 </style></head><body><main><h1 id="t">판매페이지 작성</h1><p id="msg" role="status">불러오는 중</p><div id="l"></div></main><div class="bar" hidden><div><span id="st" role="status"></span><button class="btn main" id="done">다 적었습니다</button></div></div>
 <script src="form.js"></script>
 <script>
-/* 강사 링크 /class-form/#<열쇠>, 관리 링크 /class-form/#m=<관리열쇠>. 공개 저장소이므로 열쇠와 실명을 적지 말 것. 서버 코드는 FVA/판매페이지_작성폼/서버 */
+/* 강사 링크 /class-form/#<열쇠>, 팀 링크 /class-form/#<여섯 글자>. 공개 저장소이므로 열쇠와 실명을 적지 말 것. 서버 코드는 FVA/판매페이지_작성폼/서버 */
 const API='https://script.google.com/macros/s/AKfycby9Oq0gSvVc_mlaawsGPUJfwozn7ry90QtwT3DRP3N-_4-CHS0RbLHfumNsqUA8W1vJ/exec';
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),L=$('l');
 const 부름=async q=>{let d;try{d=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q)})).json()}catch{throw Error('연결이 끊겼습니다')}if(!d.ok)throw Object.assign(Error(d.오류),{거절:true});return d};
 const 말=(t,b)=>{$('msg').textContent=t;$('msg').className=b?'bad':'';$('msg').hidden=!t};
 const 저장소={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 const h=location.hash.slice(1);addEventListener('hashchange',()=>location.reload());
-if(h.startsWith('m=')){저장소.set('fvaform',h.slice(2));관리(h.slice(2))}else if(h)작성(h);else if(저장소.get('fvaform'))관리(저장소.get('fvaform'));else 말('받은 링크 전체로 열어 주세요',true);
+if(h.startsWith('m=')||h.length===6){const m=h.replace('m=','');저장소.set('fvaform',m);관리(m)}else if(h)작성(h);else if(저장소.get('fvaform'))관리(저장소.get('fvaform'));else 말('받은 링크 전체로 열어 주세요',true);
 
 async function 작성(k){
  const 초안='form_'+k;let D;try{D=await 부름({일:'보기',k})}catch(x){return 말(x.message,true)}
