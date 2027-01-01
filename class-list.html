@@ -34,7 +34,7 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-right:auto;white-
 .none{background:var(--tile);border-radius:16px;padding:36px 20px;text-align:center;color:var(--sub)}
 @media(max-width:560px){.top h1{flex:1 0 100%}.top .btn{flex:1}.body dl{grid-template-columns:1fr;gap:2px}.body dd{margin-bottom:10px}}
 </style></head><body><div class="wrap"><time id="date"></time>
-<div class="top"><h1>수업 소개서</h1><a class="btn" id="root" target="_blank" rel="noopener" hidden>드라이브 전체</a><button class="btn main" id="copy">강사님께 보낼 주소 복사</button></div>
+<div class="top"><h1>수업 소개서</h1><a class="btn" id="root" target="_blank" rel="noopener" hidden>드라이브 전체</a><a class="btn main" href="class-form/" target="_blank" rel="noopener">강사님께 보낼 주소 열기</a></div>
 <p id="say" role="status">불러오는 중</p><div id="list"></div></div>
 <script src="class-form/form.js?v=13"></script>
 <script>
@@ -65,7 +65,6 @@ async function 읽기() { 끝본 = Date.now(); if (!곳.get('oh501key')) return 
 $('list').onclick = async ev => { const k = ev.target.closest('.card')?.dataset.k; if (!k || ev.target.closest('a')) return;
   if (ev.target.closest('.head,.see')) return 펴기(k);
   if (ev.target.closest('.off') && confirm(`「${수업.find(c => c.k === k).이름}」 소개서를 목록에서 뺄까요?\n강사님이 더 고칠 수 없게 됩니다. 드라이브 자료는 남습니다.`)) try { 받음(await 부름({ 일: '끄기', 대상: k })); } catch (x) { 말(x.message, true); } };
-$('copy').onclick = async () => { const u = 'https://fva.co.kr/class-form/', b = $('copy'); try { await navigator.clipboard.writeText(u); b.textContent = '복사했습니다'; setTimeout(() => b.textContent = '강사님께 보낼 주소 복사', 2000); } catch { prompt('이 주소를 복사해 주세요', u); } };
 /* 이 탭을 보고 있으면 1분, 다른 탭을 보고 있으면 10분마다 읽는다(구글 하루 실행 시간 아끼기) */
 addEventListener('resize', () => { if (innerWidth && Date.now() - 끝본 > 15000) 읽기(); });
 setInterval(() => { if (!document.hidden && Date.now() - 끝본 > (innerWidth ? 55e3 : 595e3)) 읽기(); }, 5000);
