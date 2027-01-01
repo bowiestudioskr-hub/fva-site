@@ -1,0 +1,73 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8">
+<!-- 강사님이 보낸 수업 소개서(2027-01-01). 통합 관리 페이지의 「소개서」 탭 안에서 열린다.
+     폼은 class-form/, 저장과 드라이브는 FVA/판매페이지_작성폼/서버. 비밀번호는 관리 페이지 것을 그대로 쓴다. -->
+<script>if (window === top) { try { localStorage.setItem('fva501tab', 'intake'); } catch (e) {} location.replace('/501-fva-admin/'); }</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>수업 소개서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#F5F5F7;--tile:#fff;--line:#E3E3E8;--ink:#1D1D1F;--sub:#6E6E73;--late:#D70015;--acc:#0066CC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-width:thin;scrollbar-color:#C7C7CC transparent;scrollbar-gutter:stable both-edges;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+#date{display:none}[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:0 0 28px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--tile);font-size:15px;font-weight:600;padding:0 14px;white-space:nowrap}
+.btn.main{background:var(--ink);color:#fff}
+#say{font-size:14px;color:var(--sub);margin-bottom:10px}#say.bad{color:var(--late);font-weight:600}
+.card{background:var(--tile);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;text-align:left;padding:16px}
+.head b{font-size:18px;letter-spacing:-.02em}.head small{font-size:14px;color:var(--sub);grid-column:1/-1}
+.st{font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;background:#EDEDF0;color:var(--sub);white-space:nowrap}.st.in{background:#E3F6E5;color:#136B22}.st.new{background:#0071E3;color:#fff}
+.do{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px 16px}.do .btn{background:var(--bg);padding:0 6px}
+.body{border-top:1px solid var(--line);padding:4px 16px 16px}.body h3{font-size:16px;margin:18px 0 6px}
+.body dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 14px;font-size:15px}.body dt{color:var(--sub)}.body dd{white-space:pre-wrap;user-select:text;-webkit-user-select:text}.body dd.no{color:#8A8A90}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;font-size:14px;color:var(--sub)}.pics i{display:block;aspect-ratio:4/3;border-radius:10px;background:var(--bg) center/cover;margin-bottom:5px}
+.fl a{display:flex;align-items:center;min-height:44px;color:var(--acc);font-weight:600}
+.off{min-height:44px;margin-top:14px;font-size:15px;color:var(--late)}
+.none{background:var(--tile);border-radius:16px;padding:36px 20px;text-align:center;color:var(--sub)}
+@media(max-width:560px){.top h1{flex:1 0 100%}.top .btn{flex:1}.body dl{grid-template-columns:1fr;gap:2px}.body dd{margin-bottom:10px}}
+</style></head><body><div class="wrap"><time id="date"></time>
+<div class="top"><h1>수업 소개서</h1><a class="btn" id="root" target="_blank" rel="noopener" hidden>드라이브 전체</a><button class="btn main" id="copy">강사님께 보낼 주소 복사</button></div>
+<p id="say" role="status">불러오는 중</p><div id="list"></div></div>
+<script src="class-form/form.js?v=9"></script>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycby9Oq0gSvVc_mlaawsGPUJfwozn7ry90QtwT3DRP3N-_4-CHS0RbLHfumNsqUA8W1vJ/exec';
+const $ = i => document.getElementById(i), e = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
+const 곳 = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const 말 = (t, b) => { $('say').textContent = t; $('say').className = b ? 'bad' : ''; };
+async function 부름(q) { let d; try { d = await (await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...q, 관리: q.일 === '보기' || q.일 === '정리' ? undefined : 곳.get('oh501key') }) })).json(); } catch { throw Error('연결이 끊겼습니다. 잠시 뒤 다시 읽습니다'); } if (!d.ok) throw Error(d.오류); return d; }
+const 날 = s => { const m = s.match(/-(\d+)-(\d+) (.+)/); return `${+m[1]}월 ${+m[2]}일 ${m[3]}`; }, 드 = id => 'https://drive.google.com/drive/folders/' + e(id);
+let 본것 = JSON.parse(곳.get('fva_intake') || '{}'), 열린 = '', 내용 = {}, 수업 = [], 끝본 = 0;
+const 새로 = c => c.낸날 && 본것[c.k] !== c.낸날;
+function 그리기() {
+  $('list').innerHTML = 수업.length ? 수업.map(c => { const 빈 = c.빈칸 == null ? '' : c.빈칸 + (c.사진수 ? 0 : 1) ? `, 빈칸 ${c.빈칸 + (c.사진수 ? 0 : 1)}개` : ', 모두 채움', 열 = 열린 === c.k;
+    return `<div class="card" data-k="${e(c.k)}"><button class="head" aria-expanded="${열}"><b>${e(c.이름)}</b><span class="st ${새로(c) ? 'new' : c.낸날 ? 'in' : ''}">${새로(c) ? '새로 받음' : c.낸날 ? '받음' : '작성 중'}</span><small>${c.낸날 ? 날(c.낸날) + '에 보냄' : '아직 보내지 않음'}${빈}${c.낸날 && c.고친날 > c.낸날 ? `, ${날(c.고친날)}에 고침` : ''}</small></button>
+<div class="do"><button class="btn see">${열 ? '접기' : '내용 보기'}</button><a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/document/d/${e(c.문서)}/edit">구글 문서</a><a class="btn" target="_blank" rel="noopener" href="${드(c.폴더)}">드라이브</a></div>${열 ? `<div class="body">${내용[c.k] || '불러오는 중'}</div>` : ''}</div>`; }).join('') : '<p class="none">아직 받은 소개서가 없습니다.<br>위의 주소를 복사해서 강사님께 보내 주세요.</p>';
+  try { parent.소개서알림(수업.filter(새로).length); } catch {}
+}
+function 본문(c, d) { const 글 = n => (d.글[n] || '').trim(), 줄 = (n, v) => `<dt>${e(n)}</dt><dd${v ? '' : ' class="no"'}>${v ? e(v) : '비어 있음'}</dd>`;
+  return 틀.map(t => `<h3>${e(t.제목)}</h3>` + (t.회차 ? `<dl>${Array.from({ length: t.회차 }, (_, i) => i + 1 + '회').filter(글).map(n => 줄(n, 글(n))).join('') || 줄('1회', '')}</dl>`
+    : t.파일 ? `<div class="fl">${d.파일.map(f => `<a target="_blank" rel="noopener" href="https://drive.google.com/file/d/${e(f.id)}/view">${e(f.이름)}</a>`).join('') || '<dl><dd class="no">올린 파일 없음</dd></dl>'}</div>`
+    : t.사진 ? (d.사진.length ? `<div class="pics">${d.사진.map(p => `<a target="_blank" rel="noopener" href="https://drive.google.com/file/d/${e(p.id)}/view"><i${/^data:image\/jpeg;base64,[\w+/=]+$/.test(p.작게 || '') ? ` style="background-image:url(${p.작게})"` : ''}></i>${e(p.설명 || p.이름)}</a>`).join('')}</div>` : '<dl><dd class="no">올린 사진 없음</dd></dl>')
+    : `<dl>${t.칸.map(x => 줄(x[0], 글(x[0]))).join('')}</dl>`)).join('') + '<button class="off">목록에서 빼기</button>'; }
+async function 펴기(k) { const c = 수업.find(c => c.k === k); if (열린 === k) { 열린 = ''; return 그리기(); } 열린 = k; if (c.낸날) { 본것[k] = c.낸날; 곳.set('fva_intake', JSON.stringify(본것)); } 그리기(); await 채우기(c); }
+async function 채우기(c) { try { 내용[c.k] = 본문(c, await 부름({ 일: '보기', k: c.k })); } catch (x) { 내용[c.k] = e(x.message); } if (열린 === c.k) 그리기(); }
+function 받음(d) { const 앞 = 수업.find(c => c.k === 열린); 수업 = d.수업.filter(c => c.낸날 || c.채움 || c.사진수); if (d.폴더) { $('root').href = 'https://drive.google.com/drive/folders/' + d.폴더; $('root').hidden = false; }
+  말(수업.length ? `받은 소개서 ${수업.filter(c => c.낸날).length}개, 작성 중 ${수업.filter(c => !c.낸날).length}개` : ''); $('date').textContent = new Date().toTimeString().slice(0, 5) + ' 기준'; 그리기(); const 뒤 = 수업.find(c => c.k === 열린); if (앞 && 뒤 && 앞.고친날 !== 뒤.고친날) 채우기(뒤); }
+async function 읽기() { 끝본 = Date.now(); if (!곳.get('oh501key')) return 말('관리 탭에서 비밀번호를 먼저 넣어 주세요', true); try { const d = await 부름({ 일: '목록' }); 받음(d); for (const c of d.수업) if (c.밀림) await 부름({ 일: '정리', k: c.k }).catch(() => {}); } catch (x) { 말(x.message, true); } }
+$('list').onclick = async ev => { const k = ev.target.closest('.card')?.dataset.k; if (!k || ev.target.closest('a')) return;
+  if (ev.target.closest('.head,.see')) return 펴기(k);
+  if (ev.target.closest('.off') && confirm(`「${수업.find(c => c.k === k).이름}」 소개서를 목록에서 뺄까요?\n강사님이 더 고칠 수 없게 됩니다. 드라이브 자료는 남습니다.`)) try { 받음(await 부름({ 일: '끄기', 대상: k })); } catch (x) { 말(x.message, true); } };
+$('copy').onclick = async () => { const u = 'https://fva.co.kr/class-form/', b = $('copy'); try { await navigator.clipboard.writeText(u); b.textContent = '복사했습니다'; setTimeout(() => b.textContent = '강사님께 보낼 주소 복사', 2000); } catch { prompt('이 주소를 복사해 주세요', u); } };
+/* 이 탭을 보고 있으면 1분, 다른 탭을 보고 있으면 10분마다 읽는다(구글 하루 실행 시간 아끼기) */
+addEventListener('resize', () => { if (innerWidth && Date.now() - 끝본 > 15000) 읽기(); });
+setInterval(() => { if (!document.hidden && Date.now() - 끝본 > (innerWidth ? 55e3 : 595e3)) 읽기(); }, 5000);
+읽기();
+</script></body></html>
