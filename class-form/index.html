@@ -36,7 +36,7 @@ if(h.startsWith('m=')||h.length===6){저장소.set('fva501tab','intake');locatio
 
 async function 작성(k,받은){
  let D={글:{},사진:[],파일:[]},초안='form_'+(k||'new');
- if(k){말('불러오는 중');try{D={...D,...await 부름({일:'보기',k})}}catch(x){if(!x.거절||받은)return 말(x.message,true);저장소.set('myform',null);return 작성('')}말('');if(!받은||저장소.get('myform')===k)주소(k)}
+ if(k){말('불러오는 중');try{D={...D,...await 부름({일:'보기',k})}}catch(x){if(!x.거절||받은)return 말(x.message,true);저장소.set('myform',null);말('');return 작성('')}말('');if(!받은||저장소.get('myform')===k)주소(k)}
  let 남은=JSON.parse(저장소.get(초안)||'{"글":{},"설명":{}}'),중=null,때=0,정리때=0,올림=0,고침=false,냄=!!D.낸날,만듦=null;Object.assign(D.글,남은.글);for(const p of D.사진)if(p.id in 남은.설명)p.설명=남은.설명[p.id];
  const 있나=()=>Object.keys(남은.글).length+Object.keys(남은.설명).length,상태=(t,b)=>{$('st').textContent=t;$('st').className=b?'bad':''},파일들=new Map;
  const 칸=(n,줄,예,_,c='')=>`<label class="r${c}"><span>${e(n)}</span><textarea rows="1" maxlength="4000" data-n="${e(n)}" placeholder="${e(예||'')}"${줄>1?` style="min-height:calc(${(예||'').split('\n').length*1.36}em + var(--y))"`:' data-one enterkeyhint="next"'}>${e(D.글[n]||'')}</textarea></label>`;
